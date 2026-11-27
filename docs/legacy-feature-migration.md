@@ -7,7 +7,7 @@ A 2026-10-27-i funkcióleltár két megőrzött működő forrást hasonlít ös
 - Korábbi HABI: `backup/main-before-habi-migration-2026-10-25`, commit `538c76518484ec269e2ddd3418fbb945e7ff5a67`; különösen `app.js`, `experience.js`, `journeys.js`, `guided-chat.js`, `monthly.js`, `trends.js`, `support.js`, `follow-through.js`, `habi2.js`, `server/content-seed.json`.
 - Habigoal prototípus: `/Users/Shared/Projects/prototype/habigoal/wireframes`, a vizsgált repository commitja `9358e9f1593b85f710a1f4c9c848880e0c1386b9`; különösen `workspace.js`, `assessments.js`, `assessment-data.js`, `progress-chart.js`, `ui.js`. A felméréskatalógus forrása és verziói az új tartalomfájlban is szerepelnek.
 
-A termék neve Habi, a kliensprototípus neve Habigoal. Ez a leltár felülírja a dokumentum korábbi, részleges migrációs státuszait. A korábbi implementáció mentése érintetlen marad.
+Ez a 2026. októberi leltár a Habi termékhez felhasznált történeti prototípusokat és wireframe-forrásokat dokumentálja. A jelenlegi production kód ebben a repositoryban van, és a `habigoal.com` címen fut; a Prototype workspace `prototype/habi` könyvtára különálló review-prototípus, nem production source. Ez a leltár felülírja a dokumentum korábbi, részleges migrációs státuszait. A korábbi implementáció mentése érintetlen marad.
 
 ## Termékben elérhető képességek
 

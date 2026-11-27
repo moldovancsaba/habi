@@ -1,5 +1,14 @@
 # Habi — ellenőrzési napló
 
+## Public production route recheck · 2026-11-29
+
+Anonymous GET requests to `https://habigoal.com/`, `/api/health`, and `/api/ready` each returned HTTP 200. The exact Vercel deployment SHA/ID and authenticated role journeys were not inspected. This confirms public reachability only. See [current status](current-status.md).
+
+## Public production route check · 2026-11-27
+
+Anonymous GET checks to `https://habigoal.com/`, `/api/health`, and `/api/ready` each returned HTTP 200. The exact Vercel deployment ID/SHA and authenticated player/parent/coach workflows were not checked in this run. This is reachability evidence only; it does not establish role access, data writes, accessibility, source-to-outcome correctness, or AI answer quality. See [current status](current-status.md) for the complete board/code snapshot.
+
+
 ## AI trainer answered nothing: Hungarian replies cut by the 128-token limit were thrown away · 2026-10-30
 
 - Symptom: "AI trainer still not answers", after the context fix (`9b43fa5`) and the Frankfurt region (`f3eff16`) were live.

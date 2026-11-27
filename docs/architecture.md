@@ -2,7 +2,7 @@
 
 ## Termék és futtatási környezet
 
-A termék neve **Habi**. A **Habigoal** a kliensbemutató prototípus és a specifikáció neve; nem a runtime neve. A Habi önálló alkalmazásként épül ebben a repositoryban.
+A Habi repository tartalmazza a production alkalmazás forrását, amely a `habigoal.com` címen fut. A Habi a kódbázis és alkalmazás neve; a `prototype/habi` a különálló Prototype workspace review-prototípusa, nem a production runtime. A régi dátumozott ellenőrzési naplók korábbi névhasználatot őriznek; a jelenlegi állapotot a [current status](current-status.md) írja le.
 
 - **Vercel:** Habi webalkalmazás és azonos eredetű API.
 - **MongoDB Atlas:** a hosztolt runtime tervezett kanonikus adatbázisa. A helyi szintetikus próba nem éri el.

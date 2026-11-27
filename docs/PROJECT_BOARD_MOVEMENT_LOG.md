@@ -1,10 +1,12 @@
-# Project board review and manual movement / Scrum journal
+# Project board review and movement / Scrum journal
 
-Reviewed: 2026-11-15 UTC. Repository: moldovancsaba/habi.
+Original read-only review: **2026-11-15 UTC**. Current reconciliation: **2026-11-27 UTC**; board read-back: **2026-11-29 UTC**. Repository: `moldovancsaba/habi`.
 
-Canonical board: [project board](https://github.com/users/moldovancsaba/projects/14). **The board is the owner's source of truth and is read-only. Never add, remove, reorder or move cards or edit project fields.** This file records observations and conditional proposals for manual owner decisions only.
+Canonical board: [Project 14](https://github.com/users/moldovancsaba/projects/14), the owner-managed source of truth. The 2026-11-15 review treated the board as read-only and made no field changes. On 2026-11-27 the owner explicitly authorized updating the board, issue labels, and current-status documentation; the read-only recommendation is superseded for this reconciliation. The historical snapshot below is retained, followed by the executed current update.
 
-## Verified coverage and limitations
+## Historical review coverage and limitations — 2026-11-15
+
+The following bullets and per-card table describe the read-only snapshot from this date, not the current board state. The current state and executed changes are recorded below; the same board columns and evidence fields were re-read on 2026-11-29.
 
 - Repository collection: 553 entries, including 388 issues and 165 pull requests; 198 issues are open.
 - Board: all 389 returned items were read; totalCount matches the captured item count.
@@ -37,9 +39,9 @@ Older mobile/shell/AIQ/trainer/vision/analytics issues should be reconciled with
 
 Inspected sources: [README.md](../README.md), [HANDOVER.md](../HANDOVER.md), [docs/missing-functions-audit-2026-11-01.md](../docs/missing-functions-audit-2026-11-01.md), [docs/audit-implementation-2026-11-01.md](../docs/audit-implementation-2026-11-01.md), [contracts/api.json](../contracts/api.json), [src/lib/workflows/checkin.mjs](../src/lib/workflows/checkin.mjs), [src/lib/workflows/knowledge.mjs](../src/lib/workflows/knowledge.mjs). Documentation paths and register coverage were checked before publication. No new technology is selected or installed by this assessment.
 
-## Per-card review register
+## Per-card review register — 2026-11-15 snapshot
 
-A destination is a proposal, never an executed move. Historical closed cards stay historical; migrated or not-planned closures do not prove feature delivery. Open work remains subject to its issue's acceptance criteria and owner decision.
+These are observed columns and recommendations from the read-only review, not current values. Historical closed cards stay historical; migrated or not-planned closures do not prove feature delivery. Open work remains subject to its issue acceptance criteria.
 
 | Issue / card | Title | Issue state / reason | Observed current column | Proposed destination / next evidence | Owner decision / manual execution |
 | --- | --- | --- | --- | --- | --- |
@@ -438,12 +440,23 @@ A destination is a proposal, never an executed move. Historical closed cards sta
 | Date / Scrum reference | Board and issue | Verified current column | Proposed destination | Evidence / rationale | Dependency / blocker | Owner decision | Manual execution / person | Verified new column | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-11-15 review | Board and issues above | Snapshot above | No automatic move | Recorded source/issue/board review | See unresolved requirements | Pending | Not executed | Snapshot only | Preserve history |
+| 2026-11-27 owner instruction | Project 14: Habi audit #572–#606 | #573–#580 In Progress; #572/#581 Done; later items per snapshot | #573–#575 Todo; #576–#580 Backlog; stale labels corrected | Current status comments linked from each card's Habi Audit Evidence field; code/docs review and public route checks | R0 remains prioritized; R1 prerequisites/readiness retained; R2–R5 blocked; R6 deferred | Owner explicitly authorized board reconciliation | Executed by agent under owner instruction; read back | #573–#575 Todo; #576–#580 Backlog; #572/#581 Done; later columns unchanged | See 2026-11-27 status section and `docs/current-status.md` |
 | YYYY-MM-DD / meeting link | Board URL + issue URL | Exact observed value | Exact proposed value or remain | Acceptance link | Specific condition | Pending | Not executed | Not verified | — |
 
-Read the issue and actual board before each future proposal. Retain previous observations when a decision changes. Record execution only after the owner performs it and the result is read back. Documentation rollback requires no product or board rollback.
+## Owner-authorized status reconciliation — 2026-11-27
 
-Verification: lint and typecheck passed; application suite passed with 23 skipped cases (including integration coverage unavailable without the isolated replica set). Source-to-outcome authenticated browser, worker, personal-data and live-AI acceptance remain unverified. Installation initially hit ENOSPC, then succeeded after removing disposable prior-check artifacts.
+The production repo at the start of the check was `main` `5414990`; the last recorded functional code baseline is `ca29865`. Public anonymous GETs to `/`, `/api/health`, and `/api/ready` returned HTTP 200. The exact Vercel deployment SHA/ID, authenticated browser flows, human AI review, and fresh tests were not checked. Do not treat this snapshot as release acceptance.
 
-The production build also passed. No deployment or authenticated production acceptance was inspected or triggered directly; the review is submitted through a PR.
+Executed on Project 14:
 
-Publication status: PR #608 has successful api-coverage/application-regression CI checks. Normal merge was rejected: “the base branch policy prohibits the merge.” Reading the branch-protection details returned HTTP 403, “Resource not accessible by integration”; the exact unsatisfied policy cannot be verified here. No administrator bypass or protection change was attempted. The documentation is available on the PR branch, not main.
+- #572 and #581 remain closed/Done; removed the stale `status:not-delivered` label.
+- #573–#575 moved from In Progress (NOW) to Todo (NEXT), retaining Readiness `Ready`. Added `status:partial` because source inventory, GDS integration, and the held-out evaluator exist while their acceptance remains incomplete.
+- #576–#580 moved from In Progress (NOW) to Backlog (SOONER), retaining readiness (#576/#578 Ready; #577/#579/#580 Blocked). Added `status:partial`; unfinished race, history, UX/accessibility, and recovery criteria remain on the issue threads.
+- #582–#603 remain Backlog (SOONER), #604–#605 remain Roadmap (LATER), and #606 remains Backlog (SOONER)/Blocked. #607 remains a separate closed fix.
+- Refreshed `Habi Audit Evidence` on #573–#580 and #606 to the dated issue comments. No audit issue was closed.
+
+Issue evidence: [#573](https://github.com/moldovancsaba/habi/issues/573#issuecomment-7229058103), [#574](https://github.com/moldovancsaba/habi/issues/574#issuecomment-7229058356), [#575](https://github.com/moldovancsaba/habi/issues/575#issuecomment-7229058617), [#576](https://github.com/moldovancsaba/habi/issues/576#issuecomment-7229058916), [#577](https://github.com/moldovancsaba/habi/issues/577#issuecomment-7229059136), [#578](https://github.com/moldovancsaba/habi/issues/578#issuecomment-7229059410), [#579](https://github.com/moldovancsaba/habi/issues/579#issuecomment-7229059721), [#580](https://github.com/moldovancsaba/habi/issues/580#issuecomment-7229060030), [#606](https://github.com/moldovancsaba/habi/issues/606#issuecomment-7229060283). The 2026-11-15 snapshot is preserved above; the current view is Project 14 and [docs/current-status.md](current-status.md).
+
+Publication gate: current documentation and path changes are being pushed to PR #608. `main` requires the configured `CI / web` check and one approving review; this update does not bypass branch protection. The PR must pass its newly triggered checks and receive a review before merge.
+
+Read current issue acceptance and board dependencies before future moves. Preserve previous observations when a decision changes. Documentation rollback does not require product rollback.

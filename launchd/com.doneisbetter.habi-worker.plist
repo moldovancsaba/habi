@@ -6,7 +6,7 @@
   <string>com.doneisbetter.habi-worker</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/Users/Shared/Projects/habi/scripts/run-worker-production.sh</string>
+    <string>/Users/Shared/Projects/habigoal/scripts/run-worker-production.sh</string>
   </array>
   <key>RunAtLoad</key>
   <true/>

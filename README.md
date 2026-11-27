@@ -1,10 +1,12 @@
 # Habi
 
-A Habi fiatal sportolók, jogosult szülők és edzők közös támogatási terméke. **Habigoal** a kliensbemutató prototípus és a specifikáció neve; a leszállítandó termék neve **Habi**. Ez a repository a Habi alkalmazás forrása.
+A **Habi** repository tartalmazza a production alkalmazás forrását, amely a [habigoal.com](https://habigoal.com) címen fut. A `prototype/habi` könyvtár a különálló Prototype workspace review-prototípusa, nem a production forrás. A könyvtárnév megkülönbözteti a checkoutokat; a GitHub repository neve `habi` marad.
 
-A következő fejlesztő számára: [fejlesztői projektátadás és üzemeltetési tudnivalók](HANDOVER.md) (2026. november 2.).
+A fejlesztői átadás és a [2026. november 29-i aktuális állapot](docs/current-status.md) tartalmazza a production, forráskód, board és acceptance állapotát.
 
 ## Állapot
+
+Az aktuális production- és board-állapotot a [státuszjelentés](docs/current-status.md) vezeti. A 2026. november 29-i publikus ellenőrzésen a gyökér, `/api/health` és `/api/ready` HTTP 200-at adott; ez nem hitelesített szerepköri ellenőrzés.
 
 A kiválasztott termékcím [habigoal.com](https://habigoal.com); a `www` cím erre irányít át. A gyökéroldal a játékos/szülő/edző Habi-munkaterületre vezet, az adminisztráció címe [habigoal.com/admin](https://habigoal.com/admin). A szerepkör-hozzárendelés DoneIsBetter adminengedélyhez kötött meghívással és a meghívott ellenőrzött SSO-identitásának claimjével működik. A production tenant azonosítója `habi`, adatbázisa `habi`; a régi naplóadatok migrációja nem szükséges. A Habi worker a Macről HTTPS-en hívja a Habi API-t és a megosztott chatbot API-t; a production beszélgetések a `text_chat_hu` magyar nyelvű útvonalat használják. A helyi szintetikus mód Ollamával működik. Lásd a [felhasználói útmutatót](docs/user-guide.md), az [ellenőrzési naplót](docs/verification.md) és a [telepítési állapotot](docs/deployment.md).
 
@@ -65,7 +67,7 @@ A `habi` repository gyökeréből:
 
 ## Rendszerhatárok
 
-A tervezett architektúrában a Vercel futtatja a Habi webalkalmazást és API-t, a MongoDB Atlas az alapértelmezett adattár, a Mac pedig csak kimenő kapcsolatot kezdeményező AI-workert futtat közvetlen Atlas-hozzáférés nélkül. A mostani lokális end-to-end próba nem használja a Vercelt vagy az Atlást; izolált, szintetikus MongoDB-t használ. Személyes tartalomhoz külső AI nem használható.
+A production architektúrában a Vercel futtatja a Habi webalkalmazást és API-t, a MongoDB Atlas az adattár, a Mac pedig kimenő kapcsolatot kezdeményező AI-workert futtat közvetlen Atlas-hozzáférés nélkül. A production beszélgetések a konfigurált megosztott chatbot API-t a workeren keresztül érik el; ez külön út a `HG_EXTERNAL_ENABLED=false` mellett kikapcsolt külső tudásprogramtól. A lokális end-to-end próba izolált, szintetikus MongoDB-t és helyi Ollamát használ, ezért nem bizonyítja a production szolgáltató adatkezelési feltételeit. Lásd a [handovert](HANDOVER.md) és az aktuális [státuszjelentést](docs/current-status.md).
 
 Részletek: [architektúra](docs/architecture.md), [perzisztencia](docs/persistence.md), [telepítés](docs/deployment.md), [ellenőrzési napló](docs/verification.md), [korábbi funkciók migrációja](docs/legacy-feature-migration.md) és [worker](worker/README.md).
 

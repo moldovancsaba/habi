@@ -1,23 +1,28 @@
 # Habi — developer handover
 
-Prepared **2 November 2026**. This is the starting document for the next maintainer. It describes a working, partially delivered product; it is not a declaration of complete prototype parity.
+Originally prepared **2 November 2026**; current operational and board snapshot updated **29 November 2026** in [docs/current-status.md](docs/current-status.md). This is a working, partially delivered production application; it is not a declaration of complete prototype parity.
 
 ## 1. Read this first
 
 | Item | Current reference |
 | --- | --- |
-| Product | Habi: shared support for young athletes, parents and coaches; Hungarian user interface |
+| Product | Habi is the application/repository name for the production site at habigoal.com. The separate `prototype/habi` workspace is a review prototype, not the production source. |
 | Production | https://habigoal.com — canonical host; administration at `/admin` |
 | Repository / branch | https://github.com/moldovancsaba/habi — `main` |
 | Last verified functional release | `ca298659225d774d0f70b8c39b1369b97c7d3fc6` — invited-user first-login fix |
-| Verified deployment | `dpl_BTKZpZUFfcoPW7PUtn1sHU5gazv5`, Vercel project `narimato/habi`, READY |
-| Latest functional-release CI | [Run 41431000014](https://github.com/moldovancsaba/habi/actions/runs/41431000014): 285 application tests, zero failed/skipped; integrity, lint, types and build passed |
-| Worker unit suite | 119 tests passed again during preparation of this handover |
-| Delivery board | https://github.com/users/moldovancsaba/projects/14 |
+| Last inspected deployment (2026-11-02) | `dpl_BTKZpZUFfcoPW7PUtn1sHU5gazv5`, Vercel project `narimato/habi`, READY; ID/SHA not rechecked on 2026-11-27 |
+| Last functional-release CI (2026-11-02) | [Run 41431000014](https://github.com/moldovancsaba/habi/actions/runs/41431000014): 285 application tests, zero failed/skipped; integrity, lint, types and build passed |
+| Latest successful `main` CI (2026-11-03) | [Run 41630569708](https://github.com/moldovancsaba/habi/actions/runs/41630569708), Contract integrity; docs-only after the last functional code baseline |
+| Worker unit suite (2026-11-02) | 119 tests passed during preparation of this handover |
+| Delivery board | https://github.com/users/moldovancsaba/projects/14 — current Habi audit columns and evidence are recorded in [the status snapshot](docs/current-status.md) |
 | Engineering issue standard | https://github.com/sovereignsquad/general-design-system/issues/81 |
 | Design system | https://github.com/sovereignsquad/general-design-system — mandatory for all new UI/frontend work; accessibility is mandatory |
 
-The production domain was checked during handover preparation: health and readiness returned 200 and the alias pointed to the deployment above. Those checks do **not** certify every authenticated user journey or AI answer quality. Documentation-only commits may follow this functional baseline; inspect GitHub/Vercel before the next release.
+On 2026-11-27, anonymous GETs to `/`, `/api/health`, and `/api/ready` returned 200. The exact Vercel deployment ID/SHA was not re-inspected. Those checks do **not** certify authenticated user journeys or AI answer quality. Documentation-only commits may follow this functional baseline; inspect GitHub/Vercel before the next release.
+
+## Current status — 2026-11-29
+
+The [current status snapshot](docs/current-status.md) is the rolling authority for product identity, public route checks, GitHub main/CI, audit-board columns, issue evidence, and known verification gaps. In brief: the production source is this Habi repository deployed at habigoal.com; the separate `prototype/habi` workspace is not production. Public routes returned 200, but no authenticated browser flow was exercised. R0 issues #573–#575 are Todo (NEXT); partially implemented R1 issues #576–#580 are Backlog (SOONER); keep all open until their acceptance evidence is complete.
 
 Read [AGENTS.md](AGENTS.md), this document, the relevant feature handover, then the actual implementation and issue acceptance criteria. The installed Next.js documentation under `node_modules/next/dist/docs/` is required reading for framework changes. Several older documents are historical snapshots: for example, older architecture/verification text predates durable assessments, per-answer check-ins and the hosted Hungarian dialogue route. Use current code, manifests and linked release evidence to resolve discrepancies.
 
@@ -159,7 +164,7 @@ The production worker is an operational dependency on the **existing Mac**, not 
 
 - Launcher: [scripts/run-worker-production.sh](scripts/run-worker-production.sh).
 - Service template: [launchd/com.doneisbetter.habi-worker.plist](launchd/com.doneisbetter.habi-worker.plist).
-- Current checkout path: `/Users/Shared/Projects/habi`. The launcher and plist contain machine-specific absolute paths; adjust them before moving hosts.
+- Current checkout path: `/Users/Shared/Projects/habigoal`. The launcher and plist contain machine-specific absolute paths; adjust them before moving hosts.
 - Current logs: the existing operator's `~/Library/Logs/habi-worker.log` and `habi-worker-error.log`. Inspect content-free status/reason metadata; never export tokens, questions, report text or child records into tickets.
 - Read-only process check: `launchctl print gui/$(id -u)/com.doneisbetter.habi-worker` on that operator's Mac. Do not restart/stop it merely to follow this handover.
 
@@ -183,7 +188,7 @@ AI quality remains unfinished. The held-out gate has 19 synthetic turns and dige
 
 **Measuring.** The worker log carries no message text. `python3 worker/evaluations/log_mix.py --since-start` reports the rule/model share, answer seconds, refused-reply reason codes, failed jobs and model changes; `habi.worker.coach.model_changed` fires when `auto` switches the model. On 2026-11-03, three days after the last restart: 7 answered turns, 4 by rules (instant) and 3 by the model (median 67 s, slowest 124 s), no failed jobs, one refused model reply. That is a very small sample of real use, and the synthetic replay is far more rule-friendly (37 of 39). The replay gate in [worker/evaluations/replay](worker/evaluations/replay) (`REPLAY_ARMS=D`, then `score.py`; synthetic data, about ten minutes against the live service; baseline 37 of 39 turns by rules, none flagged) must not get worse before any routing, prompt or model change.
 
-**Restart and rollback.** The worker loads its code when it starts. On 2026-11-03 the Mac checkout is at `a7ff296` (the same as `origin/main`) and the running process (started 2026-10-31 09:42) loaded `worker/habi_worker` code that is byte-identical to it; the schemas it reads are unchanged since. A `git pull` in that checkout therefore changes nothing until the next restart, but it will then. Restart only when the log shows no job in flight: `launchctl kickstart -k gui/$(id -u)/com.doneisbetter.habi-worker`, then look for the `shared_ai.ready` and `service.started` events. To roll the routing back, remove the `coach_router.route` call in `service_runtime._answer_for_context`, or set `HG_SHARED_AI_DIALOGUE_TASK=text_chat`, and restart.
+**Restart and rollback.** The worker loads its code when it starts. Historical check on 2026-11-03: checkout `a7ff296` and the running process used byte-identical `worker/habi_worker` code; schemas were unchanged at that time. On 2026-11-27, the production checkout directory was renamed to `/Users/Shared/Projects/habigoal`; the launcher and loaded LaunchAgent were updated and reloaded, and `launchctl` reported the worker running from the new path. This confirms process state only, not provider readiness or an end-to-end job. Restart only when the log shows no job in flight: `launchctl kickstart -k gui/$(id -u)/com.doneisbetter.habi-worker`, then look for the `shared_ai.ready` and `service.started` events. To roll the routing back, remove the `coach_router.route` call in `service_runtime._answer_for_context`, or set `HG_SHARED_AI_DIALOGUE_TASK=text_chat`, and restart.
 
 **Open owner decisions:** the Hungarian review of the copy packet (including the new joining phrases in the safety message and the new pain wording); keeping or dropping the experimental Hungarian model (its answers carry a "Kísérleti AI-válasz" label); whether real conversation text may be analysed at all (the log tool avoids needing it); any alert beyond the in-app badge.
 
@@ -205,7 +210,7 @@ The current source gate intentionally fails `node scripts/verify-source-content.
 
 ## 10. Remaining work and execution order
 
-The original audit has **35 issues: 2 closed, 33 open** at this snapshot. #607 is a separate completed production fix. The board's native dependencies and each issue's embedded acceptance criteria are authoritative; do not infer completion from the number of commits or a partial implementation.
+As of **2026-11-29** (last board-field update 27 November), the source-function audit pack has **35 issues: #572 and #581 closed/Done; 33 open**. #607 is a separate closed production fix. Current board statuses are #573–#575 Todo (NEXT), #576–#580 Backlog (SOONER), #582–#603 Backlog (SOONER), #604–#605 Roadmap (LATER), and #606 Backlog (SOONER, blocked). #573–#580 now carry `status:partial`; none is accepted as complete. The board's native dependencies and each issue's embedded acceptance criteria remain authoritative; do not infer completion from commits or partial implementation.
 
 | Track | Open issues / expected outcome |
 | --- | --- |
@@ -252,6 +257,6 @@ Rollback generally redeploys the previous compatible app and retains additive in
 
 For a short starting sequence: read this document → reproduce setup → read #576–580 and their current evidence → confirm missing-source/quality-review ownership → select the next unblocked issue from the board.
 
-## 2026-11-15 — Read-only portfolio board review
+## 2026-11-15 — Historical portfolio board review
 
-[Manual movement journal](docs/PROJECT_BOARD_MOVEMENT_LOG.md): full issue/board snapshot, conditional status proposals, modernization clusters and verification limits. No board write, runtime/data change or worker restart. This is review documentation, not closure of audit acceptance.
+[Manual movement journal](docs/PROJECT_BOARD_MOVEMENT_LOG.md): full issue/board snapshot and conditional status proposals. Its read-only recommendation was superseded by the owner's explicit authorization on 2026-11-27 to update Project 14 and the related issue metadata. Current board moves and evidence are recorded in [docs/current-status.md](docs/current-status.md) and the journal's append-only 2026-11-27 entry. No audit issue was closed by that reconciliation.
