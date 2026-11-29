@@ -2,7 +2,7 @@
 
 A **Habi** repository tartalmazza a production alkalmazás forrását, amely a [habigoal.com](https://habigoal.com) címen fut. A `prototype/habi` könyvtár a különálló Prototype workspace review-prototípusa, nem a production forrás. A könyvtárnév megkülönbözteti a checkoutokat; a GitHub repository neve `habi` marad.
 
-A fejlesztői átadás és a [2026. november 29-i aktuális állapot](docs/current-status.md) tartalmazza a production, forráskód, board és acceptance állapotát.
+A fejlesztői átadás és a [2026. november 29-i aktuális állapot](docs/current-status.md) tartalmazza a production, forráskód, board és acceptance állapotát. A változások és kiadási állítások rövid összefoglalója: [CHANGELOG.md](CHANGELOG.md); a részletes telepítési bizonyíték továbbra is a [deployment naplóban](docs/deployment.md) található.
 
 ## Állapot
 
@@ -58,7 +58,7 @@ A `habi` repository gyökeréből:
 ## Főbb könyvtárak
 
 - `src/app` — Next.js felület és azonos eredetű API-route-ok.
-- `src/lib/auth` — OIDC callback, owner/session segédek és a későbbi role-workflow session kód.
+- `src/lib/auth` — OIDC callback, owner session, szerepkör-session, meghívás és jogosultság-ellenőrzés.
 - `src/lib/workflows` — üzleti folyamatok.
 - `src/lib/database/migrations` — csak előrefelé futó adatbázis-migrációk.
 - `contracts` — API-, adat-, jogosultsági és modellműködési szerződések.

@@ -1,5 +1,7 @@
 # Habi deployment and operations
 
+For a short source/release summary, see [CHANGELOG.md](../CHANGELOG.md). This file remains the dated deployment and operations record; a source commit or public health response alone is not a release confirmation.
+
 ## Public production route recheck · 2026-11-29
 
 Anonymous GET requests to `https://habigoal.com/`, `/api/health`, and `/api/ready` each returned HTTP 200. The exact Vercel deployment SHA/ID and authenticated role journeys were not inspected. This confirms public reachability only. See [current status](current-status.md).

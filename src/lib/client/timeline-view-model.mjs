@@ -85,9 +85,9 @@ function processIndex(processes) {
 }
 
 /**
- * Adapt an authorized server TimelinePage to the prototype timeline model's
+ * Adapt an authorized server TimelinePage to the client timeline view model's
  * field names. The adapter uses only server-supplied event/process state and
- * deliberately excludes storage-only tenant, retention, and audit fields.
+ * excludes storage-only tenant, retention, and audit fields.
  */
 export function adaptTimelinePage(page) {
   requirePage(page);
