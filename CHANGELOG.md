@@ -11,9 +11,10 @@ Repository and board reconciliation; not an application release.
 - Correct the product boundary in documentation: this repository is the production Habi source for `habigoal.com`; the separate `prototype/habi` workspace is a review prototype.
 - Update the architecture guide to separate implemented code/configuration from dated production evidence and correct the AI task description.
 - Clarify misleading source comments around the legacy browser experience and timeline client model.
+- Add the required `CI / web` check as an aggregate that fails unless both existing CI lanes pass; branch protection settings remain unchanged.
 - Add this changelog and link it from the README.
 - Record the owner-authorized Project 14 issue, label, status, and evidence-link reconciliation. No audit issue was closed.
-- No application behavior or production deployment changed. The PR is open and subject to the repository's required checks and review. No local application tests were run for this documentation/comment-only update.
+- No application behavior or production deployment changed. The PR is open and subject to the repository's required checks and review. No local application tests were run for this documentation, comment, and CI configuration update.
 
 ## 2026-11-02 — Source changes on `main`
 
