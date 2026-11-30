@@ -21,6 +21,7 @@ The local launchd service `com.doneisbetter.habi-worker` was running from the re
 - The latest successful `main` Contract integrity run was [41630569708](https://github.com/moldovancsaba/habi/actions/runs/41630569708) on 2026-11-03. The last recorded functional-release suite was 285 application tests with zero failures/skips; the worker suite had 119 passing tests. These are historical run results, not rerun on this status check.
 - The documentation and local path updates are committed on PR #608's `docs/board-review-journal` branch. The production feature source is unchanged relative to `main`; the PR contains the directory-rename path fix, status/identity documentation, and the recorded board reconciliation. GitHub `main` remains at `5414990` until that protected PR is reviewed and merged.
 - On 2026-11-30, the PR workflow was updated to emit the required `CI / web` context as an aggregate of API coverage and application regression. The branch protection rule itself is unchanged; an approving review is still required.
+- The PR-head `CI / web`, API coverage, and application regression checks all passed on 2026-11-30 (workflow runs [46414456990](https://github.com/moldovancsaba/habi/actions/runs/46414456990) and [46414450373](https://github.com/moldovancsaba/habi/actions/runs/46414450373)). This satisfies the configured status-check gate for that head; it does not satisfy the separate review gate.
 
 ## Habi audit issues and board state
 
