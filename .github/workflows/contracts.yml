@@ -1,5 +1,9 @@
-name: Contract integrity
-on: [push, pull_request, workflow_dispatch]
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -52,3 +56,18 @@ jobs:
       - name: Remove ephemeral database
         if: always()
         run: docker rm --force habi-ci-mongo
+  web:
+    name: web
+    if: always()
+    needs:
+      - api-coverage
+      - application-regression
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require both CI lanes to pass
+        env:
+          API_COVERAGE_RESULT: ${{ needs.api-coverage.result }}
+          APPLICATION_REGRESSION_RESULT: ${{ needs.application-regression.result }}
+        run: |
+          test "$API_COVERAGE_RESULT" = "success"
+          test "$APPLICATION_REGRESSION_RESULT" = "success"

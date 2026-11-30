@@ -1,4 +1,4 @@
-// HABI information architecture. Reuses existing records, components and complete flows.
+// Legacy browser experience navigation. It reuses existing records and shared UI helpers; only implemented flows are available here.
 const experienceContent=habiData('experience_v1');
 let progressSection='overview',progressChart='all';
 function xl(key){return experienceContent.labels[key]||''}

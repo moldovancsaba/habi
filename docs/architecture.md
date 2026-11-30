@@ -1,13 +1,15 @@
 # Habi — architektúra és biztonsági határok
 
+Ez a dokumentum a repository kódjában látható felépítést és tervezett határokat írja le. Önmagában nem bizonyítja, hogy a production konfiguráció vagy egy hitelesített felhasználói folyamat jelenleg működik. A dátumozott telepítési és ellenőrzési bizonyítékot a [jelenlegi státusz](current-status.md), a [telepítési napló](deployment.md) és az [ellenőrzési napló](verification.md) tartalmazza. A változások könnyen megtalálható összefoglalója a repository gyökerében lévő [CHANGELOG.md](../CHANGELOG.md).
+
 ## Termék és futtatási környezet
 
-A termék neve **Habi**. A **Habigoal** a kliensbemutató prototípus és a specifikáció neve; nem a runtime neve. A Habi önálló alkalmazásként épül ebben a repositoryban.
+A Habi repository tartalmazza a production alkalmazás forrását, amely a `habigoal.com` címen fut. A Habi a kódbázis és alkalmazás neve; a `prototype/habi` a különálló Prototype workspace review-prototípusa, nem a production runtime. A régi dátumozott ellenőrzési naplók korábbi névhasználatot őriznek; a jelenlegi állapotot a [current status](current-status.md) írja le.
 
 - **Vercel:** Habi webalkalmazás és azonos eredetű API.
 - **MongoDB Atlas:** a hosztolt runtime tervezett kanonikus adatbázisa. A helyi szintetikus próba nem éri el.
 - **Mac worker:** kifelé kezdeményez kapcsolatot Habihoz és a megosztott Hetzner AI API-hoz. Nem kap közvetlen Atlas-kapcsolatot vagy felhasználói SSO-titkot. A helyi szintetikus és tesztmód továbbra is a meglévő Ollama `qwen2.5:7b` modellt használja.
-- **Hosztolt AI:** a szülői/edzői, forrásolt értelmezési és a játékosi/szülői/edzői privát AI-coach jobok a `https://chatbotapi.haho.ai/v1` szerveroldali `text_chat` feladatát használják `auto` modellválasztással. A Mac worker csak a Habi által az adott kérő számára kiválasztott és revisionnel rögzített forráscsomagot, a kérdést és a promptot küldi; böngészőből nincs közvetlen AI-hívás. A kérés aszinkron job; a szolgáltató job-eredménye körülbelül 15 percig érhető el, a worker legfeljebb 300 másodpercig követi. A titok és a forrásszöveg nem kerül worker logba.
+- **Hosztolt AI:** a worker konfigurációja külön kezeli az alap `text_chat` feladatot és a beszélgetéshez választható `text_chat` / `text_chat_hu` feladatot (`HG_SHARED_AI_DIALOGUE_TASK`); a modell alapértelmezése `auto`. A forrásolt értelmezések és a privát AI-coach beszélgetések aszinkron jobként futnak, a böngésző nem hívja közvetlenül a szolgáltatót. A konkrét production beállítást és provider-viselkedést csak az adott kiadáshoz tartozó ellenőrzés bizonyítja; a 2026-11-29-i státuszellenőrzés ezeket nem vizsgálta újra.
 - **AI minőségi korlát:** a 2026-10-27-i kontextusos szintetikus böngészőpróbán az induló magyarázat és a folytató kérdés is pontos hivatkozásokat adott a közös API-n keresztül. Ez nem általános szakmai minőségi elfogadás. A személyes következtetés emberi ellenőrzésig elkülönül; hiányzó alátámasztásból nem lesz személyes állítás. A privát dialógust és a forrásolt játékosmemóriát a [kontextusos AI-edző](ai-coach.md) dokumentálja.
 
 A jelenlegi fejlesztői tesztkörnyezet Vercel nélkül, `127.0.0.1` címen, elkülönített Mongo replica seten és kizárólag szintetikus adatokkal fut. Ez nem módosítja a tervezett production architektúrát.
@@ -38,7 +40,7 @@ A régi böngészői napló adatai nem szükségesek az új Habi onboardinghoz �
 
 A Mongo kliensfolyamatonként újrahasznált. A kezdeti pool-korlát `maxPoolSize=5`, a kapcsolódási időkorlát 5 másodperc, a kiszolgálóválasztási korlát 5 másodperc, a várakozási korlát 3 másodperc. Ezeket az értékeket még nem támasztja alá Vercel-terhelésmérés vagy Atlas-kapcsolatkeret-elemzés.
 
-## Korábban ellenőrzött alap és jelenlegi bővítés
+## Kód által megvalósított munkafolyamatok és elfogadási korlátok
 
 ### Habigoal képernyőparitás a Habi alkalmazásban
 

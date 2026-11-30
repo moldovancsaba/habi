@@ -1,6 +1,6 @@
 # Habi — felhasználói útmutató
 
-A termék címe: [habigoal.com](https://habigoal.com). A felület magyar nyelvű. A gyökéroldal a játékos/szülő/edző munkaterület; az admin belépési pont közvetlenül [habigoal.com/admin](https://habigoal.com/admin).
+A termék címe: [habigoal.com](https://habigoal.com). A felület magyar nyelvű. A gyökéroldal a játékos/szülő/edző munkaterület; az admin belépési pont közvetlenül [habigoal.com/admin](https://habigoal.com/admin). Ez az útmutató a production Habi alkalmazást írja le; a Prototype workspace `prototype/habi` könyvtára különálló review-prototípus, nem a production forrás.
 
 ## Havi visszatekintés
 

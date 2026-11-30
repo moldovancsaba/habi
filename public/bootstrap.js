@@ -4,7 +4,7 @@ window.habiText=function(key){const value=window.habiCatalog?.messages?.[key];if
 window.habiData=function(key){const value=window.habiCatalog?.data?.[key];if(value===undefined)throw new Error('Content unavailable');return JSON.parse(JSON.stringify(value))};
 (async function boot(){
  try{const response=await fetch('/api/app',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(15000)});if(!response.ok)throw new Error('unavailable');const remote=await response.json();window.habiCatalog=remote.catalog;window.habiBootstrap=remote;
-  // Load only executable UI/behaviour from the repository; all content is already fetched.
+  // The catalog and app payload come from /api/app; these scripts provide legacy UI rendering and interaction.
   await loadScript('/cloud.js');let localApp,localChat;try{localApp=JSON.parse(localStorage.getItem('habi-app-v1'));localChat=JSON.parse(localStorage.getItem('habi-chat-v1'))}catch{}
   const local=localApp?{app:localApp,chat:localChat||null}:null,dirty=localStorage.getItem('habi-cloud-dirty')==='1';let chosen=remote.payload;
   if(!remote.payload)chosen=local;if(remote.payload&&local&&dirty)chosen=mergeCloud(remote.payload,local,null);
