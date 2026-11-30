@@ -1,5 +1,9 @@
 # Habi — ellenőrzési napló
 
+## Production role smoke check · 2026-11-30
+
+In the existing authenticated production session, `/admin` and the coach, parent, and player workspaces loaded. The test only navigated and read existing views; it did not submit a check-in, message, plan, invitation, role change, or database update. This is route/render smoke evidence, not complete task, accessibility, source-to-outcome, or AI-quality acceptance. Deployment `dpl_42igZKyFdrxrpp1mddDJjSmX2Tsn` was READY and aliased to `habigoal.com` and `www.habigoal.com`; Vercel inspection did not expose its source SHA.
+
 ## Public production route recheck · 2026-11-29
 
 Anonymous GET requests to `https://habigoal.com/`, `/api/health`, and `/api/ready` each returned HTTP 200. The exact Vercel deployment SHA/ID and authenticated role journeys were not inspected. This confirms public reachability only. See [current status](current-status.md).

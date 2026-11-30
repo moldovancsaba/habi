@@ -1,6 +1,6 @@
 # Habi — developer handover
 
-Originally prepared **2 November 2026**; current operational and board snapshot updated **29 November 2026** in [docs/current-status.md](docs/current-status.md). This is a working, partially delivered production application; it is not a declaration of complete prototype parity.
+Originally prepared **2 November 2026**; current operational and board snapshot updated **30 November 2026** in [docs/current-status.md](docs/current-status.md). This is a working, partially delivered production application; it is not a declaration of complete prototype parity.
 
 ## 1. Read this first
 
@@ -10,19 +10,19 @@ Originally prepared **2 November 2026**; current operational and board snapshot 
 | Production | https://habigoal.com — canonical host; administration at `/admin` |
 | Repository / branch | https://github.com/moldovancsaba/habi — `main` |
 | Last verified functional release | `ca298659225d774d0f70b8c39b1369b97c7d3fc6` — invited-user first-login fix |
-| Last inspected deployment (2026-11-02) | `dpl_BTKZpZUFfcoPW7PUtn1sHU5gazv5`, Vercel project `narimato/habi`, READY; ID/SHA not rechecked on 2026-11-27 |
+| Latest inspected deployment (2026-11-30) | `dpl_42igZKyFdrxrpp1mddDJjSmX2Tsn`, Vercel project `narimato/habi`, READY and aliased to the production hosts; source SHA not exposed by inspection |
 | Last functional-release CI (2026-11-02) | [Run 41431000014](https://github.com/moldovancsaba/habi/actions/runs/41431000014): 285 application tests, zero failed/skipped; integrity, lint, types and build passed |
-| Latest successful `main` CI (2026-11-03) | [Run 41630569708](https://github.com/moldovancsaba/habi/actions/runs/41630569708), Contract integrity; docs-only after the last functional code baseline |
+| Latest successful `main` CI (2026-11-30) | [Run 46416833189](https://github.com/moldovancsaba/habi/actions/runs/46416833189): API coverage, application regression, lint, typecheck, build, and required `CI / web` aggregate passed |
 | Worker unit suite (2026-11-02) | 119 tests passed during preparation of this handover |
 | Delivery board | https://github.com/users/moldovancsaba/projects/14 — current Habi audit columns and evidence are recorded in [the status snapshot](docs/current-status.md) |
 | Engineering issue standard | https://github.com/sovereignsquad/general-design-system/issues/81 |
 | Design system | https://github.com/sovereignsquad/general-design-system — mandatory for all new UI/frontend work; accessibility is mandatory |
 
-On 2026-11-27, anonymous GETs to `/`, `/api/health`, and `/api/ready` returned 200. The exact Vercel deployment ID/SHA was not re-inspected. Those checks do **not** certify authenticated user journeys or AI answer quality. Documentation-only commits may follow this functional baseline; inspect GitHub/Vercel before the next release.
+On 2026-11-30, anonymous GETs to `/`, `/api/health`, and `/api/ready` returned 200. Vercel deployment `dpl_42igZKyFdrxrpp1mddDJjSmX2Tsn` is READY with the production aliases; Vercel inspection did not expose its source SHA. Read-only signed-in smoke navigation loaded the coach, parent, and player workspaces, but does **not** certify full user journeys, accessibility, or AI answer quality.
 
-## Current status — 2026-11-29
+## Current status — 2026-11-30
 
-The [current status snapshot](docs/current-status.md) is the rolling authority for product identity, public route checks, GitHub main/CI, audit-board columns, issue evidence, and known verification gaps. In brief: the production source is this Habi repository deployed at habigoal.com; the separate `prototype/habi` workspace is not production. Public routes returned 200, but no authenticated browser flow was exercised. R0 issues #573–#575 are Todo (NEXT); partially implemented R1 issues #576–#580 are Backlog (SOONER); keep all open until their acceptance evidence is complete.
+The [current status snapshot](docs/current-status.md) is the rolling authority for product identity, production checks, GitHub main/CI, audit-board columns, issue evidence, and known verification gaps. In brief: the production source is this Habi repository deployed at habigoal.com; the separate `prototype/habi` workspace is not production. Public routes returned 200 and the authenticated coach, parent, and player workspaces loaded in a read-only smoke check. R0 issues #573–#575 are Todo (NEXT); partially implemented R1 issues #576–#580 are Backlog (SOONER); keep all open until their acceptance evidence is complete.
 
 Read [AGENTS.md](AGENTS.md), this document, the relevant feature handover, then the actual implementation and issue acceptance criteria. The installed Next.js documentation under `node_modules/next/dist/docs/` is required reading for framework changes. Several older documents are historical snapshots: for example, older architecture/verification text predates durable assessments, per-answer check-ins and the hosted Hungarian dialogue route. Use current code, manifests and linked release evidence to resolve discrepancies.
 

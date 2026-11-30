@@ -2,9 +2,9 @@
 
 This file is the short, discoverable index of source changes and production releases. A merged commit is not evidence that it reached Production. Deployment IDs, verification detail, and limitations belong in the [deployment log](docs/deployment.md) and [verification log](docs/verification.md); the live status snapshot is [here](docs/current-status.md).
 
-As checked on 2026-11-29, this repository has no published GitHub Releases or version tags. Entries below distinguish repository state from confirmed deployment state.
+As checked on 2026-11-30, this repository has no published GitHub Releases or version tags. Entries below distinguish repository state from confirmed deployment state.
 
-## Unreleased — PR #608
+## 2026-11-30 — Source and board reconciliation (PR #608)
 
 Repository and board reconciliation; not an application release.
 
@@ -14,7 +14,8 @@ Repository and board reconciliation; not an application release.
 - Add the required `CI / web` check as an aggregate that fails unless both existing CI lanes pass; branch protection settings remain unchanged.
 - Add this changelog and link it from the README.
 - Record the owner-authorized Project 14 issue, label, status, and evidence-link reconciliation. No audit issue was closed.
-- GitHub Actions passed both underlying lanes and the required `CI / web` aggregate on 2026-11-30. The PR remains open for its required approving review. No application behavior or production deployment changed; no local application tests were run for this documentation, comment, and CI configuration update.
+- PR #608 merged as `a7719e5`; post-merge CI run [46416833189](https://github.com/moldovancsaba/habi/actions/runs/46416833189) passed. The change includes documentation, code comments, a worker path correction, and CI configuration; it does not add a product feature.
+- A Vercel Production deployment was created after the merge and reports READY with the production aliases. Its source SHA was not exposed by `vercel inspect`; see the dated entry in [deployment history](docs/deployment.md). Do not assume the deployed SHA from timing alone.
 
 ## 2026-11-02 — Source changes on `main`
 
@@ -24,6 +25,6 @@ Repository and board reconciliation; not an application release.
 
 ## Latest exact Production deployment evidence found
 
-The 2026-10-30 verification entry records Vercel deployment `dpl_48Kr7dgNDqFVQgp4Zr4NW32wKXMw`, built from `3342950`, as READY in Production. That entry says the deployment carried documentation and worker files without application code changes. This is the latest exact deployment record located during this review, not a claim about the deployment currently serving `habigoal.com`; the 2026-11-29 public route check verified HTTP responses but did not inspect the serving deployment SHA or ID.
+The 2026-11-30 verification records Vercel deployment `dpl_42igZKyFdrxrpp1mddDJjSmX2Tsn` as READY after PR #608 merged, with `habigoal.com` and `www.habigoal.com` aliases. The Vercel inspection response did not expose its source SHA, so the exact deployed commit is not confirmed. The 2026-10-30 entry below remains the latest record with an explicitly verified source commit.
 
 See the complete dated history in [docs/deployment.md](docs/deployment.md) and [docs/verification.md](docs/verification.md).

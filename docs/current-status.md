@@ -1,6 +1,6 @@
 # Habigoal production status
 
-Checked **2026-11-29**. Project 14 and the audit issue labels were last changed on 2026-11-27 and read back unchanged on 2026-11-29. This is the current operational snapshot; older dated records in `docs/verification.md` and the audit reports remain historical evidence.
+Checked **2026-11-30**. Project 14 was read after refreshing evidence on #573 and #574; board status/labels remain as reconciled on 2026-11-27. Older dated records in `docs/verification.md` and the audit reports remain historical evidence.
 
 ## Product and source of truth
 
@@ -11,21 +11,21 @@ Checked **2026-11-29**. Project 14 and the audit issue labels were last changed 
 
 ## Production reachability
 
-On 2026-11-29, anonymous GETs to `/`, `/api/health`, and `/api/ready` each returned HTTP 200. The exact current Vercel deployment SHA/ID was not re-inspected. These public checks do not verify an authenticated player, parent, or coach journey, production data mutation, source-to-outcome correctness, accessibility, or AI answer quality.
+On 2026-11-30, anonymous GETs to `/`, `/api/health`, and `/api/ready` each returned HTTP 200. Vercel reports Production deployment `dpl_42igZKyFdrxrpp1mddDJjSmX2Tsn` as READY with `habigoal.com` and `www.habigoal.com` aliases. It was created immediately after PR #608 merged; the Vercel inspection response did not expose its source SHA, so the exact deployed commit remains unconfirmed.
+
+In the existing authenticated production session, the admin page and the coach, parent, and player workspaces loaded on 2026-11-30. This was read-only navigation across the account's existing roles and records. No check-in, message, plan, invitation, role change, or database update was submitted. This smoke check does not establish a complete user task, source-to-outcome correctness, accessibility, or AI answer quality.
 
 The local launchd service `com.doneisbetter.habi-worker` was running from the renamed checkout after its launcher and plist paths were updated. Process state does not prove provider readiness or an end-to-end job.
 
 ## Source and CI baseline
 
-- At the start of this check, GitHub `main` was `5414990` (2026-11-03); the latest functional code baseline recorded in the handover is `ca29865` (2026-11-02). The difference from that functional baseline is documentation-only.
-- The latest successful `main` Contract integrity run was [41630569708](https://github.com/moldovancsaba/habi/actions/runs/41630569708) on 2026-11-03. The last recorded functional-release suite was 285 application tests with zero failures/skips; the worker suite had 119 passing tests. These are historical run results, not rerun on this status check.
-- The documentation and local path updates are committed on PR #608's `docs/board-review-journal` branch. The production feature source is unchanged relative to `main`; the PR contains the directory-rename path fix, status/identity documentation, and the recorded board reconciliation. GitHub `main` remains at `5414990` until that protected PR is reviewed and merged.
-- On 2026-11-30, the PR workflow was updated to emit the required `CI / web` context as an aggregate of API coverage and application regression. The branch protection rule itself is unchanged; an approving review is still required.
-- The PR-head `CI / web`, API coverage, and application regression checks all passed on 2026-11-30 (workflow runs [46414456990](https://github.com/moldovancsaba/habi/actions/runs/46414456990) and [46414450373](https://github.com/moldovancsaba/habi/actions/runs/46414450373)). This satisfies the configured status-check gate for that head; it does not satisfy the separate review gate.
+- GitHub `main` is `a7719e5` (2026-11-30), the merge commit for PR #608. The PR reconciled product identity, documentation, comments, a renamed local worker path, CI's required aggregate context, and the recorded board state; it did not add a product feature.
+- Post-merge `main` CI run [46416833189](https://github.com/moldovancsaba/habi/actions/runs/46416833189) passed API coverage, application regression, lint, typecheck, build, and the `CI / web` aggregate. Earlier PR-head checks also passed. The branch protection rule was not changed.
+- The Vercel Production deployment listed above reached READY after the merge. Its exact source SHA was not returned by `vercel inspect`; do not claim the serving build is commit `a7719e5` until that linkage is verified.
 
 ## Habi audit issues and board state
 
-Project 14 was re-read on 2026-11-29; its issue columns and evidence fields still match the 2026-11-27 reconciliation. The 35-issue source-function audit pack has two completed/closed items (#572, #581) and 33 open items. #607 is a separate closed invitation fix. Project status and issue labels now distinguish partial implementation from no implementation:
+Project 14 was re-read on 2026-11-30. The 35-issue source-function audit pack has two completed/closed items (#572, #581) and 33 open items. #607 is a separate closed invitation fix. Project status and issue labels distinguish partial implementation from no implementation:
 
 | Board status | Issues | Current evidence / remaining gate |
 | --- | --- | --- |
@@ -34,10 +34,10 @@ Project 14 was re-read on 2026-11-29; its issue columns and evidence fields stil
 | Backlog (SOONER) | #576–#580 | Partial implementation, with `status:partial`. #576 and #578 are marked Ready; #577, #579, and #580 are Blocked. Remaining attempt/history, correction-race/full-state, and cancellation-race/recovery acceptance is recorded on the issue threads. |
 | Backlog (SOONER) | #582–#603 | Planned/blocked follow-up work; no new delivery evidence was found in this review. |
 | Roadmap (LATER) | #604–#605 | Conditional programme work; keep deferred until commissioned and reviewed source material exists. |
-| Backlog (SOONER) | #606 | Blocked end-to-end source-to-outcome verification. Public route health is not authenticated browser proof. |
+| Backlog (SOONER) | #606 | Blocked end-to-end source-to-outcome verification. The 2026-11-30 role smoke check did not trace a real task from source through outcome. |
 
-Current checkpoint comments: [#573](https://github.com/moldovancsaba/habi/issues/573#issuecomment-7229058103), [#574](https://github.com/moldovancsaba/habi/issues/574#issuecomment-7229058356), [#575](https://github.com/moldovancsaba/habi/issues/575#issuecomment-7229058617), [#576](https://github.com/moldovancsaba/habi/issues/576#issuecomment-7229058916), [#577](https://github.com/moldovancsaba/habi/issues/577#issuecomment-7229059136), [#578](https://github.com/moldovancsaba/habi/issues/578#issuecomment-7229059410), [#579](https://github.com/moldovancsaba/habi/issues/579#issuecomment-7229059721), [#580](https://github.com/moldovancsaba/habi/issues/580#issuecomment-7229060030), and [#606](https://github.com/moldovancsaba/habi/issues/606#issuecomment-7229060283). Evidence fields on the corresponding board cards link to these comments.
+Current checkpoint comments: [#573](https://github.com/moldovancsaba/habi/issues/573#issuecomment-7278332309), [#574](https://github.com/moldovancsaba/habi/issues/574#issuecomment-7278332879), [#575](https://github.com/moldovancsaba/habi/issues/575#issuecomment-7229058617), [#576](https://github.com/moldovancsaba/habi/issues/576#issuecomment-7229058916), [#577](https://github.com/moldovancsaba/habi/issues/577#issuecomment-7229059136), [#578](https://github.com/moldovancsaba/habi/issues/578#issuecomment-7229059410), [#579](https://github.com/moldovancsaba/habi/issues/579#issuecomment-7229059721), [#580](https://github.com/moldovancsaba/habi/issues/580#issuecomment-7229060030), and [#606](https://github.com/moldovancsaba/habi/issues/606#issuecomment-7229060283). The updated Project 14 evidence fields for #573 and #574 link to the latest comments.
 
 ## Limits and next work
 
-No tests, authenticated browser flows, human AI review, live provider operation, or production data writes were performed on 2026-11-29. Keep the open issues open. Next executable work is #573–#575; proceed into R1 only after respecting the native dependencies and current readiness fields. Obtain missing source originals/rights evidence and a human review process; do not infer completeness from manifest counts or transport success.
+No human AI review, live provider operation, production data writes, full task acceptance, or accessibility audit were performed on 2026-11-30. The authenticated role smoke check is documented on #574 and did not close any acceptance criteria. Keep open issues open. Start with #573: the manifest still has 12 unavailable source originals; focused Drive searches did not find them, and rights/reviewer evidence remains outstanding. Continue #574's representative-shell accessibility checks and #575's human-approved usefulness/naturalness review. Do not infer completeness from manifest counts or transport success.
