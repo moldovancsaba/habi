@@ -6,6 +6,10 @@ For a short source/release summary, see [CHANGELOG.md](../CHANGELOG.md). This fi
 
 Anonymous GET requests to `https://habigoal.com/`, `/api/health`, and `/api/ready` each returned HTTP 200. The exact Vercel deployment SHA/ID and authenticated role journeys were not inspected. This confirms public reachability only. See [current status](current-status.md).
 
+## Post-merge production check · 2026-11-30
+
+After PR #608 merged as `a7719e5`, Vercel listed deployment `dpl_42igZKyFdrxrpp1mddDJjSmX2Tsn` as READY in Production with aliases `habigoal.com` and `www.habigoal.com`. `vercel inspect` did not return a Git source SHA; timing does not establish the deployment's exact commit. Anonymous GETs to `/`, `/api/health`, and `/api/ready` each returned HTTP 200. In the existing authenticated browser session, the admin page and coach, parent, and player workspaces rendered through read-only navigation. No production data was written. This does not establish full user-task completion, accessibility, source-to-outcome correctness, or AI quality. See [verification](verification.md) and [current status](current-status.md).
+
 ## Public production route check · 2026-11-27
 
 Anonymous GET checks to `https://habigoal.com/`, `/api/health`, and `/api/ready` each returned HTTP 200. The exact Vercel deployment ID/SHA and authenticated player/parent/coach workflows were not checked in this run. This is reachability evidence only; it does not establish role access, data writes, accessibility, source-to-outcome correctness, or AI answer quality. See [current status](current-status.md) for the complete board/code snapshot.
