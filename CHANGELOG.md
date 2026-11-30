@@ -25,6 +25,6 @@ Repository and board reconciliation; not an application release.
 
 ## Latest exact Production deployment evidence found
 
-The 2026-11-30 verification records Vercel deployment `dpl_42igZKyFdrxrpp1mddDJjSmX2Tsn` as READY after PR #608 merged, with `habigoal.com` and `www.habigoal.com` aliases. The Vercel inspection response did not expose its source SHA, so the exact deployed commit is not confirmed. The 2026-10-30 entry below remains the latest record with an explicitly verified source commit.
+The 2026-11-30 verification records Vercel deployment `dpl_GPKBfuQGA5T9KmZEoAB1uFcYcUpc` as READY after the latest main update, with `habigoal.com` and `www.habigoal.com` aliases. The Vercel inspection response did not expose its source SHA, so the exact deployed commit is not confirmed. The 2026-10-30 entry below remains the latest record with an explicitly verified source commit.
 
 See the complete dated history in [docs/deployment.md](docs/deployment.md) and [docs/verification.md](docs/verification.md).
