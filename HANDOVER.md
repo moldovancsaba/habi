@@ -10,15 +10,15 @@ Originally prepared **2 November 2026**; current operational and board snapshot 
 | Production | https://habigoal.com — canonical host; administration at `/admin` |
 | Repository / branch | https://github.com/moldovancsaba/habi — `main` |
 | Last verified functional release | `ca298659225d774d0f70b8c39b1369b97c7d3fc6` — invited-user first-login fix |
-| Latest inspected deployment (2026-11-30) | `dpl_7gkXTceedCgiG8t3aayoTnjMpd9v`, Vercel project `narimato/habi`, READY and aliased to the production hosts; source SHA not exposed by inspection |
+| Latest inspected deployment (2026-11-30) | `dpl_HZ1iiG8Jdw7sBi2rXs6pASMXhUrF`, Vercel project `narimato/habi`, READY and aliased to the production hosts; source SHA not exposed by inspection |
 | Last functional-release CI (2026-11-02) | [Run 41431000014](https://github.com/moldovancsaba/habi/actions/runs/41431000014): 285 application tests, zero failed/skipped; integrity, lint, types and build passed |
-| Latest successful `main` CI (2026-11-30) | [Run 46421718280](https://github.com/moldovancsaba/habi/actions/runs/46421718280) on `0327141`: API coverage, application regression, lint, typecheck, build, and required `CI / web` aggregate passed |
+| Latest successful `main` CI (2026-11-30) | [Run 46422162670](https://github.com/moldovancsaba/habi/actions/runs/46422162670) on `3c2ca2a`: API coverage, application regression, lint, typecheck, build, and required `CI / web` aggregate passed |
 | Worker unit suite (2026-11-02) | 119 tests passed during preparation of this handover |
 | Delivery board | https://github.com/users/moldovancsaba/projects/14 — current Habi audit columns and evidence are recorded in [the status snapshot](docs/current-status.md) |
 | Engineering issue standard | https://github.com/sovereignsquad/general-design-system/issues/81 |
 | Design system | https://github.com/sovereignsquad/general-design-system — mandatory for all new UI/frontend work; accessibility is mandatory |
 
-On 2026-11-30, anonymous GETs to `/`, `/api/health`, and `/api/ready` returned 200. Vercel deployment `dpl_7gkXTceedCgiG8t3aayoTnjMpd9v` is READY with the production aliases; Vercel inspection did not expose its source SHA. Signed-in role views loaded. A narrow keyboard/reflow smoke found a scrollable tab strip without document-level horizontal overflow. One player overview briefly showed an empty check-in summary despite timeline history, then recovered after reload. The selector changes active session scope, which was restored after review. These observations do **not** certify full user journeys, accessibility, or AI answer quality.
+On 2026-11-30, anonymous GETs to `/`, `/api/health`, and `/api/ready` returned 200. Vercel deployment `dpl_HZ1iiG8Jdw7sBi2rXs6pASMXhUrF` is READY with the production aliases; Vercel inspection did not expose its source SHA. Signed-in role views loaded. A narrow keyboard/reflow smoke found a scrollable tab strip without document-level horizontal overflow. One player overview briefly showed an empty check-in summary despite timeline history, then recovered after reload. The selector changes active session scope, which was restored after review. These observations do **not** certify full user journeys, accessibility, or AI answer quality.
 
 ## Current status — 2026-11-30
 

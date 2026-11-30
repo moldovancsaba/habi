@@ -11,7 +11,7 @@ Checked **2026-11-30**. Project 14 was read after refreshing evidence on #573, #
 
 ## Production reachability
 
-On 2026-11-30, anonymous GETs to `/`, `/api/health`, and `/api/ready` each returned HTTP 200. At the time of this check, Vercel reported Production deployment `dpl_7gkXTceedCgiG8t3aayoTnjMpd9v` as READY with `habigoal.com` and `www.habigoal.com` aliases. It was created after main commit `0327141`; the Vercel inspection response did not expose its source SHA, so the exact deployed commit remains unconfirmed.
+On 2026-11-30, anonymous GETs to `/`, `/api/health`, and `/api/ready` each returned HTTP 200. At the time of this check, Vercel reported Production deployment `dpl_HZ1iiG8Jdw7sBi2rXs6pASMXhUrF` as READY with `habigoal.com` and `www.habigoal.com` aliases. It was created after main commit `3c2ca2a`; the Vercel inspection response did not expose its source SHA, so the exact deployed commit remains unconfirmed.
 
 In the existing authenticated production session, the admin page and the coach, parent, and player workspaces loaded on 2026-11-30. Switching among existing role memberships submitted the app's session-scope request; the original player scope was restored. No check-in, message, plan, invitation, role assignment, or other domain record was changed. A narrow keyboard and 390×844 reflow smoke check found no document-level horizontal overflow; the role navigation scrolls horizontally and keyboard focus scrolls offscreen items into view. Zoom, reduced motion, screen-reader behavior, full focus/contrast, error states, complete task flows, and AI answer quality remain unverified. After one role return, the player overview briefly showed the empty-check-in message while the timeline contained an existing check-in; reloading restored the summary. This one-time observation is logged on #606 and needs reproduction.
 
@@ -19,9 +19,9 @@ The local launchd service `com.doneisbetter.habi-worker` was running from the re
 
 ## Source and CI baseline
 
-- GitHub `main` was `0327141` at the time of the 2026-11-30 production check. The local checkout is kept on `main`; this follow-up records the last verified source/production snapshot.
-- Main CI run [46421718280](https://github.com/moldovancsaba/habi/actions/runs/46421718280) passed API coverage, application regression, lint, typecheck, build, and the `CI / web` aggregate on `0327141`. The branch protection rule was not changed.
-- The Vercel Production deployment listed above reached READY after `0327141`. Its exact source SHA was not returned by `vercel inspect`; do not claim the serving build is commit `0327141` until that linkage is verified.
+- GitHub `main` was `3c2ca2a` at the time of the 2026-11-30 production check. The local checkout is kept on `main`; this snapshot records the latest code/CI and Production evidence reviewed.
+- Main CI run [46422162670](https://github.com/moldovancsaba/habi/actions/runs/46422162670) passed API coverage, application regression, lint, typecheck, build, and the `CI / web` aggregate on `3c2ca2a`. The branch protection rule was not changed.
+- The Vercel Production deployment listed above reached READY after `3c2ca2a`. Its exact source SHA was not returned by `vercel inspect`; do not claim the serving build is commit `3c2ca2a` until that linkage is verified.
 
 ## Habi audit issues and board state
 
