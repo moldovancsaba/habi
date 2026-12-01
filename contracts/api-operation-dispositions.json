@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "apiVersion": "2.5.5",
+  "apiVersion": "2.5.8",
   "baseline": "673d6c7",
   "operations": [
     {
@@ -941,6 +941,150 @@
       "state": "implemented",
       "reason": "Superadmin-only revision-checked soft revocation implemented; no athlete scope is created.",
       "ownerIssue": "https://github.com/moldovancsaba/habi/issues/611"
+    },
+    {
+      "operationId": "get_kidex_surveys",
+      "method": "GET",
+      "path": "/api/kidex/surveys",
+      "state": "implemented",
+      "reason": "Survey library is implemented behind the active Conductor grant and checksummed schema migration.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/615"
+    },
+    {
+      "operationId": "post_kidex_surveys",
+      "method": "POST",
+      "path": "/api/kidex/surveys",
+      "state": "implemented",
+      "reason": "Draft creation is idempotent and instrument provenance is retained.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/615"
+    },
+    {
+      "operationId": "get_kidex_surveys_id",
+      "method": "GET",
+      "path": "/api/kidex/surveys/{id}",
+      "state": "implemented",
+      "reason": "Template detail is scoped to the system survey library and excludes athlete data.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/615"
+    },
+    {
+      "operationId": "put_kidex_surveys_id",
+      "method": "PUT",
+      "path": "/api/kidex/surveys/{id}",
+      "state": "implemented",
+      "reason": "Draft update is revision-fenced and validates a strict content contract.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/615"
+    },
+    {
+      "operationId": "delete_kidex_surveys_id",
+      "method": "DELETE",
+      "path": "/api/kidex/surveys/{id}",
+      "state": "implemented",
+      "reason": "Retirement is revision-fenced; published versions remain immutable.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/615"
+    },
+    {
+      "operationId": "post_kidex_surveys_id_submit",
+      "method": "POST",
+      "path": "/api/kidex/surveys/{id}/submit",
+      "state": "implemented",
+      "reason": "Draft submission validates publishability and records an audit receipt.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/615"
+    },
+    {
+      "operationId": "post_kidex_surveys_id_publish",
+      "method": "POST",
+      "path": "/api/kidex/surveys/{id}/publish",
+      "state": "implemented",
+      "reason": "Review publication appends an immutable content snapshot with a digest.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/615"
+    },
+    {
+      "operationId": "get_v1_players_playerId_kidex_assignments",
+      "method": "GET",
+      "path": "/api/v1/players/{playerId}/kidex-assignments",
+      "state": "implemented",
+      "reason": "Lists approved survey versions, active Conductor accounts, and this athlete's assignment records for a signed-in active coach.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/632"
+    },
+    {
+      "operationId": "post_v1_players_playerId_kidex_assignments",
+      "method": "POST",
+      "path": "/api/v1/players/{playerId}/kidex-assignments",
+      "state": "implemented",
+      "reason": "Active coach assignment is scoped to one athlete, one active Conductor, and one immutable published survey version; writes are idempotent and audited.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/632"
+    },
+    {
+      "operationId": "delete_v1_players_playerId_kidex_assignments_id",
+      "method": "DELETE",
+      "path": "/api/v1/players/{playerId}/kidex-assignments/{id}",
+      "state": "implemented",
+      "reason": "Assignment revocation is actor- and revision-fenced, audited, and immediately blocks future conductor reads or writes.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/632"
+    },
+    {
+      "operationId": "get_v1_players_playerId_kidex_results",
+      "method": "GET",
+      "path": "/api/v1/players/{playerId}/kidex-results",
+      "state": "implemented",
+      "reason": "Only the athlete, active linked parent, or active linked coach can read completed responses and scores for the exact athlete.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/619"
+    },
+    {
+      "operationId": "get_kidex_assignments",
+      "method": "GET",
+      "path": "/api/kidex/assignments",
+      "state": "implemented",
+      "reason": "Conductor assignment list is filtered by the identity-bound active system grant and a separate active coach assignment.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/617"
+    },
+    {
+      "operationId": "post_kidex_assignments_id_attempts",
+      "method": "POST",
+      "path": "/api/kidex/assignments/{id}/attempts",
+      "state": "implemented",
+      "reason": "Attempt start/resume is idempotent and tied to the exact assigned immutable survey version.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/617"
+    },
+    {
+      "operationId": "put_kidex_attempts_id_answers",
+      "method": "PUT",
+      "path": "/api/kidex/attempts/{id}/answers",
+      "state": "implemented",
+      "reason": "Each response is validated against the assigned item type and fenced by current attempt revision.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/617"
+    },
+    {
+      "operationId": "post_kidex_attempts_id_complete",
+      "method": "POST",
+      "path": "/api/kidex/attempts/{id}/complete",
+      "state": "implemented",
+      "reason": "Completion freezes the attempt in pending_review; parents/coaches cannot read it until an assigned Conductor separately approves and publishes the exact result.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/619"
+    },
+    {
+      "operationId": "get_kidex_attempts_id",
+      "method": "GET",
+      "path": "/api/kidex/attempts/{id}",
+      "state": "implemented",
+      "reason": "Exact attempt reads are restricted to its assigned Conductor and recheck active grant plus active coach assignment.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/617"
+    },
+    {
+      "operationId": "post_kidex_attempts_id_review",
+      "method": "POST",
+      "path": "/api/kidex/attempts/{id}/review",
+      "state": "implemented",
+      "reason": "Completed result review is separate from publication and requires the exact active assignment and revision.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/619"
+    },
+    {
+      "operationId": "post_kidex_attempts_id_publish",
+      "method": "POST",
+      "path": "/api/kidex/attempts/{id}/publish",
+      "state": "implemented",
+      "reason": "Only approved result revisions can be published; family and coach reads filter to published results.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/619"
     }
   ]
 }

@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { StateBlock } from "@sovereignsquad/gds/client";
 import styles from "./workspace.module.css";
 import { AiCoachProvider, AiCoachButton } from "./ai-coach";
 import MetroTimeline, { ActorBadge, type TimelinePage } from "./metro-timeline";
@@ -17,6 +18,8 @@ import { useContinuityDraft } from "./use-continuity-draft";
 import DailyCheckin from "./daily-checkin";
 import SharedConversations from "./shared-conversations";
 import CoachAssessments from "./coach-assessments";
+import { CoachKidexAssignments } from "./coach-kidex-assignments";
+import { KidexResults } from "./kidex-results";
 import RecordCorrection from "./record-correction";
 import CoachRecords from "./coach-records";
 import InterpretationReviews from "./interpretation-reviews";
@@ -1246,6 +1249,7 @@ export default function HabiWorkspace() {
             { id: "conversations", label: "Beszélgetések" },
             { id: "timeline", label: "Idővonal" },
             { id: "reports", label: "Tervek" },
+            { id: "assessments", label: "KIDEX eredmények" },
             { id: "tasks-feedback", label: "Feladatok és visszajelzések" },
           ]
         : [
@@ -4373,6 +4377,16 @@ export default function HabiWorkspace() {
                       csrfToken={active.csrfToken}
                       onSaved={() => void load()}
                     />
+                    <CoachKidexAssignments
+                      key={`kidex-${selectedPlayer.id}`}
+                      playerId={selectedPlayer.id}
+                      csrfToken={active.csrfToken}
+                    />
+                    <KidexResults
+                      key={`kidex-results-${selectedPlayer.id}`}
+                      playerId={selectedPlayer.id}
+                      playerLabel={selectedPlayer.displayName ?? "Sportoló"}
+                    />
                     <InterpretationReviews
                       key={`review-${selectedPlayer.id}`}
                       playerId={selectedPlayer.id}
@@ -4387,6 +4401,23 @@ export default function HabiWorkspace() {
                     />
                   </>
                 )}
+              {tab === "assessments" && active.activeRole === "parent" && (
+                <>
+                  {data.map((person) => (
+                    <KidexResults
+                      key={`kidex-results-${person.id}`}
+                      playerId={person.id}
+                      playerLabel={person.displayName ?? "Sportoló"}
+                    />
+                  ))}
+                  {!data.length && (
+                    <StateBlock
+                      variant="empty"
+                      title="Nincs elérhető sportolói profil"
+                    />
+                  )}
+                </>
+              )}
               {(tab === "journal" ||
                 tab === "assessments" ||
                 tab === "reports") &&

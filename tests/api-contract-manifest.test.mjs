@@ -19,8 +19,8 @@ test("API contract and response schemas are pinned to their canonical versions",
   const apiManifest = JSON.parse(apiManifestBytes.toString("utf8"));
   const responseManifest = JSON.parse(responseManifestBytes.toString("utf8"));
 
-  assert.equal(api.info.version, "2.5.5");
-  assert.equal(apiManifest.apiVersion, "2.5.5");
+  assert.equal(api.info.version, "2.5.8");
+  assert.equal(apiManifest.apiVersion, "2.5.8");
   assert.equal(responseManifest.apiVersion, "2.4.14");
   assert.equal(
     createHash("sha256").update(apiBytes).digest("hex"),
@@ -49,6 +49,14 @@ test("API contract and response schemas are pinned to their canonical versions",
   assert.ok(api.paths["/api/admin/kidex-conductors"].get);
   assert.ok(api.paths["/api/admin/kidex-conductors"].post);
   assert.ok(api.paths["/api/admin/kidex-conductors/{identityHash}"].delete);
+  assert.ok(api.paths["/api/kidex/surveys"].get);
+  assert.ok(api.paths["/api/kidex/surveys"].post);
+  assert.ok(api.paths["/api/kidex/surveys/{id}/publish"].post);
+  assert.ok(api.paths["/api/kidex/assignments/{id}/attempts"].post);
+  assert.ok(api.paths["/api/kidex/attempts/{id}"].get);
+  assert.ok(api.paths["/api/kidex/attempts/{id}/review"].post);
+  assert.ok(api.paths["/api/kidex/attempts/{id}/publish"].post);
+  assert.ok(api.paths["/api/v1/players/{playerId}/kidex-results"].get);
   assert.ok(api.paths["/api/auth/legacy-handoff"].get);
   assert.ok(api.paths["/api/auth/legacy-handoff/accept"].post);
   assert.ok(api.paths["/v1/players/{playerId}/drafts/{draftKey}"].get);

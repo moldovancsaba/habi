@@ -1,0 +1,775 @@
+{
+  "registryVersion": "1.0.0",
+  "importedAt": "2026-12-01",
+  "sourceCommit": "4f7a88e84db40e1277c41f48d081c0fd539bfe67",
+  "instruments": [
+    {
+      "instrumentId": "kidex-rapid",
+      "version": "1.0.0",
+      "locale": "hu",
+      "label": "KIDEX Rapid",
+      "mode": "rapid",
+      "source": {
+        "repository": "https://github.com/moldovancsaba/kidex",
+        "commit": "4f7a88e84db40e1277c41f48d081c0fd539bfe67",
+        "schemaPath": "lib/kidex-schema.ts",
+        "wordingPath": "messages/hu.json"
+      },
+      "responseScale": {
+        "id": "kidex-rating-1-6-v1",
+        "minimum": 1,
+        "maximum": 6
+      },
+      "scoringModelRef": "kidex-standard-0.5-0.3-0.2-v1",
+      "sectionWeights": {
+        "rapid_movement": 0.3333333333333333,
+        "rapid_mental": 0.3333333333333333,
+        "rapid_social": 0.3333333333333333
+      },
+      "sections": [
+        {
+          "id": "rapid_movement",
+          "domain": "movement",
+          "label": "Rapid bio"
+        },
+        {
+          "id": "rapid_mental",
+          "domain": "mental",
+          "label": "Rapid pszicho"
+        },
+        {
+          "id": "rapid_social",
+          "domain": "social",
+          "label": "Rapid szociális"
+        }
+      ],
+      "items": [
+        {
+          "id": "labboltozat",
+          "sectionId": "rapid_movement",
+          "domain": "movement",
+          "title": "Lábboltozat aktivitás",
+          "prompt": "Sarkon/lábujjhegy járás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "egyensuly_rapid",
+          "sectionId": "rapid_movement",
+          "domain": "movement",
+          "title": "Egyensúly",
+          "prompt": "Egy lábon állás 10 mp",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "szokdeles",
+          "sectionId": "rapid_movement",
+          "domain": "movement",
+          "title": "Szökdelés szimmetria",
+          "prompt": "Páros szökdelés vonalon",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "testtartas",
+          "sectionId": "rapid_movement",
+          "domain": "movement",
+          "title": "Testtartás alaphelyzet",
+          "prompt": "Állás, tengelyek, kompenzáció",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "figyelem_rapid",
+          "sectionId": "rapid_mental",
+          "domain": "mental",
+          "title": "Figyelmi fókusz",
+          "prompt": "Gyors instrukció követés",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "feladatmegertes",
+          "sectionId": "rapid_mental",
+          "domain": "mental",
+          "title": "Feladatmegértés",
+          "prompt": "Instrukció értése",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "kitartas_rapid",
+          "sectionId": "rapid_mental",
+          "domain": "mental",
+          "title": "Kitartás",
+          "prompt": "Feladat végigvitele",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "frusztracio",
+          "sectionId": "rapid_mental",
+          "domain": "mental",
+          "title": "Frusztráció kezelése",
+          "prompt": "Hibára adott reakció",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "egyuttmukodes_rapid",
+          "sectionId": "rapid_social",
+          "domain": "social",
+          "title": "Együttműködés",
+          "prompt": "Páros/csoportos feladat",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "szabalykovetes_rapid",
+          "sectionId": "rapid_social",
+          "domain": "social",
+          "title": "Szabálykövetés",
+          "prompt": "Mini versenyhelyzet",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "kommunikacio_rapid",
+          "sectionId": "rapid_social",
+          "domain": "social",
+          "title": "Kommunikáció",
+          "prompt": "Válasz, kezdeményezés",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "versenyreakcio",
+          "sectionId": "rapid_social",
+          "domain": "social",
+          "title": "Versenyhelyzet reakció",
+          "prompt": "Győzelem/vereség kezelése",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "instrumentId": "kidex-full",
+      "version": "1.0.0",
+      "locale": "hu",
+      "label": "KIDEX Full",
+      "mode": "full",
+      "source": {
+        "repository": "https://github.com/moldovancsaba/kidex",
+        "commit": "4f7a88e84db40e1277c41f48d081c0fd539bfe67",
+        "schemaPath": "lib/kidex-schema.ts",
+        "wordingPath": "messages/hu.json"
+      },
+      "responseScale": {
+        "id": "kidex-rating-1-6-v1",
+        "minimum": 1,
+        "maximum": 6
+      },
+      "scoringModelRef": "kidex-standard-0.5-0.3-0.2-v1",
+      "sectionWeights": {
+        "movement": 0.5,
+        "social": 0.3,
+        "mental": 0.2
+      },
+      "sections": [
+        {
+          "id": "movement",
+          "domain": "movement",
+          "label": "Mozgásprofil"
+        },
+        {
+          "id": "social",
+          "domain": "social",
+          "label": "Szociális-érzelmi profil"
+        },
+        {
+          "id": "mental",
+          "domain": "mental",
+          "label": "Pszichés-mentális profil"
+        }
+      ],
+      "items": [
+        {
+          "id": "futotechnika",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Futótechnika",
+          "prompt": "Ritmus, karmunka, talajfogás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "iranyvaltas",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Irányváltás",
+          "prompt": "Gyors, kontrollált fordulás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "dinamikus_egyensuly",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Dinamikus egyensúly",
+          "prompt": "Mozgás közbeni stabilitás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "statikus_egyensuly",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Statikus egyensúly",
+          "prompt": "Egy lábon stabil megtartás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "ugraskeszseg",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Ugráskészség",
+          "prompt": "Páros/egylábas elrugaszkodás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "erkezestechnika",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Érkezéstechnika",
+          "prompt": "Ízületvédelem, tompítás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "esesbiztonsag",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Gurulás-esésbiztonság",
+          "prompt": "Kontrollált talajmunka",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "testsema",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Testsema-tudat",
+          "prompt": "Testhelyzet felismerése térben",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "lateralitas",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Lateralitás",
+          "prompt": "Jobb-bal koordináció",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "keresztezo_mozgas",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Keresztező mozgások",
+          "prompt": "Végtag-integráció",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "szem_kez",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Szem-kéz koordináció",
+          "prompt": "Pontos dobás/elkapás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "szem_lab",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Szem-láb koordináció",
+          "prompt": "Labdakezelés",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "eroadagolas",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Erőadagolás",
+          "prompt": "Dobás/pattanás kontroll",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "reakcioido",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Reakcióidő",
+          "prompt": "Szín-mozgás feladat",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "ritmuserzek",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Ritmuserzék",
+          "prompt": "Koordinációs létra",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "mozgassor",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Mozgássor kivitelezés",
+          "prompt": "Többlépcsős feladat",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "praxis",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Praxis / motoros tervezés",
+          "prompt": "Új mozdulat tanulása",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "terbeli_tajekozodas",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Térbeli tájékozódás",
+          "prompt": "Pályán belüli mozgásbiztonság",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "utkozeskezeles",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Ütközéskezelés",
+          "prompt": "Testkontaktus tolerancia",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "gyorsasag",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Gyorsaság",
+          "prompt": "Rövid távú intenzitás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "allokepesseg",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Állóképesség",
+          "prompt": "Feladat végigvitele",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "izomtonus",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Izomtónus",
+          "prompt": "Stabil törzs",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "finommotorika",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Finommotorika",
+          "prompt": "Eszközkezelés",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "propriocepcio",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Propriocepció",
+          "prompt": "Egyensúlypad kontroll",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "mozgasadaptacio",
+          "sectionId": "movement",
+          "domain": "movement",
+          "title": "Mozgásadaptáció",
+          "prompt": "Szabályváltozásra mozgásmódosítás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "kooperacio",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Kooperáció",
+          "prompt": "Csapatban aktív részvétel",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "szabalykovetes",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Szabálykövetés",
+          "prompt": "Tudatos betartás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "varakozasi_tolerancia",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Várakozási tolerancia",
+          "prompt": "Sorban állás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "kudarctures",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Kudarctűrés",
+          "prompt": "Hibára adott reakció",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "gyozelem_kezelese",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Győzelem kezelése",
+          "prompt": "Nem domináns viselkedés",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "erzelemszabalyozas",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Érzelemszabályozás",
+          "prompt": "Indulatkontroll",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "empatia",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Empátia",
+          "prompt": "Segítőkészség",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "kapcsolatkezdemenyezes",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Kapcsolatkezdeményezés",
+          "prompt": "Kommunikáció indítása",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "instrukcio_elfogadas",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Instrukció elfogadás",
+          "prompt": "Edzői irányítás elfogadása",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "szerepvallalas",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Dominancia-passzivitás arány",
+          "prompt": "Szerepvállalás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "fair_play",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Fair play attitűd",
+          "prompt": "Szabálysértésre reakció",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "konfliktuskezeles",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Konfliktuskezelés",
+          "prompt": "Helyzetmegoldás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "motivacio",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Motiváció típusa",
+          "prompt": "Belső vs külső hajtóerő",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "kitartas",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Kitartás",
+          "prompt": "Nehéz feladat befejezése",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "onbizalom",
+          "sectionId": "social",
+          "domain": "social",
+          "title": "Önbizalom",
+          "prompt": "Saját teljesítmény megítélése",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "figyelmi_fokusz",
+          "sectionId": "mental",
+          "domain": "mental",
+          "title": "Figyelmi fókusz",
+          "prompt": "Feladattartás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "megosztott_figyelem",
+          "sectionId": "mental",
+          "domain": "mental",
+          "title": "Megosztott figyelem",
+          "prompt": "Mozgás + külső inger",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "munkamemoria",
+          "sectionId": "mental",
+          "domain": "mental",
+          "title": "Munkamemória",
+          "prompt": "Mozgássor megjegyzése",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "kognitiv_rugalmassag",
+          "sectionId": "mental",
+          "domain": "mental",
+          "title": "Kognitív rugalmasság",
+          "prompt": "Szabályváltás kezelése",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "impulzuskontroll",
+          "sectionId": "mental",
+          "domain": "mental",
+          "title": "Impulzuskontroll",
+          "prompt": "Reakció késleltetése",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "tervezes",
+          "sectionId": "mental",
+          "domain": "mental",
+          "title": "Tervezés",
+          "prompt": "Előrelátó mozgás",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "onjavitas",
+          "sectionId": "mental",
+          "domain": "mental",
+          "title": "Önjavítás",
+          "prompt": "Hibából korrekció",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "terhelhetoseg",
+          "sectionId": "mental",
+          "domain": "mental",
+          "title": "Mentális terhelhetőség",
+          "prompt": "Mentális fáradás jelei",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "teljesitmenyszorongas",
+          "sectionId": "mental",
+          "domain": "mental",
+          "title": "Teljesítményszorongás",
+          "prompt": "Versenyhelyzet reakció",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "celorientacio",
+          "sectionId": "mental",
+          "domain": "mental",
+          "title": "Célorientáció",
+          "prompt": "Saját cél megfogalmazása",
+          "responseType": "rating",
+          "required": true,
+          "min": 1,
+          "max": 6
+        }
+      ]
+    }
+  ]
+}

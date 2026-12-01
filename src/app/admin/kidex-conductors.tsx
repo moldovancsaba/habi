@@ -156,11 +156,11 @@ export function KidexConductorAccess() {
           nem ad hozzáférést sportolói adatokhoz; minden sportolói felméréshez
           az aktív edző külön, visszavonható hozzárendelése kell.
         </BodyText>
-        <BodyText>
-          A Conductor-jogosultság önmagában még nem jeleníti meg a KIDEX
-          kérdőívszerkesztőt: a KIDEX felméréskészítő és kitöltési folyamat még
-          fejlesztés alatt áll.
-        </BodyText>
+        <SemanticButton
+          action="edit"
+          label="KIDEX kérdőívtár megnyitása"
+          onAction={() => window.location.assign("/kidex")}
+        />
         {state === "loading" && (
           <StateBlock variant="loading" title="Conductor fiókok betöltése" />
         )}

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Habi cloud API contract",
-    "version": "2.5.5",
+    "version": "2.5.8",
     "description": "Habi product API contract, maintained in the Habi repository. Relative same-origin servers; no deployment is implied."
   },
   "servers": [
@@ -193,6 +193,16 @@
         ],
         "x-domain-action": "write",
         "responses": {
+          "200": {
+            "description": "Durable authorised command receipt. Retry with the same idempotency key; later state may already be terminal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas.json#/$defs/DurableAssessmentReadDTO"
+                }
+              }
+            }
+          },
           "201": {
             "description": "Committed authorized response",
             "content": {
@@ -269,16 +279,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "./schemas.json#/$defs/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Durable authorised command receipt. Retry with the same idempotency key; later state may already be terminal.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "./schemas.json#/$defs/DurableAssessmentReadDTO"
                 }
               }
             }
@@ -8938,6 +8938,16 @@
               }
             }
           },
+          "410": {
+            "description": "CURSOR_EXPIRED: old cursor version, expired/changed viewer or filters, or a changed source projection. Discard accumulated pagination and request the first page with the same filters and no cursor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas.json#/$defs/Error"
+                }
+              }
+            }
+          },
           "429": {
             "description": "Rate/budget limit",
             "content": {
@@ -8950,16 +8960,6 @@
           },
           "503": {
             "description": "Dependency unavailable; no save success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "./schemas.json#/$defs/Error"
-                }
-              }
-            }
-          },
-          "410": {
-            "description": "CURSOR_EXPIRED: old cursor version, expired/changed viewer or filters, or a changed source projection. Discard accumulated pagination and request the first page with the same filters and no cursor.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12279,6 +12279,16 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "Authorized response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
           "400": {
             "description": "Érvénytelen lapozás vagy szűrő",
             "content": {
@@ -12355,16 +12365,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "./schemas.json#/$defs/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Authorized response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
                 }
               }
             }
@@ -12411,6 +12411,16 @@
           }
         ],
         "responses": {
+          "202": {
+            "description": "Authorized response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
           "400": {
             "description": "Érvénytelen lapozás vagy szűrő",
             "content": {
@@ -12487,16 +12497,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "./schemas.json#/$defs/Error"
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Authorized response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
                 }
               }
             }
@@ -12544,6 +12544,16 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "Authorized response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
           "400": {
             "description": "Érvénytelen lapozás vagy szűrő",
             "content": {
@@ -12620,16 +12630,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "./schemas.json#/$defs/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Authorized response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
                 }
               }
             }
@@ -12659,6 +12659,16 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "Authorized response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
           "400": {
             "description": "Érvénytelen lapozás vagy szűrő",
             "content": {
@@ -12735,16 +12745,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "./schemas.json#/$defs/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Authorized response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
                 }
               }
             }
@@ -12791,6 +12791,16 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "Authorized response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
           "400": {
             "description": "Érvénytelen lapozás vagy szűrő",
             "content": {
@@ -12867,16 +12877,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "./schemas.json#/$defs/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Authorized response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
                 }
               }
             }
@@ -12916,6 +12916,16 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "Authorized response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
           "400": {
             "description": "Érvénytelen lapozás vagy szűrő",
             "content": {
@@ -12992,16 +13002,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "./schemas.json#/$defs/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Authorized response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
                 }
               }
             }
@@ -13058,6 +13058,16 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "Authorized response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
           "400": {
             "description": "Érvénytelen lapozás vagy szűrő",
             "content": {
@@ -13134,16 +13144,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "./schemas.json#/$defs/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Authorized response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
                 }
               }
             }
@@ -13200,6 +13200,16 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "Authorized response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
           "400": {
             "description": "Érvénytelen lapozás vagy szűrő",
             "content": {
@@ -13276,16 +13286,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "./schemas.json#/$defs/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Authorized response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
                 }
               }
             }
@@ -13447,11 +13447,11 @@
           }
         },
         "responses": {
-          "201": {
-            "description": "System grant created"
-          },
           "200": {
             "description": "Grant is already active or was reactivated"
+          },
+          "201": {
+            "description": "System grant created"
           },
           "400": {
             "description": "Invalid bounded JSON request"
@@ -13538,6 +13538,1346 @@
           }
         }
       }
+    },
+    "/api/kidex/surveys": {
+      "get": {
+        "operationId": "get_kidex_surveys",
+        "description": "Lists approved KIDEX instruments and conductor-owned system survey templates.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Survey library",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "instruments",
+                    "templates"
+                  ],
+                  "properties": {
+                    "instruments": {
+                      "type": "array"
+                    },
+                    "templates": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/KidexSurvey"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated Habi SSO session required"
+          },
+          "403": {
+            "description": "Active KIDEX Conductor grant required"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Database migration or required dependency unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post_kidex_surveys",
+        "description": "Creates an editable custom draft or a copy of an approved source/published survey. Writes require a same-origin JSON request and idempotency key.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KidexSurvey"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated Habi SSO session required"
+          },
+          "403": {
+            "description": "Active KIDEX Conductor grant required"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Database migration or required dependency unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "instrumentId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "kidex-rapid",
+                      "kidex-full",
+                      null
+                    ]
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "sourceTemplateId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{48}$"
+                  },
+                  "sourceTemplateVersion": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ]
+      }
+    },
+    "/api/kidex/surveys/{id}": {
+      "get": {
+        "operationId": "get_kidex_surveys_id",
+        "description": "Reads a survey template and its versioned snapshots.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KidexSurvey"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated Habi SSO session required"
+          },
+          "403": {
+            "description": "Active KIDEX Conductor grant required"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Database migration or required dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "put_kidex_surveys_id",
+        "description": "Updates a draft under an expected revision; published templates become new drafts.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KidexSurvey"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated Habi SSO session required"
+          },
+          "403": {
+            "description": "Active KIDEX Conductor grant required"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Database migration or required dependency unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expectedRevision",
+                  "content"
+                ],
+                "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "content": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Strictly validated versioned KIDEX survey content; see runtime contract validator."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "delete_kidex_surveys_id",
+        "description": "Retires a survey without deleting its immutable published versions.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KidexSurvey"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated Habi SSO session required"
+          },
+          "403": {
+            "description": "Active KIDEX Conductor grant required"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Database migration or required dependency unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expectedRevision"
+                ],
+                "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/kidex/surveys/{id}/submit": {
+      "post": {
+        "operationId": "post_kidex_surveys_id_submit",
+        "description": "Submits a complete draft for conductor review.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KidexSurvey"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated Habi SSO session required"
+          },
+          "403": {
+            "description": "Active KIDEX Conductor grant required"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Database migration or required dependency unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expectedRevision"
+                ],
+                "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/kidex/surveys/{id}/publish": {
+      "post": {
+        "operationId": "post_kidex_surveys_id_publish",
+        "description": "Publishes an immutable survey version following review.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KidexSurvey"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated Habi SSO session required"
+          },
+          "403": {
+            "description": "Active KIDEX Conductor grant required"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Database migration or required dependency unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expectedRevision"
+                ],
+                "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/players/{playerId}/kidex-assignments": {
+      "get": {
+        "operationId": "get_v1_players_playerId_kidex_assignments",
+        "description": "Active coach lists published survey versions, active Conductors, and assignments for this athlete.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "templates",
+                    "conductors",
+                    "assignments"
+                  ],
+                  "properties": {
+                    "templates": {
+                      "type": "array"
+                    },
+                    "conductors": {
+                      "type": "array"
+                    },
+                    "assignments": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/KidexAssignment"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated user session required"
+          },
+          "403": {
+            "description": "Role or assignment boundary denied"
+          },
+          "404": {
+            "description": "No matching authorized resource"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Required schema migration or service unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "playerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_v1_players_playerId_kidex_assignments",
+        "description": "Active coach assigns one published survey version to one KIDEX Conductor for this athlete. Defaults to a 90-day expiry; maximum 180 days.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KidexAssignment"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated user session required"
+          },
+          "403": {
+            "description": "Role or assignment boundary denied"
+          },
+          "404": {
+            "description": "No matching authorized resource"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Required schema migration or service unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "conductorIdentityHash",
+                  "templateId",
+                  "templateVersion"
+                ],
+                "properties": {
+                  "conductorIdentityHash": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "templateId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{48}$"
+                  },
+                  "templateVersion": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "expiresAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "playerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/players/{playerId}/kidex-assignments/{id}": {
+      "delete": {
+        "operationId": "delete_v1_players_playerId_kidex_assignments_id",
+        "description": "Active coach revokes the exact athlete assignment under an expected revision.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KidexAssignment"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated user session required"
+          },
+          "403": {
+            "description": "Role or assignment boundary denied"
+          },
+          "404": {
+            "description": "No matching authorized resource"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Required schema migration or service unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expectedRevision"
+                ],
+                "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "playerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/players/{playerId}/kidex-results": {
+      "get": {
+        "operationId": "get_v1_players_playerId_kidex_results",
+        "description": "Player, active parent, or active coach reads completed KIDEX results for exactly this athlete.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/KidexResultRead"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated user session required"
+          },
+          "403": {
+            "description": "Role or assignment boundary denied"
+          },
+          "404": {
+            "description": "No matching authorized resource"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Required schema migration or service unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "playerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/kidex/assignments": {
+      "get": {
+        "operationId": "get_kidex_assignments",
+        "description": "KIDEX Conductor lists only unexpired assignments explicitly approved by an active coach. Child data is fetched after assignment authorization.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated user session required"
+          },
+          "403": {
+            "description": "Role or assignment boundary denied"
+          },
+          "404": {
+            "description": "No matching authorized resource"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Required schema migration or service unavailable"
+          }
+        }
+      }
+    },
+    "/api/kidex/assignments/{id}/attempts": {
+      "post": {
+        "operationId": "post_kidex_assignments_id_attempts",
+        "description": "KIDEX Conductor starts or resumes one attempt on the assigned immutable survey version.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "attempt",
+                    "content"
+                  ],
+                  "properties": {
+                    "attempt": {
+                      "$ref": "#/components/schemas/KidexAttempt"
+                    },
+                    "content": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated user session required"
+          },
+          "403": {
+            "description": "Role or assignment boundary denied"
+          },
+          "404": {
+            "description": "No matching authorized resource"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Required schema migration or service unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ]
+      }
+    },
+    "/api/kidex/attempts/{id}/answers": {
+      "put": {
+        "operationId": "put_kidex_attempts_id_answers",
+        "description": "KIDEX Conductor saves or replaces a single item response under revision and active assignment fences.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "attempt",
+                    "content"
+                  ],
+                  "properties": {
+                    "attempt": {
+                      "$ref": "#/components/schemas/KidexAttempt"
+                    },
+                    "content": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated user session required"
+          },
+          "403": {
+            "description": "Role or assignment boundary denied"
+          },
+          "404": {
+            "description": "No matching authorized resource"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Required schema migration or service unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expectedRevision",
+                  "itemId",
+                  "value"
+                ],
+                "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "itemId": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "oneOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 2000
+                        },
+                        "maxItems": 20
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ]
+      }
+    },
+    "/api/kidex/attempts/{id}/complete": {
+      "post": {
+        "operationId": "post_kidex_attempts_id_complete",
+        "description": "Completes only when all required items are answered; freezes the attempt and returns computed scores in pending_review state. Parent/coach reads remain empty until an assigned Conductor approves and separately publishes the exact result.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "attempt",
+                    "score"
+                  ],
+                  "properties": {
+                    "attempt": {
+                      "$ref": "#/components/schemas/KidexAttempt"
+                    },
+                    "score": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated user session required"
+          },
+          "403": {
+            "description": "Role or assignment boundary denied"
+          },
+          "404": {
+            "description": "No matching authorized resource"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Required schema migration or service unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expectedRevision"
+                ],
+                "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ]
+      }
+    },
+    "/api/kidex/attempts/{id}": {
+      "get": {
+        "operationId": "get_kidex_attempts_id",
+        "description": "Reads the exact assigned attempt and pinned content only while the Conductor grant and coach-created assignment remain active.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized attempt and pinned survey content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated user session required"
+          },
+          "403": {
+            "description": "Role or assignment boundary denied"
+          },
+          "404": {
+            "description": "No matching authorized resource"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Required schema migration or service unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/kidex/attempts/{id}/review": {
+      "post": {
+        "operationId": "post_kidex_attempts_id_review",
+        "description": "Reviews a completed result while the exact assignment and Conductor grant remain active. Result remains private until separately published.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated attempt lifecycle state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated user session required"
+          },
+          "403": {
+            "description": "Role or assignment boundary denied"
+          },
+          "404": {
+            "description": "No matching authorized resource"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Required schema migration or service unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expectedRevision",
+                  "decision"
+                ],
+                "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "approved",
+                      "rejected",
+                      "needs_revision"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ]
+      }
+    },
+    "/api/kidex/attempts/{id}/publish": {
+      "post": {
+        "operationId": "post_kidex_attempts_id_publish",
+        "description": "Publishes an approved result as a separate revision-fenced action; only then can authorized family and coach projections read it.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated attempt lifecycle state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated user session required"
+          },
+          "403": {
+            "description": "Role or assignment boundary denied"
+          },
+          "404": {
+            "description": "No matching authorized resource"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Required schema migration or service unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expectedRevision"
+                ],
+                "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -13556,6 +14896,238 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "SSO client_credentials JWT + registry + job lease"
+      }
+    },
+    "schemas": {
+      "KidexSurvey": {
+        "type": "object",
+        "description": "KIDEX survey library item; detail responses include draft and published snapshots.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "in_review",
+              "published",
+              "retired"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "itemCount": {
+            "type": "integer"
+          },
+          "sectionCount": {
+            "type": "integer"
+          },
+          "draft": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Strictly validated versioned KIDEX survey content; see runtime contract validator."
+          },
+          "publishedVersions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "KidexAssignment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "playerId",
+          "templateId",
+          "templateVersion",
+          "conductorIdentityHash",
+          "status",
+          "revision",
+          "expiresAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "playerId": {
+            "type": "string"
+          },
+          "templateId": {
+            "type": "string"
+          },
+          "templateVersion": {
+            "type": "integer"
+          },
+          "conductorIdentityHash": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "revoked"
+            ]
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "expiresAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "KidexAttempt": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "assignmentId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "started",
+              "completed",
+              "interrupted"
+            ]
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "completedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "resultStatus": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "pending_review",
+              "approved",
+              "rejected",
+              "needs_revision",
+              "published",
+              null
+            ]
+          },
+          "reviewedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "publishedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "KidexResultRead": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "version",
+          "completedAt",
+          "score",
+          "responses"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "score": {
+            "type": "object",
+            "properties": {
+              "domainAverages": {
+                "type": "object"
+              },
+              "ski": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "answered": {
+                "type": "integer"
+              },
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "responses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "itemId",
+                "prompt",
+                "value"
+              ],
+              "properties": {
+                "itemId": {
+                  "type": "string"
+                },
+                "prompt": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "number",
+                    "array",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

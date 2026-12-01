@@ -1,0 +1,359 @@
+import assert from "node:assert/strict";
+import { randomBytes } from "node:crypto";
+import { MongoClient } from "mongodb";
+import test from "node:test";
+import { runMigrations } from "../src/lib/database/migrations/runner.mjs";
+import { applySyntheticSeed } from "../src/lib/database/seed.mjs";
+import { validateContractDocument } from "../src/lib/database/contract-validation.mjs";
+import {
+  createKidexSurvey,
+  submitKidexSurvey,
+  publishKidexSurvey,
+} from "../src/lib/workflows/kidex-surveys.mjs";
+import {
+  createCoachKidexAssignment,
+  revokeCoachKidexAssignment,
+} from "../src/lib/workflows/kidex-assignments.mjs";
+import {
+  startAssignedKidexAttempt,
+  answerAssignedKidexItem,
+  completeAssignedKidexAttempt,
+  listPublishedKidexResults,
+  reviewAssignedKidexResult,
+  publishAssignedKidexResult,
+} from "../src/lib/workflows/kidex-assessments.mjs";
+
+const uri = process.env.HABI_TEST_MONGODB_URI;
+const localMongo = (() => {
+  try {
+    return ["localhost", "127.0.0.1", "[::1]"].includes(new URL(uri).hostname);
+  } catch {
+    return false;
+  }
+})();
+const key = (prefix) => `${prefix}-${randomBytes(12).toString("hex")}`;
+const request = (path, method, body, idempotencyKey) =>
+  new Request(`https://habigoal.com${path}`, {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify(body),
+  });
+
+test("coach assignment fences Conductor completion and exposes only completed athlete results", {
+  skip: !uri || !localMongo,
+}, async () => {
+  const client = await new MongoClient(uri).connect();
+  const db = client.db();
+  const now = new Date();
+  const at = now.toISOString();
+  const conductorHash = randomBytes(32).toString("hex");
+  const requestId = randomBytes(16).toString("hex");
+  let templateId;
+  let assignmentId;
+  try {
+    await runMigrations(db, now);
+    await applySyntheticSeed(db, now);
+    const habiTenant = {
+      id: "habi",
+      tenantId: "habi",
+      schemaVersion: 2,
+      revision: 1,
+      createdAt: at,
+      updatedAt: at,
+      retentionPolicyId: "habi-retention-v1-draft",
+      status: "active",
+      controllerPolicyId: "habi-controller-v1",
+    };
+    validateContractDocument("tenants", habiTenant);
+    await db
+      .collection("tenants")
+      .updateOne(
+        { id: "habi", tenantId: "habi" },
+        { $setOnInsert: habiTenant },
+        { upsert: true },
+      );
+    const grant = {
+      _id: conductorHash,
+      identityHash: conductorHash,
+      status: "active",
+      revision: 1,
+      createdAt: at,
+      createdByIdentityHash: conductorHash,
+      updatedAt: at,
+      updatedByIdentityHash: conductorHash,
+      revokedAt: null,
+      revokedByIdentityHash: null,
+    };
+    validateContractDocument("habi_kidex_conductor_grants", grant);
+    await db.collection("habi_kidex_conductor_grants").insertOne(grant);
+
+    const create = await createKidexSurvey({
+      request: request(
+        "/api/kidex/surveys",
+        "POST",
+        { instrumentId: "kidex-rapid" },
+        key("create"),
+      ),
+      client,
+      db,
+      identityHash: conductorHash,
+      requestId,
+      now,
+    });
+    templateId = create.item.id;
+    const submitted = await submitKidexSurvey({
+      request: request(
+        `/api/kidex/surveys/${templateId}/submit`,
+        "POST",
+        { expectedRevision: create.item.revision },
+        key("submit"),
+      ),
+      client,
+      db,
+      identityHash: conductorHash,
+      requestId,
+      id: templateId,
+      now,
+    });
+    const published = await publishKidexSurvey({
+      request: request(
+        `/api/kidex/surveys/${templateId}/publish`,
+        "POST",
+        { expectedRevision: submitted.item.revision },
+        key("publish"),
+      ),
+      client,
+      db,
+      identityHash: conductorHash,
+      requestId,
+      id: templateId,
+      now,
+    });
+    assert.equal(published.item.status, "published");
+
+    const tenant = await db
+      .collection("tenants")
+      .findOne({ tenantId: "seed-tenant-a" });
+    const coach = {
+      actorId: "seed-a-coach-one",
+      tenantId: "seed-tenant-a",
+      retentionPolicyId: tenant.retentionPolicyId,
+      role: "coach",
+    };
+    const assigned = await createCoachKidexAssignment({
+      request: request(
+        "/api/v1/players/seed-player-001/kidex-assignments",
+        "POST",
+        {
+          conductorIdentityHash: conductorHash,
+          templateId,
+          templateVersion: 1,
+        },
+        key("assign"),
+      ),
+      client,
+      db,
+      principal: coach,
+      playerId: "seed-player-001",
+      requestId,
+      now,
+    });
+    assignmentId = assigned.item.id;
+    const started = await startAssignedKidexAttempt({
+      request: request(
+        `/api/kidex/assignments/${assignmentId}/attempts`,
+        "POST",
+        {},
+        key("start"),
+      ),
+      client,
+      db,
+      identityHash: conductorHash,
+      requestId,
+      assignmentId,
+      now,
+    });
+    await assert.rejects(
+      completeAssignedKidexAttempt({
+        request: request(
+          `/api/kidex/attempts/${started.attempt.id}/complete`,
+          "POST",
+          { expectedRevision: started.attempt.revision },
+          key("early-complete"),
+        ),
+        client,
+        db,
+        identityHash: conductorHash,
+        requestId,
+        attemptId: started.attempt.id,
+        now,
+      }),
+      (error) => error.code === "INVALID_INPUT",
+    );
+
+    let answerState = started;
+    for (const item of started.content.items) {
+      const current = await db
+        .collection("habi_kidex_attempts")
+        .findOne({ id: started.attempt.id });
+      answerState = await answerAssignedKidexItem({
+        request: request(
+          `/api/kidex/attempts/${current.id}/answers`,
+          "PUT",
+          { expectedRevision: current.revision, itemId: item.id, value: 4 },
+          key("answer"),
+        ),
+        client,
+        db,
+        identityHash: conductorHash,
+        requestId,
+        attemptId: current.id,
+        now,
+      });
+    }
+    const completed = await completeAssignedKidexAttempt({
+      request: request(
+        `/api/kidex/attempts/${answerState.attempt.id}/complete`,
+        "POST",
+        { expectedRevision: answerState.attempt.revision },
+        key("complete"),
+      ),
+      client,
+      db,
+      identityHash: conductorHash,
+      requestId,
+      attemptId: answerState.attempt.id,
+      now,
+    });
+    assert.equal(completed.score.ski, 4);
+    assert.equal(completed.attempt.resultStatus, "pending_review");
+    const parentResults = await listPublishedKidexResults({
+      db,
+      principal: {
+        role: "parent",
+        playerId: "seed-player-001",
+        tenantId: "seed-tenant-a",
+      },
+      playerId: "seed-player-001",
+    });
+    assert.equal(parentResults.items.length, 0);
+    const reviewed = await reviewAssignedKidexResult({
+      request: request(
+        `/api/kidex/attempts/${completed.attempt.id}/review`,
+        "POST",
+        { expectedRevision: completed.attempt.revision, decision: "approved" },
+        key("review"),
+      ),
+      client,
+      db,
+      identityHash: conductorHash,
+      requestId,
+      attemptId: completed.attempt.id,
+      now,
+    });
+    assert.equal(reviewed.attempt.resultStatus, "approved");
+    const beforePublish = await listPublishedKidexResults({
+      db,
+      principal: {
+        role: "parent",
+        playerId: "seed-player-001",
+        tenantId: "seed-tenant-a",
+      },
+      playerId: "seed-player-001",
+    });
+    assert.equal(beforePublish.items.length, 0);
+    const publishedResult = await publishAssignedKidexResult({
+      request: request(
+        `/api/kidex/attempts/${completed.attempt.id}/publish`,
+        "POST",
+        { expectedRevision: reviewed.attempt.revision },
+        key("result-publish"),
+      ),
+      client,
+      db,
+      identityHash: conductorHash,
+      requestId,
+      attemptId: completed.attempt.id,
+      now,
+    });
+    assert.equal(publishedResult.attempt.resultStatus, "published");
+    const afterPublish = await listPublishedKidexResults({
+      db,
+      principal: {
+        role: "parent",
+        playerId: "seed-player-001",
+        tenantId: "seed-tenant-a",
+      },
+      playerId: "seed-player-001",
+    });
+    assert.equal(afterPublish.items.length, 1);
+    assert.equal(afterPublish.items[0].responses.length, 12);
+    await assert.rejects(
+      listPublishedKidexResults({
+        db,
+        principal: {
+          role: "parent",
+          playerId: "other-player",
+          tenantId: "seed-tenant-a",
+        },
+        playerId: "seed-player-001",
+      }),
+      (error) => error.code === "NOT_FOUND",
+    );
+    const revoked = await revokeCoachKidexAssignment({
+      request: request(
+        `/api/v1/players/seed-player-001/kidex-assignments/${assignmentId}`,
+        "DELETE",
+        { expectedRevision: assigned.item.revision },
+        key("revoke"),
+      ),
+      client,
+      db,
+      principal: coach,
+      playerId: "seed-player-001",
+      assignmentId,
+      requestId,
+      now,
+    });
+    assert.equal(revoked.item.status, "revoked");
+    await assert.rejects(
+      startAssignedKidexAttempt({
+        request: request(
+          `/api/kidex/assignments/${assignmentId}/attempts`,
+          "POST",
+          {},
+          key("revoked-start"),
+        ),
+        client,
+        db,
+        identityHash: conductorHash,
+        requestId,
+        assignmentId,
+        now,
+      }),
+      (error) => error.code === "NOT_FOUND",
+    );
+  } finally {
+    if (assignmentId) {
+      await db.collection("habi_kidex_attempts").deleteMany({ assignmentId });
+      await db
+        .collection("habi_kidex_conductor_assignments")
+        .deleteMany({ id: assignmentId });
+    }
+    if (templateId)
+      await db
+        .collection("habi_kidex_survey_templates")
+        .deleteOne({ id: templateId });
+    await db
+      .collection("habi_kidex_conductor_grants")
+      .deleteOne({ identityHash: conductorHash });
+    await db.collection("audit").deleteMany({ requestId });
+    await db
+      .collection("idempotency")
+      .deleteMany({ actorOrClientId: conductorHash });
+    await client.close();
+  }
+});

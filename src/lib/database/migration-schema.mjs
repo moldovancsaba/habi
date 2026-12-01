@@ -55,6 +55,9 @@ export const INTERNAL_RUNTIME_COLLECTIONS = Object.freeze([
   "habi_role_invitations",
   "habi_role_requests",
   "habi_kidex_conductor_grants",
+  "habi_kidex_survey_templates",
+  "habi_kidex_conductor_assignments",
+  "habi_kidex_attempts",
 ]);
 
 export const COLLECTION_SCHEMA = Object.freeze({
@@ -69,6 +72,9 @@ export const COLLECTION_SCHEMA = Object.freeze({
   habi_role_invitations: null,
   habi_role_requests: null,
   habi_kidex_conductor_grants: null,
+  habi_kidex_survey_templates: null,
+  habi_kidex_conductor_assignments: null,
+  habi_kidex_attempts: null,
   habi_experience_drafts: "ExperienceDraft",
   monthly_reflections: "MonthlyReflection",
   habi_coach_threads: "CoachThread",

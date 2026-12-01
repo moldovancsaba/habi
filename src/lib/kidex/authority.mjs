@@ -39,10 +39,10 @@ export async function hasActiveKidexConductorAssignment(
     {
       conductorIdentityHash: identityHash,
       tenantId,
-      athleteId,
+      playerId: athleteId,
       templateId,
       status: "active",
-      expiresAt: { $gt: now },
+      expiresAt: { $gt: now instanceof Date ? now.toISOString() : now },
       revokedAt: null,
     },
     { projection: { _id: 1 } },
@@ -79,6 +79,47 @@ export async function requireKidexConductorGrantStore(db) {
       .hasNext(),
   ]);
   if (!migration || !applied || !collection)
+    throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
+}
+
+export async function requireKidexSurveyTemplateStore(db) {
+  const [applied, collection] = await Promise.all([
+    db.collection("_habi_migrations").findOne({
+      _id: "024-kidex-survey-templates",
+      checksum: migrationChecksums["024-kidex-survey-templates"]?.checksum,
+    }),
+    db
+      .listCollections(
+        { name: "habi_kidex_survey_templates" },
+        { nameOnly: true },
+      )
+      .hasNext(),
+  ]);
+  if (!applied || !collection) throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
+}
+
+export async function requireKidexAssignmentStore(db) {
+  await Promise.all([
+    requireKidexConductorGrantStore(db),
+    requireKidexSurveyTemplateStore(db),
+  ]);
+  const migration = migrationChecksums["025-kidex-assignments-and-attempts"];
+  const [applied, assignments, attempts] = await Promise.all([
+    db.collection("_habi_migrations").findOne({
+      _id: migration?.id,
+      checksum: migration?.checksum,
+    }),
+    db
+      .listCollections(
+        { name: "habi_kidex_conductor_assignments" },
+        { nameOnly: true },
+      )
+      .hasNext(),
+    db
+      .listCollections({ name: "habi_kidex_attempts" }, { nameOnly: true })
+      .hasNext(),
+  ]);
+  if (!migration || !applied || !assignments || !attempts)
     throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
 }
 

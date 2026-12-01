@@ -55,17 +55,17 @@ test("athlete assignment is exact, active, unexpired and revocable", async () =>
   assert.deepEqual(assignments.query, {
     conductorIdentityHash: identityHash,
     tenantId: "tenant-a",
-    athleteId: "athlete-a",
+    playerId: "athlete-a",
     templateId: "survey-a",
     status: "active",
-    expiresAt: { $gt: scope.now },
+    expiresAt: { $gt: scope.now.toISOString() },
     revokedAt: null,
   });
   await hasActiveKidexConductorAssignment(assignments, {
     ...scope,
     athleteId: "athlete-b",
   });
-  assert.equal(assignments.query.athleteId, "athlete-b");
+  assert.equal(assignments.query.playerId, "athlete-b");
 });
 
 test("athlete-specific conductor authority requires both independent grants", async () => {

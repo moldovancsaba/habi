@@ -13,20 +13,26 @@ export async function runAuthorizedHabiRoute(
     client: Awaited<ReturnType<typeof getMongoClient>>;
     principal: Awaited<ReturnType<typeof authenticateRuntimeRequest>>;
     cursorHmacKey: string;
+    requestId: string;
   }) => Promise<Response>,
 ): Promise<Response> {
-  return runApiRoute(request, operation, async () => {
-    const [db, client] = await Promise.all([getDatabase(), getMongoClient()]);
-    const principal = await authenticateRuntimeRequest(db, request);
-    const response = await action({
-      db,
-      client,
-      principal,
-      cursorHmacKey: runtimeCursorHmacKey(),
-    });
-    if (!response.headers.has("Cache-Control")) {
-      response.headers.set("Cache-Control", "private, no-store");
-    }
-    return response;
-  });
+  return runApiRoute(
+    request,
+    operation,
+    async (_request: Request, { requestId }: { requestId: string }) => {
+      const [db, client] = await Promise.all([getDatabase(), getMongoClient()]);
+      const principal = await authenticateRuntimeRequest(db, request);
+      const response = await action({
+        db,
+        client,
+        principal,
+        cursorHmacKey: runtimeCursorHmacKey(),
+        requestId,
+      });
+      if (!response.headers.has("Cache-Control")) {
+        response.headers.set("Cache-Control", "private, no-store");
+      }
+      return response;
+    },
+  );
 }

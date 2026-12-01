@@ -4,6 +4,12 @@ This file is the short, discoverable index of source changes and production rele
 
 As checked on 2026-12-01, this repository has no published GitHub Releases or version tags. Entries below distinguish repository state from confirmed deployment state.
 
+## Unreleased — KIDEX survey authoring and assigned assessment workflows (local source)
+
+- Add a GDS-only Conductor survey workspace with editable drafts, Rapid 12/Full 50 clones, review and immutable survey publication. Add explicit coach-authorized athlete/survey/Conductor assignments and a resumable one-item-at-a-time Conductor assessment flow.
+- Separate attempt completion, Conductor review, and result publication. Parents/coaches only receive results after the assigned Conductor approves and publishes them. Superadmin remains a separate identity-administration permission and does not grant Conductor or athlete scope.
+- Add migrations 024/025, strict validators, API operations, audit/idempotency boundaries, and source documentation. Production deployment, migration application, authenticated browser acceptance, and release evidence are pending; this entry does not claim the feature is live.
+
 ## 2026-12-01 — KIDEX Conductor grant authority (Production release)
 
 - Add identity-bound, revisioned system grants for KIDEX Conductors, managed only by the verified Habi superadmin. Grant/revoke state and content-free audit receipts share a Mongo transaction.
