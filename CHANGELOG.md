@@ -4,13 +4,14 @@ This file is the short, discoverable index of source changes and production rele
 
 As checked on 2026-12-01, this repository has no published GitHub Releases or version tags. Entries below distinguish repository state from confirmed deployment state.
 
-## 2026-12-01 — KIDEX Conductor authority slice (source work; Production not verified)
+## 2026-12-01 — KIDEX Conductor grant authority (Production release)
 
 - Add identity-bound, revisioned system grants for KIDEX Conductors, managed only by the verified Habi superadmin. Grant/revoke state and content-free audit receipts share a Mongo transaction.
 - Add an additive strict-schema migration, documented API contract, and shared access predicate requiring both the active system grant and the exact active coach-created tenant/athlete/survey assignment.
 - Add a GDS-only Conductor grant panel in `/admin`; no email, issuer, SSO subject, athlete record, attempt, answer or result is exposed by this surface.
 - Update the issue plan: #611/#631 in progress; #632 assignment API and #633 GDS coach UI added to Project 14, with native dependencies before #617. The owner confirmed only the athlete's active tenant coach may create/revoke an expiring assignment.
-- Source tests and production deployment evidence are pending. This is not a Production release; no Production migration, conductor grant, assignment or survey data was changed.
+- Direct `main` commit `6a150ff`; GitHub CI [46664701281](https://github.com/moldovancsaba/habi/actions/runs/46664701281) passed. Vercel Production deployment [`dpl_B6n8wu57AqBVQJSwyBnbzu4UoqNQ`](https://habi-1h2dsglxj-narimato.vercel.app) is READY with all Habi aliases.
+- The authenticated superadmin ran the idempotent database update. Migration 023 is applied; the production admin panel loaded and showed no existing conductor grants. No conductor grant, athlete assignment, survey, or result was created or changed. Grant/revoke write acceptance remains open, as do the downstream KIDEX features and whole-app GDS migration.
 
 ## 2026-12-01 — GDS 6.11.0 baseline and verified SSO superadmin
 
