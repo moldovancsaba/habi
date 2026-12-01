@@ -106,7 +106,7 @@ export async function requireKidexAssignmentStore(db) {
   const migration = migrationChecksums["025-kidex-assignments-and-attempts"];
   const [applied, assignments, attempts] = await Promise.all([
     db.collection("_habi_migrations").findOne({
-      _id: migration?.id,
+      _id: "025-kidex-assignments-and-attempts",
       checksum: migration?.checksum,
     }),
     db

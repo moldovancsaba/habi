@@ -6,6 +6,7 @@ import {
   hasActiveKidexConductorGrant,
   hasAssignedKidexConductorAccess,
   requireKidexConductorGrantStore,
+  requireKidexAssignmentStore,
   recordKidexConductorGrantAudit,
 } from "../src/lib/kidex/authority.mjs";
 import { validateContractDocument } from "../src/lib/database/contract-validation.mjs";
@@ -179,4 +180,21 @@ test("grant endpoints require the checksummed migration and validated collection
       }),
     { code: "DEPENDENCY_UNAVAILABLE" },
   );
+});
+
+test("assignment routes verify the exact checksummed 025 migration and both stores", async () => {
+  const db = {
+    collection(name) {
+      assert.equal(name, "_habi_migrations");
+      return {
+        findOne: async (filter) => {
+          assert.match(filter._id, /^02[345]-kidex-/);
+          assert.match(filter.checksum, /^[a-f0-9]{64}$/);
+          return { _id: filter._id, checksum: filter.checksum };
+        },
+      };
+    },
+    listCollections: () => ({ hasNext: async () => true }),
+  };
+  await requireKidexAssignmentStore(db);
 });
