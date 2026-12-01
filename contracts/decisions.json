@@ -7,30 +7,21 @@
       "status": "accepted",
       "rule": "Vercel cloud API; Atlas canonical; outbound Mac only",
       "authority": "T-HG-083",
-      "supersedes": [
-        "local-personal-api",
-        "local-mongodb",
-        "client-vpn"
-      ]
+      "supersedes": ["local-personal-api", "local-mongodb", "client-vpn"]
     },
     {
       "id": "D-HG-008",
       "status": "accepted",
       "rule": "DoneIsBetter own SSO",
       "authority": "T-HG-081",
-      "supersedes": [
-        "local-identity-provider"
-      ]
+      "supersedes": ["local-identity-provider"]
     },
     {
       "id": "D-HG-009",
       "status": "accepted",
-      "rule": "Exactly player/parent/coach; equal authorized parents and tenant coaches",
+      "rule": "The current non-KIDEX Habi runtime has player/parent/coach memberships with equal authorized parents and tenant coaches; KIDEX target role is defined separately by D-KX-001",
       "authority": "T-HG-078/080",
-      "supersedes": [
-        "no-player-entry",
-        "exclusive-coach-approver"
-      ]
+      "supersedes": ["no-player-entry", "exclusive-coach-approver"]
     },
     {
       "id": "D-HG-010",
@@ -58,10 +49,7 @@
       "status": "accepted",
       "rule": "Hungarian product; shared accepted HABI-inspired visual language",
       "authority": "T-HG-095/096",
-      "supersedes": [
-        "A-B-comparison",
-        "English-current-product"
-      ]
+      "supersedes": ["A-B-comparison", "English-current-product"]
     },
     {
       "id": "D-HG-014",
@@ -106,9 +94,7 @@
       "status": "accepted",
       "rule": "Contextual AI coach is available to authenticated players, parents and coaches on all workspace pages. Actor-and-role-scoped private dialogue, source-backed player memory, explicit corrections, authored practice recommendations and feedback are enabled. Only an explicitly shared turn and its sources enter human review; personal inference remains separate until reviewed. Learning updates retrieved player memory, not model weights.",
       "authority": "Owner request 2026-10-27: deliver all contextual AI coach, player memory and recommendations",
-      "supersedes": [
-        "D-HG-012 player direct AI deferred"
-      ]
+      "supersedes": ["D-HG-012 player direct AI deferred"]
     },
     {
       "id": "D-HG-020",
@@ -118,6 +104,13 @@
       "supersedes": [
         "D-HG-019 AI threads private to the owner until explicitly shared"
       ]
+    },
+    {
+      "id": "D-KX-001",
+      "status": "accepted",
+      "rule": "The KIDEX-in-Habigoal target adds kidex_conductor for system-wide survey and global role/function administration; it does not imply DoneIsBetter SSO admin or broad athlete-record access. Athlete records remain behind explicit active tenant/player scope. Existing Habi role availability is preserved and new KIDEX capabilities start disabled. No group-specific function overrides are introduced.",
+      "authority": "Owner-approved KIDEX integration scope; Habi issue #610",
+      "supersedes": []
     }
   ]
 }

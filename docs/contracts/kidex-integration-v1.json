@@ -1,0 +1,482 @@
+{
+  "contractId": "habigoal.kidex-integration",
+  "version": 1,
+  "status": "normative-target",
+  "qualityStandard": "https://github.com/sovereignsquad/general-design-system/issues/81",
+  "scope": {
+    "habigoalOwns": [
+      "daily_routines",
+      "habit_tracking",
+      "daily_check_ins",
+      "athlete_feedback"
+    ],
+    "kidexOwns": [
+      "professional_assessment_instruments",
+      "assessment_attempts",
+      "assessment_results",
+      "culture_pulse"
+    ],
+    "outOfScope": [
+      "new_public_api",
+      "ui_implementation",
+      "group_specific_capability_overrides",
+      "clinical_diagnosis"
+    ]
+  },
+  "roles": {
+    "product": ["player", "parent", "coach", "kidex_conductor"],
+    "legacyKidexMapping": {
+      "admin": "platform administrator; not implicitly kidex_conductor",
+      "conductor": "legacy assessment practitioner; requires explicit mapping and current athlete scope",
+      "observer": "legacy read-oriented practitioner; does not become parent or coach"
+    },
+    "doneIsBetterAdminIsProductRole": false
+  },
+  "scopeRules": {
+    "recordKey": ["tenantId", "athleteId"],
+    "conductorAuthority": "system-wide instrument and global capability administration; assessment data access still requires explicit active tenant and athlete scope",
+    "default": "deny",
+    "groupOverrides": false
+  },
+  "capabilities": {
+    "existingFunctionsPreserveDeployedAvailability": true,
+    "newFunctionsDefaultEnabled": false,
+    "roleFunctionPairs": [
+      {
+        "role": "player",
+        "function": "player.daily_routines",
+        "initial": "preserve_deployed"
+      },
+      {
+        "role": "player",
+        "function": "player.check_ins",
+        "initial": "preserve_deployed"
+      },
+      {
+        "role": "player",
+        "function": "player.ai_coach",
+        "initial": "preserve_deployed"
+      },
+      {
+        "role": "parent",
+        "function": "parent.observations",
+        "initial": "preserve_deployed"
+      },
+      {
+        "role": "parent",
+        "function": "parent.ai_coach",
+        "initial": "preserve_deployed"
+      },
+      {
+        "role": "parent",
+        "function": "parent.kidex_results",
+        "initial": "disabled"
+      },
+      {
+        "role": "coach",
+        "function": "coach.workspace",
+        "initial": "preserve_deployed"
+      },
+      {
+        "role": "coach",
+        "function": "coach.ai_coach",
+        "initial": "preserve_deployed"
+      },
+      {
+        "role": "coach",
+        "function": "coach.kidex_results",
+        "initial": "disabled"
+      },
+      {
+        "role": "kidex_conductor",
+        "function": "conductor.kidex_surveys",
+        "initial": "disabled"
+      },
+      {
+        "role": "kidex_conductor",
+        "function": "conductor.kidex_review_publish",
+        "initial": "disabled"
+      },
+      {
+        "role": "kidex_conductor",
+        "function": "conductor.culture_pulse",
+        "initial": "disabled"
+      }
+    ],
+    "states": ["enabled", "disabled"],
+    "updateConcurrency": "compare-and-set expected revision; conflicts return stable conflict reason"
+  },
+  "entities": {
+    "SurveyTemplate": [
+      "id",
+      "status",
+      "currentDraftVersion",
+      "publishedVersionId",
+      "createdBy",
+      "createdAt",
+      "updatedAt"
+    ],
+    "SurveyVersion": [
+      "id",
+      "templateId",
+      "revision",
+      "contentSnapshot",
+      "scoringDefinitionRef",
+      "status",
+      "createdBy",
+      "createdAt",
+      "publishedBy",
+      "publishedAt"
+    ],
+    "AssessmentAttempt": [
+      "id",
+      "tenantId",
+      "athleteId",
+      "templateVersionId",
+      "status",
+      "revision",
+      "answers",
+      "startedBy",
+      "startedAt",
+      "updatedAt",
+      "submittedAt"
+    ],
+    "AnswerSnapshot": [
+      "id",
+      "attemptId",
+      "revision",
+      "answers",
+      "capturedAt",
+      "contentHash"
+    ],
+    "AssessmentResult": [
+      "id",
+      "tenantId",
+      "athleteId",
+      "attemptId",
+      "templateVersionId",
+      "revision",
+      "scoringDefinitionRef",
+      "derivedSnapshot",
+      "reviewState",
+      "publishedRevision",
+      "consentSnapshotRef",
+      "createdAt"
+    ],
+    "ReviewRecord": [
+      "id",
+      "resultId",
+      "resultRevision",
+      "reviewerId",
+      "decision",
+      "reasonCode",
+      "createdAt"
+    ],
+    "ResultPublication": [
+      "id",
+      "resultId",
+      "resultRevision",
+      "state",
+      "publishedBy",
+      "publishedAt",
+      "withdrawnBy",
+      "withdrawnAt",
+      "reasonCode"
+    ],
+    "CapabilitySetting": [
+      "role",
+      "functionId",
+      "state",
+      "revision",
+      "updatedBy",
+      "updatedAt"
+    ]
+  },
+  "states": {
+    "template": ["draft", "in_review", "published", "retired"],
+    "templateVersion": [
+      "draft",
+      "in_review",
+      "published",
+      "superseded",
+      "retired"
+    ],
+    "attempt": ["started", "interrupted", "submitted", "derived", "abandoned"],
+    "resultReview": [
+      "pending_review",
+      "approved",
+      "rejected",
+      "needs_revision"
+    ],
+    "resultPublication": ["unpublished", "published", "withdrawn"],
+    "capability": ["enabled", "disabled"]
+  },
+  "transitions": {
+    "template": [
+      {
+        "from": "draft",
+        "to": "in_review",
+        "actor": "kidex_conductor"
+      },
+      {
+        "from": "in_review",
+        "to": "draft",
+        "actor": "kidex_conductor"
+      },
+      {
+        "from": "in_review",
+        "to": "published",
+        "actor": "kidex_conductor",
+        "requires": [
+          "review_record",
+          "valid_content_snapshot",
+          "scoring_definition_if_scored"
+        ]
+      },
+      {
+        "from": "published",
+        "to": "retired",
+        "actor": "kidex_conductor",
+        "existing_attempts": "remain_bound_to_original_version"
+      }
+    ],
+    "attempt": [
+      {
+        "from": "started",
+        "to": "interrupted",
+        "actor": "authorized_assessor_or_respondent"
+      },
+      {
+        "from": "interrupted",
+        "to": "started",
+        "actor": "same_authorized_actor",
+        "requires": ["same_tenant", "same_athlete", "same_template_version"]
+      },
+      {
+        "from": "started",
+        "to": "submitted",
+        "actor": "authorized_assessor_or_respondent"
+      },
+      {
+        "from": "submitted",
+        "to": "derived",
+        "actor": "system",
+        "requires": ["scoring_definition_ref", "immutable_answer_snapshot"]
+      },
+      {
+        "from": "started",
+        "to": "abandoned",
+        "actor": "system_or_authorized_actor"
+      }
+    ],
+    "resultReview": [
+      {
+        "from": "pending_review",
+        "to": "approved",
+        "actor": "kidex_conductor",
+        "requires": ["quality_gates_passed", "exact_result_revision"]
+      },
+      {
+        "from": "pending_review",
+        "to": "rejected",
+        "actor": "kidex_conductor",
+        "requires": ["reason_code"]
+      },
+      {
+        "from": "pending_review",
+        "to": "needs_revision",
+        "actor": "kidex_conductor",
+        "requires": ["reason_code"]
+      }
+    ],
+    "resultPublication": [
+      {
+        "from": "unpublished",
+        "to": "published",
+        "actor": "kidex_conductor",
+        "requires": [
+          "approved_exact_revision",
+          "active_scope",
+          "required_consent"
+        ]
+      },
+      {
+        "from": "published",
+        "to": "withdrawn",
+        "actor": "kidex_conductor",
+        "requires": ["reason_code"],
+        "history": "retained"
+      }
+    ]
+  },
+  "instrumentInventory": {
+    "sourceRepository": "https://github.com/moldovancsaba/kidex",
+    "sourceCommit": "4f7a88e84db40e1277c41f48d081c0fd539bfe67",
+    "rapid": {
+      "itemCount": 12,
+      "sections": ["rapid_movement", "rapid_mental", "rapid_social"],
+      "itemIds": [
+        "labboltozat",
+        "egyensuly_rapid",
+        "szokdeles",
+        "testtartas",
+        "figyelem_rapid",
+        "feladatmegertes",
+        "kitartas_rapid",
+        "frusztracio",
+        "egyuttmukodes_rapid",
+        "szabalykovetes_rapid",
+        "kommunikacio_rapid",
+        "versenyreakcio"
+      ]
+    },
+    "full": {
+      "itemCount": 50,
+      "sections": ["movement", "social", "mental"],
+      "itemIds": [
+        "futotechnika",
+        "iranyvaltas",
+        "dinamikus_egyensuly",
+        "statikus_egyensuly",
+        "ugraskeszseg",
+        "erkezestechnika",
+        "esesbiztonsag",
+        "testsema",
+        "lateralitas",
+        "keresztezo_mozgas",
+        "szem_kez",
+        "szem_lab",
+        "eroadagolas",
+        "reakcioido",
+        "ritmuserzek",
+        "mozgassor",
+        "praxis",
+        "terbeli_tajekozodas",
+        "utkozeskezeles",
+        "gyorsasag",
+        "allokepesseg",
+        "izomtonus",
+        "finommotorika",
+        "propriocepcio",
+        "mozgasadaptacio",
+        "kooperacio",
+        "szabalykovetes",
+        "varakozasi_tolerancia",
+        "kudarctures",
+        "gyozelem_kezelese",
+        "erzelemszabalyozas",
+        "empatia",
+        "kapcsolatkezdemenyezes",
+        "instrukcio_elfogadas",
+        "szerepvallalas",
+        "fair_play",
+        "konfliktuskezeles",
+        "motivacio",
+        "kitartas",
+        "onbizalom",
+        "figyelmi_fokusz",
+        "megosztott_figyelem",
+        "munkamemoria",
+        "kognitiv_rugalmassag",
+        "impulzuskontroll",
+        "tervezes",
+        "onjavitas",
+        "terhelhetoseg",
+        "teljesitmenyszorongas",
+        "celorientacio"
+      ]
+    },
+    "scoreScale": {
+      "minimum": 1,
+      "maximum": 6
+    },
+    "culturePulse": {
+      "identity": "anonymous_response; no respondent actor ID or email in response record",
+      "dimensions": [
+        "trust",
+        "belonging",
+        "enjoyment",
+        "voice",
+        "safety",
+        "adultBehavior",
+        "communication",
+        "pressure"
+      ],
+      "audiences": ["athlete", "caregiver", "staff"],
+      "aggregateOnly": true,
+      "minimumResponses": {
+        "minimum": 3,
+        "maximum": 30,
+        "default": 5
+      },
+      "belowThreshold": "suppress launch aggregates and all drill-downs"
+    }
+  },
+  "scoring": {
+    "mode": "standard_or_custom_versioned_definition",
+    "standardFormulaSource": "legacy KIDEX default: movement 0.5, social 0.3, mental 0.2; readiness metric ski; readiness threshold min; aspiration threshold target",
+    "requirements": [
+      "scoringDefinitionRef",
+      "immutable version",
+      "provenance",
+      "evidence status",
+      "reproducible calculation",
+      "golden vectors before release"
+    ],
+    "separation": "custom formulas and benchmark variants must never overwrite standard definitions or be presented as standard results"
+  },
+  "visibility": {
+    "player": "own published result projection only",
+    "parent": "published projection for actively linked athlete and exact approved publication revision; consent gate applies; no private notes or raw evidence unless separately granted",
+    "coach": "published projection for athlete in active tenant scope and exact approved publication revision; no private parent content",
+    "kidex_conductor": "instrument and capability administration is system-wide; assessment content only for explicit active tenant and athlete scope; review/publish requires exact revision",
+    "aiCoach": "only currently authorized published result revisions, rechecked at request and execution; withdrawn or superseded publication is excluded",
+    "publicationRule": "a result is visible only when the requested revision equals the active publication revision and current actor scope, capability, membership, and consent checks pass"
+  },
+  "identifiersAndRevisions": {
+    "idFormat": "opaque stable identifier; never infer authority from identifier",
+    "revision": "positive integer, increments on each mutable aggregate transition; published versions and derived result snapshots are immutable",
+    "concurrency": "expected-revision compare-and-set; stale writes fail without overwriting",
+    "provenance": [
+      "instrumentVersionId",
+      "attemptId",
+      "scoringDefinitionRef",
+      "sourceResultRevision"
+    ]
+  },
+  "api": {
+    "introduced": false,
+    "rule": "later API issues define routes and schemas; no competing endpoints are created by this contract"
+  },
+  "operational": {
+    "errorStates": [
+      "invalid_input",
+      "not_found",
+      "access_denied",
+      "conflict",
+      "blocked",
+      "unavailable"
+    ],
+    "retries": "bounded retries only for transient reads; mutations retry only with same idempotency key and request body hash",
+    "timeout": "bound every network/database operation; surface unavailable instead of partial success",
+    "auditFields": [
+      "requestId",
+      "actorId",
+      "tenantId",
+      "resourceId",
+      "operation",
+      "fromState",
+      "toState",
+      "reasonCode",
+      "occurredAt"
+    ],
+    "auditExclusions": [
+      "answer content",
+      "free text",
+      "tokens",
+      "credentials",
+      "respondent identity for culture pulse"
+    ]
+  },
+  "rollback": "disable KIDEX capabilities globally, preserve Habigoal daily functions, answer/result history and audit events; migrations are additive and forward-compatible; no destructive rollback"
+}

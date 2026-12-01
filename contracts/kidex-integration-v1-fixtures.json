@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "unknown-role-denied",
+      "actorRole": "observer",
+      "action": "conductor.kidex_surveys",
+      "expected": "deny"
+    },
+    {
+      "id": "sso-admin-is-not-conductor",
+      "actorRole": "doneisbetter_admin",
+      "action": "conductor.kidex_review_publish",
+      "expected": "deny"
+    },
+    {
+      "id": "draft-review-is-conductor-only",
+      "from": "draft",
+      "to": "in_review",
+      "actorRole": "kidex_conductor",
+      "expected": "allow"
+    },
+    {
+      "id": "unknown-transition-denied",
+      "from": "published",
+      "to": "draft",
+      "actorRole": "kidex_conductor",
+      "expected": "deny"
+    },
+    {
+      "id": "cross-tenant-result-denied",
+      "actorRole": "coach",
+      "actorTenant": "tenant-a",
+      "resultTenant": "tenant-b",
+      "publication": "published",
+      "expected": "deny"
+    },
+    {
+      "id": "exact-published-parent-result-allowed",
+      "actorRole": "parent",
+      "linkedAthlete": true,
+      "consent": true,
+      "requestedRevision": 4,
+      "publishedRevision": 4,
+      "expected": "allow"
+    },
+    {
+      "id": "stale-result-revision-denied",
+      "actorRole": "parent",
+      "linkedAthlete": true,
+      "consent": true,
+      "requestedRevision": 3,
+      "publishedRevision": 4,
+      "expected": "deny"
+    },
+    {
+      "id": "custom-score-keeps-custom-provenance",
+      "scoreKind": "custom",
+      "definitionKind": "custom",
+      "expected": "allow"
+    },
+    {
+      "id": "custom-score-cannot-claim-standard",
+      "scoreKind": "standard",
+      "definitionKind": "custom",
+      "expected": "deny"
+    },
+    {
+      "id": "culture-below-threshold-suppressed",
+      "responseCount": 4,
+      "minResponses": 5,
+      "individualDisclosure": false,
+      "expected": "suppress"
+    },
+    {
+      "id": "culture-at-threshold-aggregate-only",
+      "responseCount": 5,
+      "minResponses": 5,
+      "individualDisclosure": false,
+      "expected": "aggregate_only"
+    }
+  ]
+}
