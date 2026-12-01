@@ -4,6 +4,12 @@ This file is the short, discoverable index of source changes and production rele
 
 As checked on 2026-12-01, this repository has no published GitHub Releases or version tags. Entries below distinguish repository state from confirmed deployment state.
 
+## 2026-12-01 — KIDEX persona and documentation reconciliation
+
+- Reconciled the architecture and KIDEX contract with deployed survey authoring, assignments, assessment review/publication, migrations, and the explicit distinction between Habi Superadmin and KIDEX Conductor.
+- Added role-based KIDEX guidance and an Elephant–Goldfish-style persona/UI comprehension review. It identifies confusing role access, the separate survey-version and result-review lifecycles, the Conductor empty queue, coach assignment scope, and player/parent result availability. It records source/Production evidence limits and actionable accessibility requirements.
+- This review was a single-context source/document read, not independent cold reviewers or participant usability testing. No KIDEX role, survey, assignment, answer, or result data was changed.
+
 ## 2026-12-01 — KIDEX survey authoring and assigned assessment workflows (Production)
 
 - Add a GDS-only Conductor survey workspace with editable drafts, Rapid 12/Full 50 clones, review and immutable survey publication. Add explicit coach-authorized athlete/survey/Conductor assignments and a resumable one-item-at-a-time Conductor assessment flow.

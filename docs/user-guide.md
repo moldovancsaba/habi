@@ -2,6 +2,20 @@
 
 A termék címe: [habigoal.com](https://habigoal.com). A felület magyar nyelvű. A gyökéroldal a játékos/szülő/edző munkaterület; az admin belépési pont közvetlenül [habigoal.com/admin](https://habigoal.com/admin). Ez az útmutató a production Habi alkalmazást írja le; a Prototype workspace `prototype/habi` könyvtára különálló review-prototípus, nem a production forrás.
 
+## KIDEX: szerepkörönkénti útmutató
+
+KIDEX a szakmai felmérésmodul. A Habi Superadmin és a KIDEX Conductor két külön jogosultság. A Superadmin a `/admin` oldalon adhat Conductor rendszerjogot; ezután a Conductor a [habigoal.com/kidex](https://habigoal.com/kidex) közvetlen oldalon tud kérdőívet készíteni és közzétenni. A jelenlegi Habi navigáció nem mutat külön KIDEX menüpontot a Conductoroknak. A Superadmin jog önmagában nem nyitja meg a KIDEX-et, a Conductor jog pedig önmagában nem mutat sportolói adatot. A Superadmin saját Conductor jogát az oldal nem engedi visszavonni. A jogosultsági üres állapotban a választó azt jelenti, hogy nincs jogosult aktív SSO-fiók, vagy minden aktív, ellenőrzött fiók már rendelkezik a joggal; ez nem jelenti azt, hogy az aktuális SSO-belépés hiányzik.
+
+**KIDEX Conductor:** készíts vagy másolj kérdőív-piszkozatot, szerkeszd, küldd ellenőrzésre, majd tedd közzé. Az aktív edző egy konkrét játékoshoz rendeli hozzá a közzétett kérdőívverziót és a Conductort. Csak az így kijelölt Conductor láthatja az adott felmérést, kitöltheti és folytathatja a választ. Befejezés után a Conductor ellenőrzi az eredményt, majd külön közzéteszi azt a jogosult szülő és edző számára. A kérdőív közzététele nem teszi közzé az eredményt. A globális funkciókapcsolók UI-ja még nem érhető el.
+
+**Edző:** a kiválasztott játékos **KIDEX felmérés-hozzárendelések** részében válassz egy közzétett kérdőívverziót és aktív Conductort. Ellenőrizd a kiválasztott játékost és a hozzárendelés részleteit, majd add meg a feladatot; az aktív edző vissza is vonhatja. Az edző nem adhat rendszer-Conductor jogot és nem töltheti ki a felmérést a Conductor helyett.
+
+**Szülő:** a **KIDEX eredmények** lapon csak a már ellenőrzött és közzétett, jogosultság szerint látható eredmény jelenik meg. Az üres állapot nem feltétlenül hibát jelent: lehet, hogy még nincs kiosztott vagy publikált eredmény.
+
+**Játékos:** a jelenlegi felületen nincs KIDEX eredménylap vagy kérdőív-kitöltés. A játékos a Habi napi állapotjelzéseit továbbra is használhatja; a KIDEX-kérdőívet a kijelölt Conductor tölti ki. A játékos saját közzétett KIDEX-eredményének megjelenítése termékdöntést és külön, szűkített UI-bekötést igényel.
+
+Az üres Conductor-feladatlista azt jelzi, hogy még nincs aktív coach-hozzárendelés. Kérd meg a játékos aktív edzőjét, hogy rendeljen hozzá közzétett kérdőívet és Conductort. A részletes szerep- és UI-értékelés a [KIDEX persona review-ban](reviews/2026-12-01-kidex-persona-ui-egm-review.md) olvasható.
+
 ## Havi visszatekintés
 
 A játékosi áttekintésen a havi visszatekintést egyenként töltheted ki. Minden kérdésnél választhatsz az öt rögzített válasz közül, jelezheted, hogy nem volt ilyen helyzet, vagy kihagyhatod a kérdést. A válaszokat lezárás előtt áttekintheted, és megadhatsz egy következő havi fókuszt, illetve saját megjegyzést.
