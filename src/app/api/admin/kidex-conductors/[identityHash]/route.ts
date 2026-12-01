@@ -4,6 +4,7 @@ import { authenticateSsoOwnerRequest } from "@/lib/auth/browser-sso-session.mjs"
 import { hasSuperadminPermission } from "@/lib/auth/admin-permission.mjs";
 import { getDatabase, getMongoClient } from "@/lib/database/mongo";
 import {
+  isKidexConductorSelfRevocation,
   recordKidexConductorGrantAudit,
   requireKidexConductorGrantStore,
 } from "@/lib/kidex/authority.mjs";
@@ -64,6 +65,19 @@ export async function DELETE(
         throw new HabiApiError("ACCESS_DENIED");
       await requireKidexConductorGrantStore(db);
       const timestamp = new Date().toISOString();
+      if (isKidexConductorSelfRevocation(session.identityHash, identityHash)) {
+        await recordKidexConductorGrantAudit(db, {
+          tenantId: process.env.HG_TENANT_ID ?? "habi",
+          actorIdentityHash: session.identityHash,
+          targetIdentityHash: identityHash,
+          action: "kidex.conductor.revoke.denied",
+          revision: expectedRevision,
+          at: timestamp,
+          requestId,
+          outcome: "denied",
+        });
+        throw new HabiApiError("ACCESS_DENIED");
+      }
       const grants = db.collection("habi_kidex_conductor_grants");
       const mongoSession = (await getMongoClient()).startSession();
       try {

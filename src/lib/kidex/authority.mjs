@@ -12,6 +12,17 @@ export async function hasActiveKidexConductorGrant(grants, identityHash) {
   return Boolean(grant);
 }
 
+/** Prevent an administrator from accidentally removing their own KIDEX role. */
+export function isKidexConductorSelfRevocation(
+  actorIdentityHash,
+  targetIdentityHash,
+) {
+  return (
+    /^[a-f0-9]{64}$/.test(actorIdentityHash ?? "") &&
+    actorIdentityHash === targetIdentityHash
+  );
+}
+
 /** Athlete-specific work also needs this exact coach-created assignment. */
 export async function hasActiveKidexConductorAssignment(
   assignments,

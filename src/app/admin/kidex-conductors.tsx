@@ -19,6 +19,7 @@ type Grant = {
   status: "active" | "revoked" | "ungranted";
   revision: number;
   updatedAt: string | null;
+  isCurrentAccount: boolean;
 };
 
 async function responseJson<T>(response: Response): Promise<T> {
@@ -155,6 +156,11 @@ export function KidexConductorAccess() {
           nem ad hozzáférést sportolói adatokhoz; minden sportolói felméréshez
           az aktív edző külön, visszavonható hozzárendelése kell.
         </BodyText>
+        <BodyText>
+          A Conductor-jogosultság önmagában még nem jeleníti meg a KIDEX
+          kérdőívszerkesztőt: a KIDEX felméréskészítő és kitöltési folyamat még
+          fejlesztés alatt áll.
+        </BodyText>
         {state === "loading" && (
           <StateBlock variant="loading" title="Conductor fiókok betöltése" />
         )}
@@ -179,7 +185,7 @@ export function KidexConductorAccess() {
                 id="kidex-conductor-account"
                 name="kidexConductorAccount"
                 label="Ellenőrzött SSO-fiók"
-                description="A lista csak olyan fiókokat tartalmaz, amelyek aktív Habi SSO-munkamenettel rendelkeznek."
+                description="Csak aktív Habi SSO-munkamenettel rendelkező, még nem Conductor fiókok közül választhatsz."
                 value={selected}
                 onChange={setSelected}
                 data={available.map((item) => ({
@@ -200,7 +206,16 @@ export function KidexConductorAccess() {
             {available.length === 0 && (
               <StateBlock
                 variant="empty"
-                title="Nincs jogosítható aktív SSO-fiók"
+                title={
+                  items.some((item) => item.lastSeenAt !== null)
+                    ? "Minden aktív Habi SSO-fiók már rendelkezik Conductor-hozzáféréssel"
+                    : "Nincs aktív Habi SSO-munkamenet"
+                }
+                description={
+                  items.some((item) => item.lastSeenAt !== null)
+                    ? "Új jogosultsághoz a fiók tulajdonosának aktív Habi SSO-munkamenete szükséges."
+                    : "Jelentkeztesd be a jogosultságot kapó fiókot, majd frissítsd ezt a listát."
+                }
               />
             )}
             {actionError && (
@@ -248,11 +263,17 @@ export function KidexConductorAccess() {
                   header: "Művelet",
                   accessor: (row) =>
                     row.status === "active" ? (
-                      <SemanticButton
-                        action="delete"
-                        label={`${row.displayName ?? "Conductor"} jogosultságának visszavonása`}
-                        onAction={() => revoke(row)}
-                      />
+                      row.isCurrentAccount ? (
+                        <BodyText>
+                          Saját jogosultságodat itt nem vonhatod vissza.
+                        </BodyText>
+                      ) : (
+                        <SemanticButton
+                          action="delete"
+                          label={`${row.displayName ?? "Conductor"} jogosultságának visszavonása`}
+                          onAction={() => revoke(row)}
+                        />
+                      )
                     ) : (
                       <BodyText>—</BodyText>
                     ),

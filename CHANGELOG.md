@@ -11,7 +11,8 @@ As checked on 2026-12-01, this repository has no published GitHub Releases or ve
 - Add a GDS-only Conductor grant panel in `/admin`; no email, issuer, SSO subject, athlete record, attempt, answer or result is exposed by this surface.
 - Update the issue plan: #611/#631 in progress; #632 assignment API and #633 GDS coach UI added to Project 14, with native dependencies before #617. The owner confirmed only the athlete's active tenant coach may create/revoke an expiring assignment.
 - Direct `main` commit `6a150ff`; GitHub CI [46664701281](https://github.com/moldovancsaba/habi/actions/runs/46664701281) passed. Vercel Production deployment [`dpl_B6n8wu57AqBVQJSwyBnbzu4UoqNQ`](https://habi-1h2dsglxj-narimato.vercel.app) is READY with all Habi aliases.
-- The authenticated superadmin ran the idempotent database update. Migration 023 is applied; the production admin panel loaded and showed no existing conductor grants. No conductor grant, athlete assignment, survey, or result was created or changed. Grant/revoke write acceptance remains open, as do the downstream KIDEX features and whole-app GDS migration.
+- The authenticated superadmin ran the idempotent database update. Migration 023 is applied. The production admin panel later showed an active grant for Moldovan Csaba; this follow-up did not change it. No athlete assignment, survey, or result was created or changed. Grant/revoke write acceptance remains open, as do the downstream KIDEX features and whole-app GDS migration.
+- Follow-up hardening prevents the currently signed-in account from revoking its own grant, shows the current-account state in the table, distinguishes “all active accounts already granted” from “no active SSO session,” and tells administrators the survey editor/workflows have not shipped yet.
 
 ## 2026-12-01 — GDS 6.11.0 baseline and verified SSO superadmin
 

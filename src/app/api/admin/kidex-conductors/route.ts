@@ -37,7 +37,7 @@ function requireSameOriginJson(request: Request) {
 
 export async function GET(request: Request): Promise<Response> {
   return runApiRoute(request, "admin.kidex-conductors", async () => {
-    const { db } = await context(request);
+    const { db, session } = await context(request);
     const now = new Date();
     const [sessions, grants] = await Promise.all([
       db
@@ -80,6 +80,7 @@ export async function GET(request: Request): Promise<Response> {
         status: grant?.status ?? "ungranted",
         revision: grant?.revision ?? 0,
         updatedAt: grant?.updatedAt ?? null,
+        isCurrentAccount: identityHash === session.identityHash,
       });
     }
     for (const grant of grants) {
@@ -95,6 +96,7 @@ export async function GET(request: Request): Promise<Response> {
         status: grant.status,
         revision: grant.revision,
         updatedAt: grant.updatedAt,
+        isCurrentAccount: grant.identityHash === session.identityHash,
       });
     }
     return Response.json({ items: [...items.values()] }, { headers });

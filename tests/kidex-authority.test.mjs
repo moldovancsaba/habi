@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  isKidexConductorSelfRevocation,
   hasActiveKidexConductorAssignment,
   hasActiveKidexConductorGrant,
   hasAssignedKidexConductorAccess,
@@ -17,6 +18,13 @@ const scope = {
   templateId: "survey-a",
   now: new Date("2026-01-01T00:00:00.000Z"),
 };
+
+test("KIDEX conductor grant cannot be revoked by its own signed-in account", () => {
+  const self = "a".repeat(64);
+  assert.equal(isKidexConductorSelfRevocation(self, self), true);
+  assert.equal(isKidexConductorSelfRevocation(self, "b".repeat(64)), false);
+  assert.equal(isKidexConductorSelfRevocation("invalid", "invalid"), false);
+});
 
 function collection(result) {
   let query;

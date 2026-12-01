@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Habi cloud API contract",
-    "version": "2.5.4",
+    "version": "2.5.5",
     "description": "Habi product API contract, maintained in the Habi repository. Relative same-origin servers; no deployment is implied."
   },
   "servers": [
@@ -13330,7 +13330,7 @@
     "/api/admin/kidex-conductors": {
       "get": {
         "operationId": "get_admin_kidex_conductors",
-        "description": "Lists active verified Habi SSO identities and their KIDEX Conductor system grants. Requires current Habi superadmin authority; response omits email, issuer, subject, and child data.",
+        "description": "Lists active verified Habi SSO identities and their KIDEX Conductor system grants, marking the current account so its own grant cannot be revoked here. Requires current Habi superadmin authority; response omits email, issuer, subject, and child data.",
         "security": [
           {
             "ssoOwnerSessionCookie": []
@@ -13338,13 +13338,80 @@
         ],
         "responses": {
           "200": {
-            "description": "Eligible identities and current grant states"
+            "description": "Eligible identities and current grant states",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "identityHash",
+                          "displayName",
+                          "lastSeenAt",
+                          "status",
+                          "revision",
+                          "updatedAt",
+                          "isCurrentAccount"
+                        ],
+                        "properties": {
+                          "identityHash": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "displayName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "lastSeenAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          },
+                          "status": {
+                            "enum": [
+                              "active",
+                              "revoked",
+                              "ungranted"
+                            ]
+                          },
+                          "revision": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "updatedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          },
+                          "isCurrentAccount": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "401": {
             "description": "Verified SSO session required"
           },
           "403": {
-            "description": "Habi superadmin permission required"
+            "description": "Habi superadmin permission required; current account cannot revoke its own Conductor grant"
           },
           "503": {
             "description": "Storage dependency unavailable"
@@ -13410,7 +13477,7 @@
     "/api/admin/kidex-conductors/{identityHash}": {
       "delete": {
         "operationId": "delete_admin_kidex_conductor_grant",
-        "description": "Revision-checks and revokes one KIDEX Conductor system grant. Revocation is effective on subsequent authorization checks; historical records are retained. Requires same-origin JSON and current Habi superadmin authority.",
+        "description": "Revision-checks and revokes one KIDEX Conductor system grant. Self-revocation is denied and audited. Revocation is effective on subsequent authorization checks; historical records are retained. Requires same-origin JSON and current Habi superadmin authority.",
         "security": [
           {
             "ssoOwnerSessionCookie": []
