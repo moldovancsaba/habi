@@ -4,11 +4,11 @@ This file is the short, discoverable index of source changes and production rele
 
 As checked on 2026-12-01, this repository has no published GitHub Releases or version tags. Entries below distinguish repository state from confirmed deployment state.
 
-## Unreleased — KIDEX survey authoring and assigned assessment workflows (local source)
+## 2026-12-01 — KIDEX survey authoring and assigned assessment workflows (Production)
 
 - Add a GDS-only Conductor survey workspace with editable drafts, Rapid 12/Full 50 clones, review and immutable survey publication. Add explicit coach-authorized athlete/survey/Conductor assignments and a resumable one-item-at-a-time Conductor assessment flow.
 - Separate attempt completion, Conductor review, and result publication. Parents/coaches only receive results after the assigned Conductor approves and publishes them. Superadmin remains a separate identity-administration permission and does not grant Conductor or athlete scope.
-- Add migrations 024/025, strict validators, API operations, audit/idempotency boundaries, and source documentation. Production deployment, migration application, authenticated browser acceptance, and release evidence are pending; this entry does not claim the feature is live.
+- Add migrations 024/025, strict validators, API operations, audit/idempotency boundaries, and source documentation. Direct-main commits `52e0a7a`, `ff99d22`, and `ffc139f` passed CI; the latest is live in READY Production deployment `dpl_CeE2UjTRLirXN1Lj5eeoZrNtb2od`. The authenticated Superadmin ran the migrations and verified survey library/editor access, empty assignment queue, and draft archive. Mongo integration covers the complete assignment/attempt/review/publication visibility barrier. Full signed-in authored-survey publication, actual athlete assignment/fill/review, full scoring-quality/consent gates, and remaining KIDEX capabilities stay open on Project 14; see [current status](docs/current-status.md) and [deployment evidence](docs/deployment.md).
 
 ## 2026-12-01 — KIDEX Conductor grant authority (Production release)
 
