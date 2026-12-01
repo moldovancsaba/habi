@@ -3,7 +3,7 @@ import { runApiRoute } from "@/lib/api/route-boundary.mjs";
 import { HabiApiError } from "@/lib/api/error-response.mjs";
 import { getDatabase } from "@/lib/database/mongo";
 import { authenticateSsoOwnerRequest } from "@/lib/auth/browser-sso-session.mjs";
-import { hasAdminPermission } from "@/lib/auth/admin-permission.mjs";
+import { adminPermissionLevel } from "@/lib/auth/admin-permission.mjs";
 
 export async function GET(request: Request): Promise<Response> {
   await headers();
@@ -12,7 +12,8 @@ export async function GET(request: Request): Promise<Response> {
     const db = await getDatabase();
     const session = await authenticateSsoOwnerRequest(db, request, { hmacKey });
     if (!session) throw new HabiApiError("AUTHENTICATION_REQUIRED");
-    if (!hasAdminPermission(request, session, hmacKey)) {
+    const permission = adminPermissionLevel(request, session, hmacKey);
+    if (!permission) {
       throw new HabiApiError("ACCESS_DENIED");
     }
     const tenantId = process.env.HG_TENANT_ID ?? "habi";
@@ -47,7 +48,7 @@ export async function GET(request: Request): Promise<Response> {
     );
     return Response.json(
       {
-        permission: "admin",
+        permission,
         memberships: ownMemberships.map((membership) => ({
           id: membership.id,
           role: membership.role,

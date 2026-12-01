@@ -4,6 +4,16 @@ This file is the short, discoverable index of source changes and production rele
 
 As checked on 2026-11-30, this repository has no published GitHub Releases or version tags. Entries below distinguish repository state from confirmed deployment state.
 
+## 2026-12-01 — GDS 6.11.0 adoption baseline and SSO superadmin source work
+
+Source changes only; not yet confirmed deployed.
+
+- Upgrade GDS, its accessibility helpers and compliance tooling to 6.11.0; upgrade Next.js to 16.4.6 after the prior build was rejected by the framework's security gate.
+- Add a session-bound superadmin token bootstrap for an explicitly configured email that matches both the verified ID token and verified UserInfo identity. The Habi app permission must still be approved. The intended production allowlist is `moldovancsaba@gmail.com`; this entry does not claim that Vercel has been configured or that a live login has passed.
+- Expose the admin permission level to `/admin` and label superadmin access. Existing invitation and membership controls continue to run through the server authorization APIs.
+- Document the current GDS inventory and the verified metro-timeline component gap in [`docs/gds/habigoal-gds-gap-request.md`](docs/gds/habigoal-gds-gap-request.md). General chart, admin, form, state and confirmation components already exist in GDS; remaining Habi screen migrations are not claimed complete.
+- Validation on this source state: `npm test` (222 passed, 23 skipped), `npm run lint`, `npm run typecheck`, `npm run build`, and `npm audit --omit=dev` passed. Full-app GDS adoption and an authenticated production SSO run remain open.
+
 ## 2026-11-30 — Source and board reconciliation (PR #608)
 
 Repository and board reconciliation; not an application release.

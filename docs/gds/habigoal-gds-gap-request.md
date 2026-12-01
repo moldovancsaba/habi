@@ -1,0 +1,55 @@
+# Habigoal GDS implementation and component requests
+
+**Reviewed against:** `@sovereignsquad/gds` 6.11.0 (2026-11-29 release), its shipped `llms.txt`, public API contracts, chart declarations and Habigoal's current production-facing source. Re-check this list whenever GDS is upgraded.
+
+**Governing standard:** [General Design System issue 81](https://github.com/sovereignsquad/general-design-system/issues/81). Habigoal UI must compose GDS components, templates, tokens and provider contracts; accessibility, responsive behavior, localization, async states and recovery are release requirements.
+
+## Current GDS coverage
+
+- Habigoal uses the single `GdsProvider` and theme stylesheet. Package dependencies are upgraded to GDS 6.11.0.
+- GDS already ships governed charts for line, area, bar, stacked bar, pie, donut, radar, scatter, bubble, heatmap, funnel, treemap, candlestick and Sankey data. The chart contract includes missing/null values, summaries, renderer adapters, state/retry handling, and an accessible table fallback. Do not request a duplicate general chart library or Sankey component.
+- GDS ships analytics, admin dashboard, resource manager, settings and CRUD editor templates, plus standard admin fields, buttons, dialogs, tables and state surfaces. Prefer those contracts over custom app widgets.
+- GDS 6.11.0 does not export a timeline or metro-map/event-journey component. Habigoal currently implements its own actor-lane timeline in `src/app/metro-timeline.tsx` and geometry in `src/lib/client/metro-geometry.mjs`, with custom CSS and SVG. This is the verified component gap.
+
+## Requests for GDS maintainers
+
+### GDS-REQUEST-1: Accessible event timeline / metro-map component
+
+**Habigoal use:** player, parent and coach need one readable chronology of routines, check-ins, coach feedback, assessments, sharing and follow-up. Related events form branches; the current UI draws actor lanes and metro-style stations, and paginates old/new events. It must not expose records the current viewer is not authorized to see.
+
+**Requested public contract:** a renderer-agnostic `GdsTimeline` / `GdsMetroTimeline` component with typed event, actor lane, relationship edge, continuation/page cursor, empty/error/loading and selection contracts. Support chronological order, deterministic ties, multi-lane role tracks, threaded branches, missing/out-of-page edge references, open/closed process markers and bounded/paginated lists. Keep geometry/rendering separate from event authorization and data fetching.
+
+**Required behavior:** responsive mobile vertical timeline and desktop multi-lane metro layout; no information conveyed by hue alone; station labels and event detail available without hover; long localized labels and dense same-time events remain legible; hidden/private events are never rendered by the component; selection/navigation is keyboard operable; reduced-motion and forced-colors support; stable focus after page changes; visible loading, empty, unavailable, retry and partial-history states; no automatic unbounded event loading.
+
+**Accessibility acceptance:** semantic list/timeline structure with chronological announcements, accessible actor and event names, relationship descriptions, visible focus, logical tab order, keyboard activation, screen-reader alternatives for the visual network, AA contrast, zoom/reflow, reduced motion and accessible pagination. Include an example using a real GDS theme and automated axe/keyboard tests.
+
+**Documentation requested:** API/reference contract, responsive and localization guidance, data/relationship example, high-density and same-timestamp examples, screen-reader example, and explicit boundaries between presentation and authorization.
+
+**Habigoal acceptance after delivery:** replace custom SVG/CSS route rendering with the GDS component; keep server authorization, event projection and cursor paging in Habi; preserve current role privacy and exact source/revision links; provide a GDS accessible list fallback for every visual state.
+
+### GDS-REQUEST-2: Timeline design recipe and component-selection guidance
+
+If the maintainers do not want a reusable event-timeline component in GDS core, publish an official recipe demonstrating how to compose existing GDS primitives for chronological events, actor swimlanes, relationship branches and continuation paging. The recipe must state which semantics and interactions remain the consumer's responsibility, include keyboard/screen-reader behavior, and avoid raw SVG/CSS styles that bypass tokens. This fallback keeps Habi implementation inside the canonical GDS system.
+
+## No request needed now
+
+- General charts, null/gap behavior, chart summaries, retry/error state and data-table fallback are already represented in 6.11.0. Habigoal should migrate `src/app/checkin-graphics.tsx` to the GDS chart API and use its table fallback rather than asking maintainers for another chart primitive.
+- Admin pages, accessible confirmation, data tables, form controls, loading/empty/error states and async action buttons are already represented by GDS templates/components. Habigoal should migrate `src/app/admin/workspace.tsx` and other live surfaces to those shipped contracts. Existing custom Habi styling is migration work, not a GDS feature gap.
+- Survey-authoring-specific semantics (one-item-at-a-time form, autosave, draft/publish lifecycle and KIDEX validation) belong to Habigoal domain composition over GDS forms and states; request GDS changes only if an actual generic primitive gap is found during issue #616/#618 implementation.
+
+## Habigoal migration order
+
+1. Keep one provider and current GDS tokens/package versions current.
+2. Complete conductor authority and capability contracts before conductor screens; use GDS admin templates for #613 and #616.
+3. Use GDS form and async recovery primitives for guided attempt flow #618.
+4. Migrate charts to GDS chart types plus the shipped accessible tabular fallback.
+5. Keep the existing metro view only until GDS-REQUEST-1 (or the documented recipe) is available; isolate its geometry/data projection and retain an equivalent accessible chronological list.
+6. Migrate the remaining live application surfaces screen-by-screen, tracking scanner findings and manual keyboard/screen-reader evidence. Do not claim whole-app GDS compliance while legacy findings remain.
+
+## Maintainer response checklist
+
+- [ ] Confirm component or recipe ownership and target GDS release.
+- [ ] Confirm public TypeScript contracts and data-size/pagination limits.
+- [ ] Confirm keyboard, screen-reader, high-contrast, reduced-motion and responsive acceptance.
+- [ ] Provide interactive and data-only examples plus API documentation.
+- [ ] Publish package release and migration notes; identify breaking changes.

@@ -6,6 +6,7 @@ import {
   consumeLegacyOwnerHandoff,
   createLegacyOwnerHandoff,
   createSsoOwnerSession,
+  readCookie,
   readActiveSsoOwnerSession,
   resolveSsoOwnerLink,
   revokeSsoOwnerSession,
@@ -16,6 +17,10 @@ import {
   createLoginTransaction,
 } from "../src/lib/auth/login-transaction.mjs";
 import { createSsoBrowserCallbackHandler } from "../src/lib/auth/sso-browser-callback.mjs";
+import {
+  HABI_ADMIN_COOKIE,
+  readAdminPermissionToken,
+} from "../src/lib/auth/admin-permission.mjs";
 
 const key = "k".repeat(48);
 
@@ -276,6 +281,83 @@ test("SSO callback creates a clean identity owner without importing browser-owne
     "refreshToken" in db.collection("habi_sso_owner_sessions").docs[0],
     false,
   );
+});
+
+test("verified configured owner gets a session-bound Habi superadmin token with ordinary SSO user access", async () => {
+  const previous = process.env.HABI_SUPERADMIN_EMAILS;
+  process.env.HABI_SUPERADMIN_EMAILS = "moldovancsaba@gmail.com";
+  try {
+    const db = memoryDb();
+    const now = new Date("2026-10-26T10:00:00.000Z");
+    const binding = "s".repeat(43);
+    const transaction = createLoginTransaction({
+      returnTo: "/admin",
+      binding,
+      now,
+    });
+    db.collection("auth_transactions").docs.push(
+      structuredClone(transaction.document),
+    );
+    const handler = createSsoBrowserCallbackHandler({
+      db,
+      config: {
+        issuer: "https://sso.example",
+        clientId: "habi-client",
+        clientSecret: "secret-for-test-only",
+        redirectUri: "https://habigoal.com/api/oauth/callback",
+      },
+      hmacKey: key,
+      now: () => now,
+      oidc: {
+        loadOidcDiscovery: async () => ({ issuer: "https://sso.example" }),
+        exchangeAuthorizationCode: async () => ({
+          idToken: "opaque-test-token",
+          accessToken: "access-test-token",
+        }),
+        fetchSigningKeys: async () => [],
+        verifyIdTokenWithKeyRefresh: async () => ({
+          issuer: "https://sso.example",
+          subject: "owner-subject",
+          email: "Moldovancsaba@gmail.com",
+          emailVerified: true,
+        }),
+        fetchSsoUserinfo: async () => ({
+          subject: "owner-subject",
+          email: "moldovancsaba@gmail.com",
+          emailVerified: true,
+        }),
+        fetchAppPermission: async () => ({ status: "approved", role: "user" }),
+      },
+    });
+    const response = await handler(
+      new Request(
+        `https://habigoal.com/api/oauth/callback?code=auth-code&state=${transaction.state}`,
+        { headers: { Cookie: `${AUTH_TRANSACTION_COOKIE}=${binding}` } },
+      ),
+    );
+    assert.equal(response.status, 303);
+    const cookieHeader = response.headers.getSetCookie().join("; ");
+    const ownerToken = readCookie(cookieHeader, SSO_OWNER_SESSION_COOKIE);
+    const adminToken = readCookie(cookieHeader, HABI_ADMIN_COOKIE);
+    assert.ok(ownerToken);
+    assert.ok(adminToken);
+    assert.equal(
+      readAdminPermissionToken(
+        adminToken,
+        db.collection("habi_sso_owner_sessions").docs[0],
+        key,
+        now,
+      ),
+      "superadmin",
+    );
+    assert.equal(
+      db.collection("habi_sso_owner_sessions").docs[0].permissionRole,
+      "user",
+    );
+  } finally {
+    if (previous === undefined) delete process.env.HABI_SUPERADMIN_EMAILS;
+    else process.env.HABI_SUPERADMIN_EMAILS = previous;
+  }
 });
 
 test("SSO callback fills a blank self-player name from verified userinfo", async () => {

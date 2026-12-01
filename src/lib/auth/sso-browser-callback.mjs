@@ -22,6 +22,7 @@ import {
 import {
   adminPermissionCookie,
   createAdminPermissionToken,
+  isConfiguredSuperadminIdentity,
 } from "./admin-permission.mjs";
 
 function expiredCookie(name) {
@@ -282,6 +283,11 @@ export function createSsoBrowserCallbackHandler({
       issued.session,
       permission?.role,
       hmacKey,
+      {
+        superadmin:
+          permission?.status === "approved" &&
+          isConfiguredSuperadminIdentity(claims, userinfo),
+      },
     );
     if (adminToken)
       response.headers.append("Set-Cookie", adminPermissionCookie(adminToken));

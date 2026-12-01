@@ -21,19 +21,19 @@
     "test:gds-audit": "node scripts/check-audited-gds.mjs"
   },
   "dependencies": {
-    "@sovereignsquad/gds": "6.8.0",
+    "@sovereignsquad/gds": "^6.11.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "mongodb": "^7.7.0",
-    "next": "16.4.3",
+    "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.3",
-    "@sovereignsquad/gds-a11y": "6.8.0",
-    "@sovereignsquad/gds-compliance": "6.8.0",
+    "@sovereignsquad/gds-a11y": "^6.11.0",
+    "@sovereignsquad/gds-compliance": "^6.11.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

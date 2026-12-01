@@ -42,6 +42,9 @@ async function jsonResponse<T>(response: Response): Promise<T> {
 
 export default function AdminConsole() {
   const [state, setState] = useState<State>("loading");
+  const [adminLevel, setAdminLevel] = useState<"admin" | "superadmin" | null>(
+    null,
+  );
   const [signInFailure, setSignInFailure] = useState<string | null>(null);
   const [tenants, setTenants] = useState<Tenant[]>([]);
   const [tenantId, setTenantId] = useState("");
@@ -92,7 +95,9 @@ export default function AdminConsole() {
         if (response.status === 403) return setState("denied");
         if (!response.ok) return setState("error");
         const body = await response.json().catch(() => null);
-        if (body?.permission !== "admin") return setState("denied");
+        if (!["admin", "superadmin"].includes(body?.permission))
+          return setState("denied");
+        setAdminLevel(body.permission);
         setOwnMemberships(
           Array.isArray(body.memberships) ? body.memberships : [],
         );
@@ -456,7 +461,9 @@ export default function AdminConsole() {
             <p className={styles.eyebrow}>HOZZÁFÉRÉSEK</p>
             <h1 id="admin-title">Szerepkörök kezelése</h1>
             <p>
-              Csak ellenőrzött DoneIsBetter-admin kezelhet Habi-hozzáférést.
+              {adminLevel === "superadmin"
+                ? "Habi superadmin · ellenőrzött SSO-identitás"
+                : "Ellenőrzött Habi-adminisztrátori hozzáférés"}
             </p>
           </div>
           {state === "loading" && (
@@ -473,9 +480,9 @@ export default function AdminConsole() {
               ) : signInFailure === "APP_PERMISSION_DENIED" ? (
                 <p role="alert" className={styles.alert}>
                   A DoneIsBetter-belépés megtörtént, de ehhez a fiókhoz még
-                  nincs engedélyezve a Habi alkalmazás. A folytatás előtt a
-                  DoneIsBetter adminisztrátorának Habi-hozzáférést és admin
-                  jogosultságot kell adnia. Ezután jelentkezz be újra.
+                  nincs engedélyezve a Habi alkalmazás. A DoneIsBetter
+                  adminisztrátorának Habi-alkalmazás-hozzáférést kell adnia;
+                  ezután jelentkezz be újra.
                 </p>
               ) : signInFailure ? (
                 <p role="alert" className={styles.alert}>
