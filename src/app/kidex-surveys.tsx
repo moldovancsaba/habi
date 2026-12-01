@@ -1158,6 +1158,25 @@ export default function KidexSurveys() {
                   }}
                 />
               )}
+              {current.status !== "retired" && (
+                <SemanticButton
+                  action="delete"
+                  label="Kérdőív archiválása"
+                  disabled={busy}
+                  onClick={async () => {
+                    const retired = await command(
+                      `/api/kidex/surveys/${current.id}`,
+                      "DELETE",
+                      { expectedRevision: current.revision },
+                    );
+                    if (retired) {
+                      setCurrent(null);
+                      setContent(null);
+                      setNotice("A kérdőív archiválva.");
+                    }
+                  }}
+                />
+              )}
               <SemanticButton
                 action="close"
                 label="Szerkesztő bezárása"
