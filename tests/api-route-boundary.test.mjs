@@ -106,6 +106,7 @@ test("SSO-browser MVP permits SSO, admin, invite, and owner storage routes only"
     "admin.invitations",
     "admin.role-requests",
     "admin.memberships",
+    "admin.kidex-conductors",
     "identity.claim",
     "identity.role-requests",
     "monthly-reflection.create",

@@ -14,6 +14,44 @@
       "expected": "deny"
     },
     {
+      "id": "kidex-conductor-role-alone-cannot-read-athlete-result",
+      "actorRole": "kidex_conductor",
+      "action": "athlete.result.read",
+      "expected": "deny"
+    },
+    {
+      "id": "kidex-conductor-role-alone-cannot-start-athlete-attempt",
+      "actorRole": "kidex_conductor",
+      "action": "athlete.attempt.start",
+      "expected": "deny"
+    },
+    {
+      "id": "kidex-conductor-role-alone-cannot-review-athlete-result",
+      "actorRole": "kidex_conductor",
+      "action": "athlete.result.review",
+      "expected": "deny"
+    },
+    {
+      "id": "assigned-conductor-can-start-only-assigned-athlete-survey",
+      "actorRole": "kidex_conductor",
+      "action": "athlete.attempt.start",
+      "activeSystemGrant": true,
+      "coachCreatedAssignment": true,
+      "sameAthlete": true,
+      "sameSurvey": true,
+      "expected": "allow"
+    },
+    {
+      "id": "revoked-assignment-denies-conductor-attempt",
+      "actorRole": "kidex_conductor",
+      "action": "athlete.attempt.start",
+      "activeSystemGrant": true,
+      "coachCreatedAssignment": false,
+      "sameAthlete": true,
+      "sameSurvey": true,
+      "expected": "deny"
+    },
+    {
       "id": "draft-review-is-conductor-only",
       "from": "draft",
       "to": "in_review",

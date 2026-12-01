@@ -16,6 +16,14 @@ const fixtures = JSON.parse(
 function evaluateFixture(entry) {
   if (entry.actorRole && !contract.roles.product.includes(entry.actorRole))
     return "deny";
+  if (entry.action?.startsWith("athlete."))
+    return entry.actorRole === "kidex_conductor" &&
+      entry.activeSystemGrant === true &&
+      entry.coachCreatedAssignment === true &&
+      entry.sameAthlete === true &&
+      entry.sameSurvey === true
+      ? "allow"
+      : "deny";
   if (entry.from && entry.to) {
     const transitions = Object.values(contract.transitions).flat();
     return transitions.some(
@@ -68,7 +76,15 @@ test("KIDEX contract establishes explicit roles and denies implicit legacy promo
   assert.equal(contract.roles.doneIsBetterAdminIsProductRole, false);
   assert.match(
     contract.roles.legacyKidexMapping.admin,
-    /not implicitly kidex_conductor/,
+    /never implicitly kidex_conductor/,
+  );
+  assert.match(
+    contract.roles.legacyKidexMapping.conductor,
+    /owner-approved initial cohort.*no athlete data access/,
+  );
+  assert.match(
+    contract.scopeRules.conductorAuthority,
+    /grants no athlete data access/,
   );
   assert.equal(contract.scopeRules.groupOverrides, false);
 });
@@ -126,6 +142,24 @@ test("lifecycle and visibility fixtures pin required deny and allow boundaries",
   const cases = new Map(fixtures.cases.map((entry) => [entry.id, entry]));
   assert.equal(cases.get("unknown-role-denied").expected, "deny");
   assert.equal(cases.get("sso-admin-is-not-conductor").expected, "deny");
+  for (const id of [
+    "kidex-conductor-role-alone-cannot-read-athlete-result",
+    "kidex-conductor-role-alone-cannot-start-athlete-attempt",
+    "kidex-conductor-role-alone-cannot-review-athlete-result",
+  ]) {
+    assert.equal(cases.get(id).expected, "deny");
+    assert.equal(evaluateFixture(cases.get(id)), "deny");
+  }
+  assert.equal(
+    evaluateFixture(
+      cases.get("assigned-conductor-can-start-only-assigned-athlete-survey"),
+    ),
+    "allow",
+  );
+  assert.equal(
+    evaluateFixture(cases.get("revoked-assignment-denies-conductor-attempt")),
+    "deny",
+  );
   assert.equal(cases.get("cross-tenant-result-denied").expected, "deny");
   assert.equal(
     cases.get("exact-published-parent-result-allowed").expected,

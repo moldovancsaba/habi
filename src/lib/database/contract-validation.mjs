@@ -202,6 +202,47 @@ const roleRequestSchema = {
   },
 };
 
+const kidexConductorGrantSchema = {
+  bsonType: "object",
+  required: [
+    "_id",
+    "identityHash",
+    "status",
+    "revision",
+    "createdAt",
+    "createdByIdentityHash",
+    "updatedAt",
+    "updatedByIdentityHash",
+    "revokedAt",
+    "revokedByIdentityHash",
+  ],
+  additionalProperties: false,
+  properties: {
+    _id: { bsonType: "string", pattern: "^[a-f0-9]{64}$" },
+    identityHash: { bsonType: "string", pattern: "^[a-f0-9]{64}$" },
+    status: { enum: ["active", "revoked"] },
+    revision: { bsonType: "int", minimum: 1 },
+    createdAt: {
+      bsonType: "string",
+      pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+    },
+    createdByIdentityHash: { bsonType: "string", pattern: "^[a-f0-9]{64}$" },
+    updatedAt: {
+      bsonType: "string",
+      pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+    },
+    updatedByIdentityHash: { bsonType: "string", pattern: "^[a-f0-9]{64}$" },
+    revokedAt: {
+      bsonType: ["string", "null"],
+      pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+    },
+    revokedByIdentityHash: {
+      bsonType: ["string", "null"],
+      pattern: "^[a-f0-9]{64}$",
+    },
+  },
+};
+
 const ssoOwnerHandoffSchema = {
   bsonType: "object",
   required: [
@@ -273,6 +314,11 @@ export function validateContractDocument(collection, document) {
   if (collection === "habi_role_requests") {
     if (!validateRoleRequest(document))
       throw new Error("DOCUMENT_CONTRACT_INVALID:role_request");
+    return true;
+  }
+  if (collection === "habi_kidex_conductor_grants") {
+    if (!validateKidexConductorGrant(document))
+      throw new Error("DOCUMENT_CONTRACT_INVALID:kidex_conductor_grant");
     return true;
   }
   if (collection === "session_sso_credentials") {
@@ -532,11 +578,42 @@ export function mongoValidatorForCollection(collection) {
     return { $jsonSchema: roleInvitationSchema };
   if (collection === "habi_role_requests")
     return { $jsonSchema: roleRequestSchema };
+  if (collection === "habi_kidex_conductor_grants")
+    return { $jsonSchema: kidexConductorGrantSchema };
   const definition = COLLECTION_SCHEMA[collection];
   if (!definition) throw new Error("COLLECTION_SCHEMA_UNKNOWN");
   return {
     $jsonSchema: mongoSchema(contract.$defs[definition], new Set(), collection),
   };
+}
+
+function validateKidexConductorGrant(document) {
+  const required = Object.keys(kidexConductorGrantSchema.properties);
+  return Boolean(
+    document &&
+      typeof document === "object" &&
+      !Array.isArray(document) &&
+      required.every((key) => Object.hasOwn(document, key)) &&
+      Object.keys(document).every((key) => required.includes(key)) &&
+      /^[a-f0-9]{64}$/.test(document._id) &&
+      document._id === document.identityHash &&
+      ["active", "revoked"].includes(document.status) &&
+      Number.isSafeInteger(document.revision) &&
+      document.revision > 0 &&
+      isIsoTimestamp(document.createdAt) &&
+      isIsoTimestamp(document.updatedAt) &&
+      /^[a-f0-9]{64}$/.test(document.createdByIdentityHash) &&
+      /^[a-f0-9]{64}$/.test(document.updatedByIdentityHash) &&
+      (document.revokedAt === null || isIsoTimestamp(document.revokedAt)) &&
+      (document.revokedByIdentityHash === null ||
+        /^[a-f0-9]{64}$/.test(document.revokedByIdentityHash)) &&
+      ((document.status === "active" &&
+        document.revokedAt === null &&
+        document.revokedByIdentityHash === null) ||
+        (document.status === "revoked" &&
+          document.revokedAt !== null &&
+          document.revokedByIdentityHash !== null)),
+  );
 }
 
 function validateInternalAuthTransaction(document) {

@@ -4,6 +4,14 @@ This file is the short, discoverable index of source changes and production rele
 
 As checked on 2026-12-01, this repository has no published GitHub Releases or version tags. Entries below distinguish repository state from confirmed deployment state.
 
+## 2026-12-01 — KIDEX Conductor authority slice (source work; Production not verified)
+
+- Add identity-bound, revisioned system grants for KIDEX Conductors, managed only by the verified Habi superadmin. Grant/revoke state and content-free audit receipts share a Mongo transaction.
+- Add an additive strict-schema migration, documented API contract, and shared access predicate requiring both the active system grant and the exact active coach-created tenant/athlete/survey assignment.
+- Add a GDS-only Conductor grant panel in `/admin`; no email, issuer, SSO subject, athlete record, attempt, answer or result is exposed by this surface.
+- Update the issue plan: #611/#631 in progress; #632 assignment API and #633 GDS coach UI added to Project 14, with native dependencies before #617. The owner confirmed only the athlete's active tenant coach may create/revoke an expiring assignment.
+- Source tests and production deployment evidence are pending. This is not a Production release; no Production migration, conductor grant, assignment or survey data was changed.
+
 ## 2026-12-01 — GDS 6.11.0 baseline and verified SSO superadmin
 
 Production deployment `dpl_DjRkxTddgTBAhwPtWMmKetL7ZCMu` reached READY with `habigoal.com` and `www.habigoal.com` aliases after direct `main` commit `11e2b95`. GitHub CI run [46653215741](https://github.com/moldovancsaba/habi/actions/runs/46653215741) passed. A live DoneIsBetter SSO login returned to `/admin` as “Habi superadmin · ellenőrzött SSO-identitás”; the role-management lists loaded. No role/invitation mutation was performed.

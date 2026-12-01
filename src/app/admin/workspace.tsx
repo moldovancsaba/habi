@@ -2,6 +2,7 @@
 
 import { type FormEvent, useEffect, useState } from "react";
 import styles from "./workspace.module.css";
+import { KidexConductorAccess } from "./kidex-conductors";
 
 type State = "loading" | "signed-out" | "denied" | "ready" | "error";
 type Role = "player" | "parent" | "coach";
@@ -991,6 +992,9 @@ export default function AdminConsole() {
               </>
             ))}
         </section>
+        {state === "ready" &&
+          adminLevel === "superadmin" &&
+          tenants.length > 0 && <KidexConductorAccess />}
       </div>
     </main>
   );

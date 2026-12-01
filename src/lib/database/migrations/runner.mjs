@@ -1,4 +1,5 @@
 import { migration as stableTimelineOrder } from "./022-stable-timeline-order.mjs";
+import { migration as kidexConductorGrants } from "./023-kidex-conductor-grants.mjs";
 import { migration as recordCorrectionLineage } from "./021-record-correction-lineage.mjs";
 import { migration as durableAssessmentAttempts } from "./020-durable-assessment-attempts.mjs";
 import { migrationChecksums } from "./checksums.mjs";
@@ -47,6 +48,7 @@ const MIGRATIONS = [
   durableAssessmentAttempts,
   recordCorrectionLineage,
   stableTimelineOrder,
+  kidexConductorGrants,
 ];
 
 /** @param {string[] | null} migrationIds */

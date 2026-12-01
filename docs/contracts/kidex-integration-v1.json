@@ -26,15 +26,16 @@
   "roles": {
     "product": ["player", "parent", "coach", "kidex_conductor"],
     "legacyKidexMapping": {
-      "admin": "platform administrator; not implicitly kidex_conductor",
-      "conductor": "legacy assessment practitioner; requires explicit mapping and current athlete scope",
+      "admin": "platform administrator; never implicitly kidex_conductor or Habi superadmin",
+      "conductor": "owner-approved initial cohort for system-wide survey/function administration only; bind each verified Habi SSO issuer+subject explicitly; grants no athlete data access",
       "observer": "legacy read-oriented practitioner; does not become parent or coach"
     },
     "doneIsBetterAdminIsProductRole": false
   },
   "scopeRules": {
     "recordKey": ["tenantId", "athleteId"],
-    "conductorAuthority": "system-wide instrument and global capability administration; assessment data access still requires explicit active tenant and athlete scope",
+    "conductorAuthority": "system-wide survey and global role/function administration only; the role grants no athlete data access and never authorizes an athlete-specific attempt, review or result read",
+    "conductorAssignment": "an active coach for the athlete creates a revocable, expiring assignment bound to one conductor identity, tenant, athlete and survey template; both the system grant and assignment are required for an attempt and result review; no other athlete data is exposed",
     "default": "deny",
     "groupOverrides": false
   },
@@ -101,12 +102,36 @@
         "role": "kidex_conductor",
         "function": "conductor.culture_pulse",
         "initial": "disabled"
-      }
+  }
     ],
     "states": ["enabled", "disabled"],
     "updateConcurrency": "compare-and-set expected revision; conflicts return stable conflict reason"
   },
   "entities": {
+    "KidexConductorGrant": [
+      "identityHash",
+      "status",
+      "revision",
+      "createdAt",
+      "createdByIdentityHash",
+      "updatedAt",
+      "updatedByIdentityHash",
+      "revokedAt",
+      "revokedByIdentityHash"
+    ],
+    "AssessmentAssignment": [
+      "id",
+      "tenantId",
+      "athleteId",
+      "conductorIdentityHash",
+      "templateId",
+      "createdByCoachActorId",
+      "status",
+      "revision",
+      "createdAt",
+      "expiresAt",
+      "revokedAt"
+    ],
     "SurveyTemplate": [
       "id",
       "status",
@@ -273,28 +298,30 @@
       {
         "from": "pending_review",
         "to": "approved",
-        "actor": "kidex_conductor",
-        "requires": ["quality_gates_passed", "exact_result_revision"]
+        "actor": "assigned_assessor",
+        "requires": ["active_kidex_conductor_grant", "coach_created_active_assignment", "quality_gates_passed", "exact_result_revision"]
       },
       {
         "from": "pending_review",
         "to": "rejected",
-        "actor": "kidex_conductor",
-        "requires": ["reason_code"]
+        "actor": "assigned_assessor",
+        "requires": ["active_kidex_conductor_grant", "coach_created_active_assignment", "reason_code"]
       },
       {
         "from": "pending_review",
         "to": "needs_revision",
-        "actor": "kidex_conductor",
-        "requires": ["reason_code"]
+        "actor": "assigned_assessor",
+        "requires": ["active_kidex_conductor_grant", "coach_created_active_assignment", "reason_code"]
       }
     ],
     "resultPublication": [
       {
         "from": "unpublished",
         "to": "published",
-        "actor": "kidex_conductor",
+        "actor": "assigned_assessor",
         "requires": [
+          "active_kidex_conductor_grant",
+          "coach_created_active_assignment",
           "approved_exact_revision",
           "active_scope",
           "required_consent"
@@ -303,8 +330,8 @@
       {
         "from": "published",
         "to": "withdrawn",
-        "actor": "kidex_conductor",
-        "requires": ["reason_code"],
+        "actor": "assigned_assessor",
+        "requires": ["active_kidex_conductor_grant", "coach_created_active_assignment", "reason_code"],
         "history": "retained"
       }
     ]
@@ -429,7 +456,7 @@
     "player": "own published result projection only",
     "parent": "published projection for actively linked athlete and exact approved publication revision; consent gate applies; no private notes or raw evidence unless separately granted",
     "coach": "published projection for athlete in active tenant scope and exact approved publication revision; no private parent content",
-    "kidex_conductor": "instrument and capability administration is system-wide; assessment content only for explicit active tenant and athlete scope; review/publish requires exact revision",
+    "kidex_conductor": "system-wide survey and capability administration; athlete-specific attempt and result review only when this identity has an active coach-created assignment for that exact tenant, athlete and survey; no general athlete data read",
     "aiCoach": "only currently authorized published result revisions, rechecked at request and execution; withdrawn or superseded publication is excluded",
     "publicationRule": "a result is visible only when the requested revision equals the active publication revision and current actor scope, capability, membership, and consent checks pass"
   },

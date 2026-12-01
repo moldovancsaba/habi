@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "apiVersion": "2.5.3",
+  "apiVersion": "2.5.4",
   "baseline": "673d6c7",
   "operations": [
     {
@@ -917,6 +917,30 @@
       "state": "implemented",
       "reason": "Runtime read adapter for durable coach assessment state.",
       "ownerIssue": "https://github.com/moldovancsaba/habi/issues/576"
+    },
+    {
+      "operationId": "get_admin_kidex_conductors",
+      "method": "GET",
+      "path": "/api/admin/kidex-conductors",
+      "state": "implemented",
+      "reason": "Superadmin-only verified-session grant registry implemented with no child data in its response.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/611"
+    },
+    {
+      "operationId": "post_admin_kidex_conductor_grant",
+      "method": "POST",
+      "path": "/api/admin/kidex-conductors",
+      "state": "implemented",
+      "reason": "Superadmin-only, active-session-bound, revisioned system grant creation/reactivation implemented.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/611"
+    },
+    {
+      "operationId": "delete_admin_kidex_conductor_grant",
+      "method": "DELETE",
+      "path": "/api/admin/kidex-conductors/{identityHash}",
+      "state": "implemented",
+      "reason": "Superadmin-only revision-checked soft revocation implemented; no athlete scope is created.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/611"
     }
   ]
 }

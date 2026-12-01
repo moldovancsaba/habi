@@ -19,8 +19,8 @@ test("API contract and response schemas are pinned to their canonical versions",
   const apiManifest = JSON.parse(apiManifestBytes.toString("utf8"));
   const responseManifest = JSON.parse(responseManifestBytes.toString("utf8"));
 
-  assert.equal(api.info.version, "2.5.3");
-  assert.equal(apiManifest.apiVersion, "2.5.3");
+  assert.equal(api.info.version, "2.5.4");
+  assert.equal(apiManifest.apiVersion, "2.5.4");
   assert.equal(responseManifest.apiVersion, "2.4.14");
   assert.equal(
     createHash("sha256").update(apiBytes).digest("hex"),
@@ -46,6 +46,9 @@ test("API contract and response schemas are pinned to their canonical versions",
   assert.deepEqual(recordOperation.security, [{ sessionCookie: [] }]);
   assert.ok(api.paths["/v1/checkin-sessions/{id}/answers"].post);
   assert.ok(api.paths["/api/oauth/callback"].get);
+  assert.ok(api.paths["/api/admin/kidex-conductors"].get);
+  assert.ok(api.paths["/api/admin/kidex-conductors"].post);
+  assert.ok(api.paths["/api/admin/kidex-conductors/{identityHash}"].delete);
   assert.ok(api.paths["/api/auth/legacy-handoff"].get);
   assert.ok(api.paths["/api/auth/legacy-handoff/accept"].post);
   assert.ok(api.paths["/v1/players/{playerId}/drafts/{draftKey}"].get);

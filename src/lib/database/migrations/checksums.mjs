@@ -5,6 +5,11 @@
  * source path at runtime, where Next's traced deployment assets are renamed.
  */
 export const migrationChecksums = Object.freeze({
+  "023-kidex-conductor-grants": Object.freeze({
+    file: "023-kidex-conductor-grants.mjs",
+    checksum:
+      "4fa8671a8ed02374a91a468803bcea6f92dd967bb53ae340d9ec51a6f421cbad",
+  }),
   "022-stable-timeline-order": Object.freeze({
     file: "022-stable-timeline-order.mjs",
     checksum:

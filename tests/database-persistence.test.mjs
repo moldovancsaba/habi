@@ -145,15 +145,16 @@ test("Atlas persistence integration on an isolated Mongo replica set", {
           "020-durable-assessment-attempts",
           "021-record-correction-lineage",
           "022-stable-timeline-order",
+          "023-kidex-conductor-grants",
         ],
-        current: "022-stable-timeline-order",
+        current: "023-kidex-conductor-grants",
       },
     );
     assert.deepEqual(
       await runMigrations(db, new Date("2026-10-25T00:00:01.000Z")),
       {
         applied: [],
-        current: "022-stable-timeline-order",
+        current: "023-kidex-conductor-grants",
       },
     );
     const draftIndexes = (

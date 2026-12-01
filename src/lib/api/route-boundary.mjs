@@ -22,6 +22,7 @@ const SSO_BROWSER_OPERATIONS = new Set([
   "admin.invitations",
   "admin.role-requests",
   "admin.memberships",
+  "admin.kidex-conductors",
   "identity.claim",
   "identity.activate-role",
   "identity.role-requests",
@@ -220,7 +221,7 @@ export async function runApiRoute(
   };
 
   try {
-    const response = await handler(request);
+    const response = await handler(request, { requestId });
     response.headers.set("X-Request-ID", requestId);
     if (response.status >= 500) {
       try {
