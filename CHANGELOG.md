@@ -2,17 +2,17 @@
 
 This file is the short, discoverable index of source changes and production releases. A merged commit is not evidence that it reached Production. Deployment IDs, verification detail, and limitations belong in the [deployment log](docs/deployment.md) and [verification log](docs/verification.md); the live status snapshot is [here](docs/current-status.md).
 
-As checked on 2026-11-30, this repository has no published GitHub Releases or version tags. Entries below distinguish repository state from confirmed deployment state.
+As checked on 2026-12-01, this repository has no published GitHub Releases or version tags. Entries below distinguish repository state from confirmed deployment state.
 
 ## 2026-12-01 — GDS 6.11.0 baseline and verified SSO superadmin
 
-Production deployment `dpl_DjRkxTddgTBAhwPtWMmKetL7ZCMu` reached READY with `habigoal.com` and `www.habigoal.com` aliases after direct `main` commit `11e2b95`. GitHub CI run [46653215741](https://github.com/moldovancsaba/habi/actions/runs/46653215741) passed. This does not claim that a real authenticated superadmin callback has been exercised.
+Production deployment `dpl_DjRkxTddgTBAhwPtWMmKetL7ZCMu` reached READY with `habigoal.com` and `www.habigoal.com` aliases after direct `main` commit `11e2b95`. GitHub CI run [46653215741](https://github.com/moldovancsaba/habi/actions/runs/46653215741) passed. A live DoneIsBetter SSO login returned to `/admin` as “Habi superadmin · ellenőrzött SSO-identitás”; the role-management lists loaded. No role/invitation mutation was performed.
 
 - Upgrade GDS, its accessibility helpers and compliance tooling to 6.11.0; upgrade Next.js to 16.4.6 after the prior build was rejected by the framework's security gate.
-- Add a session-bound superadmin token bootstrap for an explicitly configured email that matches both the verified ID token and verified UserInfo identity. The Habi app permission must still be approved. Production Vercel now has `HABI_SUPERADMIN_EMAILS` configured for `moldovancsaba@gmail.com`; the authenticated callback still needs account-level verification.
+- Add a session-bound superadmin token bootstrap for an explicitly configured email that matches both the verified ID token and verified UserInfo identity. The Habi app permission must still be approved. Production Vercel has `HABI_SUPERADMIN_EMAILS` configured for `moldovancsaba@gmail.com`; the live login confirmed this account is recognized as superadmin.
 - Expose the admin permission level to `/admin` and label superadmin access. Existing invitation and membership controls continue to run through the server authorization APIs.
 - Document the current GDS inventory and the verified metro-timeline component gap in [`docs/gds/habigoal-gds-gap-request.md`](docs/gds/habigoal-gds-gap-request.md). General chart, admin, form, state and confirmation components already exist in GDS; remaining Habi screen migrations are not claimed complete.
-- Validation on this source state: `npm test` (222 passed, 23 skipped), `npm run lint`, `npm run typecheck`, `npm run build`, `npm audit --omit=dev`, and GitHub CI passed. Production `/api/health` and `/admin` returned 200, anonymous `/api/admin/me` returned 401, and `/auth/login` redirected to DoneIsBetter. Full-app GDS adoption and authenticated production SSO remain open.
+- Validation on this source state: `npm test` (222 passed, 23 skipped), `npm run lint`, `npm run typecheck`, `npm run build`, `npm audit --omit=dev`, and GitHub CI passed. Production `/api/health` and `/admin` returned 200, anonymous `/api/admin/me` returned 401, `/auth/login` redirected to DoneIsBetter, and the authenticated superadmin screen loaded. Full-app GDS adoption and actual role/invitation mutation verification remain open.
 
 ## 2026-11-30 — Source and board reconciliation (PR #608)
 
