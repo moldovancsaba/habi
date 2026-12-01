@@ -1,6 +1,16 @@
 # Habigoal production status
 
-Checked **2026-11-30**. Project 14 was read after refreshing evidence on #573, #574, and #606; board status/labels remain as reconciled on 2026-11-27. Older dated records in `docs/verification.md` and the audit reports remain historical evidence.
+Checked **2026-12-01**. The production/source evidence below is current for the SSO superadmin and GDS baseline release. Project 14 was last fully reconciled on 2026-11-30; KIDEX integration issues #611–#626 remain governed by their own acceptance criteria and have not been marked complete by this release. Older dated records in `docs/verification.md` and the audit reports remain historical evidence.
+
+## Latest source and production release
+
+- `main` contains direct commit `11e2b95` (`feat: add verified Habi superadmin SSO access`). GitHub CI run [46653215741](https://github.com/moldovancsaba/habi/actions/runs/46653215741) passed all lanes.
+- Vercel deployment [`dpl_DjRkxTddgTBAhwPtWMmKetL7ZCMu`](https://habi-5418it5zj-narimato.vercel.app) is READY and aliases `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`.
+- GDS core, accessibility and compliance packages are upgraded to 6.11.0. The installed framework is Next.js 16.4.6; `npm audit --omit=dev` reported zero vulnerabilities.
+- Vercel Production has `HABI_SUPERADMIN_EMAILS` configured for the owner-provided `moldovancsaba@gmail.com` account. The SSO token is only issued after approved Habi app access and matching verified email claims in the ID token and UserInfo; it is bound to the current SSO session and issuer/subject identity.
+- Public checks: `/api/health` 200; `/admin` 200; anonymous `/api/admin/me` 401; `/auth/login?returnTo=%2Fadmin` redirects to DoneIsBetter OIDC. No authenticated owner callback or role mutation has yet been exercised, so account-level acceptance remains open.
+- GDS is not fully adopted across the existing interface. The full scanner reports 62 findings, including legacy/static/generated paths and live screens; the checked-in targeted audit only enforces three files. The verified metro-timeline component gap and complete maintainer request/fallback list are in [the GDS gap document](gds/habigoal-gds-gap-request.md). Do not report whole-app GDS compliance.
+- The new SSO superadmin remains distinct from `kidex_conductor`. Current runtime still does not grant KIDEX Conductor authority, survey CRUD, global role/function toggles, or conductor role assignment. Continue the Habi Project 14 dependency order starting at #611; keep it open until issue-specific runtime, audit, recovery, docs and verification criteria pass.
 
 ## Product and source of truth
 

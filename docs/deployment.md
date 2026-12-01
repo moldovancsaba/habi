@@ -2,6 +2,10 @@
 
 For a short source/release summary, see [CHANGELOG.md](../CHANGELOG.md). This file remains the dated deployment and operations record; a source commit or public health response alone is not a release confirmation.
 
+## GDS 6.11.0 and verified SSO superadmin · 2026-12-01
+
+Direct `main` commit `11e2b95` is Vercel Production deployment `dpl_DjRkxTddgTBAhwPtWMmKetL7ZCMu` (READY) with aliases `habigoal.com`, `www.habigoal.com` and `habi.doneisbetter.com`. `HABI_SUPERADMIN_EMAILS` is configured in the Habi Production project for the owner-provided account. GitHub CI [46653215741](https://github.com/moldovancsaba/habi/actions/runs/46653215741) passed. Anonymous `/api/health` and `/admin` returned 200; `/api/admin/me` returned 401 as expected without a session; `/auth/login?returnTo=%2Fadmin` redirected to the DoneIsBetter OIDC authorization endpoint. These checks do not prove the configured user's verified email claims, SSO app approval, admin page access, or a successful user-right mutation. Verify those in a real owner-authenticated session before claiming the superadmin flow fully accepted. See [GDS gap/request and migration list](gds/habigoal-gds-gap-request.md).
+
 ## Public production route recheck · 2026-11-29
 
 Anonymous GET requests to `https://habigoal.com/`, `/api/health`, and `/api/ready` each returned HTTP 200. The exact Vercel deployment SHA/ID and authenticated role journeys were not inspected. This confirms public reachability only. See [current status](current-status.md).
