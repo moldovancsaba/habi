@@ -61,6 +61,7 @@ export async function readAssessmentAttempt({
       : a,
   );
 }
+/** @param {{db: import("mongodb").Db, principal: object, playerId: string, limit?: number, cursor?: string | null}} input */
 export async function listAssessmentAttempts({
   db,
   principal,
