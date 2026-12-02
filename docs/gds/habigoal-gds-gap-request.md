@@ -15,6 +15,7 @@
 - v0.2.28 migrates the invitation-claim SSO action to GDS, preserving its busy state and identity-bound claim behavior.
 - v0.2.29 migrates AI Coach actions and question/review/profile-memory/correction/recommendation textareas to GDS. Source-gating and access behavior remains unchanged; screen-level accessibility acceptance remains open.
 - v0.2.30 migrates all action buttons in the multi-role workspace to GDS `Button`, preserving role-specific flows and handlers. Native fields and screen-level accessibility acceptance remain open.
+- v0.2.31 migrates the role-request display-name and reminder enable/time fields to GDS. Existing validation and persistence behavior is preserved; screen-level accessibility acceptance remains open.
 
 - Habigoal uses the single `GdsProvider` and theme stylesheet. The three GDS packages are pinned together at 6.13.0.
 - GDS already ships governed charts for line, area, bar, stacked bar, pie, donut, radar, scatter, bubble, heatmap, funnel, treemap, candlestick and Sankey data. The chart contract includes missing/null values, summaries, renderer adapters, state/retry handling, and an accessible table fallback. Do not request a duplicate general chart library or Sankey component.

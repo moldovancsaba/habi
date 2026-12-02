@@ -136,6 +136,8 @@ Use the GDS conversation, source, review and profile controls to ask questions, 
 
 Role entry, screen navigation and actions across the player, parent and coach workspace use the shared GDS button component. Existing role visibility and action permissions are unchanged.
 
+The role-request form identifies the requester using the provided display name; a known name is read-only. Reminder preferences let you enable or disable in-app prompts and choose morning/evening times. Habi does not send device notifications.
+
 ## Routine history and knowledge review
 
 Routine history uses the General Design System (GDS) actions and text field for trying, pausing and editing routines. Knowledge review and submission use GDS text fields, review actions and approval checkboxes. Coach record sharing uses GDS actions; disabled and busy states remain visible while requests are in progress. These controls do not change who may access or publish data.

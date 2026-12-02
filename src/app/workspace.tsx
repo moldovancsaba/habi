@@ -7,7 +7,12 @@ import {
   useRef,
   useState,
 } from "react";
-import { Button as GdsButton, StateBlock } from "@sovereignsquad/gds/client";
+import {
+  Button as GdsButton,
+  TextInput as GdsTextInput,
+  StateBlock,
+} from "@sovereignsquad/gds/client";
+import { AdminCheckbox as GdsCheckbox } from "@sovereignsquad/gds-admin/client";
 import styles from "./workspace.module.css";
 import { AiCoachProvider, AiCoachButton } from "./ai-coach";
 import MetroTimeline, { ActorBadge, type TimelinePage } from "./metro-timeline";
@@ -3045,13 +3050,8 @@ export default function HabiWorkspace() {
                         value={requestedRole}
                         onChange={setRequestedRole}
                       />
-                      <label
-                        className={styles.label}
-                        htmlFor="request-display-name"
-                      >
-                        A neved, amelyen az adminisztrátor felismer
-                      </label>
-                      <input
+                      <GdsTextInput
+                        label="A neved, amelyen az adminisztrátor felismer"
                         id="request-display-name"
                         autoComplete="name"
                         maxLength={100}
@@ -3060,7 +3060,7 @@ export default function HabiWorkspace() {
                         value={requesterName}
                         readOnly={Boolean(requesterName)}
                         onChange={(event) =>
-                          setRequesterName(event.target.value)
+                          setRequesterName(event.currentTarget.value)
                         }
                       />
                       <p className={styles.muted}>
@@ -3389,50 +3389,38 @@ export default function HabiWorkspace() {
                         A Habi csak az alkalmazás megnyitásakor mutat
                         emlékeztetőt. Nem küld értesítést az eszközödre.
                       </p>
-                      <label className={styles.label}>
-                        <input
-                          type="checkbox"
-                          checked={reminderPrefs.enabled}
-                          onChange={(event) =>
-                            setReminderPrefs((current) => ({
-                              ...current,
-                              enabled: event.target.checked,
-                            }))
-                          }
-                        />{" "}
-                        Kérek emlékeztetőt
-                      </label>
-                      <label
-                        className={styles.label}
-                        htmlFor="reminder-morning"
-                      >
-                        Napi állapotjelzés ideje
-                      </label>
-                      <input
+                      <GdsCheckbox
+                        name="reminders-enabled"
+                        label="Kérek emlékeztetőt"
+                        checked={reminderPrefs.enabled}
+                        onChange={(checked) =>
+                          setReminderPrefs((current) => ({
+                            ...current,
+                            enabled: checked,
+                          }))
+                        }
+                      />
+                      <GdsTextInput
+                        label="Napi állapotjelzés ideje"
                         id="reminder-morning"
                         type="time"
                         value={reminderPrefs.morning}
                         onChange={(event) =>
                           setReminderPrefs((current) => ({
                             ...current,
-                            morning: event.target.value,
+                            morning: event.currentTarget.value,
                           }))
                         }
                       />
-                      <label
-                        className={styles.label}
-                        htmlFor="reminder-evening"
-                      >
-                        Napi visszatekintés ideje
-                      </label>
-                      <input
+                      <GdsTextInput
+                        label="Napi visszatekintés ideje"
                         id="reminder-evening"
                         type="time"
                         value={reminderPrefs.evening}
                         onChange={(event) =>
                           setReminderPrefs((current) => ({
                             ...current,
-                            evening: event.target.value,
+                            evening: event.currentTarget.value,
                           }))
                         }
                       />

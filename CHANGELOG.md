@@ -8,6 +8,12 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 The current Production source release is [v0.2.30](https://github.com/moldovancsaba/habi/releases/tag/v0.2.30) from exact source commit `7d4a459a12a2495f439f488e1adc4accd4443797`; see the [versioned release record](docs/releases/v0.2.30.md). Whole-app GDS adoption remains partial.
 
+## v0.2.31 — GDS role request and reminders · Candidate
+
+- Replace the role-request display-name input and reminder enabled/time fields with GDS controls.
+- Preserve request validation, read-only prefilled name behavior, reminder state and save semantics. No API, authorization, persistence or policy behavior changed.
+- Workspace form migration and representative accessibility acceptance remain open. No local test suites were run; GitHub CI is the exact-SHA release gate.
+
 ## v0.2.30 — GDS multi-role workspace actions · Production · 2026-12-02
 
 - Replace native buttons throughout the multi-role workspace with the GDS `Button` component, preserving existing content, labels, event handlers, disabled states and form semantics.

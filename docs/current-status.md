@@ -4,6 +4,8 @@ Checked **2026-12-02**. Habi v0.2.30 is deployed from exact source commit `7d4a4
 
 ## Recent production delivery · 2026-12-02
 
+- v0.2.31 is the next #574 delivery candidate: role-request name and reminder settings use GDS fields. Existing validation and state behavior are unchanged; changed-file lint and the exact-SHA CI/Production gate are pending. See [candidate release notes](releases/v0.2.31.md).
+
 - v0.2.30 delivered GDS buttons across multi-role workspace role entry, navigation and user flows. Exact-SHA CI [46959033026](https://github.com/moldovancsaba/habi/actions/runs/46959033026) passed; Vercel Production [`dpl_489Q9D769kEP2q6cV4ZnrgSkR3Qv`](https://vercel.com/narimato/habi/dpl_489Q9D769kEP2q6cV4ZnrgSkR3Qv) is READY, all aliases were assigned, health/readiness returned 200 and anonymous KIDEX access returned 401. Native form fields and accessibility acceptance remain. See [v0.2.30](releases/v0.2.30.md).
 
 - v0.2.29 delivered GDS actions and text areas across AI Coach conversations, source/review, profile, correction and recommendations. Exact-SHA CI [46958064468](https://github.com/moldovancsaba/habi/actions/runs/46958064468) passed; Vercel Production [`dpl_7NmiHVmvUoVZSXcWyMPpkjFVAgHN`](https://vercel.com/narimato/habi/dpl_7NmiHVmvUoVZSXcWyMPpkjFVAgHN) is READY, all aliases were assigned, health/readiness returned 200 and anonymous KIDEX access returned 401. No API or data behavior changed. See [v0.2.29](releases/v0.2.29.md).
