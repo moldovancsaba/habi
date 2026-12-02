@@ -5752,22 +5752,15 @@ export default function HabiWorkspace() {
                                       onSubmit={saveOwnGoalReplacement}
                                       className={styles.formGroup}
                                     >
-                                      <label
-                                        className={styles.label}
-                                        htmlFor={`replace-goal-${record.id}`}
-                                      >
-                                        Mi legyen az új cél?
-                                      </label>
-                                      <textarea
+                                      <GdsTextarea
+                                        name={`replace-goal-${record.id}`}
                                         id={`replace-goal-${record.id}`}
-                                        rows={2}
+                                        label="Mi legyen az új cél?"
+                                        autosize
+                                        minRows={2}
                                         maxLength={500}
                                         value={replacementGoalText}
-                                        onChange={(event) =>
-                                          setReplacementGoalText(
-                                            event.target.value,
-                                          )
-                                        }
+                                        onChange={setReplacementGoalText}
                                         required
                                       />
                                       <div className={styles.actions}>
@@ -5863,44 +5856,39 @@ export default function HabiWorkspace() {
                                       onSubmit={saveOwnGoalEdit}
                                       className={styles.formGroup}
                                     >
-                                      <label
-                                        className={styles.label}
-                                        htmlFor={`edit-goal-${record.id}`}
-                                      >
-                                        A cél új szövege
-                                      </label>
-                                      <label
-                                        className={styles.label}
-                                        htmlFor={`review-cycle-${record.id}`}
-                                      >
-                                        Mikor nézzünk rá újra?
-                                      </label>
-                                      <select
+                                      <WorkspaceChoiceSelect
                                         id={`review-cycle-${record.id}`}
+                                        label="Mikor nézzünk rá újra?"
                                         value={goalReviewDays}
-                                        onChange={(event) =>
-                                          setGoalReviewDays(event.target.value)
-                                        }
-                                      >
-                                        <option value="7">Egy hét múlva</option>
-                                        <option value="14">
-                                          Két hét múlva
-                                        </option>
-                                        <option value="28">
-                                          Négy hét múlva
-                                        </option>
-                                        <option value="none">
-                                          Ne emlékeztess
-                                        </option>
-                                      </select>
-                                      <textarea
+                                        onChange={setGoalReviewDays}
+                                        options={[
+                                          {
+                                            value: "7",
+                                            label: "Egy hét múlva",
+                                          },
+                                          {
+                                            value: "14",
+                                            label: "Két hét múlva",
+                                          },
+                                          {
+                                            value: "28",
+                                            label: "Négy hét múlva",
+                                          },
+                                          {
+                                            value: "none",
+                                            label: "Ne emlékeztess",
+                                          },
+                                        ]}
+                                      />
+                                      <GdsTextarea
+                                        name={`edit-goal-${record.id}`}
                                         id={`edit-goal-${record.id}`}
-                                        rows={2}
+                                        label="A cél új szövege"
+                                        autosize
+                                        minRows={2}
                                         maxLength={500}
                                         value={editingGoalText}
-                                        onChange={(event) =>
-                                          setEditingGoalText(event.target.value)
-                                        }
+                                        onChange={setEditingGoalText}
                                       />
                                       <GdsButton
                                         className={styles.primary}
@@ -5915,21 +5903,15 @@ export default function HabiWorkspace() {
                                   )}
                                   {reviewingGoalId === record.id && (
                                     <div className={styles.formGroup}>
-                                      <label
-                                        className={styles.label}
-                                        htmlFor={`review-goal-${record.id}`}
-                                      >
-                                        Mi segített, mi volt nehéz, vagy min
-                                        változtatnál?
-                                      </label>
-                                      <textarea
+                                      <GdsTextarea
+                                        name={`review-goal-${record.id}`}
                                         id={`review-goal-${record.id}`}
-                                        rows={3}
+                                        label="Mi segített, mi volt nehéz, vagy min változtatnál?"
+                                        autosize
+                                        minRows={3}
                                         maxLength={1000}
                                         value={goalReviewNote}
-                                        onChange={(event) =>
-                                          setGoalReviewNote(event.target.value)
-                                        }
+                                        onChange={setGoalReviewNote}
                                       />
                                       <GdsButton
                                         className={styles.primary}
@@ -5958,27 +5940,23 @@ export default function HabiWorkspace() {
                         Rögzíthetsz egy egyszerű, általad választott rutint, és
                         naponta feljegyezheted, ha kipróbáltad.
                       </p>
-                      <label htmlFor="routine-when">
-                        Mikor szeretnéd kipróbálni? (nem kötelező)
-                      </label>
-                      <input
+                      <GdsAdminTextInput
+                        name="routine-when"
                         id="routine-when"
+                        label="Mikor szeretnéd kipróbálni? (nem kötelező)"
                         disabled={!continuity.loaded}
                         value={routineWhen}
                         maxLength={200}
-                        onChange={(e) => setRoutineWhen(e.target.value)}
+                        onChange={setRoutineWhen}
                       />
-                      <label className={styles.label} htmlFor="own-routine">
-                        Mit szeretnél rendszeresen kipróbálni?
-                      </label>
-                      <input
+                      <GdsAdminTextInput
+                        name="own-routine"
                         id="own-routine"
+                        label="Mit szeretnél rendszeresen kipróbálni?"
                         disabled={!continuity.loaded}
                         maxLength={300}
                         value={routineDraft}
-                        onChange={(event) =>
-                          setRoutineDraft(event.target.value)
-                        }
+                        onChange={setRoutineDraft}
                       />
                       <GdsButton
                         className={styles.primary}
@@ -6031,22 +6009,19 @@ export default function HabiWorkspace() {
                           {draftNotice}
                         </p>
                       ) : null}
-                      <label className={styles.label} htmlFor="reflection-type">
-                        Melyikre tekintenél vissza?
-                      </label>
-                      <select
+                      <WorkspaceChoiceSelect
                         id="reflection-type"
+                        label="Melyikre tekintenél vissza?"
                         value={reflectionType}
                         disabled={!experienceDraftsReady}
-                        onChange={(event) =>
-                          setReflectionType(
-                            event.target.value as "daily" | "weekly",
-                          )
+                        onChange={(value) =>
+                          setReflectionType(value as "daily" | "weekly")
                         }
-                      >
-                        <option value="daily">A napom</option>
-                        <option value="weekly">A hetem</option>
-                      </select>
+                        options={[
+                          { value: "daily", label: "A napom" },
+                          { value: "weekly", label: "A hetem" },
+                        ]}
+                      />
                       {(reflectionType === "daily"
                         ? ([
                             ["moment", "Mi maradt meg a mai napból?"],
@@ -6059,24 +6034,21 @@ export default function HabiWorkspace() {
                           ] as const)
                       ).map(([key, label]) => (
                         <div key={`${reflectionType}-${key}`}>
-                          <label
-                            className={styles.label}
-                            htmlFor={`reflection-${reflectionType}-${key}`}
-                          >
-                            {label}
-                          </label>
-                          <textarea
+                          <GdsTextarea
+                            name={`reflection-${reflectionType}-${key}`}
                             id={`reflection-${reflectionType}-${key}`}
-                            rows={2}
+                            label={label}
+                            autosize
+                            minRows={2}
                             maxLength={1000}
                             disabled={!experienceDraftsReady}
                             value={reflectionAnswers[reflectionType][key]}
-                            onChange={(event) =>
+                            onChange={(value) =>
                               setReflectionAnswers((current) => ({
                                 ...current,
                                 [reflectionType]: {
                                   ...current[reflectionType],
-                                  [key]: event.target.value,
+                                  [key]: value,
                                 },
                               }))
                             }
