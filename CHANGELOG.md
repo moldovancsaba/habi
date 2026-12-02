@@ -6,8 +6,14 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.33](https://github.com/moldovancsaba/habi/releases/tag/v0.2.33) from exact source commit `88dfd14bc75da684440e4cbcc4669fa0c325354c`; see the [versioned release record](docs/releases/v0.2.33.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.34](https://github.com/moldovancsaba/habi/releases/tag/v0.2.34) from exact source commit `5d727b030d692cbc97d40c37ee5044aeede9c5ca`; see the [versioned release record](docs/releases/v0.2.34.md). Whole-app GDS adoption remains partial.
 
+
+
+## v0.2.34 — GDS plan follow-up and coach material fields · Production · 2026-12-02
+
+- Migrate plan follow-up outcome/note and coach material title/body controls to GDS Admin fields. Preserve existing plan and material save APIs and role eligibility.
+- Exact-SHA CI [46963308420](https://github.com/moldovancsaba/habi/actions/runs/46963308420) passed. Guarded Vercel Production deployment [`dpl_A3zXvM9UAXU536V8f3X1PJoRpZ9C`](https://vercel.com/narimato/habi/dpl_A3zXvM9UAXU536V8f3X1PJoRpZ9C) is READY with all aliases assigned. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Other workspace fields and representative accessibility acceptance remain open. No local test suites were run; no athlete/KIDEX data changed.
 
 ## v0.2.33 — GDS observation and question fields · Production · 2026-12-02
 

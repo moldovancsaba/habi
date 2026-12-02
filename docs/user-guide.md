@@ -138,6 +138,9 @@ Use the GDS conversation, source, review and profile controls to ask questions, 
 
 ## Coach shared plans
 
+Record the outcome and an optional note when following up on an active plan. Coaches can also share a titled, versioned material. Both flows use GDS governed fields and retain their existing permissions and save behavior.
+
+
 Coaches can create a shared next-step plan using GDS governed fields for the action, linked evidence, accountable participant, rationale, review time and stop/change condition. Existing role, source and save rules apply.
 
 ## Multi-role workspace actions
