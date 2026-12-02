@@ -1,6 +1,6 @@
 # Habi — felhasználói útmutató
 
-A termék címe: [habigoal.com](https://habigoal.com). A felület magyar nyelvű. A gyökéroldal a játékos/szülő/edző munkaterület; az admin belépési pont közvetlenül [habigoal.com/admin](https://habigoal.com/admin). Ez az útmutató a production Habi alkalmazást írja le; a Prototype workspace `prototype/habi` könyvtára különálló review-prototípus, nem a production forrás. A Production v0.2.47 alkalmazásforrás és a KIDEX aktiválási korlátok aktuális állapotát a [követelményjegyzék](product-requirements.md) és a [státuszjelentés](current-status.md) tartalmazza. A Production Admin frissítés után a hitelesített capability API mind a 15 engedélyezett szerepkör/funkció sort visszaadta a 15-ös registry-revízión. Az Admin felület nem mutatja a migráció ellenőrzőösszegét. Minden KIDEX funkció kikapcsolt állapotban marad; csak a Conductor tekintheti meg és módosíthatja a globális kapcsolókat, és funkció bekapcsolását külön tulajdonosi jóváhagyás, illetve az adott funkció minőségi és adatvédelmi feltételei előzik meg. Ez nem igazolja a teljes hitelesített KIDEX-folyamat elfogadását.
+A termék címe: [habigoal.com](https://habigoal.com). A felület magyar nyelvű. A gyökéroldal a játékos/szülő/edző munkaterület; az admin belépési pont közvetlenül [habigoal.com/admin](https://habigoal.com/admin). Ez az útmutató a production Habi alkalmazást írja le; a Prototype workspace `prototype/habi` könyvtára különálló review-prototípus, nem a production forrás. A Production v0.2.48 alkalmazásforrás és a KIDEX aktiválási korlátok aktuális állapotát a [követelményjegyzék](product-requirements.md) és a [státuszjelentés](current-status.md) tartalmazza. A Production Admin frissítés után a hitelesített capability API mind a 15 engedélyezett szerepkör/funkció sort visszaadta a 15-ös registry-revízión. Az Admin felület nem mutatja a migráció ellenőrzőösszegét. Minden KIDEX funkció kikapcsolt állapotban marad; csak a Conductor tekintheti meg és módosíthatja a globális kapcsolókat, és funkció bekapcsolását külön tulajdonosi jóváhagyás, illetve az adott funkció minőségi és adatvédelmi feltételei előzik meg. Ez nem igazolja a teljes hitelesített KIDEX-folyamat elfogadását.
 
 ## Unsaved text confirmation
 
@@ -21,6 +21,10 @@ KIDEX a szakmai felmérésmodul. A Habi Superadmin és a KIDEX Conductor két k�
 **Játékos:** a jelenlegi felületen nincs KIDEX eredménylap vagy kérdőív-kitöltés. A játékos a Habi napi állapotjelzéseit továbbra is használhatja; a KIDEX-kérdőívet a kijelölt Conductor tölti ki. A játékos saját közzétett KIDEX-eredményének megjelenítése termékdöntést és külön, szűkített UI-bekötést igényel.
 
 Az üres Conductor-feladatlista azt jelzi, hogy még nincs aktív coach-hozzárendelés. Kérd meg a játékos aktív edzőjét, hogy rendeljen hozzá közzétett kérdőívet és Conductort. A részletes szerep- és UI-értékelés a [KIDEX persona review-ban](reviews/2026-12-01-kidex-persona-ui-egm-review.md) olvasható.
+
+### Culture Pulse · jelenlegi elérhetőség
+
+A Culture Pulse külön, névtelen, aggregált intézményi visszajelzési útvonal; nem sportolói felmérés, és nem jelenít meg egyéni választ. A kezelőfelület és a válaszadó oldal Production forrásban települt, de a globális `conductor.culture_pulse` kapcsoló jelenleg ki van kapcsolva. A controller/retention szabályzat és az eszköz jogi, célcsoport-, hozzájárulási és pontozási jóváhagyásai sincsenek rögzítve, ezért Conductorként egyelőre nem indítható és nem tölthető ki. Ezt a rendszer elérhetőségi blokként kezeli; ne küldj válaszadói linket. A bekapcsolás külön owner jóváhagyást és a governance bizonyítékok rögzítését igényli.
 
 ## Havi visszatekintés
 
