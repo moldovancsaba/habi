@@ -19,7 +19,7 @@
     }
   ],
   "approvedExceptions": [],
-  "migrationStatus": "partial \u2014 GDS 6.13.0 is the coordinated package baseline; new assessment/correction/KIDEX flows, AI entry/cancellation, workspace role switching, and sign-out use GDS; legacy workspace screens remain in migration and full representative-shell accessibility acceptance is open",
+  "migrationStatus": "partial \u2014 GDS 6.13.0 is the coordinated package baseline; new assessment/correction/KIDEX flows, AI entry/cancellation, workspace role switching, role requests, and sign-out use GDS; legacy workspace screens remain in migration and full representative-shell accessibility acceptance is open",
   "owner": "habi-maintainers",
   "lastReviewedAt": "2026-12-02",
   "compliance": {

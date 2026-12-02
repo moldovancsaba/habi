@@ -2,7 +2,7 @@
 
 import { Select, SemanticButton } from "@sovereignsquad/gds/client";
 
-type WorkspaceRole = "player" | "parent" | "coach";
+export type WorkspaceRole = "player" | "parent" | "coach";
 
 export type WorkspaceMembershipOption = {
   id: string;
@@ -35,6 +35,34 @@ export function WorkspaceRoleSwitcher({
         if (membershipId) onChange(membershipId);
       }}
       disabled={disabled}
+    />
+  );
+}
+
+export function WorkspaceRequestedRoleSelect({
+  id,
+  value,
+  onChange,
+}: {
+  id: string;
+  value: WorkspaceRole;
+  onChange: (role: WorkspaceRole) => void;
+}) {
+  return (
+    <Select
+      id={id}
+      aria-label="Kért szerepkör"
+      data={[
+        { value: "player", label: "Játékos – saját sportolói napló" },
+        { value: "parent", label: "Szülő – kapcsolódó játékos támogatása" },
+        { value: "coach", label: "Edző – játékosok támogatása" },
+      ]}
+      value={value}
+      onChange={(role) => {
+        if (role === "player" || role === "parent" || role === "coach") {
+          onChange(role);
+        }
+      }}
     />
   );
 }

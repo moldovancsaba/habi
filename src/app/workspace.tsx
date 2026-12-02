@@ -23,6 +23,7 @@ import { KidexResults } from "./kidex-results";
 import { KidexNavigation } from "./kidex-navigation";
 import {
   WorkspaceLogoutButton,
+  WorkspaceRequestedRoleSelect,
   WorkspaceRoleSwitcher,
 } from "./workspace-gds-controls";
 import RecordCorrection from "./record-correction";
@@ -3010,23 +3011,11 @@ export default function HabiWorkspace() {
                       <label className={styles.label} htmlFor="requested-role">
                         Kért szerepkör
                       </label>
-                      <select
+                      <WorkspaceRequestedRoleSelect
                         id="requested-role"
                         value={requestedRole}
-                        onChange={(event) =>
-                          setRequestedRole(event.target.value as Role)
-                        }
-                      >
-                        <option value="player">
-                          Játékos – saját sportolói napló
-                        </option>
-                        <option value="parent">
-                          Szülő – kapcsolódó játékos támogatása
-                        </option>
-                        <option value="coach">
-                          Edző – játékosok támogatása
-                        </option>
-                      </select>
+                        onChange={setRequestedRole}
+                      />
                       <label
                         className={styles.label}
                         htmlFor="request-display-name"
