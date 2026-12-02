@@ -1,4 +1,8 @@
 # Habi deployment and operations
+## Habi v0.2.24 · GDS daily check-in controls · Production · 2026-12-02
+
+Source `6e1b7cafec8df669a58c64c85662666d95c7f341` passed exact-SHA [GitHub CI 46952941373](https://github.com/moldovancsaba/habi/actions/runs/46952941373). Guarded Vercel deployment [`dpl_7XdRTLMhsEw7NER3bzFj3v2RSmop`](https://vercel.com/narimato/habi/dpl_7XdRTLMhsEw7NER3bzFj3v2RSmop) reached READY at `https://habi-mmsz6mm1m-narimato.vercel.app` and was assigned to `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Daily check-in actions/choices now use GDS components; custom rating-button styling was removed. No local test suites were run, and no athlete/KIDEX data changed. See [v0.2.24 release notes](releases/v0.2.24.md).
+
 ## Habi v0.2.23 · GDS review and timeline actions · Production · 2026-12-02
 
 Source `5583bf81f50c9144908007c3c6cfc4e4fbcbf229` passed exact-SHA [GitHub CI 46951713432](https://github.com/moldovancsaba/habi/actions/runs/46951713432). Guarded Vercel deployment [`dpl_8fYGjJ3xG1v5Amash4am4XoamAwS`](https://vercel.com/narimato/habi/dpl_8fYGjJ3xG1v5Amash4am4XoamAwS) reached READY at `https://habi-f6zjvohvw-narimato.vercel.app` and was assigned to `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Coach interpretation review and timeline conversation export/paging now use GDS actions and fields. No local test suites were run, and no athlete/KIDEX data changed. See [v0.2.23 release notes](releases/v0.2.23.md).

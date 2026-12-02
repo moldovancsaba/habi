@@ -6,12 +6,12 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.23](https://github.com/moldovancsaba/habi/releases/tag/v0.2.23) from exact source commit `5583bf81f50c9144908007c3c6cfc4e4fbcbf229`; see the [versioned release record](docs/releases/v0.2.23.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.24](https://github.com/moldovancsaba/habi/releases/tag/v0.2.24) from exact source commit `6e1b7cafec8df669a58c64c85662666d95c7f341`; see the [versioned release record](docs/releases/v0.2.24.md). Whole-app GDS adoption remains partial.
 
-## v0.2.24 — GDS daily check-in controls · Candidate
+## v0.2.24 — GDS daily check-in controls · Production · 2026-12-02
 
 - Replace the daily check-in's native action buttons and rating choices with GDS `SemanticButton` and `ChoiceChip` controls. Remove the custom rating-button styling while preserving the labeled fieldset, saved-answer states, immediate save, retry idempotency, skip/back, resume and finish flows.
-- No API, persistence or policy behavior changed. Whole-app GDS migration and accessibility acceptance remain open. No local test suites were run; GitHub CI is the exact-SHA release gate.
+- Exact-SHA CI [46952941373](https://github.com/moldovancsaba/habi/actions/runs/46952941373) passed. Guarded Vercel Production deployment [`dpl_7XdRTLMhsEw7NER3bzFj3v2RSmop`](https://vercel.com/narimato/habi/dpl_7XdRTLMhsEw7NER3bzFj3v2RSmop) is READY with all aliases assigned. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Whole-app GDS migration and accessibility acceptance remain open. No local test suites were run; no athlete/KIDEX data changed.
 
 ## v0.2.23 — GDS review and timeline actions · Production · 2026-12-02
 
