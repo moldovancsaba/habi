@@ -107,6 +107,7 @@ export default function KnowledgeWorkspace({
                 ].map(([k, label]) => (
                   <GdsCheckbox
                     key={k}
+                    name={`${item.id}-${k}`}
                     label={label}
                     checked={checks[item.id + k] ?? false}
                     onChange={(checked) =>

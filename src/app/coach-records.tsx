@@ -101,7 +101,7 @@ export default function CoachRecords({
                 </time>
               )}
               <SemanticButton
-                action={publication ? "delete" : "share"}
+                action={publication ? "delete" : "send"}
                 label={
                   publication
                     ? "Megosztás visszavonása"
