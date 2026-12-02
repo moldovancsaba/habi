@@ -9,6 +9,7 @@ import {
 } from "react";
 import {
   Button as GdsButton,
+  ConfirmDialog as GdsConfirmDialog,
   TextInput as GdsTextInput,
   StateBlock,
 } from "@sovereignsquad/gds/client";
@@ -360,6 +361,8 @@ export default function HabiWorkspace() {
   const [roleEntryError, setRoleEntryError] = useState("");
   const [loadingOlder, setLoadingOlder] = useState(false);
   const [tab, setTab] = useState<WorkspaceView>("overview");
+  const [pendingNavigationTab, setPendingNavigationTab] =
+    useState<WorkspaceView | null>(null);
   function navigateTab(next: WorkspaceView) {
     if (next === tab) return;
     if (
@@ -368,14 +371,10 @@ export default function HabiWorkspace() {
       )
     )
       return;
-    if (
-      observation.trim() &&
-      tab === "journal" &&
-      !window.confirm(
-        "A be nem küldött naplóbejegyzésed megmarad ebben a munkamenetben. Másik nézetre lépsz?",
-      )
-    )
+    if (observation.trim() && tab === "journal") {
+      setPendingNavigationTab(next);
       return;
+    }
     if (next !== "timeline") setTimelineDayFilter("");
     setTab(next);
   }
@@ -6767,6 +6766,24 @@ export default function HabiWorkspace() {
           setPendingPlayerId(null);
         }}
       />
+      <GdsConfirmDialog
+        opened={pendingNavigationTab !== null}
+        onClose={() => setPendingNavigationTab(null)}
+        onConfirm={() => {
+          if (pendingNavigationTab) {
+            if (pendingNavigationTab !== "timeline") setTimelineDayFilter("");
+            setTab(pendingNavigationTab);
+          }
+          setPendingNavigationTab(null);
+        }}
+        title="Másik nézetre lépsz?"
+        confirmAction="add"
+        cancelAction="cancel"
+        confirmLabel="Tovább a másik nézetre"
+        cancelLabel="Maradok a naplónál"
+      >
+        A be nem küldött naplóbejegyzésed megmarad ebben a munkamenetben.
+      </GdsConfirmDialog>
     </AiCoachProvider>
   );
 }
