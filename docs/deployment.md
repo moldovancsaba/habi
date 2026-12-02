@@ -220,3 +220,8 @@ No record transfer or email-based identity matching is part of the new product.
 ## Kontextusos AI-edző kiadása
 
 A `018-contextual-ai-coach` migráció a hitelesített új AI-útvonalakon idempotensen lefut, és csak az új privát kollekciókat, indexeket és a jobvalidátor új típusát telepíti. A webkiadás READY állapota után a `com.doneisbetter.habi-worker` LaunchAgent újraindítása szükséges, hogy a `coachConversation` típust is kérje. A `coach-prompt.md` külön hash-ellenőrzést kap. A kiadás szintetikus, production-buildes háromszereplős böngészőpróbája a tényleges shared AI API-t használta; a beszélgetést és profiladatot a tesztadatbázisban tartotta.
+
+
+## Protected GDS workspace controls · Production release 2026-12-02
+
+Commit `b9bd416f7a0e92b5bcfa5f9c99208fbe44c0a3fe` is live as READY Production deployment [`dpl_As1kgdGz36TF58U21SvJQoN2WLq6`](https://vercel.com/narimato/habi/dpl_As1kgdGz36TF58U21SvJQoN2WLq6), at `https://habi-18ahaisj6-narimato.vercel.app`. Exact-SHA GitHub CI [46932310494](https://github.com/moldovancsaba/habi/actions/runs/46932310494) passed. The guarded release assigned `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`; `/api/health` and `/api/ready` returned HTTP 200, and anonymous `/api/kidex/access` returned HTTP 401. No local suites were run. No KIDEX capability, role, membership, or athlete data changed. Whole-app GDS adoption remains partial; see [v0.2.9 release notes](releases/v0.2.9.md) and issue #574.
