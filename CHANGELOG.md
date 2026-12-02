@@ -6,7 +6,15 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.13](https://github.com/moldovancsaba/habi/releases/tag/v0.2.13) from exact source commit `5ce73869361ac3c41801918112b10fb3eb4f8865`; see the [versioned release record](docs/releases/v0.2.13.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.14](https://github.com/moldovancsaba/habi/releases/tag/v0.2.14) from exact source commit `c35e55fc35651aaa96bf08b618fa0e90265c84f1`; see the [versioned release record](docs/releases/v0.2.14.md). Whole-app GDS adoption remains partial.
+
+## v0.2.14 — Paginated coach assessment history · Production · 2026-12-02
+
+Published from exact source commit `c35e55fc35651aaa96bf08b618fa0e90265c84f1`; exact-SHA CI [46935036376](https://github.com/moldovancsaba/habi/actions/runs/46935036376) passed. Guarded Vercel deployment [`dpl_5cqgnwHdUT84Ep8ZTiqYZy5T3yTF`](https://vercel.com/narimato/habi/dpl_5cqgnwHdUT84Ep8ZTiqYZy5T3yTF) is READY and assigned to all three production aliases. Health/readiness returned 200; anonymous KIDEX access returned 401.
+
+- Add tenant/player-scoped cursor pagination to coach assessment history and an accessible GDS action to load older attempts.
+- Preserve stable ordering, bounded page size, authorization and duplicate-load protection.
+- #576 remains partial pending its broader race, recovery and terminal-state acceptance. Whole-app GDS adoption remains partial in #574. No local test suites were run; GitHub CI ran configured checks. No athlete or KIDEX data changed. See the [versioned release record](docs/releases/v0.2.14.md).
 
 ## v0.2.13 — Complete player-switch draft warning · Production · 2026-12-02
 
