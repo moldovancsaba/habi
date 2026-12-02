@@ -71,7 +71,9 @@ export default function AdminConsole() {
     useState<PolicyReadiness | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmSetup, setConfirmSetup] = useState(false);
-  const [pendingRevoke, setPendingRevoke] = useState<PendingRevoke | null>(null);
+  const [pendingRevoke, setPendingRevoke] = useState<PendingRevoke | null>(
+    null,
+  );
   const [ownRole, setOwnRole] = useState<Role>("player");
   const [ownPlayerId, setOwnPlayerId] = useState("");
   const [ownPlayerName, setOwnPlayerName] = useState("");
@@ -432,7 +434,9 @@ export default function AdminConsole() {
         setMemberships((current) =>
           current.filter((item) => item.id !== action.membership.id),
         );
-        setMessage("A szerepkört visszavontuk; az érintett hozzáférés megszűnt.");
+        setMessage(
+          "A szerepkört visszavontuk; az érintett hozzáférés megszűnt.",
+        );
       }
       setPendingRevoke(null);
     } catch {
