@@ -1,6 +1,6 @@
 # Habi / KIDEX high-level design (HLD)
 
-**Version:** 0.2.1
+**Version:** 0.2.2
 **Reviewed:** 2026-12-02  
 **Architecture authority:** [system architecture](../architecture.md), [product requirements](../product-requirements.md), [KIDEX contract](../contracts/kidex-integration-v1.md).
 
@@ -36,7 +36,7 @@ flowchart LR
   Worker --> AI
 ```
 
-The browser never receives MongoDB or AI provider credentials. All KIDEX UI uses GDS; all authority is enforced server-side. The worker has no direct Atlas connection and does not participate in KIDEX assessment writes in release 0.2.1.
+The browser never receives MongoDB or AI provider credentials. All KIDEX UI uses GDS; all authority is enforced server-side. The worker has no direct Atlas connection and does not participate in KIDEX assessment writes in release 0.2.2.
 
 Tenant policy activation is gated by an immutable, version/hash-bound registry. A new tenant requires approved controller and retention policies; the current entries are drafts, so activation fails closed. Existing references are not rewritten. Owner/legal approval is an external prerequisite and is documented in [the policy registry](../policies/registry.md).
 
@@ -73,6 +73,6 @@ sequenceDiagram
 
 The survey lifecycle and result lifecycle are independent. Publishing a survey never publishes an athlete result. Revoking or expiring an assignment blocks the next athlete-scoped read/write/review while preserving historical records.
 
-## Availability boundary for 0.2.1
+## Availability boundary for 0.2.2
 
-Survey CRUD/versioning, coach assignment, Conductor attempt fill/resume, review/publication and parent/coach result projections are implemented in source. Role-aware Conductor navigation and same-key command recovery are live in Production. Migration 026 still needs an authenticated admin apply/readback before assignment expiry is active against production records. Global role/function toggles, instrument provenance approval, culture pulse, AI Coach KIDEX context, imported weekly plans/timeline/reliability/reassessment and full signed-in role-flow production acceptance are outside this release. Refer to [current status](../current-status.md) for precise evidence.
+Survey CRUD/versioning, coach assignment, Conductor attempt fill/resume, review/publication and parent/coach result projections are implemented in source. Role-aware Conductor navigation, same-key command recovery, explicit Superadmin/Conductor state and assignment expiry are live in Production. Authenticated Admin applied the registered migration set through 026 on 2026-12-02; see [release evidence](../releases/v0.2.2.md). Global role/function toggles, instrument provenance approval, culture pulse, AI Coach KIDEX context, imported weekly plans/timeline/reliability/reassessment and full signed-in role-flow production acceptance remain open. Refer to [current status](../current-status.md) for precise evidence.

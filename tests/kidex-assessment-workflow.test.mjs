@@ -5,6 +5,7 @@ import test from "node:test";
 import { runMigrations } from "../src/lib/database/migrations/runner.mjs";
 import { applySyntheticSeed } from "../src/lib/database/seed.mjs";
 import { validateContractDocument } from "../src/lib/database/contract-validation.mjs";
+import { createSsoOwnerSession } from "../src/lib/auth/browser-sso-session.mjs";
 import {
   createKidexSurvey,
   submitKidexSurvey,
@@ -89,6 +90,13 @@ test("coach assignment fences Conductor completion and exposes only completed at
     };
     validateContractDocument("habi_kidex_conductor_grants", grant);
     await db.collection("habi_kidex_conductor_grants").insertOne(grant);
+    await createSsoOwnerSession(db.collection("habi_sso_owner_sessions"), {
+      identityHash: conductorHash,
+      ownerHash: randomBytes(32).toString("hex"),
+      displayName: "Synthetic KIDEX Conductor",
+      hmacKey: "synthetic-test-session-hmac-key",
+      now,
+    });
 
     const create = await createKidexSurvey({
       request: request(
@@ -350,6 +358,9 @@ test("coach assignment fences Conductor completion and exposes only completed at
     await db
       .collection("habi_kidex_conductor_grants")
       .deleteOne({ identityHash: conductorHash });
+    await db
+      .collection("habi_sso_owner_sessions")
+      .deleteMany({ identityHash: conductorHash });
     await db.collection("audit").deleteMany({ requestId });
     await db
       .collection("idempotency")

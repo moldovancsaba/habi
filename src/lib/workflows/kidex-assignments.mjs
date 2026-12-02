@@ -40,7 +40,7 @@ async function coachMayAssign(db, principal, playerId, session) {
   ]);
   if (!player || !actor || !membership) throw new HabiApiError("NOT_FOUND");
 }
-function assignmentDto(item, now = new Date()) {
+function assignmentDto(item, now = new Date(), conductorLabel = null) {
   const status =
     item.status === "active" &&
     item.expiresAt !== null &&
@@ -54,6 +54,7 @@ function assignmentDto(item, now = new Date()) {
     templateId: item.templateId,
     templateVersion: item.templateVersion,
     conductorIdentityHash: item.conductorIdentityHash,
+    conductorLabel,
     status,
     revision: item.revision,
     createdAt: item.createdAt,
@@ -96,7 +97,7 @@ export async function listCoachKidexAssignmentOptions({
   playerId,
 }) {
   await coachMayAssign(db, principal, playerId);
-  const [templates, conductors, assignments] = await Promise.all([
+  const [templates, grants, sessions, assignments] = await Promise.all([
     db
       .collection("habi_kidex_survey_templates")
       .find({ tenantId: "habi", status: "published" })
@@ -110,12 +111,54 @@ export async function listCoachKidexAssignmentOptions({
       .limit(100)
       .toArray(),
     db
+      .collection("habi_sso_owner_sessions")
+      .find({
+        expiresAt: { $gt: new Date() },
+        revokedAt: null,
+        displayName: { $type: "string", $regex: "\\S" },
+      })
+      .sort({ lastSeenAt: -1 })
+      .limit(500)
+      .project({ _id: 0, identityHash: 1, displayName: 1 })
+      .toArray(),
+    db
       .collection("habi_kidex_conductor_assignments")
       .find({ tenantId: principal.tenantId, playerId })
       .sort({ createdAt: -1 })
       .limit(100)
       .toArray(),
   ]);
+  // Only a live, verified SSO display name is suitable for the coach's recipient picker.
+  // Names remain session-derived; do not copy personal labels into assignment records.
+  const namesByIdentity = new Map();
+  for (const session of sessions) {
+    const name =
+      typeof session.displayName === "string"
+        ? session.displayName.trim().replace(/\s+/gu, " ").slice(0, 100)
+        : "";
+    if (name && !namesByIdentity.has(session.identityHash))
+      namesByIdentity.set(session.identityHash, name);
+  }
+  const identitiesByName = new Map();
+  for (const grant of grants) {
+    const label = namesByIdentity.get(grant.identityHash);
+    if (!label) continue;
+    const key = label.normalize("NFKC").toLocaleLowerCase("hu-HU");
+    identitiesByName.set(key, (identitiesByName.get(key) ?? 0) + 1);
+  }
+  const conductors = grants.flatMap((grant) => {
+    const label = namesByIdentity.get(grant.identityHash);
+    if (
+      !label ||
+      identitiesByName.get(
+        label.normalize("NFKC").toLocaleLowerCase("hu-HU"),
+      ) !== 1
+    )
+      return [];
+    return [{ identityHash: grant.identityHash, label }];
+  });
+  // Duplicate or missing names are ambiguous; fail closed and direct the owner to #639.
+  const conductorLabelsRequired = grants.length - conductors.length;
   return {
     templates: templates.flatMap((template) =>
       template.publishedVersions.map((version) => ({
@@ -125,11 +168,12 @@ export async function listCoachKidexAssignmentOptions({
         itemCount: version.content.items.length,
       })),
     ),
-    conductors: conductors.map(({ identityHash }) => ({
-      identityHash,
-      label: `Conductor · ${identityHash.slice(0, 10)}`,
+    conductors,
+    conductorLabelsRequired,
+    assignments: assignments.map((item) => ({
+      ...assignmentDto(item),
+      conductorLabel: namesByIdentity.get(item.conductorIdentityHash) ?? null,
     })),
-    assignments: assignments.map((item) => assignmentDto(item)),
   };
 }
 
@@ -198,13 +242,22 @@ export async function createCoachKidexAssignment({
     now: () => now,
     async execute({ db: tx, session }) {
       await coachMayAssign(tx, principal, playerId, session);
-      const [grant, template] = await Promise.all([
+      const [grant, targetSession, template] = await Promise.all([
         tx
           .collection("habi_kidex_conductor_grants")
           .findOne(
             { identityHash: input.conductorIdentityHash, status: "active" },
             { session },
           ),
+        tx.collection("habi_sso_owner_sessions").findOne(
+          {
+            identityHash: input.conductorIdentityHash,
+            expiresAt: { $gt: now },
+            revokedAt: null,
+            displayName: { $type: "string", $regex: "\\S" },
+          },
+          { session, projection: { displayName: 1 } },
+        ),
         tx
           .collection("habi_kidex_survey_templates")
           .findOne(
@@ -215,7 +268,45 @@ export async function createCoachKidexAssignment({
       const version = template?.publishedVersions.find(
         (candidate) => candidate.version === input.templateVersion,
       );
-      if (!grant || !version) throw new HabiApiError("NOT_FOUND");
+      if (!grant || !targetSession || !version)
+        throw new HabiApiError("NOT_FOUND");
+      const activeGrantHashes = await tx
+        .collection("habi_kidex_conductor_grants")
+        .find({ status: "active" })
+        .project({ _id: 0, identityHash: 1 })
+        .limit(500)
+        .toArray();
+      const activeSessions = await tx
+        .collection("habi_sso_owner_sessions")
+        .find({
+          identityHash: {
+            $in: activeGrantHashes.map((entry) => entry.identityHash),
+          },
+          expiresAt: { $gt: now },
+          revokedAt: null,
+          displayName: { $type: "string", $regex: "\\S" },
+        })
+        .project({ _id: 0, identityHash: 1, displayName: 1 })
+        .limit(500)
+        .toArray();
+      const targetLabel = targetSession.displayName
+        .trim()
+        .replace(/\s+/gu, " ")
+        .normalize("NFKC")
+        .toLocaleLowerCase("hu-HU");
+      const sameNameCount = new Set(
+        activeSessions
+          .filter(
+            (entry) =>
+              entry.displayName
+                .trim()
+                .replace(/\s+/gu, " ")
+                .normalize("NFKC")
+                .toLocaleLowerCase("hu-HU") === targetLabel,
+          )
+          .map((entry) => entry.identityHash),
+      ).size;
+      if (sameNameCount !== 1) throw new HabiApiError("NOT_FOUND");
       const at = now.toISOString();
       const assignments = tx.collection("habi_kidex_conductor_assignments");
       const expired = await assignments
@@ -305,9 +396,23 @@ export async function createCoachKidexAssignment({
     id: receipt.resultRef.id,
   });
   if (!item) throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
+  const targetSession = await db.collection("habi_sso_owner_sessions").findOne(
+    {
+      identityHash: item.conductorIdentityHash,
+      expiresAt: { $gt: now },
+      revokedAt: null,
+      displayName: { $type: "string", $regex: "\\S" },
+    },
+    { projection: { displayName: 1 } },
+  );
   return {
     status: receipt.status,
-    item: assignmentDto(item, now),
+    item: assignmentDto(
+      item,
+      now,
+      targetSession?.displayName?.trim().replace(/\s+/gu, " ").slice(0, 100) ??
+        null,
+    ),
     replayed: receipt.replayed,
   };
 }

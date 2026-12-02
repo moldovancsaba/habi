@@ -6,11 +6,21 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Unreleased
 
-No unreleased product changes are currently recorded.
+The v0.2.3 coach assignment recipient and expiry update is on `main`; release remains pending exact-SHA CI and guarded Production deployment. See the [candidate release record](docs/releases/v0.2.3.md).
+
+## v0.2.3 — Clear coach assignment recipients · 2026-12-02
+
+Pre-1.0 patch candidate. See the [versioned release record](docs/releases/v0.2.3.md) for scope, verification, limitations, and deployment receipt.
+
+- Uses current verified SSO names for coach recipient selection and blocks missing/duplicate names until the legacy roster is reconciled.
+- Shows an explicit GDS confirmation naming athlete, Conductor, exact survey version and expiry before create/revoke.
+- Adds a GDS expiry-date control with a 90-day default and server-enforced 180-day maximum.
+- Updates the KIDEX API contract for readable assignment labels and `active|expired|revoked` state.
+- No local test suite was run; GitHub CI supplies automatic exact-SHA verification after push.
 
 ## v0.2.2 — Clear Superadmin and Conductor status · 2026-12-02
 
-Pre-1.0 patch release candidate; see the [versioned release record](docs/releases/v0.2.2.md). Adds an explicit, accessible current-account Conductor status to the Superadmin panel and clearer eligible-account empty states. This does not change role assignment or athlete-access contracts.
+Pre-1.0 patch release; see the [versioned release record](docs/releases/v0.2.2.md). Adds an explicit, accessible current-account Conductor status to the Superadmin panel and clearer eligible-account empty states. This does not change role assignment or athlete-access contracts. Released from exact source SHA `5b0bf0791e66d90acaffb94b6d82be1877ae0ebf`, CI run 46895369081, deployment `dpl_EMuAF4n6uVdvHWywckrc77dzzi4G`. Authenticated Admin subsequently applied registered migrations through 026.
 
 ## v0.2.1 — Production access and command recovery · 2026-12-02
 
@@ -19,7 +29,7 @@ Pre-1.0 patch release. See the [versioned release record](docs/releases/v0.2.1.m
 - Adds a caller-only KIDEX access API and role-aware GDS navigation for Conductors and Habi admins.
 - Preserves survey and assigned-assessment command keys and exact request bodies after uncertain responses; retries cannot silently become new writes.
 - Adds a fail-closed policy gate for new tenant activation and aligns GDS/accessibility/compliance packages at 6.12.0.
-- Adds assignment-expiry/reissue source and a Node 24 exact-SHA Production release gate. Migration 026 still requires authenticated admin apply/readback before expiry behavior is active on Production data.
+- Adds assignment-expiry/reissue source and a Node 24 exact-SHA Production release gate. Migration 026 was applied through the authenticated Admin update after v0.2.2 deployment; assignment expiry/reissue is active in Production.
 - Explicitly assigns the READY deployment to all three Production domains and verifies health, readiness and the expected unauthenticated access response before reporting release success.
 - Leaves controller/retention approval, full KIDEX parity, global function controls, player result UI and whole-app GDS adoption open.
 

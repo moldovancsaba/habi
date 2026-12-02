@@ -1,5 +1,9 @@
 # Habi — ellenőrzési napló
 
+## Habi v0.2.2 release and Admin migration · Production · 2026-12-02
+
+Source `5b0bf0791e66d90acaffb94b6d82be1877ae0ebf` passed [GitHub CI 46895369081](https://github.com/moldovancsaba/habi/actions/runs/46895369081) and was released as [v0.2.2](https://github.com/moldovancsaba/habi/releases/tag/v0.2.2). READY deployment `dpl_EMuAF4n6uVdvHWywckrc77dzzi4G` is assigned to all three Production aliases. The release command observed health/readiness 200 and anonymous `/api/kidex/access` 401. The owner was authenticated as Habi Superadmin and KIDEX Conductor in the side browser. Admin's idempotent database update completed; the resulting screen reported migration completion and preservation of existing log entries and tenant policy references. The bootstrap route executes the complete registered migration list, including 026. Assignment expiry/reissue is therefore active. No assignment, attempt, answer or result record was written. Tenant policy review remains blocked on owner/legal approval. No local test suite was run.
+
 ## Habi v0.2.1 release · Production · 2026-12-02
 
 Source `d457ddcee7a65d3d37bc70f45e5f0a3ce17a5cbe` passed [GitHub CI 46891881293](https://github.com/moldovancsaba/habi/actions/runs/46891881293). The guarded deployment created READY Vercel deployment [`dpl_7LTg24XtaeFaiBDq9gAcHvM9wCyD`](https://vercel.com/narimato/habi/dpl_7LTg24XtaeFaiBDq9gAcHvM9wCyD) on Node 24.x and assigned `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`. Cache-busting Production requests returned HTTP 200 from `/api/health` and `/api/ready`, HTTP 401 from anonymous `/api/kidex/access`, and the root page's deployment marker matched the deployment ID. The 401 confirms the route is present and enforces authentication; authenticated role journeys were not manually exercised. No local test suite was run and no athlete/survey/result record was created or changed by deployment.

@@ -14045,6 +14045,7 @@
                   "required": [
                     "templates",
                     "conductors",
+                    "conductorLabelsRequired",
                     "assignments"
                   ],
                   "properties": {
@@ -14052,7 +14053,30 @@
                       "type": "array"
                     },
                     "conductors": {
-                      "type": "array"
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "identityHash",
+                          "label"
+                        ],
+                        "properties": {
+                          "identityHash": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "conductorLabelsRequired": {
+                      "type": "integer",
+                      "minimum": 0
                     },
                     "assignments": {
                       "type": "array",
@@ -14998,16 +15022,23 @@
         "additionalProperties": false,
         "required": [
           "id",
+          "tenantId",
           "playerId",
           "templateId",
           "templateVersion",
           "conductorIdentityHash",
+          "conductorLabel",
           "status",
           "revision",
-          "expiresAt"
+          "createdAt",
+          "expiresAt",
+          "revokedAt"
         ],
         "properties": {
           "id": {
+            "type": "string"
+          },
+          "tenantId": {
             "type": "string"
           },
           "playerId": {
@@ -15020,19 +15051,39 @@
             "type": "integer"
           },
           "conductorIdentityHash": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "conductorLabel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100
           },
           "status": {
             "type": "string",
             "enum": [
               "active",
-              "revoked"
+              "revoked",
+              "expired"
             ]
           },
           "revision": {
             "type": "integer"
           },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
           "expiresAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "revokedAt": {
             "type": [
               "string",
               "null"

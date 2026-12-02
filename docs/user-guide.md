@@ -1,6 +1,6 @@
 # Habi — felhasználói útmutató
 
-A termék címe: [habigoal.com](https://habigoal.com). A felület magyar nyelvű. A gyökéroldal a játékos/szülő/edző munkaterület; az admin belépési pont közvetlenül [habigoal.com/admin](https://habigoal.com/admin). Ez az útmutató a production Habi alkalmazást írja le; a Prototype workspace `prototype/habi` könyvtára különálló review-prototípus, nem a production forrás. A Habi v0.2.1 KIDEX-funkcióinak forráskód- és elfogadási állapota a [követelményjegyzékben](product-requirements.md), az ellenőrzött éles állapot a [státuszjelentésben](current-status.md) található.
+A termék címe: [habigoal.com](https://habigoal.com). A felület magyar nyelvű. A gyökéroldal a játékos/szülő/edző munkaterület; az admin belépési pont közvetlenül [habigoal.com/admin](https://habigoal.com/admin). Ez az útmutató a production Habi alkalmazást írja le; a Prototype workspace `prototype/habi` könyvtára különálló review-prototípus, nem a production forrás. A Habi v0.2.2 KIDEX-funkcióinak forráskód- és elfogadási állapota a [követelményjegyzékben](product-requirements.md), az ellenőrzött éles állapot a [státuszjelentésben](current-status.md) található.
 
 ## KIDEX: szerepkörönkénti útmutató
 
@@ -8,7 +8,7 @@ KIDEX a szakmai felmérésmodul. A Habi Superadmin és a KIDEX Conductor két k�
 
 **KIDEX Conductor:** készíts vagy másolj kérdőív-piszkozatot, szerkeszd, küldd ellenőrzésre, majd tedd közzé. Az aktív edző egy konkrét játékoshoz rendeli hozzá a közzétett kérdőívverziót és a Conductort. Csak az így kijelölt Conductor láthatja az adott felmérést, kitöltheti és folytathatja a választ. Befejezés után a Conductor ellenőrzi az eredményt, majd külön közzéteszi azt a jogosult szülő és edző számára. A kérdőív közzététele nem teszi közzé az eredményt. A globális funkciókapcsolók UI-ja még nem érhető el.
 
-**Edző:** a kiválasztott játékos **KIDEX felmérés-hozzárendelések** részében válassz egy közzétett kérdőívverziót és aktív Conductort. Ellenőrizd a kiválasztott játékost és a hozzárendelés részleteit, majd add meg a feladatot; az aktív edző vissza is vonhatja. Az edző nem adhat rendszer-Conductor jogot és nem töltheti ki a felmérést a Conductor helyett.
+**Edző:** a kiválasztott játékos **KIDEX felmérés-hozzárendelések** részében válassz egy közzétett kérdőívverziót, egyértelmű nevű aktív Conductort és lejárati napot (alapérték 90 nap, maximum 180 nap). A megerősítés előtt ellenőrizd a játékost, Conductort, kérdőívverziót és lejáratot. Név nélküli vagy azonos nevű Conductort a rendszer nem enged kiválasztani; kérd a rendszergazdától az identitás-egyeztetést. Az aktív edző vissza is vonhatja a hozzárendelést; a korábbi felmérési előzmény megmarad. Az edző nem adhat rendszer-Conductor jogot és nem töltheti ki a felmérést a Conductor helyett.
 
 **Szülő:** a **KIDEX eredmények** lapon csak a már ellenőrzött és közzétett, jogosultság szerint látható eredmény jelenik meg. Az üres állapot nem feltétlenül hibát jelent: lehet, hogy még nincs kiosztott vagy publikált eredmény.
 

@@ -4385,6 +4385,7 @@ export default function HabiWorkspace() {
                     <CoachKidexAssignments
                       key={`kidex-${selectedPlayer.id}`}
                       playerId={selectedPlayer.id}
+                      playerLabel={selectedPlayer.displayName ?? "Sportoló"}
                       csrfToken={active.csrfToken}
                     />
                     <KidexResults
