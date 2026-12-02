@@ -1,5 +1,5 @@
 "use client";
-import { BodyText } from "@sovereignsquad/gds/client";
+import { BodyText, SemanticButton } from "@sovereignsquad/gds/client";
 import { timelineDirectSource } from "../lib/client/timeline-view-model.mjs";
 import { AiCoachButton } from "./ai-coach";
 import styles from "./metro-timeline.module.css";
@@ -607,18 +607,16 @@ export default function MetroTimeline({
                           </p>
                         )}
                         {record && createSavedConversationExport(record) ? (
-                          <button
-                            type="button"
-                            className="secondary"
+                          <SemanticButton
+                            action="download"
+                            label="Beszélgetés letöltése"
                             onClick={() =>
                               downloadTextFile(
                                 createSavedConversationExport(record) ?? "",
                                 "Habi-vezetett-beszelgetes.txt",
                               )
                             }
-                          >
-                            Beszélgetés letöltése
-                          </button>
+                          />
                         ) : null}
                         {record?.answerCodes?.length ? (
                           <dl className="event-checkin-answers">
@@ -649,16 +647,17 @@ export default function MetroTimeline({
         </ol>
         {page?.nextCursor && onLoadMore ? (
           <div className="story-more">
-            <button
-              type="button"
-              className="secondary"
+            <SemanticButton
+              action="back"
+              label={
+                loadingMore
+                  ? "Korábbi események betöltése…"
+                  : "Korábbi események betöltése"
+              }
+              loading={loadingMore}
               onClick={onLoadMore}
               disabled={loadingMore}
-            >
-              {loadingMore
-                ? "Korábbi események betöltése…"
-                : "Korábbi események betöltése"}
-            </button>
+            />
             {loadingMore && (
               <span role="status">A napló folytatását töltjük.</span>
             )}

@@ -111,3 +111,5 @@ A saját AI-memóriád a kérdező szerepköréhez kötött. A játékoshoz hozz
 ## Routine history and knowledge review
 
 Routine history uses the General Design System (GDS) actions and text field for trying, pausing and editing routines. Knowledge review and submission use GDS text fields, review actions and approval checkboxes. Coach record sharing uses GDS actions; disabled and busy states remain visible while requests are in progress. These controls do not change who may access or publish data.
+
+Coach interpretation review uses a GDS rationale field, source-verification checkbox and decision actions. The event timeline uses GDS actions for downloading an available conversation export and loading older events. Each action preserves the existing role/eligibility and authorization checks.

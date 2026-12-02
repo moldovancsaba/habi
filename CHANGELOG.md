@@ -8,6 +8,12 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 The current Production source release is [v0.2.22](https://github.com/moldovancsaba/habi/releases/tag/v0.2.22) from exact source commit `4e053cd5147e1142aca584fe1965aebae8ccfa56`; see the [versioned release record](docs/releases/v0.2.22.md). Whole-app GDS adoption remains partial.
 
+## v0.2.23 — GDS review and timeline actions · Candidate
+
+- Replace native interpretation review buttons, source-checked checkbox and rationale field with GDS controls. Replace timeline conversation download and load-more actions with GDS `SemanticButton`.
+- Preserve existing review eligibility, busy states, source gates, API requests and timeline paging behavior. No API, persistence or policy behavior changed.
+- Whole-app GDS migration and accessibility acceptance remain open. No local test suites were run; GitHub CI is the exact-SHA release gate.
+
 ## v0.2.22 — GDS routine, knowledge and sharing controls · Production · 2026-12-02
 
 - Replace native buttons and text fields in routine history, knowledge review/entry and coach record sharing with GDS controls. Preserve existing labels, validation, disabled/busy states and request behavior.

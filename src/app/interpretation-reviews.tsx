@@ -1,6 +1,11 @@
 "use client";
 import { AiCoachButton } from "./ai-coach";
 import { useCallback, useEffect, useState } from "react";
+import {
+  SemanticButton,
+  Textarea as GdsTextarea,
+} from "@sovereignsquad/gds/client";
+import { AdminCheckbox as GdsCheckbox } from "@sovereignsquad/gds-admin/client";
 import { productRequest, commandMessage } from "./product-request";
 import styles from "./workspace.module.css";
 type Ref = { id: string; revision: number; span: string | null };
@@ -89,13 +94,12 @@ export default function InterpretationReviews({
         velük.
       </p>
       {notice && <p role="status">{notice}</p>}
-      <button
-        className={styles.secondary}
-        type="button"
+      <SemanticButton
+        action="refresh"
+        label="Válaszok frissítése"
+        loading={busy}
         onClick={() => void load()}
-      >
-        Válaszok frissítése
-      </button>
+      />
       {items.map((item) => (
         <article className={styles.dataCard} key={item.id}>
           <p className={styles.eyebrow}>
@@ -154,30 +158,31 @@ export default function InterpretationReviews({
                   </details>
                 );
               })}
-              <label>
-                <input
-                  type="checkbox"
-                  checked={checked[item.id + claim.id] ?? false}
-                  onChange={(e) =>
-                    setChecked({
-                      ...checked,
-                      [item.id + claim.id]: e.target.checked,
-                    })
-                  }
-                />
-                Az állítást a megnyitott forrásokkal összevetettem.
-              </label>
+              <GdsCheckbox
+                name={`${item.id}-${claim.id}-checked`}
+                label="Az állítást a megnyitott forrásokkal összevetettem."
+                checked={checked[item.id + claim.id] ?? false}
+                onChange={(value) =>
+                  setChecked({
+                    ...checked,
+                    [item.id + claim.id]: value,
+                  })
+                }
+              />
             </div>
           ))}
           {Boolean(item.answer?.claims.length) && (
             <>
-              <label htmlFor={`review-${item.id}`}>Indoklás</label>
-              <textarea
+              <GdsTextarea
+                label="Indoklás"
                 id={`review-${item.id}`}
                 maxLength={2000}
                 value={rationale[item.id] ?? ""}
                 onChange={(e) =>
-                  setRationale({ ...rationale, [item.id]: e.target.value })
+                  setRationale({
+                    ...rationale,
+                    [item.id]: e.currentTarget.value,
+                  })
                 }
               />
               <div className={styles.actions}>
@@ -186,9 +191,16 @@ export default function InterpretationReviews({
                   ["needs_revision", "Javítást kérek"],
                   ["rejected", "Elutasítom"],
                 ].map(([decision, label]) => (
-                  <button
-                    className={styles.secondary}
-                    type="button"
+                  <SemanticButton
+                    action={
+                      decision === "approved"
+                        ? "check"
+                        : decision === "rejected"
+                          ? "delete"
+                          : "edit"
+                    }
+                    label={label}
+                    loading={busy}
                     key={decision}
                     disabled={
                       busy ||
@@ -207,9 +219,7 @@ export default function InterpretationReviews({
                         ))
                     }
                     onClick={() => void review(item, decision)}
-                  >
-                    {label}
-                  </button>
+                  />
                 ))}
               </div>
             </>

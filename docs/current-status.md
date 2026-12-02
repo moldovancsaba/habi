@@ -4,6 +4,8 @@ Checked **2026-12-02**. Habi v0.2.22 is deployed from exact source commit `4e053
 
 ## Recent production delivery · 2026-12-02
 
+- v0.2.23 is the next #574 delivery candidate: coach interpretation review and timeline download/paging actions now use GDS controls. Source/API behavior is unchanged. Changed-file lint and the exact-SHA CI/Production gate are pending. See [candidate release notes](releases/v0.2.23.md).
+
 - v0.2.22 delivered the #574 GDS control slice for routine history, knowledge review/entry and coach record sharing. Exact-SHA CI passed; Production deployment is READY on all aliases with health/readiness and anonymous KIDEX access verified. No API or data behavior changed. See [v0.2.22](releases/v0.2.22.md).
 
 - v0.2.21 delivered the #574 check-in chart slice: custom SVG/CSS is replaced by GDS `GdsChart` line/bar rendering with its accessible table fallback, plus GDS answer tables. The migration is recorded in architecture, user guide, and GDS adoption plan. No local test suites or athlete/KIDEX data changed. See [v0.2.21](releases/v0.2.21.md).
