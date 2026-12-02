@@ -1,6 +1,6 @@
 # Habi / KIDEX product requirements
 
-**Current release:** Habi 0.2.0 (pre-1.0 snapshot; see [release record](releases/v0.2.0.md)).  
+**Current release:** Habi 0.2.1 (pre-1.0 snapshot; see [release record](releases/v0.2.1.md)).
 **Authority:** owner-confirmed product decisions, [KIDEX integration contract](contracts/kidex-integration-v1.md), current code and [Project 14](https://github.com/users/moldovancsaba/projects/14).  
 **Quality standard:** every UI change uses only [General Design System issue 81](https://github.com/sovereignsquad/general-design-system/issues/81); accessibility is required.
 
@@ -20,7 +20,7 @@ Habi is the daily routine, habit, check-in and athlete-feedback product. KIDEX i
 | Player / athlete | Use daily Habi routines and check-ins; future KIDEX participant result view requires a separate product decision. | Habi daily flows delivered. No KIDEX fill or result UI in this release. |
 | Parent | Support a linked athlete and view only authorized, published KIDEX results. | Published-result view is implemented; full production journey and consent/quality acceptance remain partial. |
 | Coach | Use Habi coach workspace; assign a specific published survey and active Conductor to an authorized athlete; revoke assignment; view authorized published result. | Assignment UI/API and coach/parent result projection implemented. Full signed-in Production acceptance remains open. |
-| KIDEX Conductor | Author/edit drafts, submit and publish immutable survey versions; fill/resume only exact active coach assignments; review and separately publish assigned results. | Core authoring, fill, review and publication implemented. Discoverability, lifecycle clarity and full journey acceptance remain open. |
+| KIDEX Conductor | Author/edit drafts, submit and publish immutable survey versions; fill/resume only exact active coach assignments; review and separately publish assigned results. | Core authoring, fill, review and publication are implemented; role-aware KIDEX navigation and idempotent timeout recovery are live. Full authenticated journey acceptance and lifecycle clarity remain open. |
 | Habi Superadmin | Manage Habi administrative access and grant/revoke system-wide KIDEX Conductor permission. | Grant management implemented. It is not a Conductor grant and gives no athlete scope. Own Conductor grant cannot be revoked. |
 
 ## Requirements and delivery state
@@ -34,14 +34,14 @@ Habi is the daily routine, habit, check-in and athlete-feedback product. KIDEX i
 | KX-04 | Assigned Conductor fills and resumes one question at a time; responses remain scoped to exact assignment and version. | Partial: source and Mongo workflow covered; live full assessment acceptance remains open. | [#617](https://github.com/moldovancsaba/habi/issues/617), [#618](https://github.com/moldovancsaba/habi/issues/618) |
 | KX-05 | Completion is private; review and result publication are separate from survey publication. | Partial: transitions and UI implemented; full quality/consent gates and Production journey remain open. | [#619](https://github.com/moldovancsaba/habi/issues/619), [#620](https://github.com/moldovancsaba/habi/issues/620), [#621](https://github.com/moldovancsaba/habi/issues/621) |
 | KX-06 | Parent/coach reads are restricted to linked/authorized athletes and exact published results. | Partial: scoped UI/API implemented; full Production proof remains open. | [#622](https://github.com/moldovancsaba/habi/issues/622), [#626](https://github.com/moldovancsaba/habi/issues/626) |
-| KX-07 | Superadmin and Conductor roles, empty states, entry points and actions are understandable to each persona. | Partial: role copy exists; review found missing non-Superadmin navigation and confusing states/lifecycle naming. | [persona review](reviews/2026-12-01-kidex-persona-ui-egm-review.md), [#591](https://github.com/moldovancsaba/habi/issues/591) |
+| KX-07 | Superadmin and Conductor roles, empty states, entry points and actions are understandable to each persona. | Partial: role-aware entry and access explanation are live; lifecycle naming, grant-panel states and signed-in persona acceptance remain open. | [persona review](reviews/2026-12-01-kidex-persona-ui-egm-review.md), [#591](https://github.com/moldovancsaba/habi/issues/591), [#640](https://github.com/moldovancsaba/habi/issues/640) |
 | KX-08 | Every new UI uses GDS and meets keyboard, screen reader, contrast, zoom/reflow, reduced-motion and recovery requirements. | Partial: targeted KIDEX GDS audit passes; whole-app GDS/a11y is incomplete. | [#574](https://github.com/moldovancsaba/habi/issues/574), [GDS gap list](gds/habigoal-gds-gap-request.md) |
 | KX-09 | Preserve source instrument wording, provenance, usage rights and version identity before publication. | Not delivered: current seed inventory does not establish rights. | [#614](https://github.com/moldovancsaba/habi/issues/614) |
 | KX-10 | Global role/function capability registry and system-wide toggles. | Not delivered: product contract only; no operator UI is available. | [#612](https://github.com/moldovancsaba/habi/issues/612), [#613](https://github.com/moldovancsaba/habi/issues/613) |
 | KX-11 | Anonymous culture pulse with threshold suppression and no respondent identity. | Not delivered. | [#624](https://github.com/moldovancsaba/habi/issues/624) |
 | KX-12 | AI Coach may use only currently authorized published KIDEX result revisions. | Not delivered. | [#623](https://github.com/moldovancsaba/habi/issues/623) |
 | KX-13 | Deliver imported KIDEX's weekly plans, longitudinal timeline, reliability alerts and guided reassessment. | Not delivered; decomposed into independent functions. | [#627](https://github.com/moldovancsaba/habi/issues/627), [#628](https://github.com/moldovancsaba/habi/issues/628), [#629](https://github.com/moldovancsaba/habi/issues/629), [#630](https://github.com/moldovancsaba/habi/issues/630) |
-| KX-14 | Prove complete coach→Conductor→family journey in Production without altering real records during verification. | Not delivered: only library/empty-queue production state is verified. | [#626](https://github.com/moldovancsaba/habi/issues/626) |
+| KX-14 | Prove complete coach→Conductor→family journey in Production without altering real records during verification. | Not delivered: release route, health, readiness and anonymous access boundary are verified; the signed-in end-to-end journey and owner-authorized safe fixture are not. | [#626](https://github.com/moldovancsaba/habi/issues/626) |
 
 ## Non-functional requirements
 

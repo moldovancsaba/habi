@@ -1,6 +1,6 @@
 # Habi / KIDEX low-level design (LLD)
 
-**Version:** 0.2.0  
+**Version:** 0.2.1
 **Reviewed:** 2026-12-02  
 **Implementation:** `src/lib/kidex`, `src/lib/workflows/kidex-*`, `src/app/api/kidex`, `src/app/api/v1/players/[playerId]/kidex-*`, `src/app/kidex-surveys.tsx`, `src/app/coach-kidex-assignments.tsx`, `src/app/kidex-results.tsx`.
 
@@ -50,7 +50,7 @@ All migrations are additive and checksum-recorded in `_habi_migrations`. Do not 
 - Result review: `pending_review → approved | rejected | needs_revision`; publication is a separate `unpublished → published` transition after approval. Rejection/revision requests do not publish.
 - Assignment: active until expiry or coach revocation. Expired records remain in history and do not block a fresh assignment for the same instrument version. Both the system grant and an active, unexpired assignment are checked for every athlete-specific operation. Revocation does not erase attempts/results.
 - Access: Superadmin ≠ Conductor; Conductor ≠ athlete assignment; email is not identity proof; opaque IDs do not authorize access.
-- Result readers: parent/coach receive only current authorized publication revisions. No pending result or answer enters telemetry. Player-facing KIDEX result UI is not implemented in 0.2.0.
+- Result readers: parent/coach receive only current authorized publication revisions. No pending result or answer enters telemetry. Player-facing KIDEX result UI is not implemented in 0.2.1.
 
 ## Failure, retry and recovery
 

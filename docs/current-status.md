@@ -12,9 +12,9 @@ Checked **2026-12-02**. Habi **v0.2.1** is live in Production from source commit
 
 ## Latest source and production release
 
-- Source release: [GitHub Release v0.2.0](https://github.com/moldovancsaba/habi/releases/tag/v0.2.0), tag points to `57aeda8e0430437ce1f2d514717fbd7a47fca732`.
-- Release CI [46867659212](https://github.com/moldovancsaba/habi/actions/runs/46867659212) passed API coverage, application regression, lint, typecheck, build and the `CI / web` aggregate. Local checks also passed; source inventory remains incomplete by design, as shown below.
-- Vercel Production deployment [`dpl_8XWgUR15ueEEoSkU9JpgehU5fHmB`](https://habi-9k28n7apr-narimato.vercel.app) is READY with production aliases. Public `/api/health` returned 200. Inspection does not return the deployed source SHA.
+- Source release: [GitHub Release v0.2.1](https://github.com/moldovancsaba/habi/releases/tag/v0.2.1), annotated tag points to deployed source `d457ddcee7a65d3d37bc70f45e5f0a3ce17a5cbe`.
+- Release CI [46891881293](https://github.com/moldovancsaba/habi/actions/runs/46891881293) passed API coverage, application CI, lint, typecheck, build and the aggregate `CI / web` job. No local test suite was run.
+- Vercel Production deployment [`dpl_7LTg24XtaeFaiBDq9gAcHvM9wCyD`](https://vercel.com/narimato/habi/dpl_7LTg24XtaeFaiBDq9gAcHvM9wCyD) is READY on Node 24.x with all three production aliases. Health/readiness returned 200; anonymous `/api/kidex/access` returned 401; the page deployment marker matched the recorded deployment ID.
 
 - `main` contains direct commits `52e0a7a` (survey CRUD, assignment, assessment and result review flows), `ff99d22` (assignment migration guard fix), and `ffc139f` (survey archive control). Their CI runs [46700266435](https://github.com/moldovancsaba/habi/actions/runs/46700266435), [46701195424](https://github.com/moldovancsaba/habi/actions/runs/46701195424), and [46702005240](https://github.com/moldovancsaba/habi/actions/runs/46702005240) passed.
 - Vercel deployment [`dpl_CeE2UjTRLirXN1Lj5eeoZrNtb2od`](https://habi-oaia8mn6h-narimato.vercel.app) is READY and aliases `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`. It was deployed after commit `ffc139f`; deploy time and local source sequence match, though Vercel inspection does not expose a Git SHA field.
