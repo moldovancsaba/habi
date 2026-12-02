@@ -1,8 +1,10 @@
 # Habi change and release notes
 
-## Unreleased · KIDEX Culture Pulse foundations
+## 0.2.48 — 2026-12-03
 
-- Add an aggregate-only Culture Pulse domain, one-use anonymous links, GDS Conductor and respondent surfaces, threshold suppression, and migration 028. The source remains unavailable until owner policy/instrument approval and explicit global capability activation. Exact-SHA CI, deployment, release version and authenticated acceptance are pending.
+- Ship the KIDEX Culture Pulse aggregate-only compatibility flow: role-targeted launches, 21-day single-use links, anonymous GDS respondent UI, Conductor summaries, and suppression of counts/scores below the configured minimum. No child linkage or respondent-level answers are stored.
+- Add strict additive migration 028 and API contract 2.10.0. Policy and instrument approvals remain fail-closed and the global capability remains disabled.
+- Exact-SHA CI [46994984696](https://github.com/moldovancsaba/habi/actions/runs/46994984696) passed for `7ad9c07af80f945c4c2bbb068605825d2715dada`; the guarded Production deployment [`dpl_4UvNFJkubus3jSoputSMnBGpR4MF`](https://vercel.com/narimato/habi/dpl_4UvNFJkubus3jSoputSMnBGpR4MF) is READY with all aliases assigned. Health/readiness returned 200 and anonymous KIDEX access returned 401. Authenticated Admin reported database update complete and existing policy references preserved; the Admin UI does not show the migration ledger checksum. No capability settings or athlete/survey data changed. See [release record](docs/releases/v0.2.48.md).
 
 ## 0.2.47 — 2026-12-02
 
