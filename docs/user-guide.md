@@ -162,3 +162,7 @@ Filter loaded events by type, source or time range, and select a day using the G
 ## Knowledge search and guided entry
 
 Search the coach knowledge library, describe a topic in your own words, and optionally add a pain-location detail using GDS fields. The guided suggestions and support request retain their existing behavior.
+
+## Athlete goals and trusted-adult preparation
+
+Prepare a conversation with a trusted adult, preview the message and choose whether to save it to your diary. You can also set your own goal and a review interval, then choose whether to include goal history in a download. GDS controls preserve these user-controlled save and download actions.
