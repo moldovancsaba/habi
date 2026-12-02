@@ -6,13 +6,13 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.30](https://github.com/moldovancsaba/habi/releases/tag/v0.2.30) from exact source commit `7d4a459a12a2495f439f488e1adc4accd4443797`; see the [versioned release record](docs/releases/v0.2.30.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.31](https://github.com/moldovancsaba/habi/releases/tag/v0.2.31) from exact source commit `7a09d0f50bb7a7c05076deb76ece78fee8854533`; see the [versioned release record](docs/releases/v0.2.31.md). Whole-app GDS adoption remains partial.
 
-## v0.2.31 — GDS role request and reminders · Candidate
+## v0.2.31 — GDS role request and reminders · Production · 2026-12-02
 
 - Replace the role-request display-name input and reminder enabled/time fields with GDS controls.
 - Preserve request validation, read-only prefilled name behavior, reminder state and save semantics. No API, authorization, persistence or policy behavior changed.
-- Workspace form migration and representative accessibility acceptance remain open. No local test suites were run; GitHub CI is the exact-SHA release gate.
+- Exact-SHA CI [46960047866](https://github.com/moldovancsaba/habi/actions/runs/46960047866) passed. Guarded Vercel Production deployment [`dpl_3HDdb3eS4hzHJWJGKcC5N7G2e9vT`](https://vercel.com/narimato/habi/dpl_3HDdb3eS4hzHJWJGKcC5N7G2e9vT) is READY with all aliases assigned. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Workspace form migration and accessibility acceptance remain open. No local test suites were run; no athlete/KIDEX data changed.
 
 ## v0.2.30 — GDS multi-role workspace actions · Production · 2026-12-02
 
