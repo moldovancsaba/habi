@@ -88,3 +88,8 @@ Stable merged-timeline pagination (#581), downstream invalidation, human handoff
 - The 19-turn held-out offline replay plus an unfilled review correctly returns **NOT_ACCEPTED**. No live language-quality pass or human acceptance is claimed.
 
 Browser checks used only the isolated `habi_audit_acceptance_test` database and synthetic actors. Production deployment/SHA verification is recorded separately in the associated issue updates.
+
+
+## Assessment history pagination follow-up — #576 / #577
+
+The original latest-100 limit was replaced by stable cursor pagination in v0.2.14. GET `/api/v1/players/{playerId}/assessment-attempts` accepts `limit` (default 50, maximum 100) and an opaque `cursor`, returns `nextCursor`, and orders by `createdAt`/`id` descending using the existing scoped history index. The coach GDS screen appends older pages without replacing already-loaded entries. Tenant/player eligibility checks still run for every request. This removes the prior visibility cap; it does not make interrupted attempts resumable or close remaining concurrency/revocation acceptance.

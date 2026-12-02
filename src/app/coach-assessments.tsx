@@ -78,24 +78,42 @@ export default function CoachAssessments({
   const [fields, setFields] = useState<Fields>(initialFields);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [history, setHistory] = useState<Attempt[]>([]);
+  const [nextHistoryCursor, setNextHistoryCursor] = useState<string | null>(
+    null,
+  );
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [loadingMoreHistory, setLoadingMoreHistory] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const pending = useRef<{ fingerprint: string; key: string } | null>(null);
+  const loadingMoreHistoryRef = useRef(false);
   const scope = useRef(playerId);
   scope.current = playerId;
-  const load = useCallback(async () => {
-    const result = await productRequest(
-      `/api/v1/players/${encodeURIComponent(playerId)}/assessment-attempts`,
-      csrfToken,
-      undefined,
-      "GET",
-    );
-    if (scope.current === playerId) setHistory(result.items);
-  }, [playerId, csrfToken]);
+  const load = useCallback(
+    async (cursor: string | null = null, append = false) => {
+      const query = new URLSearchParams({ limit: "50" });
+      if (cursor) query.set("cursor", cursor);
+      const result = await productRequest(
+        `/api/v1/players/${encodeURIComponent(playerId)}/assessment-attempts?${query}`,
+        csrfToken,
+        undefined,
+        "GET",
+      );
+      if (scope.current === playerId) {
+        setHistory((current) =>
+          append ? [...current, ...result.items] : result.items,
+        );
+        setNextHistoryCursor(result.nextCursor ?? null);
+      }
+    },
+    [playerId, csrfToken],
+  );
   useEffect(() => {
     let current = true;
+    setLoading(true);
+    setHistory([]);
+    setNextHistoryCursor(null);
     void load()
       .catch((e) => {
         if (current) setError(commandMessage(e));
@@ -145,6 +163,20 @@ export default function CoachAssessments({
       setError(commandMessage(e));
     } finally {
       setBusy(false);
+    }
+  }
+  async function loadOlderHistory() {
+    if (!nextHistoryCursor || loadingMoreHistoryRef.current) return;
+    loadingMoreHistoryRef.current = true;
+    setLoadingMoreHistory(true);
+    setError("");
+    try {
+      await load(nextHistoryCursor, true);
+    } catch (e) {
+      setError(commandMessage(e));
+    } finally {
+      loadingMoreHistoryRef.current = false;
+      setLoadingMoreHistory(false);
     }
   }
   const base = `/api/v1/assessment-attempts/${encodeURIComponent(attempt?.id ?? "")}`;
@@ -446,6 +478,15 @@ export default function CoachAssessments({
                 )}
               </SectionPanel>
             ))}
+            {nextHistoryCursor && (
+              <SemanticButton
+                action="refresh"
+                label="Régebbi alkalmak betöltése"
+                loading={loadingMoreHistory}
+                disabled={loadingMoreHistory || busy}
+                onClick={() => void loadOlderHistory()}
+              />
+            )}
           </GdsStack>
         </SectionPanel>
       </GdsStack>

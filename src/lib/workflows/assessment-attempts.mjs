@@ -61,15 +61,72 @@ export async function readAssessmentAttempt({
       : a,
   );
 }
-export async function listAssessmentAttempts({ db, principal, playerId }) {
+export async function listAssessmentAttempts({
+  db,
+  principal,
+  playerId,
+  limit = 50,
+  cursor = null,
+}) {
+  if (!Number.isInteger(limit) || limit < 1 || limit > 100) invalid();
+  const position = cursor === null ? null : decodeHistoryCursor(cursor);
   await authorise(db, principal, playerId);
+  const query = {
+    tenantId: principal.tenantId,
+    playerId,
+    ...(position
+      ? {
+          $or: [
+            { createdAt: { $lt: position.createdAt } },
+            { createdAt: position.createdAt, id: { $lt: position.id } },
+          ],
+        }
+      : {}),
+  };
   const items = await db
     .collection("assessment_attempts")
-    .find({ tenantId: principal.tenantId, playerId })
+    .find(query)
     .sort({ createdAt: -1, id: -1 })
-    .limit(100)
+    .limit(limit + 1)
     .toArray();
-  return { items: items.map(dto) };
+  const hasMore = items.length > limit;
+  const page = hasMore ? items.slice(0, limit) : items;
+  return {
+    items: page.map(dto),
+    nextCursor: hasMore ? encodeHistoryCursor(page.at(-1)) : null,
+  };
+}
+
+function encodeHistoryCursor(attempt) {
+  return Buffer.from(
+    JSON.stringify({ createdAt: attempt.createdAt, id: attempt.id }),
+  ).toString("base64url");
+}
+
+function decodeHistoryCursor(cursor) {
+  if (
+    typeof cursor !== "string" ||
+    cursor.length > 512 ||
+    !/^[A-Za-z0-9_-]+$/.test(cursor)
+  )
+    invalid();
+  try {
+    const position = JSON.parse(Buffer.from(cursor, "base64url").toString());
+    if (
+      !position ||
+      typeof position !== "object" ||
+      Array.isArray(position) ||
+      typeof position.createdAt !== "string" ||
+      new Date(position.createdAt).toISOString() !== position.createdAt ||
+      typeof position.id !== "string" ||
+      position.id.length < 1 ||
+      position.id.length > 128
+    )
+      invalid();
+    return { createdAt: position.createdAt, id: position.id };
+  } catch {
+    invalid();
+  }
 }
 export async function writeAssessmentAttempt({
   request,

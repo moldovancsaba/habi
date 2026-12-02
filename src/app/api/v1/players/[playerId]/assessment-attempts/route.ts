@@ -30,6 +30,8 @@ export async function GET(
   context: { params: Promise<{ playerId: string }> },
 ) {
   const { playerId } = await context.params;
+  const query = new URL(request.url).searchParams;
+  const limitValue = query.get("limit");
   return runAuthorizedHabiRoute(
     request,
     "assessment.start.get",
@@ -37,7 +39,15 @@ export async function GET(
       await runMigrations(runtime.db, new Date(), [
         "020-durable-assessment-attempts",
       ]);
-      const result = await listAssessmentAttempts({ ...runtime, playerId });
+      const result = await listAssessmentAttempts({
+        ...runtime,
+        playerId,
+        limit:
+          limitValue === null || !/^\d+$/.test(limitValue)
+            ? Number.NaN
+            : Number(limitValue),
+        cursor: query.get("cursor"),
+      });
       return Response.json(result);
     },
   );

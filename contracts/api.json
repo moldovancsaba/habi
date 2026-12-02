@@ -3991,7 +3991,7 @@
       },
       "get": {
         "operationId": "get_v1_players_playerId_assessment_attempts",
-        "description": "Coach-scoped assessment history/read. A different eligible coach observes; only the capturing actor can mutate. History returns the newest 100 attempts.",
+        "description": "Cursor-paged coach-scoped assessment history. Each eligible coach can read persisted attempts; only the capturing actor can mutate. Results use stable descending createdAt/id order.",
         "security": [
           {
             "sessionCookie": []
@@ -4004,6 +4004,26 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 512
             }
           }
         ],
@@ -4020,10 +4040,18 @@
                       "items": {
                         "$ref": "./schemas.json#/$defs/DurableAssessmentReadDTO"
                       }
+                    },
+                    "nextCursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Opaque cursor for the next older page; null when history is exhausted."
                     }
                   },
                   "required": [
-                    "items"
+                    "items",
+                    "nextCursor"
                   ],
                   "additionalProperties": false
                 }

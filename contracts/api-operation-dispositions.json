@@ -907,7 +907,7 @@
       "method": "GET",
       "path": "/v1/players/{playerId}/assessment-attempts",
       "state": "implemented",
-      "reason": "Runtime read adapter for durable coach assessment state.",
+      "reason": "Cursor-paged coach-scoped durable assessment history; stable createdAt/id descending order with bounded page reads.",
       "ownerIssue": "https://github.com/moldovancsaba/habi/issues/576"
     },
     {
