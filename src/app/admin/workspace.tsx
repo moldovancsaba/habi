@@ -826,7 +826,7 @@ export default function AdminConsole() {
                             </div>
                           )}
                           <SemanticButton
-                            action="create"
+                            action="add"
                             label="Meghívó létrehozása és a kérelmezőhöz kötése"
                             type="button"
                             loading={busy}
@@ -934,7 +934,7 @@ export default function AdminConsole() {
                     </>
                   )}
                   <SemanticButton
-                    action="create"
+                    action="add"
                     label={busy ? "Meghívó készül…" : "Meghívó létrehozása"}
                     loading={busy}
                     disabled={
