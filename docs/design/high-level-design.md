@@ -38,6 +38,8 @@ flowchart LR
 
 The browser never receives MongoDB or AI provider credentials. All KIDEX UI uses GDS; all authority is enforced server-side. The worker has no direct Atlas connection and does not participate in KIDEX assessment writes in release 0.2.0.
 
+Tenant policy activation is gated by an immutable, version/hash-bound registry. A new tenant requires approved controller and retention policies; the current entries are drafts, so activation fails closed. Existing references are not rewritten. Owner/legal approval is an external prerequisite and is documented in [the policy registry](../policies/registry.md).
+
 ## Authority model
 
 - Habi membership roles are `player`, `parent`, and `coach`.

@@ -8,6 +8,9 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 - Persist expired KIDEX assignments as auditable history and allow safe coach reissue of the same published survey version.
 - Align Node.js 24 across local development, GitHub Actions and Vercel; require successful exact-SHA CI before the authenticated Production release command runs.
+- Fail closed when tenant bootstrap references draft controller/retention policies; expose readiness through GDS status and confirmation surfaces. Owner/legal approval remains required.
+- Upgrade GDS, accessibility and compliance dependencies together to 6.12.0; package export review confirms the metro/event timeline gap remains.
+- Correct the migration-store authority test fixture to recognize the separate 023, 024 and 026 ledger checks.
 
 ## v0.2.0 — KIDEX survey and assigned assessment foundation · 2026-12-02
 

@@ -5,6 +5,7 @@ import { hasAdminPermission } from "@/lib/auth/admin-permission.mjs";
 import { getDatabase } from "@/lib/database/mongo";
 import { validateContractDocument } from "@/lib/database/contract-validation.mjs";
 import { runMigrations } from "@/lib/database/migrations/runner.mjs";
+import { evaluatePolicyReferences } from "@/lib/policies/registry.mjs";
 
 const RETENTION_POLICY_ID = "habi-retention-v1-draft";
 const CONTROLLER_POLICY_ID = "habi-controller-v1-draft";
@@ -62,28 +63,36 @@ export async function POST(request: Request): Promise<Response> {
       throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
     }
 
-    const migration = await runMigrations(db);
-    const now = new Date().toISOString();
-    const tenant = {
-      id: "habi",
-      tenantId: "habi",
-      schemaVersion: 2,
-      revision: 1,
-      createdAt: now,
-      updatedAt: now,
-      retentionPolicyId: RETENTION_POLICY_ID,
-      status: "active",
-      controllerPolicyId: CONTROLLER_POLICY_ID,
+    const tenants = db.collection("tenants");
+    const existing = await tenants.findOne({ id: "habi", tenantId: "habi" });
+    const candidate = {
+      retentionPolicyId:
+        process.env.HG_RETENTION_POLICY_ID ?? RETENTION_POLICY_ID,
+      controllerPolicyId:
+        process.env.HG_CONTROLLER_POLICY_ID ?? CONTROLLER_POLICY_ID,
     };
-    validateContractDocument("tenants", tenant);
-    await db
-      .collection("tenants")
-      .updateOne(
-        { id: tenant.id, tenantId: tenant.tenantId },
-        { $setOnInsert: tenant },
-        { upsert: true },
-      );
-    const stored = await db.collection("tenants").findOne(
+    const candidateReadiness = evaluatePolicyReferences(candidate);
+    if (!existing && !candidateReadiness.activationReady)
+      throw new HabiApiError("POLICY_CONFIGURATION_REQUIRED");
+
+    const migration = await runMigrations(db);
+    if (!existing) {
+      const now = new Date().toISOString();
+      const tenant = {
+        id: "habi",
+        tenantId: "habi",
+        schemaVersion: 2,
+        revision: 1,
+        createdAt: now,
+        updatedAt: now,
+        retentionPolicyId: candidate.retentionPolicyId,
+        status: "active",
+        controllerPolicyId: candidate.controllerPolicyId,
+      };
+      validateContractDocument("tenants", tenant);
+      await tenants.insertOne(tenant);
+    }
+    const stored = await tenants.findOne(
       { id: "habi", tenantId: "habi" },
       {
         projection: {
@@ -95,23 +104,16 @@ export async function POST(request: Request): Promise<Response> {
         },
       },
     );
-    if (
-      stored?.status !== "active" ||
-      stored.retentionPolicyId !== RETENTION_POLICY_ID ||
-      stored.controllerPolicyId !== CONTROLLER_POLICY_ID
-    ) {
+    if (stored?.status !== "active") {
       throw new HabiApiError("REVISION_CONFLICT");
     }
+    const policyReferences = evaluatePolicyReferences(stored);
     return Response.json(
       {
         ready: true,
         tenantId: stored.id,
         migration,
-        policyReferences: {
-          retentionPolicyId: stored.retentionPolicyId,
-          controllerPolicyId: stored.controllerPolicyId,
-          status: "draft-mvp-configuration",
-        },
+        policyReferences,
       },
       { headers: { "Cache-Control": "private, no-store", Vary: "Cookie" } },
     );

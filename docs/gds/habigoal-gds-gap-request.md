@@ -1,15 +1,15 @@
 # Habigoal GDS implementation and component requests
 
-**Reviewed against:** `@sovereignsquad/gds` 6.11.0 (2026-11-29 release), its shipped `llms.txt`, public API contracts, chart declarations and Habigoal's current production-facing source. Re-check this list whenever GDS is upgraded.
+**Reviewed against:** `@sovereignsquad/gds`, `@sovereignsquad/gds-a11y` and `@sovereignsquad/gds-compliance` 6.12.0, installed package exports/declarations and Habigoal's production-facing source (2026-12-02). The 6.12 client export surface still contains no timeline or metro component. Re-check whenever GDS is upgraded.
 
 **Governing standard:** [General Design System issue 81](https://github.com/sovereignsquad/general-design-system/issues/81). Habigoal UI must compose GDS components, templates, tokens and provider contracts; accessibility, responsive behavior, localization, async states and recovery are release requirements.
 
 ## Current GDS coverage
 
-- Habigoal uses the single `GdsProvider` and theme stylesheet. Package dependencies are upgraded to GDS 6.11.0.
+- Habigoal uses the single `GdsProvider` and theme stylesheet. The three GDS packages are pinned together at 6.12.0.
 - GDS already ships governed charts for line, area, bar, stacked bar, pie, donut, radar, scatter, bubble, heatmap, funnel, treemap, candlestick and Sankey data. The chart contract includes missing/null values, summaries, renderer adapters, state/retry handling, and an accessible table fallback. Do not request a duplicate general chart library or Sankey component.
 - GDS ships analytics, admin dashboard, resource manager, settings and CRUD editor templates, plus standard admin fields, buttons, dialogs, tables and state surfaces. Prefer those contracts over custom app widgets.
-- GDS 6.11.0 does not export a timeline or metro-map/event-journey component. Habigoal currently implements its own actor-lane timeline in `src/app/metro-timeline.tsx` and geometry in `src/lib/client/metro-geometry.mjs`, with custom CSS and SVG. This is the verified component gap.
+- The 6.12.0 client exports do not include a timeline or metro-map/event-journey component. Habigoal currently implements its own actor-lane timeline in `src/app/metro-timeline.tsx` and geometry in `src/lib/client/metro-geometry.mjs`, with custom CSS and SVG. This remains a verified component gap. The dependency upgrade alone does not make the legacy visualization GDS-compliant.
 
 ## Requests for GDS maintainers
 
@@ -33,13 +33,13 @@ If the maintainers do not want a reusable event-timeline component in GDS core, 
 
 ## No request needed now
 
-- General charts, null/gap behavior, chart summaries, retry/error state and data-table fallback are already represented in 6.11.0. Habigoal should migrate `src/app/checkin-graphics.tsx` to the GDS chart API and use its table fallback rather than asking maintainers for another chart primitive.
+- General charts, null/gap behavior, chart summaries, retry/error state and data-table fallback are already represented in 6.12.0. Habigoal should migrate `src/app/checkin-graphics.tsx` to the GDS chart API and use its table fallback rather than asking maintainers for another chart primitive.
 - Admin pages, accessible confirmation, data tables, form controls, loading/empty/error states and async action buttons are already represented by GDS templates/components. Habigoal should migrate `src/app/admin/workspace.tsx` and other live surfaces to those shipped contracts. Existing custom Habi styling is migration work, not a GDS feature gap.
 - Survey-authoring-specific semantics (one-item-at-a-time form, save/resume, draft/publish lifecycle and KIDEX validation) are composed from GDS forms and states in the delivered Habi module. The 2026-12-01 persona review found workflow wording/discoverability gaps, not a missing general GDS primitive. Keep those fixes in Habi under issue #81; request a GDS change only when a repeatable generic primitive gap is demonstrated.
 
 ## Habigoal migration order
 
-1. Keep one provider and current GDS tokens/package versions current.
+1. Keep one provider, current GDS tokens and the coordinated 6.12.0 package versions current.
 2. Complete conductor authority and capability contracts before conductor screens; use GDS admin templates for #613 and #616.
 3. Use GDS form and async recovery primitives for guided attempt flow #618.
 4. Migrate charts to GDS chart types plus the shipped accessible tabular fallback.

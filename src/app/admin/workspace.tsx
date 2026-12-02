@@ -3,6 +3,7 @@
 import { type FormEvent, useEffect, useState } from "react";
 import styles from "./workspace.module.css";
 import { KidexConductorAccess } from "./kidex-conductors";
+import { ConfirmDialog, StateBlock } from "@sovereignsquad/gds/client";
 
 type State = "loading" | "signed-out" | "denied" | "ready" | "error";
 type Role = "player" | "parent" | "coach";
@@ -34,6 +35,10 @@ type RoleRequest = {
   displayName: string;
   createdAt: string;
 };
+type PolicyReadiness = {
+  activationReady: boolean;
+  blockers: string[];
+};
 
 async function jsonResponse<T>(response: Response): Promise<T> {
   const body = await response.json().catch(() => null);
@@ -58,7 +63,10 @@ export default function AdminConsole() {
   const [playerDisplayName, setPlayerDisplayName] = useState("");
   const [createdUrl, setCreatedUrl] = useState("");
   const [message, setMessage] = useState("");
+  const [policyReadiness, setPolicyReadiness] =
+    useState<PolicyReadiness | null>(null);
   const [busy, setBusy] = useState(false);
+  const [confirmSetup, setConfirmSetup] = useState(false);
   const [ownRole, setOwnRole] = useState<Role>("player");
   const [ownPlayerId, setOwnPlayerId] = useState("");
   const [ownPlayerName, setOwnPlayerName] = useState("");
@@ -313,16 +321,13 @@ export default function AdminConsole() {
   );
 
   async function setupTenant() {
-    if (
-      !window.confirm(
-        "Futtassuk az idempotens Habi-adatbázisfrissítést? A meglévő naplóbejegyzéseket nem törli vagy írja át.",
-      )
-    )
-      return;
+    setConfirmSetup(false);
     setBusy(true);
     setMessage("");
     try {
-      await jsonResponse(
+      const bootstrap = await jsonResponse<{
+        policyReferences: PolicyReadiness;
+      }>(
         await fetch("/api/admin/bootstrap", {
           method: "POST",
           credentials: "same-origin",
@@ -330,6 +335,7 @@ export default function AdminConsole() {
           body: JSON.stringify({ tenantId: "habi", confirm: true }),
         }),
       );
+      setPolicyReadiness(bootstrap.policyReferences);
       const result = await jsonResponse<{
         tenants: Tenant[];
       }>(
@@ -347,12 +353,23 @@ export default function AdminConsole() {
         }),
       );
       setRoleRequests(requests.items ?? []);
-      setMessage(
-        "Az adatbázisfrissítés befejeződött. A meglévő naplóbejegyzések változatlanok maradtak.",
-      );
+      setMessage(bootstrap.policyReferences.activationReady
+        ? "Az adatbázisfrissítés befejeződött. A meglévő naplóbejegyzések változatlanok maradtak."
+        : "Az adatbázisfrissítés befejeződött. A meglévő szabályzathivatkozásokat nem módosítottuk.");
     } catch (error) {
+      if (
+        error instanceof Error &&
+        error.message === "POLICY_CONFIGURATION_REQUIRED"
+      ) {
+        setPolicyReadiness({
+          activationReady: false,
+          blockers: ["controller_policy_not_approved", "retention_policy_not_approved"],
+        });
+      }
       setMessage(
-        error instanceof Error && error.message === "REVISION_CONFLICT"
+        error instanceof Error && error.message === "POLICY_CONFIGURATION_REQUIRED"
+          ? "Új tenant csak jóváhagyott adatkezelési és megőrzési szabályzattal hozható létre."
+          : error instanceof Error && error.message === "REVISION_CONFLICT"
           ? "A tenant már létezik eltérő beállításokkal. A meglévő adatokat nem módosítottuk."
           : "Az előkészítés nem sikerült. Ellenőrizd a szolgáltatás állapotát, majd próbáld újra.",
       );
@@ -552,19 +569,15 @@ export default function AdminConsole() {
               <div className={styles.notice}>
                 <h2>A Habi tenant előkészítése szükséges</h2>
                 <p>
-                  A beállított tenantazonosító: habi. Az előkészítés alkalmazza
-                  a Habi adatbázis-migrációit, és létrehozza az MVP-hez
-                  szükséges tenantbejegyzést a jelenlegi, felülvizsgálatra váró
-                  szabályzat-hivatkozásokkal.
+                  A tenantazonosító: habi. A tenant csak a jóváhagyott
+                  adatkezelési és megőrzési szabályzatok rögzítése után
+                  aktiválható. Jelenleg nincs jóváhagyható szabályzathivatkozás.
                 </p>
-                <button
-                  className={styles.primary}
-                  type="button"
-                  disabled={busy}
-                  onClick={() => void setupTenant()}
-                >
-                  {busy ? "Habi előkészítése…" : "Habi előkészítése az MVP-hez"}
-                </button>
+                <StateBlock
+                  variant="disabled"
+                  title="A tenant aktiválása vár a szabályzatok jóváhagyására"
+                  description="A szabályzat-tervezetek nem adnak jogalapot vagy adatmegőrzési döntést. A jóváhagyott, verziózott dokumentumokat az owner döntése után lehet beállítani."
+                />
                 {message && <p role="status">{message}</p>}
               </div>
             ) : (
@@ -583,10 +596,17 @@ export default function AdminConsole() {
                     className={styles.secondary}
                     type="button"
                     disabled={busy}
-                    onClick={() => void setupTenant()}
+                    onClick={() => setConfirmSetup(true)}
                   >
                     {busy ? "Frissítés folyamatban…" : "Adatbázis frissítése"}
                   </button>
+                  {policyReadiness && !policyReadiness.activationReady && (
+                    <StateBlock
+                      variant="info"
+                      title="A tenant szabályzatai felülvizsgálat alatt állnak"
+                      description="A meglévő tenant beállításait nem módosítottuk. Új tenant csak jóváhagyott, verziózott szabályzatokkal aktiválható."
+                    />
+                  )}
                   {message && (
                     <p role="status" aria-live="polite">
                       {message}
@@ -992,9 +1012,23 @@ export default function AdminConsole() {
               </>
             ))}
         </section>
-        {state === "ready" &&
+        {state === "ready" && tenants.length > 0 &&
           adminLevel === "superadmin" &&
-          tenants.length > 0 && <KidexConductorAccess />}
+          <KidexConductorAccess />}
+        <ConfirmDialog
+          opened={confirmSetup}
+          onClose={() => setConfirmSetup(false)}
+          onConfirm={() => void setupTenant()}
+          title="Habi adatbázis előkészítése"
+          isDanger={false}
+          loading={busy}
+          confirmLabel="Előkészítés indítása"
+          cancelLabel="Mégse"
+        >
+          A művelet ellenőrzi a szabályzati jóváhagyást, és meglévő tenant
+          esetén idempotens migrációkat futtat. Meglévő naplóbejegyzést nem ír
+          át. Szabályzat-jóváhagyás nélkül új tenant nem aktiválható.
+        </ConfirmDialog>
       </div>
     </main>
   );

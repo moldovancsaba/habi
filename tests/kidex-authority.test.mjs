@@ -188,7 +188,13 @@ test("assignment routes verify the exact checksummed 026 migration and both stor
       assert.equal(name, "_habi_migrations");
       return {
         findOne: async (filter) => {
-          assert.equal(filter._id, "026-kidex-assignment-expiration");
+          assert.ok(
+            [
+              "023-kidex-conductor-grants",
+              "024-kidex-survey-templates",
+              "026-kidex-assignment-expiration",
+            ].includes(filter._id),
+          );
           assert.match(filter.checksum, /^[a-f0-9]{64}$/);
           return { _id: filter._id, checksum: filter.checksum };
         },

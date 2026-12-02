@@ -23,6 +23,10 @@ All browser requests are same-origin. Mutations use the route's authentication/C
 
 Canonical API JSON schemas and operation dispositions remain in `contracts/api.json`, `contracts/schemas.json`, `contracts/api-operation-dispositions.json` and `contracts/runtime-manifest.json`. Update manifests and coverage if a route or method changes.
 
+## Tenant policy bootstrap
+
+`POST /api/admin/bootstrap` is same-origin and session-bound to an authorized Habi admin. It validates the exact tenant request, reads existing tenant state, and resolves controller/retention IDs in `src/lib/policies/registry.mjs`. For a missing tenant, either unresolved or non-approved entry returns `POLICY_CONFIGURATION_REQUIRED` (409) before migration/tenant writes. An existing tenant is never assigned new policy IDs by this operation. Successful existing-tenant calls can report `policyReferences.activationReady=false` without changing those references. See [policy registry and gate](../policies/registry.md) for immutable approval/recovery rules.
+
 ## Persistence and version rules
 
 | Migration | Store | Purpose |
