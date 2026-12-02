@@ -107,7 +107,16 @@ export async function POST(request: Request): Promise<Response> {
     if (stored?.status !== "active") {
       throw new HabiApiError("REVISION_CONFLICT");
     }
-    const policyReferences = evaluatePolicyReferences(stored);
+    const policyReferences = evaluatePolicyReferences({
+      controllerPolicyId:
+        typeof stored.controllerPolicyId === "string"
+          ? stored.controllerPolicyId
+          : null,
+      retentionPolicyId:
+        typeof stored.retentionPolicyId === "string"
+          ? stored.retentionPolicyId
+          : null,
+    });
     return Response.json(
       {
         ready: true,
