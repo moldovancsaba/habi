@@ -1,6 +1,7 @@
 "use client";
 import { AiCoachButton } from "./ai-coach";
 import { useCallback, useEffect, useState } from "react";
+import { SemanticButton } from "@sovereignsquad/gds/client";
 import { productRequest, commandMessage } from "./product-request";
 import styles from "./workspace.module.css";
 type Candidate = {
@@ -206,9 +207,12 @@ export default function KnowledgeWorkspace({
               />
             </label>
           ))}
-          <button className={styles.primary} disabled={busy} type="submit">
-            Minta mentése ellenőrzésre
-          </button>
+          <SemanticButton
+            action="save"
+            label="Minta mentése ellenőrzésre"
+            disabled={busy}
+            type="submit"
+          />
         </form>
       </details>
     </section>

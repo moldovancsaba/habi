@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { SemanticButton } from "@sovereignsquad/gds/client";
 import practices from "../lib/content/practices-v1.json";
 import styles from "./habi-home.module.css";
 
@@ -499,9 +500,12 @@ export default function HabiHome() {
         {saveError && (
           <div className={styles.errorInline} role="alert">
             <span>{saveError}</span>
-            <button type="button" onClick={() => void load()}>
-              Újratöltés
-            </button>
+            <SemanticButton
+              action="refresh"
+              label="Újratöltés"
+              type="button"
+              onAction={load}
+            />
           </div>
         )}
 

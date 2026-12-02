@@ -4,6 +4,8 @@ Checked **2026-12-02**. Habi v0.2.19 is deployed from exact source commit `d128c
 
 ## In-progress production delivery · 2026-12-02
 
+- v0.2.20 is the active #574 slice: selected AI Coach, Home, support-loop, knowledge workspace and shared-conversation actions now use GDS `SemanticButton`. Production remains v0.2.19 until exact-SHA CI and guarded release complete. Other native controls and screens remain open. No local test suites or athlete/KIDEX data changes. See [v0.2.20](releases/v0.2.20.md).
+
 - v0.2.19 delivered the #574 Admin action-button slice: actions use GDS `SemanticButton`, preserving busy states, confirmations and role/invitation operations. The admin guide and release record are updated. No local test suites or athlete/KIDEX data changes. See [v0.2.19](releases/v0.2.19.md).
 
 - v0.2.18 delivered the #574 Admin text-field slice: player-name and generated-link controls now use GDS Admin fields, with the admin user guide updated. Exact-SHA CI and Production receipts are recorded in [v0.2.18](releases/v0.2.18.md). No local test suites were run and no athlete/KIDEX data changed.

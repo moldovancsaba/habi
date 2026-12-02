@@ -1,6 +1,7 @@
 "use client";
 import { AiCoachButton } from "./ai-coach";
 import { useState } from "react";
+import { SemanticButton } from "@sovereignsquad/gds/client";
 import content from "../lib/content/support-loop-v1.json";
 import { useContinuityDraft } from "./use-continuity-draft";
 import styles from "./workspace.module.css";
@@ -102,9 +103,12 @@ export default function PlayerSupportLoop({
             <h3>{content.labels.returnTitle}</h3>
             <p>{value.text}</p>
             <p>{new Date(value.at).toLocaleString("hu-HU")}</p>
-            <button className={styles.secondary} type="button" onClick={onOpen}>
-              Visszanézek rá
-            </button>
+            <SemanticButton
+              action="edit"
+              label="Visszanézek rá"
+              type="button"
+              onClick={onOpen}
+            />
           </aside>
         ))}
       </>

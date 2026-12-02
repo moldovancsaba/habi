@@ -1,6 +1,7 @@
 "use client";
 import { AiCoachButton } from "./ai-coach";
 import { useCallback, useEffect, useState } from "react";
+import { SemanticButton } from "@sovereignsquad/gds/client";
 import { commandMessage, productRequest } from "./product-request";
 import styles from "./workspace.module.css";
 type Thread = {
@@ -225,13 +226,12 @@ export default function SharedConversations({
                   {new Date(m.submittedAt).toLocaleString("hu-HU")}
                 </time>
                 {thread?.status === "open" && (
-                  <button
-                    className={styles.textButton}
+                  <SemanticButton
+                    action="send"
+                    label="Erre válaszolok"
                     type="button"
                     onClick={() => setReplyTo(m.id)}
-                  >
-                    Erre válaszolok
-                  </button>
+                  />
                 )}
               </li>
             ))}
@@ -241,9 +241,11 @@ export default function SharedConversations({
               {replyTo && (
                 <p>
                   Válasz erre: {messages.find((m) => m.id === replyTo)?.text}
-                  <button type="button" onClick={() => setReplyTo(null)}>
-                    Mégsem
-                  </button>
+                  <SemanticButton
+                    action="cancel"
+                    type="button"
+                    onClick={() => setReplyTo(null)}
+                  />
                 </p>
               )}
               <label htmlFor="shared-reply">Hozzászólás</label>

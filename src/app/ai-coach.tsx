@@ -597,9 +597,12 @@ function CoachPanel({
               </span>
             )}
           </div>
-          <button type="button" onClick={close} className={styles.close}>
-            Vissza az oldalra
-          </button>
+          <SemanticButton
+            action="cancel"
+            label="Vissza az oldalra"
+            type="button"
+            onClick={close}
+          />
         </header>
         <p className={styles.context}>
           Erről beszélünk:{" "}
@@ -661,9 +664,12 @@ function CoachPanel({
         )}
         {source && (
           <section className={styles.sourceView} aria-label="Eredeti forrás">
-            <button type="button" onClick={() => setSource(null)}>
-              Forrás bezárása
-            </button>
+            <SemanticButton
+              action="cancel"
+              label="Forrás bezárása"
+              type="button"
+              onClick={() => setSource(null)}
+            />
             <h3>{source.title}</h3>
             <p>
               {source.at
@@ -1260,9 +1266,12 @@ function CoachPanel({
                 value={memory}
                 onChange={(e) => setMemory(e.target.value)}
               />
-              <button type="submit" disabled={busy || !memory.trim()}>
-                Megjegyzés a saját profilomhoz
-              </button>
+              <SemanticButton
+                action="save"
+                label="Megjegyzés a saját profilomhoz"
+                type="submit"
+                disabled={busy || !memory.trim()}
+              />
             </form>
             {profile?.facts.slice(0, factLimit).map((fact) => (
               <article className={styles.card} key={fact.id}>
@@ -1338,13 +1347,18 @@ function CoachPanel({
                       value={correction}
                       onChange={(e) => setCorrection(e.target.value)}
                     />
-                    <button type="submit" disabled={busy}>
-                      Pontosítás mentése
-                    </button>
-                    <button
+                    <SemanticButton
+                      action="save"
+                      label="Pontosítás mentése"
+                      type="submit"
+                      disabled={busy}
+                    />
+                    <SemanticButton
+                      action="edit"
+                      label="Már nem aktuális"
                       type="button"
-                      onClick={() =>
-                        void run(async () => {
+                      onAction={() =>
+                        run(async () => {
                           await request("/ai-profile", {
                             kind: "correction",
                             targetId: fact.id,
@@ -1357,9 +1371,7 @@ function CoachPanel({
                           await refreshProfile();
                         })
                       }
-                    >
-                      Már nem aktuális
-                    </button>
+                    />
                   </form>
                 )}
               </article>
