@@ -2716,10 +2716,13 @@ export default function HabiWorkspace() {
               Közös sportolói támogatás
             </span>
             {active && active.memberships.length > 1 && (
-              <label className={styles.roleSwitcher}>
+              <label
+                className={styles.roleSwitcher}
+                htmlFor="membership-switcher"
+              >
                 <span className={styles.srOnly}>Szerepkör és játékos</span>
                 <Select
-                  aria-label="Szerepkör és játékos váltása"
+                  id="membership-switcher"
                   data={active.memberships.map((membership) => {
                     const playerLabel = membership.playerDisplayName
                       ? ` · ${membership.playerDisplayName}`
