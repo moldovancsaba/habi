@@ -15,6 +15,10 @@ The root package is private. Its SemVer value is an application marker, not an n
 
 The product remains pre-1.0 until the critical role journeys and acceptance gaps in [requirements](current-status.md) are closed. Do not mark 1.0 solely because CI/build succeeded.
 
+## Habi v0.2.1 release · 2026-12-02
+
+Source commit `d457ddcee7a65d3d37bc70f45e5f0a3ce17a5cbe` passed [CI run 46891881293](https://github.com/moldovancsaba/habi/actions/runs/46891881293). Guarded deployment [`dpl_7LTg24XtaeFaiBDq9gAcHvM9wCyD`](https://vercel.com/narimato/habi/dpl_7LTg24XtaeFaiBDq9gAcHvM9wCyD) reached READY at `https://habi-7847015nj-narimato.vercel.app`, Node 24.x. The release guard assigned all three production domains. Cache-busting requests verified `/api/health` 200, `/api/ready` 200, and `/api/kidex/access` 401 when anonymous; the root page deployment marker matched this deployment. The auth-protected route was not manually exercised with a signed-in role during release. Migration 026 remains unapplied and is not included in the release claim.
+
 ## Habi v0.2.0 release · 2026-12-02
 
 Annotated tag [`v0.2.0`](https://github.com/moldovancsaba/habi/releases/tag/v0.2.0) points to release commit `57aeda8e0430437ce1f2d514717fbd7a47fca732`. GitHub CI [46867659212](https://github.com/moldovancsaba/habi/actions/runs/46867659212) passed API coverage, Mongo-backed application regression, lint, typecheck, build and the `CI / web` aggregate. Vercel Production deployment [`dpl_8XWgUR15ueEEoSkU9JpgehU5fHmB`](https://habi-9k28n7apr-narimato.vercel.app) reported READY with aliases `habigoal.com`, `www.habigoal.com`, `habi.doneisbetter.com` and Vercel's main alias. Public `/api/health` returned HTTP 200. Vercel did not expose a Git source SHA, so exact tag-to-deployment identity is unconfirmed. No new KIDEX domain data was changed for this documentation/version release; the 2026-12-01 authenticated checks and their limits are recorded below. The release is pre-1.0; outstanding KIDEX capabilities and acceptance are listed in [release notes](releases/v0.2.0.md).

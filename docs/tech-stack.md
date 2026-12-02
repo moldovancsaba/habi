@@ -1,7 +1,7 @@
 # Habi technical stack
 
 **Reviewed:** 2026-12-02  
-**Application release:** 0.2.0 (pre-1.0; private application repository marker, not an npm publication)
+**Application release:** 0.2.1 (pre-1.0; private application repository marker, not an npm publication)
 
 This inventory records the checked-in runtime and dependencies. Production activation and provider configuration are verified per release in [current status](current-status.md) and [deployment history](deployment.md); this file contains no secrets.
 
