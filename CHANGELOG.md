@@ -4,13 +4,18 @@ This file is the short, discoverable index of source changes and production rele
 
 The root `package.json` is private; its SemVer value is an application/repository marker, not a package published to npm. Git tags and GitHub Releases version the application source. A source tag is not proof of Production deployment; deployment evidence is recorded separately below and in [docs/deployment.md](docs/deployment.md). Release process and SemVer policy: [docs/tech-stack.md](docs/tech-stack.md) and [docs/releases/v0.2.0.md](docs/releases/v0.2.0.md).
 
-## v0.2.6 candidate — GDS 6.13.0 baseline
-
-Source changes are prepared but not yet released to Production. Align the core, accessibility and compliance packages to the current official GDS 6.13.0 release; correct the GDS adoption manifest, handover, tech-stack and component-gap inventory. The 6.13 client declaration still has no timeline/metro primitive, so the existing request remains open. This package update does not complete whole-app GDS adoption or accessibility acceptance. See [release record](docs/releases/v0.2.6.md).
-
 ## Current Production release
 
-The current Production source release is [v0.2.5](https://github.com/moldovancsaba/habi/releases/tag/v0.2.5), commit `ca30df34253e749a5f183690bf9d214628cb6ffc`. Migration 027 and capability activation remain pending; see the [versioned release record](docs/releases/v0.2.5.md).
+The current Production source release is v0.2.6 from exact source commit `fa0a7e591a96591e658a39db8e8a72515705f929`; see the [versioned release record](docs/releases/v0.2.6.md). Whole-app GDS adoption remains partial.
+
+## v0.2.6 — GDS 6.13.0 baseline · Production · 2026-12-02
+
+Published from exact source commit `fa0a7e591a96591e658a39db8e8a72515705f929`; exact-SHA CI [46928098742](https://github.com/moldovancsaba/habi/actions/runs/46928098742) passed. Guarded Vercel deployment [`dpl_CNq24f5ej1oUwaTTc3uQwYEgqWQf`](https://vercel.com/narimato/habi/dpl_CNq24f5ej1oUwaTTc3uQwYEgqWQf) is READY at `https://habi-fikw9au0b-narimato.vercel.app` and assigned to all three Production aliases; health/readiness returned 200 and anonymous KIDEX access returned 401.
+
+- Align GDS core, accessibility, and compliance packages at 6.13.0 and correct adoption/stack/handover/gap documentation.
+- The 6.13 client declaration still has no timeline/metro component. Remaining legacy UI migration and whole-app accessibility acceptance stay open in #574.
+- No local test suites were run. KIDEX capabilities remain disabled and no athlete/survey/attempt/answer/result data was modified. See the [versioned release/deployment record](docs/releases/v0.2.6.md).
+
 
 ## v0.2.5 — Clear Admin migration session recovery · Production · 2026-12-02
 
