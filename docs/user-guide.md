@@ -112,6 +112,10 @@ A saját AI-memóriád a kérdező szerepköréhez kötött. A játékoshoz hozz
 
 Start a new check-in or resume an unfinished one. Each selected rating is saved immediately; the GDS choice control shows the selected answer. You may move back, skip a question, return later or finish. The API's idempotency key and session revision behavior are unchanged.
 
+## Support loop and return plan
+
+Record an event from before or after it, choose a previous personal record to revisit, and set a return time. The GDS form controls preserve draft recovery and the same save rules. When a return becomes due, select the outcome that fits and add an optional note.
+
 ## Routine history and knowledge review
 
 Routine history uses the General Design System (GDS) actions and text field for trying, pausing and editing routines. Knowledge review and submission use GDS text fields, review actions and approval checkboxes. Coach record sharing uses GDS actions; disabled and busy states remain visible while requests are in progress. These controls do not change who may access or publish data.

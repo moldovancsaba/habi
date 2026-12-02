@@ -8,6 +8,12 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 The current Production source release is [v0.2.24](https://github.com/moldovancsaba/habi/releases/tag/v0.2.24) from exact source commit `6e1b7cafec8df669a58c64c85662666d95c7f341`; see the [versioned release record](docs/releases/v0.2.24.md). Whole-app GDS adoption remains partial.
 
+## v0.2.25 — GDS athlete support loop · Candidate
+
+- Replace the athlete support-loop's event/date/phase fields, return source/time fields, note fields, submit/save actions and return-outcome actions with GDS controls.
+- Preserve the continuity draft, event text contract, source eligibility, future timestamp validation, and existing save callbacks. No API, persistence or policy behavior changed.
+- Whole-app GDS migration and accessibility acceptance remain open. No local test suites were run; GitHub CI is the exact-SHA release gate.
+
 ## v0.2.24 — GDS daily check-in controls · Production · 2026-12-02
 
 - Replace the daily check-in's native action buttons and rating choices with GDS `SemanticButton` and `ChoiceChip` controls. Remove the custom rating-button styling while preserving the labeled fieldset, saved-answer states, immediate save, retry idempotency, skip/back, resume and finish flows.

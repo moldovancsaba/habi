@@ -1,7 +1,12 @@
 "use client";
 import { AiCoachButton } from "./ai-coach";
 import { useState } from "react";
-import { SemanticButton } from "@sovereignsquad/gds/client";
+import {
+  Select as GdsSelect,
+  SemanticButton,
+  Textarea as GdsTextarea,
+  TextInput as GdsTextInput,
+} from "@sovereignsquad/gds/client";
 import content from "../lib/content/support-loop-v1.json";
 import { useContinuityDraft } from "./use-continuity-draft";
 import styles from "./workspace.module.css";
@@ -136,16 +141,16 @@ export default function PlayerSupportLoop({
           );
         }}
       >
-        <label htmlFor="event-name">Milyen alkalomra gondolsz?</label>
-        <input
+        <GdsTextInput
+          label="Milyen alkalomra gondolsz?"
           id="event-name"
           disabled={!draft.loaded}
           maxLength={120}
           value={event.name}
           onChange={(e) => setEvent({ ...event, name: e.target.value })}
         />
-        <label htmlFor="event-date">Az alkalom napja</label>
-        <input
+        <GdsTextInput
+          label="Az alkalom napja"
           id="event-date"
           disabled={!draft.loaded}
           required
@@ -153,78 +158,75 @@ export default function PlayerSupportLoop({
           value={event.date}
           onChange={(e) => setEvent({ ...event, date: e.target.value })}
         />
-        <label htmlFor="event-phase">Előtte vagy utána?</label>
-        <select
-          id="event-phase"
+        <GdsSelect
+          label="Előtte vagy utána?"
           disabled={!draft.loaded}
           value={event.phase}
-          onChange={(e) => setEvent({ ...event, phase: e.target.value })}
-        >
-          <option value="before">Előtte</option>
-          <option value="after">Utána</option>
-        </select>
+          onChange={(value) => setEvent({ ...event, phase: value ?? "before" })}
+          data={[
+            { value: "before", label: "Előtte" },
+            { value: "after", label: "Utána" },
+          ]}
+        />
         {Object.entries({
           moment: "Mi történt, vagy mire készülsz?",
           helped: "Mi segített vagy mi segítene?",
           next: "Mit próbálnál ki legközelebb?",
         }).map(([key, label]) => (
           <label key={key} htmlFor={`event-${key}`}>
-            {label}
-            <textarea
+            <GdsTextarea
+              label={label}
               id={`event-${key}`}
               disabled={!draft.loaded}
               maxLength={250}
               value={event[key as keyof typeof event]}
-              onChange={(e) => setEvent({ ...event, [key]: e.target.value })}
+              onChange={(e) =>
+                setEvent({ ...event, [key]: e.currentTarget.value })
+              }
             />
           </label>
         ))}
-        <button
-          type="submit"
-          className={styles.primary}
+        <SemanticButton
+          action="save"
+          label="Visszatekintés mentése"
+          loading={busy}
           disabled={
             busy ||
             !draft.loaded ||
             ![event.moment, event.helped, event.next].some((s) => s.trim())
           }
-        >
-          Visszatekintés mentése
-        </button>
+        />
       </form>
       <h3>{content.labels.returnWhen}</h3>
       <p>
         A saját beszélgetésedre, gyakorlatodra vagy bejegyzésedre térhetsz
         vissza. A jelzés a Habi megnyitásakor látható.
       </p>
-      <label htmlFor="return-source">Mire szeretnél visszanézni?</label>
-      <select
-        id="return-source"
+      <GdsSelect
+        label="Mire szeretnél visszanézni?"
         disabled={!draft.loaded}
-        value={returnPlan.sourceId}
-        onChange={(e) =>
-          setReturnPlan({ ...returnPlan, sourceId: e.target.value })
+        value={returnPlan.sourceId || null}
+        onChange={(value) =>
+          setReturnPlan({ ...returnPlan, sourceId: value ?? "" })
         }
-      >
-        <option value="">Válassz saját bejegyzést</option>
-        {records
+        data={records
           .filter((r) => r.text && !r.text.startsWith("Habi visszatérés"))
-          .map((r) => (
-            <option key={r.id} value={r.id}>
-              {r.text?.split("\n")[0].slice(0, 100)}
-            </option>
-          ))}
-      </select>
-      <label htmlFor="return-at">Mikor?</label>
-      <input
-        id="return-at"
+          .map((r) => ({
+            value: r.id,
+            label: r.text?.split("\n")[0].slice(0, 100) ?? "",
+          }))}
+      />
+      <GdsTextInput
+        label="Mikor?"
         disabled={!draft.loaded}
         type="datetime-local"
         value={returnPlan.at}
         onChange={(e) => setReturnPlan({ ...returnPlan, at: e.target.value })}
       />
-      <button
-        className={styles.secondary}
-        type="button"
+      <SemanticButton
+        action="add"
+        label="Visszatérés beállítása"
+        loading={busy}
         disabled={
           busy || !returnPlan.sourceId || !returnPlan.at || !draft.loaded
         }
@@ -236,9 +238,7 @@ export default function PlayerSupportLoop({
             () => setReturnPlan({ sourceId: "", at: "" }),
           );
         }}
-      >
-        Visszatérés beállítása
-      </button>
+      />
       {waiting.map(({ record, value }) => (
         <article className={styles.dataCard} key={record.id}>
           <h4>{content.labels.returnQuestion}</h4>
@@ -250,8 +250,10 @@ export default function PlayerSupportLoop({
             "returnNotYet",
             "returnStop",
           ].map((key) => (
-            <button
-              className={styles.secondary}
+            <SemanticButton
+              action="record"
+              label={content.labels[key as keyof typeof content.labels]}
+              loading={busy}
               key={key}
               type="button"
               disabled={busy}
@@ -261,16 +263,14 @@ export default function PlayerSupportLoop({
                   () => setReview(""),
                 )
               }
-            >
-              {content.labels[key as keyof typeof content.labels]}
-            </button>
+            />
           ))}
-          <label htmlFor={`return-note-${record.id}`}>Saját megjegyzés</label>
-          <textarea
+          <GdsTextarea
+            label="Saját megjegyzés"
             id={`return-note-${record.id}`}
             value={review}
             maxLength={1000}
-            onChange={(e) => setReview(e.target.value)}
+            onChange={(e) => setReview(e.currentTarget.value)}
           />
         </article>
       ))}
