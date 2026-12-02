@@ -6,7 +6,15 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.14](https://github.com/moldovancsaba/habi/releases/tag/v0.2.14) from exact source commit `c35e55fc35651aaa96bf08b618fa0e90265c84f1`; see the [versioned release record](docs/releases/v0.2.14.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.15](https://github.com/moldovancsaba/habi/releases/tag/v0.2.15) from exact source commit `20764ac4cdf30a5dab9f028b08311e669a5c37cc`; see the [versioned release record](docs/releases/v0.2.15.md). Whole-app GDS adoption remains partial.
+
+## v0.2.15 — Confirm admin access revocation with GDS · Production · 2026-12-02
+
+Published from exact source commit `20764ac4cdf30a5dab9f028b08311e669a5c37cc`; exact-SHA CI [46935486048](https://github.com/moldovancsaba/habi/actions/runs/46935486048) passed. Guarded Vercel deployment [`dpl_J978NresDeem5P39wQHGK2YhVpgN](https://vercel.com/narimato/habi/dpl_J978NresDeem5P39wQHGK2YhVpgN) is READY at `https://habi-2phhfha3o-narimato.vercel.app` and assigned to all three production aliases. Health/readiness returned 200; anonymous KIDEX access returned 401.
+
+- Replace native browser prompts for invitation and ordinary Habi role revocation with the approved GDS confirmation dialog.
+- Explain which access is removed and distinguish it from the separate Habi Superadmin and KIDEX Conductor permissions. Server authorization and session invalidation are unchanged.
+- This is one GDS migration slice. The Admin Console and full workspace still contain legacy controls; #574 remains partial. No local test suites were run; GitHub CI ran configured checks. No athlete or KIDEX data changed. See the [versioned release record](docs/releases/v0.2.15.md).
 
 ## v0.2.14 — Paginated coach assessment history · Production · 2026-12-02
 
