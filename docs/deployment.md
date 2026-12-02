@@ -230,3 +230,8 @@ Commit `b9bd416f7a0e92b5bcfa5f9c99208fbe44c0a3fe` is live as READY Production de
 ## GDS role request control · Production release 2026-12-02
 
 Commit `b627406de8a1c64c58a24e8e51381013d5545aeb` is live as READY Production deployment [`dpl_7Ro51vNJkdeHnxYkzBnzgdsn6AGA`](https://vercel.com/narimato/habi/dpl_7Ro51vNJkdeHnxYkzBnzgdsn6AGA), at `https://habi-5qqh8vy4z-narimato.vercel.app`. Exact-SHA GitHub CI [46932942161](https://github.com/moldovancsaba/habi/actions/runs/46932942161) passed. The guarded release assigned `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`; `/api/health` and `/api/ready` returned HTTP 200, and anonymous `/api/kidex/access` returned HTTP 401. No local suites were run. This release changes one GDS role-request control; whole-app GDS adoption remains partial. See [v0.2.10 release notes](releases/v0.2.10.md).
+
+
+## GDS observation selectors · Production release 2026-12-02
+
+Commit `34cd94cfc776ceaa0229cbe384c61f7bb24f5ace` is live as READY Production deployment [`dpl_ENpFUnrYPHNtS74eKW8JoKhcJ1VF`](https://vercel.com/narimato/habi/dpl_ENpFUnrYPHNtS74eKW8JoKhcJ1VF), at `https://habi-byrzf1uij-narimato.vercel.app`. Exact-SHA GitHub CI [46933384276](https://github.com/moldovancsaba/habi/actions/runs/46933384276) passed. The guarded release assigned `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`; `/api/health` and `/api/ready` returned HTTP 200, and anonymous `/api/kidex/access` returned HTTP 401. No local suites were run. This release converts two observation selectors to GDS; whole-app GDS migration remains partial. See [v0.2.11 release notes](releases/v0.2.11.md).
