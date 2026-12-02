@@ -62,7 +62,7 @@ Project 14 was re-read on 2026-11-30. The 35-issue source-function audit pack ha
 | Board status | Issues | Current evidence / remaining gate |
 | --- | --- | --- |
 | Done | #572, #581 | Closed with their existing acceptance evidence. Removed the stale `status:not-delivered` label. |
-| Todo (NEXT) | #573–#575 | All have `Habi Audit Readiness: Ready` and `status:partial`. #573's manifest records 16 entries and 88 sections, but 12 originals remain unavailable and `complete=false`. #574 uses current GDS 6.11.0+ for the protected scope; a narrow keyboard/reflow smoke passed, but full accessibility acceptance remains. #575 has a synthetic gate, but no human-approved usefulness/naturalness pass. |
+| Todo (NEXT) | #573–#575 | All have `Habi Audit Readiness: Ready` and `status:partial`. #573's manifest records 16 entries and 88 sections, but 12 originals remain unavailable and `complete=false`. #574 now uses GDS 6.12.0 for the protected scope; a narrow keyboard/reflow smoke passed, but full accessibility acceptance remains. #575 has a synthetic gate, but no human-approved usefulness/naturalness pass. |
 | Backlog (SOONER) | #576–#580 | Partial implementation, with `status:partial`. #576 and #578 are marked Ready; #577, #579, and #580 are Blocked. Remaining attempt/history, correction-race/full-state, and cancellation-race/recovery acceptance is recorded on the issue threads. |
 | Backlog (SOONER) | #582–#603 | Planned/blocked follow-up work; no new delivery evidence was found in this review. |
 | Roadmap (LATER) | #604–#605 | Conditional programme work; keep deferred until commissioned and reviewed source material exists. |

@@ -85,9 +85,9 @@ This plan is the stable production baseline. Work can proceed continuously; newl
 ### Phase 0 — Set the operating baseline (Now)
 
 1. Keep one dated production status record. Capture production project/domain, READY deployment ID, source commit where available, runtime, applied migrations, worker health/queue age, policy IDs, and outstanding user-visible limitations. Never claim authenticated flow from anonymous HTTP status.
-2. Define who owns production availability, worker restarts, privacy requests, security incidents, and child-safety escalation. Add runbooks and alert thresholds for deployment health, worker heartbeat/queue age, and failed job backlog.
-3. Resolve controller/processor, legal basis, child notice, special-category data, provider contracts/region, retention and backup decisions with the responsible owner. Replace draft tenant identifiers only after approved documents exist. This is a decision workstream, not a reason to block unrelated code delivery.
-4. Check Atlas backup settings and define recovery point/time objectives; document restore and deletion-ledger reconciliation. Keep a safe production rollback: revert app deployment, preserve additive schema/data and do not delete assessment history.
+2. Resolve the named operations owner and approved availability/alert thresholds for worker heartbeat/queue age and failed job backlog (#636); add a recovery owner and escalation path.
+3. Resolve controller/processor, legal basis, child notice, special-category data, provider contracts/region, retention and backup decisions with the responsible owner (#646). Replace draft tenant identifiers only after approved documents exist. This is a decision workstream, not a reason to block unrelated code delivery.
+4. Check Atlas backup settings and define owner-approved recovery point/time objectives (#635); document restore and deletion-ledger reconciliation. Keep a safe production rollback: revert app deployment, preserve additive schema/data and do not delete assessment history.
 5. ~~Resolve Node 22 versus Node 24 and direct-main CI/deploy ordering while honoring the no-PR delivery rule.~~ #637 aligned Node 24, exact-SHA CI, explicit alias assignment and production endpoint verification.
 
 ### Phase 1 — Close operational defects and clarify access (Next)
