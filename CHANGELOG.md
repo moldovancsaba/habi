@@ -6,11 +6,14 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.17](https://github.com/moldovancsaba/habi/releases/tag/v0.2.17) from exact source commit `d65c292968a0e86e5045ddbdf4d3b794f5cbb7b4`; v0.2.18 delivery is in progress. Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.18](https://github.com/moldovancsaba/habi/releases/tag/v0.2.18) from exact source commit `9882a8b022e07598bfaf968a7b6724c21fb5bd0a`; see the [versioned release record](docs/releases/v0.2.18.md). Whole-app GDS adoption remains partial.
 
-## v0.2.18 — GDS Admin text fields · In progress
+## v0.2.18 — GDS Admin text fields · Production · 2026-12-02
 
-See the [versioned release record](docs/releases/v0.2.18.md). Production is still v0.2.17 until exact-SHA CI and the guarded release finish.
+Published from exact source commit `9882a8b022e07598bfaf968a7b6724c21fb5bd0a`; exact-SHA CI [46941918156](https://github.com/moldovancsaba/habi/actions/runs/46941918156) passed. Guarded Vercel deployment [`dpl_EWYuABdLTwiNyrsm18kiTmfgc4rs`](https://vercel.com/narimato/habi/dpl_EWYuABdLTwiNyrsm18kiTmfgc4rs) is READY at `https://habi-owp0bvlyv-narimato.vercel.app` and assigned to all three production aliases. Health/readiness returned 200; anonymous KIDEX access returned 401.
+
+- Replace Admin Console player-name and generated-invitation link fields with GDS `AdminTextInput` and `AdminTextarea`, preserving required-name validation, read-only link selection/copy behavior, and existing API requests.
+- Update the admin user guide. GDS adoption remains partial and #574 stays open. No local test suites were run; GitHub CI ran configured checks. No athlete or KIDEX data changed. See the [versioned release record](docs/releases/v0.2.18.md).
 
 ## v0.2.17 — GDS Admin selectors · Production · 2026-12-02
 

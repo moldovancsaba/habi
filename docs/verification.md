@@ -1,5 +1,10 @@
 # Habi — ellenőrzési napló
 
+## Habi v0.2.18 · GDS Admin text fields · Production · 2026-12-02
+
+Source `9882a8b022e07598bfaf968a7b6724c21fb5bd0a` passed exact-SHA [GitHub CI 46941918156](https://github.com/moldovancsaba/habi/actions/runs/46941918156). Guarded Vercel deployment [`dpl_EWYuABdLTwiNyrsm18kiTmfgc4rs`](https://vercel.com/narimato/habi/dpl_EWYuABdLTwiNyrsm18kiTmfgc4rs) reached READY at `https://habi-owp0bvlyv-narimato.vercel.app` and was assigned to all three production aliases. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Admin player-name and generated-link fields now use GDS Admin fields. No local test suites were run, and no athlete/KIDEX data changed. See [v0.2.18 release notes](releases/v0.2.18.md).
+
+
 ## Habi v0.2.4 deployed source · migration pending · 2026-12-02
 
 Source `2ecb889e3ce984f5b97175cf887551214fdc3046` passed exact-SHA [GitHub CI 46913032024](https://github.com/moldovancsaba/habi/actions/runs/46913032024) and is tagged/released as [v0.2.4](https://github.com/moldovancsaba/habi/releases/tag/v0.2.4). Guarded deployment `dpl_5aNws6CBA216jjsB5VYZWEMG1TLV` is READY with all three production aliases; `/api/health` and `/api/ready` returned 200 and anonymous `/api/kidex/access` returned 401. The authenticated Admin operation for migration 027 returned a generic preparation failure after session expiry. No success receipt or applied ledger/checksum evidence exists, so the capability registry and values are not claimed active. No child/assessment data was changed. No local test suites were run. Authenticated capability-console acceptance remains pending.
