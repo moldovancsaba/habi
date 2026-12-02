@@ -42,6 +42,7 @@ test("known error codes map consistently and unsafe request/retry values are rep
     ["ACCESS_DENIED", 403],
     ["NOT_FOUND", 404],
     ["REVISION_CONFLICT", 409],
+    ["INSTRUMENT_APPROVAL_REQUIRED", 409],
     ["CURSOR_EXPIRED", 410],
     ["RATE_LIMITED", 429],
   ]) {

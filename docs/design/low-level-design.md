@@ -1,5 +1,11 @@
 # Habi / KIDEX low-level design (LLD)
 
+## Original KIDEX instrument publication guard
+
+`src/lib/kidex/instruments.mjs` validates source manifests independently from `src/lib/content/kidex-instrument-governance-v1.json`. The catalog DTO adds `publicationStatus` and stable `publicationBlockers` while digest calculation remains over the immutable source object only. `normalizeKidexSurveyContent(input, {publish:true})` checks both an explicit source reference and source item identity when provenance was removed; unapproved sources raise `INSTRUMENT_APPROVAL_REQUIRED` (HTTP 409). Draft normalization uses `publish:false` and remains available. On update, `src/lib/workflows/kidex-surveys.mjs` preserves a source reference from the persisted draft and rejects replacing it; callers cannot clear that lineage through an update payload. The UI displays blocker codes in a GDS `StateBlock` and maps the error to actionable Hungarian text.
+
+Governance record schema: each gate is `unverified` with null evidence fields, or `approved` with non-empty `evidenceRef`, `approvedBy`, `scope`, and parseable `approvedAt`. A malformed/missing registry causes dependency failure at startup. Approval changes are reviewed source changes with linked evidence; they must never be guessed from imported KIDEX content. Existing instrument digest and version remain stable when governance metadata changes.
+
 **Version:** Production v0.2.45 (`749ca4bbf62136a46e089da608e45b8468bb4a2d`)
 **Reviewed:** 2026-12-02  
 **Implementation:** `src/lib/kidex`, `src/lib/workflows/kidex-*`, `src/app/api/kidex`, `src/app/api/v1/players/[playerId]/kidex-*`, `src/app/kidex-surveys.tsx`, `src/app/coach-kidex-assignments.tsx`, `src/app/kidex-results.tsx`.

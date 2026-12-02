@@ -1,6 +1,11 @@
 import { createHash } from "node:crypto";
 import { HabiApiError } from "../api/error-response.mjs";
-import { getKidexInstrument, listKidexInstruments } from "./instruments.mjs";
+import {
+  findUnapprovedKidexInstrumentItems,
+  getKidexInstrument,
+  kidexInstrumentPublicationBlockers,
+  listKidexInstruments,
+} from "./instruments.mjs";
 
 const ITEM_TYPES = new Set([
   "rating",
@@ -111,6 +116,7 @@ export function normalizeKidexSurveyContent(input, { publish = false } = {}) {
     "items",
   ];
   if (!strictObject(input, fields)) invalid();
+  // Sourced instruments remain editable as drafts; publication is fail-closed until all approvals are recorded.
   if (
     typeof input.title !== "string" ||
     input.title.trim().length < 1 ||
@@ -286,6 +292,18 @@ export function normalizeKidexSurveyContent(input, { publish = false } = {}) {
   });
 
   if (publish && (!items.length || !sections.length)) invalid();
+  if (
+    publish &&
+    (sourceInstrumentRef
+      ? kidexInstrumentPublicationBlockers(
+          getKidexInstrument(
+            sourceInstrumentRef.instrumentId,
+            sourceInstrumentRef.version,
+          ),
+        ).length > 0
+      : findUnapprovedKidexInstrumentItems(items))
+  )
+    throw new HabiApiError("INSTRUMENT_APPROVAL_REQUIRED");
   if (publish && input.scoringModelRef === "kidex-standard-0.5-0.3-0.2-v1") {
     const source = getKidexInstrument(
       sourceInstrumentRef.instrumentId,

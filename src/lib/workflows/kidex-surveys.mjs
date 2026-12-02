@@ -280,7 +280,24 @@ async function mutate({
           throw new HabiApiError("REVISION_CONFLICT");
         if (!prior.draft && !prior.publishedVersions.at(-1)?.content)
           throw new HabiApiError("REVISION_CONFLICT");
-        const content = normalizeKidexSurveyContent(input.content);
+        const priorSource = prior.draft?.sourceInstrumentRef;
+        const nextSource = input.content.sourceInstrumentRef;
+        if (
+          priorSource &&
+          nextSource !== null &&
+          nextSource !== undefined &&
+          (nextSource?.instrumentId !== priorSource.instrumentId ||
+            nextSource?.version !== priorSource.version ||
+            nextSource?.commit !== priorSource.commit ||
+            nextSource?.digest !== priorSource.digest)
+        )
+          invalid();
+        const content = normalizeKidexSurveyContent({
+          ...input.content,
+          ...(priorSource && !nextSource
+            ? { sourceInstrumentRef: priorSource }
+            : {}),
+        });
         resourceRevision = prior.revision + 1;
         const changed = await templates.updateOne(
           {

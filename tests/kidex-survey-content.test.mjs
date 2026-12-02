@@ -74,21 +74,18 @@ test("custom KIDEX surveys support the bounded response types and publish valida
   }
 });
 
-test("published standard instruments retain scoring semantics and cannot be edited under the standard score", () => {
-  const rapid = normalizeKidexSurveyContent(
-    createKidexSurveyDraft({ instrumentId: "kidex-rapid" }),
-    { publish: true },
-  );
-  assert.equal(rapid.items.length, 12);
-  const changed = structuredClone(rapid);
-  changed.items[0].prompt += " módosítva";
+test("sourced KIDEX instruments remain unpublished until governance approvals exist", () => {
+  const rapid = createKidexSurveyDraft({ instrumentId: "kidex-rapid" });
   assert.throws(
-    () => normalizeKidexSurveyContent(changed, { publish: true }),
-    HabiApiError,
+    () => normalizeKidexSurveyContent(rapid, { publish: true }),
+    (error) => error instanceof HabiApiError && error.code === "INSTRUMENT_APPROVAL_REQUIRED",
   );
-  changed.scoringModelRef = null;
-  assert.doesNotThrow(() =>
-    normalizeKidexSurveyContent(changed, { publish: true }),
+  const provenanceRemoved = structuredClone(rapid);
+  provenanceRemoved.sourceInstrumentRef = null;
+  provenanceRemoved.scoringModelRef = null;
+  assert.throws(
+    () => normalizeKidexSurveyContent(provenanceRemoved, { publish: true }),
+    (error) => error instanceof HabiApiError && error.code === "INSTRUMENT_APPROVAL_REQUIRED",
   );
 });
 

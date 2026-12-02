@@ -64,8 +64,18 @@ type Instrument = {
   itemCount: number;
   sectionCount: number;
   digest: string;
+  publicationStatus: "blocked" | "approved";
+  publicationBlockers: string[];
 };
 type Library = { instruments: Instrument[]; templates: Survey[] };
+const approvalLabels: Record<string, string> = {
+  rights_unverified: "felhasználási jogok",
+  population_unverified: "célcsoport jóváhagyása",
+  consent_unverified: "hozzájárulási alap",
+  scoringParity_unverified: "pontozási egyezőség",
+  governance_record_missing: "jóváhagyási nyilvántartás",
+  instrument_missing: "forráskérdőív",
+};
 type AssignedAssessment = {
   assignment: {
     id: string;
@@ -131,6 +141,8 @@ function message(error: unknown) {
     return "Ehhez a KIDEX Conductor aktív jogosultsága szükséges.";
   if (code === "CAPABILITY_DISABLED")
     return "A KIDEX-hez szükséges funkció jelenleg globálisan ki van kapcsolva. A Habi superadmin vagy Conductor a KIDEX funkciókezelésben tudja bekapcsolni; ez önmagában nem ad hozzáférést sportolói adatokhoz.";
+  if (code === "INSTRUMENT_APPROVAL_REQUIRED")
+    return "Ez az eredeti KIDEX kérdőív még nem publikálható. A publikálás előtt igazolni kell a felhasználási jogokat, a célcsoportot, a hozzájárulás alapját és a pontozási egyezőséget.";
   if (code === "DEPENDENCY_UNAVAILABLE")
     return "Az adatbázis-frissítés hiányzik, vagy a kapcsolat nem érhető el.";
   if (code === "REVISION_CONFLICT")
@@ -667,6 +679,13 @@ export default function KidexSurveys() {
                         onClick={() => void create(instrument.instrumentId)}
                       />
                     </GdsInline>
+                    {instrument.publicationStatus === "blocked" && (
+                      <StateBlock
+                        variant="info"
+                        title="Publikálás jóváhagyásig zárolva"
+                        description={`Hiányzó jóváhagyások: ${instrument.publicationBlockers.map((code) => approvalLabels[code] ?? code).join(", ")}. A piszkozat tovább szerkeszthető.`}
+                      />
+                    )}
                   </SectionPanel>
                 ))}
               </GdsStack>

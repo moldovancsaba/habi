@@ -1,5 +1,9 @@
 # Habi / KIDEX high-level design (HLD)
 
+## Original KIDEX instrument governance
+
+The immutable source manifest and approval registry are separate artifacts. Catalog reads join their status for display; survey creation still snapshots the source manifest digest. Draft authoring is available while publication is blocked. Both review submission and publication call the same server-side validation, which returns `INSTRUMENT_APPROVAL_REQUIRED` (409) unless every governance gate has complete approval metadata. Capability settings remain an independent authorization gate. This prevents either missing owner approvals or a disabled function from being mistaken for the other.
+
 **Version:** Production v0.2.45 (`749ca4bbf62136a46e089da608e45b8468bb4a2d`); migration 027 registry initialized, exact ledger checksum unavailable
 **Reviewed:** 2026-12-02  
 **Architecture authority:** [system architecture](../architecture.md), [product requirements](../product-requirements.md), [KIDEX contract](../contracts/kidex-integration-v1.md).

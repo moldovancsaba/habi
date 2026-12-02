@@ -1,0 +1,73 @@
+{
+  "registryVersion": "1.0.0",
+  "instruments": [
+    {
+      "instrumentId": "kidex-rapid",
+      "version": "1.0.0",
+      "gates": {
+        "rights": {
+          "status": "unverified",
+          "evidenceRef": null,
+          "approvedBy": null,
+          "approvedAt": null,
+          "scope": null
+        },
+        "population": {
+          "status": "unverified",
+          "evidenceRef": null,
+          "approvedBy": null,
+          "approvedAt": null,
+          "scope": null
+        },
+        "consent": {
+          "status": "unverified",
+          "evidenceRef": null,
+          "approvedBy": null,
+          "approvedAt": null,
+          "scope": null
+        },
+        "scoringParity": {
+          "status": "unverified",
+          "evidenceRef": null,
+          "approvedBy": null,
+          "approvedAt": null,
+          "scope": null
+        }
+      }
+    },
+    {
+      "instrumentId": "kidex-full",
+      "version": "1.0.0",
+      "gates": {
+        "rights": {
+          "status": "unverified",
+          "evidenceRef": null,
+          "approvedBy": null,
+          "approvedAt": null,
+          "scope": null
+        },
+        "population": {
+          "status": "unverified",
+          "evidenceRef": null,
+          "approvedBy": null,
+          "approvedAt": null,
+          "scope": null
+        },
+        "consent": {
+          "status": "unverified",
+          "evidenceRef": null,
+          "approvedBy": null,
+          "approvedAt": null,
+          "scope": null
+        },
+        "scoringParity": {
+          "status": "unverified",
+          "evidenceRef": null,
+          "approvedBy": null,
+          "approvedAt": null,
+          "scope": null
+        }
+      }
+    }
+  ]
+}

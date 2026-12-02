@@ -1,5 +1,9 @@
 ## Habi v0.2.45 · 2026-12-02
 
+### v0.2.46 source instrument governance gate
+
+No local test suites were run. Exact-SHA GitHub CI is the required release verification. The content manifest remains byte-for-byte unchanged; governance status is joined from a separate registry. Original instrument review submission/publication is blocked with `INSTRUMENT_APPROVAL_REQUIRED` until rights, population, consent, and scoring-parity approvals are explicitly evidenced. These gates remain unverified; no legal or quality approval has been fabricated. Production deployment evidence will be added to the v0.2.46 release record after the exact-SHA CI and guarded rollout.
+
 Remote exact-SHA GitHub CI [46978633880](https://github.com/moldovancsaba/habi/actions/runs/46978633880) passed for `749ca4bbf62136a46e089da608e45b8468bb4a2d`. Guarded Production deployment [`dpl_AModyqntvk3q2iz7FsM4QG5W8tDn`](https://vercel.com/narimato/habi/dpl_AModyqntvk3q2iz7FsM4QG5W8tDn) is READY; all three aliases assigned; `/api/health` and `/api/ready` returned 200, anonymous `/api/kidex/access` returned 401. GDS disabled-capability state now links directly to the global settings route. No settings/data changed. No local test suites ran.
 
 ## Habi v0.2.44 · 2026-12-02

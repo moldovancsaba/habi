@@ -8,6 +8,7 @@ import { validateContractDocument } from "../src/lib/database/contract-validatio
 import { createSsoOwnerSession } from "../src/lib/auth/browser-sso-session.mjs";
 import {
   createKidexSurvey,
+  updateKidexSurvey,
   submitKidexSurvey,
   publishKidexSurvey,
 } from "../src/lib/workflows/kidex-surveys.mjs";
@@ -102,7 +103,7 @@ test("coach assignment fences Conductor completion and exposes only completed at
       request: request(
         "/api/kidex/surveys",
         "POST",
-        { instrumentId: "kidex-rapid" },
+        {},
         key("create"),
       ),
       client,
@@ -112,11 +113,52 @@ test("coach assignment fences Conductor completion and exposes only completed at
       now,
     });
     templateId = create.item.id;
+    const updated = await updateKidexSurvey({
+      request: request(
+        `/api/kidex/surveys/${templateId}`,
+        "PATCH",
+        {
+          expectedRevision: create.item.revision,
+          content: {
+            title: "Synthetic workflow survey",
+            description: "",
+            locale: "hu",
+            sourceInstrumentRef: null,
+            scoringModelRef: null,
+            responseScale: { id: "custom", minimum: 1, maximum: 6 },
+            sections: [
+              { id: "section-1", label: "Kérdések", domain: null, weight: null },
+            ],
+            items: [
+              {
+                id: "workflow-item-1",
+                sectionId: "section-1",
+                title: "Hangulat",
+                prompt: "Hogy érzed magad?",
+                type: "rating",
+                required: true,
+                min: 1,
+                max: 6,
+                options: null,
+                maxLength: null,
+              },
+            ],
+          },
+        },
+        key("update"),
+      ),
+      client,
+      db,
+      identityHash: conductorHash,
+      requestId,
+      id: templateId,
+      now,
+    });
     const submitted = await submitKidexSurvey({
       request: request(
         `/api/kidex/surveys/${templateId}/submit`,
         "POST",
-        { expectedRevision: create.item.revision },
+        { expectedRevision: updated.item.revision },
         key("submit"),
       ),
       client,

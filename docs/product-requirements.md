@@ -1,5 +1,9 @@
 # Habi / KIDEX product requirements
 
+### Original KIDEX instrument release gate
+
+Rapid 12 and Full 50 may be cloned and edited as drafts. Publishing an instrument derived from either source requires four explicit approvals: usage rights, intended population, consent basis, and frozen scoring parity. Approval records require evidence reference, approver, timestamp and scope. Missing or malformed governance data fails closed with API error `INSTRUMENT_APPROVAL_REQUIRED` (409). UI must identify the blocked state and allow safe draft editing. Never infer legal or clinical approval from source parity. The source content digest remains independent from the separate governance registry.
+
 **Current Production deployed source:** Habi v0.2.45, `749ca4bbf62136a46e089da608e45b8468bb4a2d`; exact-SHA CI [46978633880](https://github.com/moldovancsaba/habi/actions/runs/46978633880) and guarded deployment [`dpl_AModyqntvk3q2iz7FsM4QG5W8tDn`](https://vercel.com/narimato/habi/dpl_AModyqntvk3q2iz7FsM4QG5W8tDn) passed. Production evidence shows the authenticated capability API returned all 15 allowlisted settings at revision 15 after the Admin update. The Admin UI does not expose the migration ledger checksum receipt; all KIDEX capabilities remain disabled pending owner authorization and their own quality/policy gates.
 **Authority:** owner-confirmed product decisions, [KIDEX integration contract](contracts/kidex-integration-v1.md), current code and [Project 14](https://github.com/users/moldovancsaba/projects/14).  
 **Quality standard:** every UI change uses only [General Design System issue 81](https://github.com/sovereignsquad/general-design-system/issues/81); accessibility is required.

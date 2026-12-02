@@ -15,6 +15,11 @@
 
 # Habi change and release notes
 
+## 0.2.46 — 2026-12-02
+
+- Add fail-closed rights, population, consent, and scoring-parity approval gates for publishing sourced KIDEX instruments. Keep immutable source content/digests separate from governance status; allow draft editing and display actionable GDS blocker states.
+- Release evidence: pending exact-SHA CI and guarded Production rollout.
+
 This file is the short, discoverable index of source changes and production releases. A merged commit is not evidence that it reached Production. Deployment IDs, verification detail, and limitations belong in the [deployment log](docs/deployment.md) and [verification log](docs/verification.md); the live status snapshot is [here](docs/current-status.md).
 
 The root `package.json` is private; its SemVer value is an application/repository marker, not a package published to npm. Git tags and GitHub Releases version the application source. A source tag is not proof of Production deployment; deployment evidence is recorded separately below and in [docs/deployment.md](docs/deployment.md). Release process and SemVer policy: [docs/tech-stack.md](docs/tech-stack.md) and [docs/releases/v0.2.0.md](docs/releases/v0.2.0.md).

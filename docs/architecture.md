@@ -16,6 +16,14 @@ A jelenlegi fejlesztői tesztkörnyezet Vercel nélkül, `127.0.0.1` címen, elk
 
 ## Szerepek és hozzáférési szabályok
 
+### Eredeti KIDEX instrumentumok publikálási kapuja
+
+Az immutábilis Rapid 12 és Full 50 tartalom változatlan digestje a `src/lib/content/kidex-instruments-v1.json` fájlból származik. A külön `kidex-instrument-governance-v1.json` registry tartja nyilván az instrumentum/verzió szintű rights, intended-population, consent és scoring-parity jóváhagyást. A tartalmi digest nem tartalmazza a jóváhagyási metaadatot, így a governance frissítése nem írja át a forrásként rögzített kérdőívazonosítót.
+
+A registry validációja kötelező és fail-closed. A Conductor létrehozhatja és szerkesztheti a másolatot piszkozatként, de a beküldés/közzététel `INSTRUMENT_APPROVAL_REQUIRED` (409) hibával megáll, ha bármelyik kapu nem rendelkezik jóváhagyott státusszal, bizonyíték-hivatkozással, jóváhagyóval, időponttal és hatókörrel. A forrásreferencia elhagyása nem kerüli meg a védelmet: a forrás item ID-k vagy pontos cím/prompt párok felismerése továbbra is a governance rekordhoz köti a tartalmat. A jóváhagyásokat kizárólag igazolt tulajdonosi/jogi/quality artefaktum alapján lehet rögzíteni; jelenleg minden gate `unverified`.
+
+Ez a backend szerveroldali publikálási feltétel; a GDS katalóguskártya a blokkolt állapotot és a hiányzó gate-eket szövegesen, képernyőolvasó számára is olvashatóan jelzi. A piszkozat másolása és szerkesztése engedélyezett, a publikálás nem.
+
 A Habi role session három hagyományos munkaterületi szerepet kezel: `player`, `parent`, `coach`. A KIDEX Conductor külön, identity-bound rendszerjogosultság, amelyet az aktív SSO Superadmin adhat meg; nem negyedik Habi membership és nem sportolói scope. A `/kidex` termékútvonalat ez a grant védi. A jogosult szülők és az adott tenant edzői a saját Habi scope-jukon belül férnek hozzá az adatokhoz. Az írás külön tárolja a rögzítőt és az adat forrását. Minden adatbázis-lekérdezés tenantazonosítóval szűr; az API nem ad vissza közvetlen Mongo dokumentumot, csak engedélyezett mezőkből összeállított DTO-t.
 
 - A játékos a saját `player_direct` adatait rögzíti és olvassa.
