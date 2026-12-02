@@ -20,6 +20,7 @@ import SharedConversations from "./shared-conversations";
 import CoachAssessments from "./coach-assessments";
 import { CoachKidexAssignments } from "./coach-kidex-assignments";
 import { KidexResults } from "./kidex-results";
+import { KidexNavigation } from "./kidex-navigation";
 import RecordCorrection from "./record-correction";
 import CoachRecords from "./coach-records";
 import InterpretationReviews from "./interpretation-reviews";
@@ -2749,6 +2750,10 @@ export default function HabiWorkspace() {
               </button>
             ) : null}
           </header>
+
+          {(app.state === "ready" ||
+            app.state === "admin" ||
+            app.state === "no-role") && <KidexNavigation />}
 
           {app.state === "loading" && (
             <section className={styles.panel} role="status">

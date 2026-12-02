@@ -41,6 +41,8 @@ Az admin callback ellenőrzi a DoneIsBetter app permission állapotát, és csak
 
 A régi böngészői napló adatai nem szükségesek az új Habi onboardinghoz és nem kerülnek át a role-fiókokba ([D-HG-017](../contracts/decisions.json)). A kompatibilitási adatok nem használhatók automatikus identitás-illesztésre.
 
+`GET /api/kidex/access` csak az aktuális SSO-identitás Conductor-grantját és Habi admin-szintjét adja vissza; sportolói vagy kérdőívadatot nem. Ez vezérli a GDS navigation entry-t: aktív Conductor megnyithatja a `/kidex` survey workspace-t; superadmin grant nélkül az admin grant-panelhez kap utat; Habi admin külön Conductor jogosultság-kérést lát. Egyéb szerepkör nem kap survey-szerkesztési navigációt. A `/kidex` API minden kérésnél újra ellenőrzi a jogosultságot, így az elavult kliensoldali nav nem ad adat-hozzáférést.
+
 ## Kérésfeldolgozás és adattárolás
 
 1. A Next.js API-útvonal a `runAuthorizedHabiRoute()` közös hibakezelő és `no-store` rétegét használja.

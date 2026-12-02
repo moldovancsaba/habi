@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "apiVersion": "2.5.8",
+  "apiVersion": "2.6.0",
   "baseline": "673d6c7",
   "operations": [
     {
@@ -1029,6 +1029,14 @@
       "state": "implemented",
       "reason": "Only the athlete, active linked parent, or active linked coach can read completed responses and scores for the exact athlete.",
       "ownerIssue": "https://github.com/moldovancsaba/habi/issues/619"
+    },
+    {
+      "operationId": "get_kidex_access",
+      "method": "GET",
+      "path": "/api/kidex/access",
+      "state": "implemented",
+      "reason": "Returns only the caller Conductor grant and Habi admin level for role-aware navigation; athlete and survey data are excluded.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/640"
     },
     {
       "operationId": "get_kidex_assignments",

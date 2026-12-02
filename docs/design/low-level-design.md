@@ -20,6 +20,7 @@ All browser requests are same-origin. Mutations use the route's authentication/C
 | Coach assignment choices/create/revoke | `GET/POST /api/v1/players/{playerId}/kidex-assignments`, `DELETE .../{id}` | Active coach for the selected athlete; binds one Conductor and published template version; default expiry is 90 days. |
 | Parent/coach results | `GET /api/v1/players/{playerId}/kidex-results` | Parent link or coach tenant/athlete scope plus publication/consent policy; published result projection only. Player UI is not wired. |
 | Conductor grant admin | `GET/POST /api/admin/kidex-conductors`, `DELETE /api/admin/kidex-conductors/{identityHash}` | Session-bound Habi Superadmin only; active verified SSO account target; self-revocation denied and audited. |
+| KIDEX access status | `GET /api/kidex/access` | Current SSO identity only; returns Conductor grant boolean and its own Habi admin permission level, no child or survey fields. |
 
 Canonical API JSON schemas and operation dispositions remain in `contracts/api.json`, `contracts/schemas.json`, `contracts/api-operation-dispositions.json` and `contracts/runtime-manifest.json`. Update manifests and coverage if a route or method changes.
 

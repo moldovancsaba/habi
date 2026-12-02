@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Habi cloud API contract",
-    "version": "2.5.8",
+    "version": "2.6.0",
     "description": "Habi product API contract, maintained in the Habi repository. Relative same-origin servers; no deployment is implied."
   },
   "servers": [
@@ -14877,6 +14877,56 @@
             }
           }
         ]
+      }
+    },
+    "/api/kidex/access": {
+      "get": {
+        "operationId": "get_kidex_access",
+        "description": "Returns the authenticated identity KIDEX Conductor grant state and its own Habi admin permission level for role-aware navigation. No athlete or survey data is returned.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Caller-scoped KIDEX access status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "conductorActive",
+                    "adminPermission"
+                  ],
+                  "properties": {
+                    "conductorActive": {
+                      "type": "boolean"
+                    },
+                    "adminPermission": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "admin",
+                        "superadmin",
+                        null
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated Habi SSO session required"
+          },
+          "503": {
+            "description": "Conductor grant migration or database unavailable"
+          }
+        }
       }
     }
   },
