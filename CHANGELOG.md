@@ -6,13 +6,13 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.26](https://github.com/moldovancsaba/habi/releases/tag/v0.2.26) from exact source commit `c5d67308224313bef848261a08a904618f575f66`; see the [versioned release record](docs/releases/v0.2.26.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.27](https://github.com/moldovancsaba/habi/releases/tag/v0.2.27) from exact source commit `7d04896a616921b9a63d0281048aafa0bbc377a3`; see the [versioned release record](docs/releases/v0.2.27.md). Whole-app GDS adoption remains partial.
 
-## v0.2.27 — GDS coach report controls · Candidate
+## v0.2.27 — GDS coach report controls · Production · 2026-12-02
 
 - Replace the coach PDF upload, manual extraction inputs and removal/add/save/approve actions, and sourced-interpretation question/request controls with GDS components.
 - Preserve PDF accept/size/upload flow, page/value fields, extraction review eligibility, interpretation job polling and source gating. No API, persistence or policy behavior changed.
-- Whole-app GDS migration and accessibility acceptance remain open. No local test suites were run; GitHub CI is the exact-SHA release gate.
+- Exact-SHA CI [46955969348](https://github.com/moldovancsaba/habi/actions/runs/46955969348) passed. Guarded Vercel Production deployment [`dpl_EhYRQhFHLFhZYXgpkK7AugET18og`](https://vercel.com/narimato/habi/dpl_EhYRQhFHLFhZYXgpkK7AugET18og) is READY with all aliases assigned. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Whole-app GDS migration and accessibility acceptance remain open. No local test suites were run; no athlete/KIDEX data changed.
 
 ## v0.2.26 — GDS shared conversations · Production · 2026-12-02
 
