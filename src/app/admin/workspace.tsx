@@ -789,10 +789,12 @@ export default function AdminConsole() {
                             {new Date(item.createdAt).toLocaleString("hu-HU")}
                           </p>
                           {item.role === "parent" && (
-                            <label className={styles.form}>
-                              Kapcsolódó játékos
+                            <div className={styles.form}>
+                              <label htmlFor={`request-player-${item.id}`}>
+                                Kapcsolódó játékos
+                              </label>
                               <WorkspaceChoiceSelect
-                                id={"request-player-" + item.id}
+                                id={`request-player-${item.id}`}
                                 label="Kapcsolódó játékos"
                                 options={[
                                   {
@@ -816,7 +818,7 @@ export default function AdminConsole() {
                                   }))
                                 }
                               />
-                            </label>
+                            </div>
                           )}
                           <button
                             className={styles.primary}
