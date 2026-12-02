@@ -1,6 +1,6 @@
 # Habi / KIDEX high-level design (HLD)
 
-**Version:** 0.2.4 (source candidate)
+**Version:** 0.2.4 deployed source; migration 027 pending
 **Reviewed:** 2026-12-02  
 **Architecture authority:** [system architecture](../architecture.md), [product requirements](../product-requirements.md), [KIDEX contract](../contracts/kidex-integration-v1.md).
 
@@ -36,7 +36,7 @@ flowchart LR
   Worker --> AI
 ```
 
-The browser never receives MongoDB or AI provider credentials. All KIDEX UI uses GDS; all authority is enforced server-side. The worker has no direct Atlas connection and does not participate in KIDEX assessment writes in release 0.2.3. Coach assignment recipient labels are derived from currently active verified SSO identities and never copied to athlete assignment records; an ambiguous or missing label fails closed. Assignment expiry is selectable with a 90-day default and 180-day maximum. The coach must confirm the athlete, Conductor, survey version and expiry before create, and confirm before revocation.
+The browser never receives MongoDB or AI provider credentials. All KIDEX UI uses GDS; all authority is enforced server-side. The worker has no direct Atlas connection and does not participate in KIDEX assessment writes. Coach assignment recipient labels are derived from currently active verified SSO identities and never copied to athlete assignment records; an ambiguous or missing label fails closed. Assignment expiry is selectable with a 90-day default and 180-day maximum. The coach must confirm the athlete, Conductor, survey version and expiry before create, and confirm before revocation.
 
 Tenant policy activation is gated by an immutable, version/hash-bound registry. A new tenant requires approved controller and retention policies; the current entries are drafts, so activation fails closed. Existing references are not rewritten. Owner/legal approval is an external prerequisite and is documented in [the policy registry](../policies/registry.md).
 
@@ -73,6 +73,6 @@ sequenceDiagram
 
 The survey lifecycle and result lifecycle are independent. Publishing a survey never publishes an athlete result. Revoking or expiring an assignment blocks the next athlete-scoped read/write/review while preserving historical records.
 
-## Availability boundary before 0.2.4 rollout
+## Production availability boundary after 0.2.4 source deployment
 
-Survey CRUD/versioning, coach assignment, Conductor attempt fill/resume, review/publication and parent/coach result projections are implemented in source. Role-aware Conductor navigation, same-key command recovery, explicit Superadmin/Conductor state and assignment expiry are live in Production. Authenticated Admin applied the registered migration set through 026 on 2026-12-02; see [release evidence](../releases/v0.2.3.md). The 0.2.4 source candidate adds a global 15-setting role/function registry and GDS operator console, server-side enforcement on role-scoped Habi/KIDEX routes, and rechecks for asynchronous AI worker context/completion. Settings seed existing Habi functions enabled and KIDEX-only functions disabled. This source is not Production evidence until exact-SHA CI, deployment, and authenticated Admin migration 027 are complete. Instrument rights/population approval, culture pulse, AI Coach KIDEX result context, imported weekly plans/timeline/reliability/reassessment and the safe-fixture full signed-in acceptance remain open. Refer to [current status](../current-status.md) for precise evidence.
+Survey CRUD/versioning, coach assignment, Conductor attempt fill/resume, review/publication and parent/coach result projections are implemented in source. Role-aware Conductor navigation, same-key command recovery, explicit Superadmin/Conductor state and assignment expiry are live in Production. Authenticated Admin previously applied registered migrations through 026; this is dated historical evidence in [v0.2.3 release record](../releases/v0.2.3.md). Source 0.2.4 (`2ecb889e3ce984f5b97175cf887551214fdc3046`) is deployed after exact-SHA CI and guarded release checks passed. It adds a global 15-setting role/function registry and GDS operator console, server-side enforcement on role-scoped Habi/KIDEX routes, and rechecks for asynchronous AI worker context/completion. Settings seed existing Habi functions enabled and KIDEX-only functions disabled. Migration 027 was attempted from Admin but returned a generic preparation failure after the session expired; no applied ledger receipt is verified, so capability activation and authenticated console operation are pending. Instrument rights/population approval, culture pulse, AI Coach KIDEX result context, imported weekly plans/timeline/reliability/reassessment and safe-fixture full signed-in acceptance remain open. Refer to [current status](../current-status.md) for precise evidence.

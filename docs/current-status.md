@@ -15,7 +15,8 @@ Checked **2026-12-02**. Habi **v0.2.4 source** (`2ecb889e3ce984f5b97175cf8875512
 
 ## Latest source and production release
 
-- Source release: [GitHub Release v0.2.3](https://github.com/moldovancsaba/habi/releases/tag/v0.2.3), tag points to `ed08d9ee532f0c7f5747919ae252500b57b7a1c7`; CI [46901289918](https://github.com/moldovancsaba/habi/actions/runs/46901289918) passed. Vercel deployment [`dpl_2tPZEZAYtACyzGD5byLerVtN3j34`](https://vercel.com/narimato/habi/dpl_2tPZEZAYtACyzGD5byLerVtN3j34) is READY; all three aliases and health/readiness/access responses verified.
+- Latest deployed application source: `2ecb889e3ce984f5b97175cf887551214fdc3046`, exact-SHA CI [46913032024](https://github.com/moldovancsaba/habi/actions/runs/46913032024), deployment [`dpl_5aNws6CBA216jjsB5VYZWEMG1TLV`](https://vercel.com/narimato/habi/dpl_5aNws6CBA216jjsB5VYZWEMG1TLV). All three aliases and health/readiness/anonymous-access responses verified. Versioned details and the unresolved migration receipt are in [release record v0.2.4](releases/v0.2.4.md). The GitHub tag/release is pending migration 027 confirmation.
+- Previous signed source release: [GitHub Release v0.2.3](https://github.com/moldovancsaba/habi/releases/tag/v0.2.3), tag points to `ed08d9ee532f0c7f5747919ae252500b57b7a1c7`; CI [46901289918](https://github.com/moldovancsaba/habi/actions/runs/46901289918) passed. Vercel deployment [`dpl_2tPZEZAYtACyzGD5byLerVtN3j34`](https://vercel.com/narimato/habi/dpl_2tPZEZAYtACyzGD5byLerVtN3j34) is READY; all three aliases and health/readiness/access responses verified.
 
 ## Previous release evidence · v0.2.2
 
@@ -43,7 +44,7 @@ Implemented KIDEX authoring/assignment/result-flow issues are marked `status:par
 
 ## Capability control delivery · 2026-12-02
 
-The 0.2.4 source candidate implements Project #612 and its GDS console dependency #613: a 15-row, global role/function registry; Habi-preserving and KIDEX-disabled migration defaults; Conductor-only revisioned/idempotent/audited changes; API enforcement; and rechecks before asynchronous AI worker context and completion. Habi account/scope and job-management routes remain available when a product capability is disabled. The API contract is 2.8.0. The migration is additive and `$setOnInsert`, so it will not reset current settings on rerun.
+Deployed source 0.2.4 implements Project #612 and its GDS console dependency #613: a 15-row, global role/function registry; Habi-preserving and KIDEX-disabled migration defaults; Conductor-only revisioned/idempotent/audited changes; API enforcement; and rechecks before asynchronous AI worker context and completion. Habi account/scope and job-management routes remain available when a product capability is disabled. The API contract is 2.8.0. Migration 027 is additive and `$setOnInsert`, so it will not reset current settings on rerun.
 
 The source is now deployed to Production from `2ecb889e3ce984f5b97175cf887551214fdc3046` after exact-SHA CI passed. Migration 027 remains unconfirmed because the authenticated Admin session expired during the operation. KIDEX functions start disabled; after migration, the authorized Conductor must enable only the intended survey, assessment, review/publish, coach assignment and parent/coach published-result functions. Player KIDEX results remain disabled because the player results UI is not delivered. No child records were read or changed as part of this release. Do not mark #612/#613 complete until the migration and authenticated capability UI evidence are recorded. Owner/legal gates for controller/retention, Atlas RPO/RTO, worker operator/thresholds, legacy SSO issuer+subject roster, instrument rights, and safe athlete-fixture acceptance remain open.
 

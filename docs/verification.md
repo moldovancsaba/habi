@@ -1,5 +1,9 @@
 # Habi — ellenőrzési napló
 
+## Habi v0.2.4 deployed source · migration pending · 2026-12-02
+
+Source `2ecb889e3ce984f5b97175cf887551214fdc3046` passed exact-SHA [GitHub CI 46913032024](https://github.com/moldovancsaba/habi/actions/runs/46913032024). Guarded deployment `dpl_5aNws6CBA216jjsB5VYZWEMG1TLV` is READY with all three production aliases; `/api/health` and `/api/ready` returned 200 and anonymous `/api/kidex/access` returned 401. The authenticated Admin operation for migration 027 returned a generic preparation failure after session expiry. No success receipt or applied ledger/checksum evidence exists, so the capability registry and values are not claimed active. No child/assessment data was changed. No local test suites were run. The signed tag/release and authenticated capability console acceptance remain pending.
+
 ## Habi v0.2.3 Production release · 2026-12-02
 
 Exact source `ed08d9ee532f0c7f5747919ae252500b57b7a1c7` passed [GitHub CI 46901289918](https://github.com/moldovancsaba/habi/actions/runs/46901289918): application regression, lint, typecheck, production build, API coverage, source-content and targeted GDS audit. No local test suite was run. The guarded Vercel release is READY as `dpl_2tPZEZAYtACyzGD5byLerVtN3j34`, assigned to all three production aliases. Cache-busting Production requests returned `/api/health` 200, `/api/ready` 200, and anonymous `/api/kidex/access` 401. The deployment was inspected as READY and the three alias operations each succeeded. No authenticated assignment/assessment was created; no child or survey result record was written or changed.

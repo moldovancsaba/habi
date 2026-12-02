@@ -27,13 +27,13 @@ A kiválasztott termékcím [habigoal.com](https://habigoal.com); a `www` cím e
 - Aktív coach által létrehozott, sportoló + Conductor + publikált survey-verzió szerint kötött és lejáró KIDEX-hozzárendelés; Conductor one-item-at-a-time felmérés-kitöltés és folytatás; külön eredményellenőrzés és publikálás; publikált eredmények szülő/edző számára jogosultság szerint.
 - KIDEX hozzáférési grant a `/admin` oldalon, kizárólag Habi Superadmin által. A Superadmin nem lesz automatikusan Conductor, és egyik grant sem ad önmagában sportolói hozzáférést.
 
-**A jelenlegi Production v0.2.3 korlátai:** a globális role/function kapcsoló még nem került élesbe (a 0.2.4 source candidate már tartalmazza), továbbá az instrument rights/provenance jóváhagyás, culture pulse, AI Coach KIDEX context, teljes scoring quality/consent gate és négy eredeti KIDEX workflow hiányzik. A player saját KIDEX eredmény UI-ja nincs bekötve. A Conductor navigációs felfedezhetősége és a teljes coach→Conductor→family Production elfogadási folyamat még nyitott. Részletek: [követelmények](docs/product-requirements.md), [HLD](docs/design/high-level-design.md), [LLD](docs/design/low-level-design.md), [KIDEX persona review](docs/reviews/2026-12-01-kidex-persona-ui-egm-review.md).
+**A Production v0.2.4 forrás korlátai:** az alkalmazásforrás live, exact-SHA CI és deploy sikeres; az Admin 027-es capability-migrációja és a globális KIDEX kapcsolók még nincsenek visszaigazolva. Emiatt KIDEX-funkció aktiválást nem állítunk. Az instrument rights/provenance jóváhagyás, culture pulse, AI Coach KIDEX context, teljes scoring quality/consent gate és négy eredeti KIDEX workflow továbbra is hiányzik. A player saját KIDEX eredmény UI-ja nincs bekötve. A Conductor navigációs felfedezhetősége és a teljes coach→Conductor→family Production elfogadási folyamat még nyitott. Részletek: [követelmények](docs/product-requirements.md), [HLD](docs/design/high-level-design.md), [LLD](docs/design/low-level-design.md), [KIDEX persona review](docs/reviews/2026-12-01-kidex-persona-ui-egm-review.md).
 
 > **MVP:** a játékos napi állapotjelzést küldhet; a szülő és edző megfigyelést rögzíthet; a szülő forrásolt kérdést küldhet az AI-workernek; a riportfeltöltést helyi worker vizsgálja; az edző anyagokat publikálhat és vállalásokat követhet. A személyes AI-magyarázatok edzői ellenőrzésig nem jelennek meg kész válaszként. A `/admin` felület kezeli a meghívásokat és szerepkörök visszavonását.
 
 ## Szükséges eszközök
 
-- Node.js 22 (CI-alapverzió)
+- Node.js 24.x (CI és Production runtime)
 - MongoDB `mongod`, amely támogatja a helyi replica setet
 - npm
 - A worker ellenőrzéséhez: Python/uv; a helyi modellfolyamatokhoz Ollama, PDF-vizsgálathoz ClamAV. Lásd a [`worker/README.md`](worker/README.md) útmutatót.

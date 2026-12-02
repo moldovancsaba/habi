@@ -1,6 +1,6 @@
 # Habi / KIDEX low-level design (LLD)
 
-**Version:** 0.2.4 (source candidate)
+**Version:** 0.2.4 deployed source; migration 027 pending
 **Reviewed:** 2026-12-02  
 **Implementation:** `src/lib/kidex`, `src/lib/workflows/kidex-*`, `src/app/api/kidex`, `src/app/api/v1/players/[playerId]/kidex-*`, `src/app/kidex-surveys.tsx`, `src/app/coach-kidex-assignments.tsx`, `src/app/kidex-results.tsx`.
 
@@ -57,7 +57,7 @@ All migrations are additive and checksum-recorded in `_habi_migrations`. Do not 
 - Result review: `pending_review → approved | rejected | needs_revision`; publication is a separate `unpublished → published` transition after approval. Rejection/revision requests do not publish.
 - Assignment: active until expiry or coach revocation. Expired records remain in history and do not block a fresh assignment for the same instrument version. Both the system grant and an active, unexpired assignment are checked for every athlete-specific operation. Revocation does not erase attempts/results.
 - Access: Superadmin ≠ Conductor; Conductor ≠ athlete assignment; email is not identity proof; opaque IDs do not authorize access.
-- Result readers: parent/coach receive only current authorized publication revisions. No pending result or answer enters telemetry. Player-facing KIDEX result UI is not implemented in this source candidate.
+- Result readers: parent/coach receive only current authorized publication revisions. No pending result or answer enters telemetry. Player-facing KIDEX result UI is not implemented in the deployed source.
 
 ## Failure, retry and recovery
 
@@ -65,7 +65,7 @@ Authentication failure is 401; authorization denial is 403; scope-safe unavailab
 
 ## Operational signals and privacy
 
-Audit records include request/actor/resource identifiers, operation, state transition, reason code and time. Exclude free text, answers, tokens, credentials, raw email, culture-pulse respondent identity and child data from telemetry. Investigate by request ID and deployment ID; do not log request bodies. Production migrations are run through the authenticated Habi admin database update operation after the web deployment; migration 027 remains unapplied until the 0.2.4 candidate is released.
+Audit records include request/actor/resource identifiers, operation, state transition, reason code and time. Exclude free text, answers, tokens, credentials, raw email, culture-pulse respondent identity and child data from telemetry. Investigate by request ID and deployment ID; do not log request bodies. Production migrations are run through the authenticated Habi Admin database update operation after web deployment. Source 0.2.4 is deployed; an Admin attempt to apply migration 027 returned a generic preparation failure after session expiry, so the migration remains unconfirmed until the applied ledger/checksum is read.
 
 ## Verification boundary
 

@@ -1,6 +1,6 @@
 # Habi — felhasználói útmutató
 
-A termék címe: [habigoal.com](https://habigoal.com). A felület magyar nyelvű. A gyökéroldal a játékos/szülő/edző munkaterület; az admin belépési pont közvetlenül [habigoal.com/admin](https://habigoal.com/admin). Ez az útmutató a production Habi alkalmazást írja le; a Prototype workspace `prototype/habi` könyvtára különálló review-prototípus, nem a production forrás. A Habi Production v0.2.3 és a 0.2.4 source candidate KIDEX-funkcióinak forráskód- és elfogadási állapota a [követelményjegyzékben](product-requirements.md), az ellenőrzött éles állapot a [státuszjelentésben](current-status.md) található.
+A termék címe: [habigoal.com](https://habigoal.com). A felület magyar nyelvű. A gyökéroldal a játékos/szülő/edző munkaterület; az admin belépési pont közvetlenül [habigoal.com/admin](https://habigoal.com/admin). Ez az útmutató a production Habi alkalmazást írja le; a Prototype workspace `prototype/habi` könyvtára különálló review-prototípus, nem a production forrás. A Production v0.2.4 alkalmazásforrás és a KIDEX aktiválási korlátok aktuális állapotát a [követelményjegyzék](product-requirements.md) és a [státuszjelentés](current-status.md) tartalmazza. A 027-es capability-migráció még nincs visszaigazolva; az új globális KIDEX kapcsolók jelenleg nem használhatók, és ez az útmutató nem ígér aktivált funkciókat.
 
 ## KIDEX: szerepkörönkénti útmutató
 
