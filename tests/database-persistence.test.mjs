@@ -149,15 +149,16 @@ test("Atlas persistence integration on an isolated Mongo replica set", {
           "024-kidex-survey-templates",
           "025-kidex-assignments-and-attempts",
           "026-kidex-assignment-expiration",
+          "027-kidex-capabilities",
         ],
-        current: "026-kidex-assignment-expiration",
+        current: "027-kidex-capabilities",
       },
     );
     assert.deepEqual(
       await runMigrations(db, new Date("2026-10-25T00:00:01.000Z")),
       {
         applied: [],
-        current: "026-kidex-assignment-expiration",
+        current: "027-kidex-capabilities",
       },
     );
     const draftIndexes = (
