@@ -6009,15 +6009,16 @@ export default function HabiWorkspace() {
                           {draftNotice}
                         </p>
                       ) : null}
-                      <WorkspaceChoiceSelect
+                      <GdsAdminSelect
+                        name="reflection-type"
                         id="reflection-type"
                         label="Melyikre tekintenél vissza?"
                         value={reflectionType}
                         disabled={!experienceDraftsReady}
                         onChange={(value) =>
-                          setReflectionType(value as "daily" | "weekly")
+                          setReflectionType(value ?? "daily")
                         }
-                        options={[
+                        data={[
                           { value: "daily", label: "A napom" },
                           { value: "weekly", label: "A hetem" },
                         ]}
