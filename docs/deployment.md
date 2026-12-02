@@ -1,4 +1,8 @@
 # Habi deployment and operations
+## Habi v0.2.21 · GDS charts and answer tables · Production · 2026-12-02
+
+Source `ba886e18d279c7f9f3aa65c639ec7492e5154460` passed exact-SHA [GitHub CI 46947045476](https://github.com/moldovancsaba/habi/actions/runs/46947045476). Guarded Vercel deployment [`dpl_4rjSX11wJDoM2HvmR6UgLNnYh8sn`](https://vercel.com/narimato/habi/dpl_4rjSX11wJDoM2HvmR6UgLNnYh8sn) reached READY at `https://habi-4e1rxs7ps-narimato.vercel.app` and was assigned to all three production aliases. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. The custom check-in trend SVG/CSS was replaced with GDS `GdsChart` and GDS answer tables. No local test suites were run, and no athlete/KIDEX data changed. See [v0.2.21 release notes](releases/v0.2.21.md).
+
 ## Habi v0.2.20 · GDS workspace actions · Production · 2026-12-02
 
 Source `04ecf203ab94b6c597e393927948bc20a4a2e962` passed exact-SHA [GitHub CI 46944553663](https://github.com/moldovancsaba/habi/actions/runs/46944553663). Guarded Vercel deployment [`dpl_ARbHKmBkPrrCTfLyZpXQCT5D4Lp3`](https://vercel.com/narimato/habi/dpl_ARbHKmBkPrrCTfLyZpXQCT5D4Lp3) reached READY at `https://habi-58g8tnuo3-narimato.vercel.app` and was assigned to all three production aliases. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Selected AI Coach, Home, support-loop, knowledge workspace and shared-conversation actions now use GDS `SemanticButton`. No local test suites were run, and no athlete/KIDEX data changed. See [v0.2.20 release notes](releases/v0.2.20.md).
