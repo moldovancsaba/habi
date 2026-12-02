@@ -3438,18 +3438,18 @@ export default function HabiWorkspace() {
                 </SectionPanel>
               )}
               {tab === "overview" && active.activeRole !== "player" && (
-                <section className={`${styles.panel} workspace-section`}>
-                  <p className={styles.eyebrow}>
-                    {active.activeRole === "coach"
+                <SectionPanel
+                  eyebrow={
+                    active.activeRole === "coach"
                       ? "CSAPATKÖVETÉS"
-                      : "KAPCSOLÓDÓ JÁTÉKOS"}
-                  </p>
-                  <h2>{selectedPlayer?.displayName ?? "Válassz játékost"}</h2>
+                      : "KAPCSOLÓDÓ JÁTÉKOS"
+                  }
+                  title={selectedPlayer?.displayName ?? "Válassz játékost"}
+                  titleOrder={2}
+                >
                   {data[0]?.checkins[0] ? (
                     <>
-                      <p className={styles.muted}>
-                        A legutóbbi elérhető saját beszámoló.
-                      </p>
+                      <p>A legutóbbi elérhető saját beszámoló.</p>
                       <dl className={styles.summaryMetrics}>
                         {data[0].checkins[0].answerCodes?.map(
                           ({ metric, code }) => {
@@ -3460,9 +3460,7 @@ export default function HabiWorkspace() {
                               <div key={metric}>
                                 <dt>
                                   <MetricGraphic metric={metric} code={code} />
-                                  <span className={styles.metricQuestion}>
-                                    {definition[1]}
-                                  </span>
+                                  <span>{definition[1]}</span>
                                 </dt>
                                 <dd>{definition[2][code] ?? "Nincs válasz"}</dd>
                               </div>
@@ -3472,21 +3470,25 @@ export default function HabiWorkspace() {
                       </dl>
                     </>
                   ) : (
-                    <p className={styles.muted}>
+                    <p>
                       Ehhez a játékoshoz még nincs elérhető napi állapotjelzés.
                     </p>
                   )}
-                  <div className={styles.actions}>
-                    <GdsButton
-                      type="button"
-                      className={styles.secondary}
+                  <GdsInline gap="sm">
+                    <SemanticButton
+                      action="history"
+                      label="A történet megnyitása"
                       onClick={() => navigateTab("timeline")}
-                    >
-                      A történet megnyitása
-                    </GdsButton>
-                    <GdsButton
-                      type="button"
-                      className={styles.secondary}
+                    />
+                    <SemanticButton
+                      action={
+                        active.activeRole === "coach" ? "evidence" : "message"
+                      }
+                      label={
+                        active.activeRole === "coach"
+                          ? "Riportok és tervek"
+                          : "Beszélgetések"
+                      }
                       onClick={() =>
                         navigateTab(
                           active.activeRole === "coach"
@@ -3494,18 +3496,16 @@ export default function HabiWorkspace() {
                             : "conversations",
                         )
                       }
-                    >
-                      {active.activeRole === "coach"
-                        ? "Riportok és tervek"
-                        : "Beszélgetések"}
-                    </GdsButton>
-                  </div>
-                </section>
+                    />
+                  </GdsInline>
+                </SectionPanel>
               )}
               {tab === "overview" && selectedPlayer && (
-                <section className={`${styles.panel} workspace-section`}>
-                  <p className={styles.eyebrow}>A KÖZÖS TÖRTÉNET</p>
-                  <h2>A közelmúlt fontos eseményei</h2>
+                <SectionPanel
+                  eyebrow="A KÖZÖS TÖRTÉNET"
+                  title="A közelmúlt fontos eseményei"
+                  titleOrder={2}
+                >
                   <AiCoachButton />
                   <MetroTimeline
                     page={timeline}
@@ -3515,14 +3515,12 @@ export default function HabiWorkspace() {
                     onLoadMore={() => void loadOlderTimeline()}
                     loadingMore={loadingOlder}
                   />
-                  <GdsButton
-                    type="button"
-                    className={styles.secondary}
+                  <SemanticButton
+                    action="history"
+                    label="A teljes idővonal megnyitása"
                     onClick={() => navigateTab("timeline")}
-                  >
-                    A teljes idővonal megnyitása
-                  </GdsButton>
-                </section>
+                  />
+                </SectionPanel>
               )}
               {tab === "checkin" &&
                 active.activeRole === "player" &&
