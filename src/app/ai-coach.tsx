@@ -575,918 +575,903 @@ function CoachPanel({
     );
   }
   return (
-    <>
-      <dialog
-        ref={dialog}
-        className={styles.dialog}
-        onCancel={(e) => {
-          e.preventDefault();
-          close();
-        }}
-        aria-labelledby="ai-coach-title"
-      >
-        <div className={styles.panel}>
-          <header className={styles.header}>
-            <div>
-              <p className={styles.eyebrow}>HABI · SZEMÉLYES SEGÍTSÉG</p>
-              <h2 id="ai-coach-title">
-                <SmartToy /> AI-edző
-              </h2>
-              {pending && (
-                <span className={styles.liveStatus} aria-hidden="true">
-                  {pendingTurns.length > 1
-                    ? `${pendingTurns.length} kérdés · `
-                    : ""}
-                  {liveStatus}
-                </span>
-              )}
-            </div>
+    <dialog
+      ref={dialog}
+      className={styles.dialog}
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+      aria-labelledby="ai-coach-title"
+    >
+      <div className={styles.panel}>
+        <header className={styles.header}>
+          <div>
+            <p className={styles.eyebrow}>HABI · SZEMÉLYES SEGÍTSÉG</p>
+            <h2 id="ai-coach-title">
+              <SmartToy /> AI-edző
+            </h2>
+            {pending && (
+              <span className={styles.liveStatus} aria-hidden="true">
+                {pendingTurns.length > 1
+                  ? `${pendingTurns.length} kérdés · `
+                  : ""}
+                {liveStatus}
+              </span>
+            )}
+          </div>
+          <SemanticButton
+            action="cancel"
+            label="Vissza az oldalra"
+            type="button"
+            onClick={close}
+          />
+        </header>
+        <p className={styles.context}>
+          Erről beszélünk:{" "}
+          {thread?.opening.split("\n")[0] ?? "Kiválasztott tartalom"}
+          {context.days ? ` · ${context.days} nap` : ""}
+        </p>
+        {!readOnly && (
+          <p className={styles.privacy}>
+            Ez a beszélgetés a saját{" "}
+            {role === "player"
+              ? "játékosi"
+              : role === "parent"
+                ? "szülői"
+                : "edzői"}{" "}
+            nézetedhez tartozik. Az edző a játékoshoz tartozó beszélgetéseket és
+            eseményeket megtekintheti.
+          </p>
+        )}
+        {readOnly && (
+          <p role="status" className={styles.muted}>
+            {ownerLabel
+              ? `${ownerLabel} beszélgetését tekinted meg.`
+              : "Másik résztvevő beszélgetését tekinted meg."}{" "}
+            Az eredeti üzenetek és válaszok változatlanok; saját kérdéshez
+            indíts új beszélgetést.
+          </p>
+        )}
+        <nav className={styles.tabs} aria-label="AI-edző nézetek">
+          {[
+            ["chat", "Beszélgetés"],
+            ["profile", "Amit Habi tud"],
+            ["history", "Üzenetelőzmények"],
+            ["recommendations", "Javaslatok"],
+            ...(role === "coach" ? [["reviews", "Ellenőrzés"]] : []),
+          ].map(([id, label]) => (
+            <GdsButton
+              type="button"
+              key={id}
+              aria-current={tab === id ? "page" : undefined}
+              onClick={() => {
+                setTab(id);
+                if (id === "reviews") void run(refreshReviews);
+                if (
+                  id === "profile" ||
+                  id === "recommendations" ||
+                  id === "history"
+                )
+                  void run(refreshProfile);
+              }}
+            >
+              {label}
+            </GdsButton>
+          ))}
+        </nav>
+        {notice && (
+          <p role="status" className={styles.notice}>
+            {notice}
+          </p>
+        )}
+        {source && (
+          <section className={styles.sourceView} aria-label="Eredeti forrás">
             <SemanticButton
               action="cancel"
-              label="Vissza az oldalra"
+              label="Forrás bezárása"
               type="button"
-              onClick={close}
+              onClick={() => setSource(null)}
             />
-          </header>
-          <p className={styles.context}>
-            Erről beszélünk:{" "}
-            {thread?.opening.split("\n")[0] ?? "Kiválasztott tartalom"}
-            {context.days ? ` · ${context.days} nap` : ""}
-          </p>
-          {!readOnly && (
-            <p className={styles.privacy}>
-              Ez a beszélgetés a saját{" "}
-              {role === "player"
-                ? "játékosi"
-                : role === "parent"
-                  ? "szülői"
-                  : "edzői"}{" "}
-              nézetedhez tartozik. Az edző a játékoshoz tartozó beszélgetéseket
-              és eseményeket megtekintheti.
+            <h3>{source.title}</h3>
+            <p>
+              {source.at
+                ? new Date(source.at).toLocaleString("hu-HU")
+                : "Verziózott Habi-tartalom"}{" "}
+              · {source.role}
             </p>
-          )}
-          {readOnly && (
-            <p role="status" className={styles.muted}>
-              {ownerLabel
-                ? `${ownerLabel} beszélgetését tekinted meg.`
-                : "Másik résztvevő beszélgetését tekinted meg."}{" "}
-              Az eredeti üzenetek és válaszok változatlanok; saját kérdéshez
-              indíts új beszélgetést.
-            </p>
-          )}
-          <nav className={styles.tabs} aria-label="AI-edző nézetek">
-            {[
-              ["chat", "Beszélgetés"],
-              ["profile", "Amit Habi tud"],
-              ["history", "Üzenetelőzmények"],
-              ["recommendations", "Javaslatok"],
-              ...(role === "coach" ? [["reviews", "Ellenőrzés"]] : []),
-            ].map(([id, label]) => (
-              <GdsButton
-                type="button"
-                key={id}
-                aria-current={tab === id ? "page" : undefined}
-                onClick={() => {
-                  setTab(id);
-                  if (id === "reviews") void run(refreshReviews);
-                  if (
-                    id === "profile" ||
-                    id === "recommendations" ||
-                    id === "history"
-                  )
-                    void run(refreshProfile);
-                }}
-              >
-                {label}
-              </GdsButton>
-            ))}
-          </nav>
-          {notice && (
-            <p role="status" className={styles.notice}>
-              {notice}
-            </p>
-          )}
-          {source && (
-            <section className={styles.sourceView} aria-label="Eredeti forrás">
-              <SemanticButton
-                action="cancel"
-                label="Forrás bezárása"
-                type="button"
-                onClick={() => setSource(null)}
-              />
-              <h3>{source.title}</h3>
-              <p>
-                {source.at
-                  ? new Date(source.at).toLocaleString("hu-HU")
-                  : "Verziózott Habi-tartalom"}{" "}
-                · {source.role}
-              </p>
-              <p className={styles.prewrap}>{source.text}</p>
-            </section>
-          )}
-          {tab === "chat" && (
-            <>
-              <details>
-                <summary>
-                  {role === "coach"
-                    ? "A játékoshoz tartozó AI-beszélgetések"
-                    : "Korábbi AI-beszélgetéseim"}
-                </summary>
-                <div className={styles.history}>
-                  {threads.map((t) => (
-                    <GdsButton
-                      type="button"
-                      key={t.id}
-                      onClick={() =>
-                        void run(async () => {
-                          await refresh(t.id);
-                          setQuestion("");
-                        })
-                      }
-                    >
-                      {t.readOnly
-                        ? `${t.role === "player" ? "Játékos" : t.role === "parent" ? "Szülő" : "Edző"} · `
-                        : ""}
-                      {t.opening.split("\n")[0]} ·{" "}
-                      {new Date(t.updatedAt).toLocaleString("hu-HU")}
-                    </GdsButton>
-                  ))}
-                  {olderThreads && (
-                    <GdsButton
-                      type="button"
-                      onClick={() =>
-                        void run(async () => {
-                          const list = await request(
-                            `/ai-coach?before=${olderThreads}`,
-                          );
-                          setThreads([...threads, ...list.items]);
-                          setOlderThreads(list.nextCursor);
-                        })
-                      }
-                    >
-                      Régebbi beszélgetések
-                    </GdsButton>
-                  )}
-                </div>
-              </details>
-              <GdsButton
-                type="button"
-                disabled={busy}
-                onClick={() => void run(() => send("", true))}
-              >
-                Új beszélgetés erről a tartalomról
-              </GdsButton>
-              {thread &&
-                (turns.length > 0 ? (
-                  <details className={styles.assistant}>
-                    <summary>A kijelölt tartalom magyarázata</summary>
-                    <p className={styles.prewrap}>{thread.opening}</p>
-                  </details>
-                ) : (
-                  <article className={styles.assistant}>
-                    <strong>Habi AI-edző</strong>
-                    <p className={styles.prewrap}>{thread.opening}</p>
-                  </article>
-                ))}
-              {older && (
-                <GdsButton
-                  type="button"
-                  onClick={() =>
-                    void run(async () => {
-                      const body = await request(
-                        `/ai-coach/${thread?.id}?before=${older}`,
-                      );
-                      setTurns([...body.items, ...turns]);
-                      setOlder(body.nextCursor);
-                    })
-                  }
-                >
-                  Korábbi üzenetek betöltése
-                </GdsButton>
-              )}
-              {turns.map((turn) => (
-                <section key={turn.id} className={styles.turn}>
-                  <article className={styles.user}>
-                    <strong>
-                      {ownerLabel ? `${ownerLabel} üzenete` : "Üzeneted"}
-                    </strong>
-                    <p>{turn.question}</p>
-                    <small className={styles.muted}>
-                      Mentve az előzményekhez ·{" "}
-                      {new Date(turn.createdAt).toLocaleString("hu-HU", {
-                        timeZone: "Europe/Budapest",
-                      })}
-                    </small>
-                  </article>
-                  <article className={styles.assistant}>
-                    <strong>Habi AI-edző</strong>
-                    {turn.sourceState === "withdrawn" ? (
-                      <p>
-                        Ennek a válasznak egy forrása megváltozott vagy már nem
-                        érhető el. Kérj új magyarázatot a most elérhető
-                        adatokból.
-                      </p>
-                    ) : (
-                      <>
-                        {turn.progress && (
-                          <AiAnswerProgress
-                            progress={turn.progress}
-                            observer={readOnly}
-                          />
-                        )}
-                        {turn.answerMode === "source_summary" &&
-                          turn.answer &&
-                          !turn.conversation?.suppressRepeatedAnswer && (
-                            <aside className={styles.notice}>
-                              <strong>Forrásalapú összefoglaló</strong>
-                              <p>
-                                Az AI-szolgáltatás nem adott feldolgozható
-                                választ. Az alábbiak az engedélyezett, mentett
-                                források tényszerű összefoglalói.
-                              </p>
-                            </aside>
-                          )}
-                        {turn.answerMode === "plain_summary" &&
-                          turn.answer &&
-                          !turn.conversation?.suppressRepeatedAnswer && (
-                            <p className={styles.muted}>
-                              Egyszerű, forrásalapú összefoglaló
-                            </p>
-                          )}
-                        {turn.answerMode === "model" &&
-                          turn.answer &&
-                          !turn.conversation?.suppressRepeatedAnswer && (
-                            <p className={styles.muted}>
-                              Kísérleti AI-válasz: nem ellenőrzött. Fontos
-                              kérdésben kérdezd az edződet.
-                            </p>
-                          )}
-                        {turn.cancellableJob && !readOnly && (
-                          <SemanticButton
-                            action="close"
-                            label="Válasz feldolgozásának leállítása"
-                            disabled={busy}
-                            onClick={() =>
-                              void run(async () => {
-                                await productRequest(
-                                  `/api/v1/jobs/${turn.cancellableJob?.id}/cancel`,
-                                  csrfToken,
-                                  {
-                                    expectedRevision:
-                                      turn.cancellableJob?.revision,
-                                  },
-                                );
-                                const body = await request(
-                                  `/ai-coach/${thread?.id}`,
-                                );
-                                setTurns(body.items);
-                              })
-                            }
-                          />
-                        )}
-                        {turn.failureReason === "USER_CANCELLED" && (
-                          <p>
-                            A feldolgozást leállítottad. Az üzeneted megmaradt.
-                          </p>
-                        )}
-                        {turn.status === "failed" &&
-                          turn.failureReason !== "USER_CANCELLED" &&
-                          turn.failureReason === "REPLACED_BY_QUESTION" && (
-                            <p>
-                              Az automatikus magyarázat helyett a saját
-                              kérdésedre válaszolok.
-                            </p>
-                          )}
-                        {turn.status === "failed" &&
-                          turn.failureReason !== "USER_CANCELLED" &&
-                          turn.failureReason !== "REPLACED_BY_QUESTION" && (
-                            <>
-                              <p>
-                                A válasz most nem készült el. A kérdésed
-                                megmaradt.
-                              </p>
-                              <GdsButton
-                                type="button"
-                                disabled={busy || readOnly}
-                                onClick={() =>
-                                  void run(() => send(turn.question))
-                                }
-                              >
-                                Újra kérdezem
-                              </GdsButton>
-                            </>
-                          )}
-                        {turn.answer?.reply ? (
-                          <>
-                            <p className={styles.prewrap}>
-                              {turn.answer.reply.text}
-                            </p>
-                            {readOnly && (
-                              <AiCoachButton
-                                label="Kérdezek erről edzőként"
-                                context={{
-                                  kind: "record",
-                                  id: `coach-message-${turn.id}`,
-                                  revision: 1,
-                                }}
-                              />
-                            )}
-                            {turn.answer.reply.sourceRefs.length > 0 && (
-                              <details className={styles.evidence}>
-                                <summary>Kapcsolódó előzmények</summary>
-                                {sourcesList(turn.answer.reply.sourceRefs)}
-                              </details>
-                            )}
-                          </>
-                        ) : (
-                          turn.answer &&
-                          (() => {
-                            const guidance = turn.guidance;
-                            const continuation = turn.conversation;
-                            const suppress =
-                              continuation?.suppressRepeatedAnswer;
-                            const lead = suppress
-                              ? undefined
-                              : (guidance?.claim ??
-                                turn.answer.claims.find(
-                                  (c) => c.id === "plain-checkin-v1",
-                                ) ??
-                                turn.answer.claims.find(
-                                  (c) => c.kind === "general",
-                                ) ??
-                                turn.answer.claims[0]);
-                            const evidence = turn.answer.claims.filter(
-                              (c) =>
-                                c.id !== lead?.id && c.kind !== "inference",
-                            );
-                            const unknowns = suppress
-                              ? []
-                              : [
-                                  ...new Set([
-                                    ...(guidance?.unknowns ?? []),
-                                    ...turn.answer.unknowns,
-                                  ]),
-                                ];
-                            const questions = continuation?.questions.length
-                              ? continuation.questions
-                              : (guidance?.questions ??
-                                turn.answer.clarifyingQuestions);
-                            const fact = (claim: Claim, concise = false) => (
-                              <div key={claim.id}>
-                                {claim.kind === "inference" && (
-                                  <strong>Személyes következtetés</strong>
-                                )}
-                                <p>{claim.text}</p>
-                                {!concise &&
-                                  claim.evidenceRefs.map((ref) => {
-                                    const source = turn.sources.find(
-                                      (item) =>
-                                        item.id === ref.id &&
-                                        item.revision === ref.revision,
-                                    );
-                                    return source?.at ? (
-                                      <p className={styles.muted} key={ref.id}>
-                                        {source.title} ·{" "}
-                                        {new Date(source.at).toLocaleString(
-                                          "hu-HU",
-                                          { timeZone: "Europe/Budapest" },
-                                        )}{" "}
-                                        · {source.role}
-                                      </p>
-                                    ) : null;
-                                  })}
-                                {sourcesList(claim.evidenceRefs)}
-                              </div>
-                            );
-                            return (
-                              <>
-                                {continuation && (
-                                  <div className={styles.answerLead}>
-                                    <h3>Folytassuk innen</h3>
-                                    <p>{continuation.lead}</p>
-                                  </div>
-                                )}
-                                {lead && (
-                                  <div className={styles.answerLead}>
-                                    <h3>A rövid válasz</h3>
-                                    {fact(lead, lead.id === "plain-checkin-v1")}
-                                  </div>
-                                )}
-                                {unknowns.map((text) => (
-                                  <p className={styles.muted} key={text}>
-                                    {text}
-                                  </p>
-                                ))}
-                                {evidence.length > 0 && (
-                                  <details className={styles.evidence}>
-                                    <summary>
-                                      Mi alapján? · {evidence.length} kapcsolódó
-                                      adat
-                                    </summary>
-                                    {evidence.map((claim) => fact(claim))}
-                                  </details>
-                                )}
-                                {turn.answer.claims
-                                  .filter(
-                                    (c) =>
-                                      c.kind === "inference" &&
-                                      c.id !== lead?.id,
-                                  )
-                                  .map((claim) => fact(claim))}
-                                {questions.length > 0 && (
-                                  <div className={styles.followup}>
-                                    <strong>
-                                      Hogy pontosabban segíthessek:
-                                    </strong>
-                                    <ul>
-                                      {questions.map((text) => (
-                                        <li key={text}>{text}</li>
-                                      ))}
-                                    </ul>
-                                    <GdsButton
-                                      type="button"
-                                      onClick={() => {
-                                        composer.current?.focus();
-                                        composer.current?.scrollIntoView({
-                                          block: "center",
-                                          behavior: "smooth",
-                                        });
-                                      }}
-                                    >
-                                      Válaszolok
-                                    </GdsButton>
-                                  </div>
-                                )}
-                              </>
-                            );
-                          })()
-                        )}
-                        {turn.pendingReview && (
-                          <div className={styles.notice}>
-                            <p>
-                              A személyes következtetés edzői ellenőrzést
-                              igényel.
-                            </p>
-                            {turn.reviewState === "requested" ? (
-                              <p>Az ellenőrzési kérés elküldve.</p>
-                            ) : role !== "coach" ? (
-                              <GdsButton
-                                type="button"
-                                disabled={busy}
-                                onClick={() =>
-                                  void run(async () => {
-                                    await request(`/ai-reviews/${turn.id}`, {
-                                      decision: "request",
-                                      expectedRevision: turn.revision,
-                                      rationale:
-                                        "Ezt a kérdést, választ és a hivatkozott forrásokat külön megosztom az edzővel ellenőrzésre.",
-                                    });
-                                    if (thread) await refresh(thread.id);
-                                  })
-                                }
-                              >
-                                Ezt a választ és forrásait megosztom edzői
-                                ellenőrzésre
-                              </GdsButton>
-                            ) : (
-                              reviewCard(turn)
-                            )}
-                          </div>
-                        )}
-                        {turn.reviewState === "approved" && (
-                          <p>Edző által ellenőrizve: {turn.reviewRationale}</p>
-                        )}
-                        {turn.reviewState === "rejected" && (
-                          <p>
-                            Az edző elutasította ezt a következtetést:{" "}
-                            {turn.reviewRationale}
-                          </p>
-                        )}
-                      </>
-                    )}
-                  </article>
-                </section>
-              ))}
-              <div ref={end} />
-              {!readOnly && (
-                <form
-                  className={styles.composer}
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    void run(() => send(question));
-                  }}
-                >
-                  <GdsTextarea
-                    label="Írj a Habi AI-edzőnek"
-                    ref={composer}
-                    id="coach-question"
-                    disabled={busy}
-                    value={question}
-                    maxLength={2000}
-                    rows={3}
-                    onChange={(e) => setQuestion(e.currentTarget.value)}
-                    placeholder="Kérdezz, mondd el, mi változott, vagy jelezd, mi segített."
-                  />
-                  <div className={styles.suggestions}>
-                    {[
-                      "Magyarázd el egyszerűbben.",
-                      "Milyen korábbi adatok kapcsolódnak ehhez?",
-                      "Mit próbálhatnék ki?",
-                    ].map((text) => (
-                      <GdsButton
-                        type="button"
-                        key={text}
-                        onClick={() => setQuestion(text)}
-                      >
-                        {text}
-                      </GdsButton>
-                    ))}
-                  </div>
-                  <GdsButton
-                    className={styles.primary}
-                    type="submit"
-                    disabled={busy || !question.trim()}
-                  >
-                    Üzenet elküldése
-                  </GdsButton>
-                </form>
-              )}
-            </>
-          )}
-          {tab === "history" && (
-            <>
-              <h3>Üzenetek és visszajelzések</h3>
-              <p>
+            <p className={styles.prewrap}>{source.text}</p>
+          </section>
+        )}
+        {tab === "chat" && (
+          <>
+            <details>
+              <summary>
                 {role === "coach"
-                  ? "A játékoshoz tartozó üzenetek minden résztvevőtől."
-                  : "A saját, ehhez a játékoshoz és szerepkörhöz tartozó üzeneteid."}{" "}
-                A beszámoló a közlő állítása; a kérdés és a feltételezés nem
-                bizonyított tény. Az eredeti szöveg megmarad, a javítás külön
-                előzmény.
-              </p>
-              {!history.items.length && <p>Még nincs mentett üzenet.</p>}
-              {role === "coach" &&
-                history.items.some((item) => item.safetySignal) && (
-                  <aside className={styles.notice}>
-                    <strong>Biztonsági jelzés</strong>
-                    <p>
-                      {history.items.filter((item) => item.safetySignal).length}{" "}
-                      játékosüzenet biztonságra utaló kifejezést tartalmaz.
-                      Olvasd el az üzenetet, és keresd meg a játékost
-                      személyesen.
-                    </p>
-                  </aside>
+                  ? "A játékoshoz tartozó AI-beszélgetések"
+                  : "Korábbi AI-beszélgetéseim"}
+              </summary>
+              <div className={styles.history}>
+                {threads.map((t) => (
+                  <GdsButton
+                    type="button"
+                    key={t.id}
+                    onClick={() =>
+                      void run(async () => {
+                        await refresh(t.id);
+                        setQuestion("");
+                      })
+                    }
+                  >
+                    {t.readOnly
+                      ? `${t.role === "player" ? "Játékos" : t.role === "parent" ? "Szülő" : "Edző"} · `
+                      : ""}
+                    {t.opening.split("\n")[0]} ·{" "}
+                    {new Date(t.updatedAt).toLocaleString("hu-HU")}
+                  </GdsButton>
+                ))}
+                {olderThreads && (
+                  <GdsButton
+                    type="button"
+                    onClick={() =>
+                      void run(async () => {
+                        const list = await request(
+                          `/ai-coach?before=${olderThreads}`,
+                        );
+                        setThreads([...threads, ...list.items]);
+                        setOlderThreads(list.nextCursor);
+                      })
+                    }
+                  >
+                    Régebbi beszélgetések
+                  </GdsButton>
                 )}
-              {history.items.map((item) => (
-                <article className={styles.card} key={item.id}>
-                  {role === "coach" && item.safetySignal && (
-                    <p>
-                      <strong>Biztonsági jelzés</strong>
-                    </p>
-                  )}
-                  <p className={styles.eyebrow}>
-                    {item.understanding.acts
-                      .map((act) => actLabels[act] ?? act)
-                      .join(" · ")}
-                  </p>
-                  <p className={styles.prewrap}>{item.text}</p>
-                  <AiCoachButton
-                    threadId={item.threadId}
-                    context={context}
-                    label="Beszélgetés megtekintése"
-                  />
-                  <p className={styles.muted}>
-                    {new Date(item.at).toLocaleString("hu-HU", {
+              </div>
+            </details>
+            <GdsButton
+              type="button"
+              disabled={busy}
+              onClick={() => void run(() => send("", true))}
+            >
+              Új beszélgetés erről a tartalomról
+            </GdsButton>
+            {thread &&
+              (turns.length > 0 ? (
+                <details className={styles.assistant}>
+                  <summary>A kijelölt tartalom magyarázata</summary>
+                  <p className={styles.prewrap}>{thread.opening}</p>
+                </details>
+              ) : (
+                <article className={styles.assistant}>
+                  <strong>Habi AI-edző</strong>
+                  <p className={styles.prewrap}>{thread.opening}</p>
+                </article>
+              ))}
+            {older && (
+              <GdsButton
+                type="button"
+                onClick={() =>
+                  void run(async () => {
+                    const body = await request(
+                      `/ai-coach/${thread?.id}?before=${older}`,
+                    );
+                    setTurns([...body.items, ...turns]);
+                    setOlder(body.nextCursor);
+                  })
+                }
+              >
+                Korábbi üzenetek betöltése
+              </GdsButton>
+            )}
+            {turns.map((turn) => (
+              <section key={turn.id} className={styles.turn}>
+                <article className={styles.user}>
+                  <strong>
+                    {ownerLabel ? `${ownerLabel} üzenete` : "Üzeneted"}
+                  </strong>
+                  <p>{turn.question}</p>
+                  <small className={styles.muted}>
+                    Mentve az előzményekhez ·{" "}
+                    {new Date(turn.createdAt).toLocaleString("hu-HU", {
                       timeZone: "Europe/Budapest",
-                    })}{" "}
-                    ·{" "}
-                    {item.role === "player"
-                      ? "Játékos"
-                      : item.role === "coach"
-                        ? "Edző"
-                        : "Szülő"}
-                  </p>
-                  {item.ignored ? (
-                    <p>Nem használjuk új válaszokhoz vagy a profilhoz.</p>
+                    })}
+                  </small>
+                </article>
+                <article className={styles.assistant}>
+                  <strong>Habi AI-edző</strong>
+                  {turn.sourceState === "withdrawn" ? (
+                    <p>
+                      Ennek a válasznak egy forrása megváltozott vagy már nem
+                      érhető el. Kérj új magyarázatot a most elérhető adatokból.
+                    </p>
                   ) : (
                     <>
-                      {item.understanding.notes.length > 0 && (
-                        <details>
-                          <summary>Megjegyzett közlések</summary>
-                          {item.understanding.notes.map((note) => (
-                            <p key={`${item.id}-${note.kind}-${note.quote}`}>
-                              {actLabels[note.kind]}: {note.quote}
-                            </p>
-                          ))}
-                        </details>
+                      {turn.progress && (
+                        <AiAnswerProgress
+                          progress={turn.progress}
+                          observer={readOnly}
+                        />
                       )}
-                      {item.canManage !== false && (
-                        <GdsButton
-                          type="button"
+                      {turn.answerMode === "source_summary" &&
+                        turn.answer &&
+                        !turn.conversation?.suppressRepeatedAnswer && (
+                          <aside className={styles.notice}>
+                            <strong>Forrásalapú összefoglaló</strong>
+                            <p>
+                              Az AI-szolgáltatás nem adott feldolgozható
+                              választ. Az alábbiak az engedélyezett, mentett
+                              források tényszerű összefoglalói.
+                            </p>
+                          </aside>
+                        )}
+                      {turn.answerMode === "plain_summary" &&
+                        turn.answer &&
+                        !turn.conversation?.suppressRepeatedAnswer && (
+                          <p className={styles.muted}>
+                            Egyszerű, forrásalapú összefoglaló
+                          </p>
+                        )}
+                      {turn.answerMode === "model" &&
+                        turn.answer &&
+                        !turn.conversation?.suppressRepeatedAnswer && (
+                          <p className={styles.muted}>
+                            Kísérleti AI-válasz: nem ellenőrzött. Fontos
+                            kérdésben kérdezd az edződet.
+                          </p>
+                        )}
+                      {turn.cancellableJob && !readOnly && (
+                        <SemanticButton
+                          action="close"
+                          label="Válasz feldolgozásának leállítása"
                           disabled={busy}
                           onClick={() =>
                             void run(async () => {
-                              await request("/ai-profile", {
-                                kind: "forget",
-                                targetId: `coach-message-${item.id}`,
-                                text: "",
-                                value: "",
-                                sourceRefs: [
-                                  {
-                                    id: `coach-message-${item.id}`,
-                                    revision: 1,
-                                    span: null,
-                                  },
-                                ],
-                              });
-                              await refreshProfile();
-                              if (thread) await refresh(thread.id);
+                              await productRequest(
+                                `/api/v1/jobs/${turn.cancellableJob?.id}/cancel`,
+                                csrfToken,
+                                {
+                                  expectedRevision:
+                                    turn.cancellableJob?.revision,
+                                },
+                              );
+                              const body = await request(
+                                `/ai-coach/${thread?.id}`,
+                              );
+                              setTurns(body.items);
                             })
                           }
-                        >
-                          Ne használd a továbbiakban
-                        </GdsButton>
+                        />
+                      )}
+                      {turn.failureReason === "USER_CANCELLED" && (
+                        <p>
+                          A feldolgozást leállítottad. Az üzeneted megmaradt.
+                        </p>
+                      )}
+                      {turn.status === "failed" &&
+                        turn.failureReason !== "USER_CANCELLED" &&
+                        turn.failureReason === "REPLACED_BY_QUESTION" && (
+                          <p>
+                            Az automatikus magyarázat helyett a saját kérdésedre
+                            válaszolok.
+                          </p>
+                        )}
+                      {turn.status === "failed" &&
+                        turn.failureReason !== "USER_CANCELLED" &&
+                        turn.failureReason !== "REPLACED_BY_QUESTION" && (
+                          <>
+                            <p>
+                              A válasz most nem készült el. A kérdésed
+                              megmaradt.
+                            </p>
+                            <GdsButton
+                              type="button"
+                              disabled={busy || readOnly}
+                              onClick={() =>
+                                void run(() => send(turn.question))
+                              }
+                            >
+                              Újra kérdezem
+                            </GdsButton>
+                          </>
+                        )}
+                      {turn.answer?.reply ? (
+                        <>
+                          <p className={styles.prewrap}>
+                            {turn.answer.reply.text}
+                          </p>
+                          {readOnly && (
+                            <AiCoachButton
+                              label="Kérdezek erről edzőként"
+                              context={{
+                                kind: "record",
+                                id: `coach-message-${turn.id}`,
+                                revision: 1,
+                              }}
+                            />
+                          )}
+                          {turn.answer.reply.sourceRefs.length > 0 && (
+                            <details className={styles.evidence}>
+                              <summary>Kapcsolódó előzmények</summary>
+                              {sourcesList(turn.answer.reply.sourceRefs)}
+                            </details>
+                          )}
+                        </>
+                      ) : (
+                        turn.answer &&
+                        (() => {
+                          const guidance = turn.guidance;
+                          const continuation = turn.conversation;
+                          const suppress = continuation?.suppressRepeatedAnswer;
+                          const lead = suppress
+                            ? undefined
+                            : (guidance?.claim ??
+                              turn.answer.claims.find(
+                                (c) => c.id === "plain-checkin-v1",
+                              ) ??
+                              turn.answer.claims.find(
+                                (c) => c.kind === "general",
+                              ) ??
+                              turn.answer.claims[0]);
+                          const evidence = turn.answer.claims.filter(
+                            (c) => c.id !== lead?.id && c.kind !== "inference",
+                          );
+                          const unknowns = suppress
+                            ? []
+                            : [
+                                ...new Set([
+                                  ...(guidance?.unknowns ?? []),
+                                  ...turn.answer.unknowns,
+                                ]),
+                              ];
+                          const questions = continuation?.questions.length
+                            ? continuation.questions
+                            : (guidance?.questions ??
+                              turn.answer.clarifyingQuestions);
+                          const fact = (claim: Claim, concise = false) => (
+                            <div key={claim.id}>
+                              {claim.kind === "inference" && (
+                                <strong>Személyes következtetés</strong>
+                              )}
+                              <p>{claim.text}</p>
+                              {!concise &&
+                                claim.evidenceRefs.map((ref) => {
+                                  const source = turn.sources.find(
+                                    (item) =>
+                                      item.id === ref.id &&
+                                      item.revision === ref.revision,
+                                  );
+                                  return source?.at ? (
+                                    <p className={styles.muted} key={ref.id}>
+                                      {source.title} ·{" "}
+                                      {new Date(source.at).toLocaleString(
+                                        "hu-HU",
+                                        { timeZone: "Europe/Budapest" },
+                                      )}{" "}
+                                      · {source.role}
+                                    </p>
+                                  ) : null;
+                                })}
+                              {sourcesList(claim.evidenceRefs)}
+                            </div>
+                          );
+                          return (
+                            <>
+                              {continuation && (
+                                <div className={styles.answerLead}>
+                                  <h3>Folytassuk innen</h3>
+                                  <p>{continuation.lead}</p>
+                                </div>
+                              )}
+                              {lead && (
+                                <div className={styles.answerLead}>
+                                  <h3>A rövid válasz</h3>
+                                  {fact(lead, lead.id === "plain-checkin-v1")}
+                                </div>
+                              )}
+                              {unknowns.map((text) => (
+                                <p className={styles.muted} key={text}>
+                                  {text}
+                                </p>
+                              ))}
+                              {evidence.length > 0 && (
+                                <details className={styles.evidence}>
+                                  <summary>
+                                    Mi alapján? · {evidence.length} kapcsolódó
+                                    adat
+                                  </summary>
+                                  {evidence.map((claim) => fact(claim))}
+                                </details>
+                              )}
+                              {turn.answer.claims
+                                .filter(
+                                  (c) =>
+                                    c.kind === "inference" && c.id !== lead?.id,
+                                )
+                                .map((claim) => fact(claim))}
+                              {questions.length > 0 && (
+                                <div className={styles.followup}>
+                                  <strong>Hogy pontosabban segíthessek:</strong>
+                                  <ul>
+                                    {questions.map((text) => (
+                                      <li key={text}>{text}</li>
+                                    ))}
+                                  </ul>
+                                  <GdsButton
+                                    type="button"
+                                    onClick={() => {
+                                      composer.current?.focus();
+                                      composer.current?.scrollIntoView({
+                                        block: "center",
+                                        behavior: "smooth",
+                                      });
+                                    }}
+                                  >
+                                    Válaszolok
+                                  </GdsButton>
+                                </div>
+                              )}
+                            </>
+                          );
+                        })()
+                      )}
+                      {turn.pendingReview && (
+                        <div className={styles.notice}>
+                          <p>
+                            A személyes következtetés edzői ellenőrzést igényel.
+                          </p>
+                          {turn.reviewState === "requested" ? (
+                            <p>Az ellenőrzési kérés elküldve.</p>
+                          ) : role !== "coach" ? (
+                            <GdsButton
+                              type="button"
+                              disabled={busy}
+                              onClick={() =>
+                                void run(async () => {
+                                  await request(`/ai-reviews/${turn.id}`, {
+                                    decision: "request",
+                                    expectedRevision: turn.revision,
+                                    rationale:
+                                      "Ezt a kérdést, választ és a hivatkozott forrásokat külön megosztom az edzővel ellenőrzésre.",
+                                  });
+                                  if (thread) await refresh(thread.id);
+                                })
+                              }
+                            >
+                              Ezt a választ és forrásait megosztom edzői
+                              ellenőrzésre
+                            </GdsButton>
+                          ) : (
+                            reviewCard(turn)
+                          )}
+                        </div>
+                      )}
+                      {turn.reviewState === "approved" && (
+                        <p>Edző által ellenőrizve: {turn.reviewRationale}</p>
+                      )}
+                      {turn.reviewState === "rejected" && (
+                        <p>
+                          Az edző elutasította ezt a következtetést:{" "}
+                          {turn.reviewRationale}
+                        </p>
                       )}
                     </>
                   )}
                 </article>
-              ))}
-              {history.nextCursor && (
-                <GdsButton
-                  type="button"
-                  disabled={busy}
-                  onClick={() =>
-                    void run(async () => {
-                      const body = await request(
-                        `/ai-profile?before=${encodeURIComponent(history.nextCursor ?? "")}`,
-                      );
-                      setHistory({
-                        items: [...history.items, ...body.history.items],
-                        nextCursor: body.history.nextCursor,
-                      });
-                    })
-                  }
-                >
-                  Korábbi üzenetek
-                </GdsButton>
-              )}
-            </>
-          )}
-          {tab === "profile" && (
-            <>
-              <h3>Amit Habi megjegyzett</h3>
-              <p>
-                A profil a számodra hozzáférhető mentett forrásokat és saját
-                pontosításaidat rendezi. {profile?.sourceCount ?? 0} forrás;
-                frissítve:{" "}
-                {profile
-                  ? new Date(profile.updatedAt).toLocaleString("hu-HU")
-                  : "betöltés…"}
-                .
-              </p>
-              {profile?.coverageFrom && (
-                <p>
-                  Források időszaka:{" "}
-                  {new Date(profile.coverageFrom).toLocaleDateString("hu-HU")} –{" "}
-                  {profile.coverageTo
-                    ? new Date(profile.coverageTo).toLocaleDateString("hu-HU")
-                    : ""}
-                </p>
-              )}
+              </section>
+            ))}
+            <div ref={end} />
+            {!readOnly && (
               <form
+                className={styles.composer}
                 onSubmit={(e) => {
                   e.preventDefault();
-                  void run(async () => {
-                    await request("/ai-profile", {
-                      kind: "memory",
-                      targetId: "self",
-                      text: memory,
-                      value: "",
-                      sourceRefs: [],
-                    });
-                    setMemory("");
-                    await refreshProfile();
-                  });
+                  void run(() => send(question));
                 }}
               >
                 <GdsTextarea
-                  label="Mit szeretnél, hogy Habi megjegyezzen?"
-                  id="coach-memory"
+                  label="Írj a Habi AI-edzőnek"
+                  ref={composer}
+                  id="coach-question"
+                  disabled={busy}
+                  value={question}
                   maxLength={2000}
-                  value={memory}
-                  onChange={(e) => setMemory(e.currentTarget.value)}
+                  rows={3}
+                  onChange={(e) => setQuestion(e.currentTarget.value)}
+                  placeholder="Kérdezz, mondd el, mi változott, vagy jelezd, mi segített."
                 />
-                <SemanticButton
-                  action="save"
-                  label="Megjegyzés a saját profilomhoz"
-                  type="submit"
-                  disabled={busy || !memory.trim()}
-                />
-              </form>
-              {profile?.facts.slice(0, factLimit).map((fact) => (
-                <article className={styles.card} key={fact.id}>
-                  <p className={styles.eyebrow}>
-                    {fact.status === "candidate"
-                      ? "Beszélgetési megjegyzés · megerősítésre vár"
-                      : categoryLabels[fact.category]}
-                  </p>
-                  <p className={styles.prewrap}>{fact.text}</p>
-                  <p className={styles.muted}>
-                    {new Date(fact.at).toLocaleString("hu-HU")}
-                  </p>
-                  {sourcesList(fact.sourceRefs)}
-                  {fact.counterEvidence.length > 0 && (
-                    <details>
-                      <summary>Eltérő válaszok is vannak</summary>
-                      {sourcesList(fact.counterEvidence)}
-                    </details>
-                  )}
-                  {fact.status === "candidate" && (
+                <div className={styles.suggestions}>
+                  {[
+                    "Magyarázd el egyszerűbben.",
+                    "Milyen korábbi adatok kapcsolódnak ehhez?",
+                    "Mit próbálhatnék ki?",
+                  ].map((text) => (
                     <GdsButton
                       type="button"
-                      disabled={busy}
-                      onClick={() =>
-                        void run(async () => {
-                          await request("/ai-profile", {
-                            kind: "memory",
-                            targetId: fact.id,
-                            text: fact.text,
-                            value: "",
-                            sourceRefs: fact.sourceRefs,
-                          });
-                          await refreshProfile();
-                        })
-                      }
+                      key={text}
+                      onClick={() => setQuestion(text)}
                     >
-                      Ezt megjegyezheted
+                      {text}
                     </GdsButton>
-                  )}
+                  ))}
+                </div>
+                <GdsButton
+                  className={styles.primary}
+                  type="submit"
+                  disabled={busy || !question.trim()}
+                >
+                  Üzenet elküldése
+                </GdsButton>
+              </form>
+            )}
+          </>
+        )}
+        {tab === "history" && (
+          <>
+            <h3>Üzenetek és visszajelzések</h3>
+            <p>
+              {role === "coach"
+                ? "A játékoshoz tartozó üzenetek minden résztvevőtől."
+                : "A saját, ehhez a játékoshoz és szerepkörhöz tartozó üzeneteid."}{" "}
+              A beszámoló a közlő állítása; a kérdés és a feltételezés nem
+              bizonyított tény. Az eredeti szöveg megmarad, a javítás külön
+              előzmény.
+            </p>
+            {!history.items.length && <p>Még nincs mentett üzenet.</p>}
+            {role === "coach" &&
+              history.items.some((item) => item.safetySignal) && (
+                <aside className={styles.notice}>
+                  <strong>Biztonsági jelzés</strong>
+                  <p>
+                    {history.items.filter((item) => item.safetySignal).length}{" "}
+                    játékosüzenet biztonságra utaló kifejezést tartalmaz. Olvasd
+                    el az üzenetet, és keresd meg a játékost személyesen.
+                  </p>
+                </aside>
+              )}
+            {history.items.map((item) => (
+              <article className={styles.card} key={item.id}>
+                {role === "coach" && item.safetySignal && (
+                  <p>
+                    <strong>Biztonsági jelzés</strong>
+                  </p>
+                )}
+                <p className={styles.eyebrow}>
+                  {item.understanding.acts
+                    .map((act) => actLabels[act] ?? act)
+                    .join(" · ")}
+                </p>
+                <p className={styles.prewrap}>{item.text}</p>
+                <AiCoachButton
+                  threadId={item.threadId}
+                  context={context}
+                  label="Beszélgetés megtekintése"
+                />
+                <p className={styles.muted}>
+                  {new Date(item.at).toLocaleString("hu-HU", {
+                    timeZone: "Europe/Budapest",
+                  })}{" "}
+                  ·{" "}
+                  {item.role === "player"
+                    ? "Játékos"
+                    : item.role === "coach"
+                      ? "Edző"
+                      : "Szülő"}
+                </p>
+                {item.ignored ? (
+                  <p>Nem használjuk új válaszokhoz vagy a profilhoz.</p>
+                ) : (
+                  <>
+                    {item.understanding.notes.length > 0 && (
+                      <details>
+                        <summary>Megjegyzett közlések</summary>
+                        {item.understanding.notes.map((note) => (
+                          <p key={`${item.id}-${note.kind}-${note.quote}`}>
+                            {actLabels[note.kind]}: {note.quote}
+                          </p>
+                        ))}
+                      </details>
+                    )}
+                    {item.canManage !== false && (
+                      <GdsButton
+                        type="button"
+                        disabled={busy}
+                        onClick={() =>
+                          void run(async () => {
+                            await request("/ai-profile", {
+                              kind: "forget",
+                              targetId: `coach-message-${item.id}`,
+                              text: "",
+                              value: "",
+                              sourceRefs: [
+                                {
+                                  id: `coach-message-${item.id}`,
+                                  revision: 1,
+                                  span: null,
+                                },
+                              ],
+                            });
+                            await refreshProfile();
+                            if (thread) await refresh(thread.id);
+                          })
+                        }
+                      >
+                        Ne használd a továbbiakban
+                      </GdsButton>
+                    )}
+                  </>
+                )}
+              </article>
+            ))}
+            {history.nextCursor && (
+              <GdsButton
+                type="button"
+                disabled={busy}
+                onClick={() =>
+                  void run(async () => {
+                    const body = await request(
+                      `/ai-profile?before=${encodeURIComponent(history.nextCursor ?? "")}`,
+                    );
+                    setHistory({
+                      items: [...history.items, ...body.history.items],
+                      nextCursor: body.history.nextCursor,
+                    });
+                  })
+                }
+              >
+                Korábbi üzenetek
+              </GdsButton>
+            )}
+          </>
+        )}
+        {tab === "profile" && (
+          <>
+            <h3>Amit Habi megjegyzett</h3>
+            <p>
+              A profil a számodra hozzáférhető mentett forrásokat és saját
+              pontosításaidat rendezi. {profile?.sourceCount ?? 0} forrás;
+              frissítve:{" "}
+              {profile
+                ? new Date(profile.updatedAt).toLocaleString("hu-HU")
+                : "betöltés…"}
+              .
+            </p>
+            {profile?.coverageFrom && (
+              <p>
+                Források időszaka:{" "}
+                {new Date(profile.coverageFrom).toLocaleDateString("hu-HU")} –{" "}
+                {profile.coverageTo
+                  ? new Date(profile.coverageTo).toLocaleDateString("hu-HU")
+                  : ""}
+              </p>
+            )}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void run(async () => {
+                  await request("/ai-profile", {
+                    kind: "memory",
+                    targetId: "self",
+                    text: memory,
+                    value: "",
+                    sourceRefs: [],
+                  });
+                  setMemory("");
+                  await refreshProfile();
+                });
+              }}
+            >
+              <GdsTextarea
+                label="Mit szeretnél, hogy Habi megjegyezzen?"
+                id="coach-memory"
+                maxLength={2000}
+                value={memory}
+                onChange={(e) => setMemory(e.currentTarget.value)}
+              />
+              <SemanticButton
+                action="save"
+                label="Megjegyzés a saját profilomhoz"
+                type="submit"
+                disabled={busy || !memory.trim()}
+              />
+            </form>
+            {profile?.facts.slice(0, factLimit).map((fact) => (
+              <article className={styles.card} key={fact.id}>
+                <p className={styles.eyebrow}>
+                  {fact.status === "candidate"
+                    ? "Beszélgetési megjegyzés · megerősítésre vár"
+                    : categoryLabels[fact.category]}
+                </p>
+                <p className={styles.prewrap}>{fact.text}</p>
+                <p className={styles.muted}>
+                  {new Date(fact.at).toLocaleString("hu-HU")}
+                </p>
+                {sourcesList(fact.sourceRefs)}
+                {fact.counterEvidence.length > 0 && (
+                  <details>
+                    <summary>Eltérő válaszok is vannak</summary>
+                    {sourcesList(fact.counterEvidence)}
+                  </details>
+                )}
+                {fact.status === "candidate" && (
                   <GdsButton
                     type="button"
-                    onClick={() => {
-                      setEditing(fact);
-                      setCorrection("");
+                    disabled={busy}
+                    onClick={() =>
+                      void run(async () => {
+                        await request("/ai-profile", {
+                          kind: "memory",
+                          targetId: fact.id,
+                          text: fact.text,
+                          value: "",
+                          sourceRefs: fact.sourceRefs,
+                        });
+                        await refreshProfile();
+                      })
+                    }
+                  >
+                    Ezt megjegyezheted
+                  </GdsButton>
+                )}
+                <GdsButton
+                  type="button"
+                  onClick={() => {
+                    setEditing(fact);
+                    setCorrection("");
+                  }}
+                >
+                  Pontosítom / már nem aktuális
+                </GdsButton>
+                {editing?.id === fact.id && (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      void run(async () => {
+                        await request("/ai-profile", {
+                          kind: "correction",
+                          targetId: fact.id,
+                          text: correction,
+                          value: "incorrect",
+                          sourceRefs: fact.sourceRefs,
+                        });
+                        setCorrection("");
+                        setEditing(null);
+                        await refreshProfile();
+                      });
                     }}
                   >
-                    Pontosítom / már nem aktuális
-                  </GdsButton>
-                  {editing?.id === fact.id && (
-                    <form
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        void run(async () => {
+                    <GdsTextarea
+                      label="Mi változott, vagy mit pontosítanál?"
+                      id="coach-correction"
+                      maxLength={2000}
+                      value={correction}
+                      onChange={(e) => setCorrection(e.currentTarget.value)}
+                    />
+                    <SemanticButton
+                      action="save"
+                      label="Pontosítás mentése"
+                      type="submit"
+                      disabled={busy}
+                    />
+                    <SemanticButton
+                      action="edit"
+                      label="Már nem aktuális"
+                      type="button"
+                      onAction={() =>
+                        run(async () => {
                           await request("/ai-profile", {
                             kind: "correction",
                             targetId: fact.id,
                             text: correction,
-                            value: "incorrect",
+                            value: "outdated",
                             sourceRefs: fact.sourceRefs,
                           });
                           setCorrection("");
                           setEditing(null);
                           await refreshProfile();
-                        });
-                      }}
-                    >
-                      <GdsTextarea
-                        label="Mi változott, vagy mit pontosítanál?"
-                        id="coach-correction"
-                        maxLength={2000}
-                        value={correction}
-                        onChange={(e) => setCorrection(e.currentTarget.value)}
-                      />
-                      <SemanticButton
-                        action="save"
-                        label="Pontosítás mentése"
-                        type="submit"
-                        disabled={busy}
-                      />
-                      <SemanticButton
-                        action="edit"
-                        label="Már nem aktuális"
-                        type="button"
-                        onAction={() =>
-                          run(async () => {
-                            await request("/ai-profile", {
-                              kind: "correction",
-                              targetId: fact.id,
-                              text: correction,
-                              value: "outdated",
-                              sourceRefs: fact.sourceRefs,
-                            });
-                            setCorrection("");
-                            setEditing(null);
-                            await refreshProfile();
-                          })
-                        }
-                      />
-                    </form>
-                  )}
-                </article>
-              ))}
-              {profile && profile.facts.length > factLimit && (
-                <GdsButton
-                  type="button"
-                  onClick={() => setFactLimit(factLimit + 20)}
-                >
-                  További profilinformációk
-                </GdsButton>
-              )}
-            </>
-          )}
-          {tab === "recommendations" && (
-            <>
-              <h3>Következő kipróbálható lépések</h3>
+                        })
+                      }
+                    />
+                  </form>
+                )}
+              </article>
+            ))}
+            {profile && profile.facts.length > factLimit && (
+              <GdsButton
+                type="button"
+                onClick={() => setFactLimit(factLimit + 20)}
+              >
+                További profilinformációk
+              </GdsButton>
+            )}
+          </>
+        )}
+        {tab === "recommendations" && (
+          <>
+            <h3>Következő kipróbálható lépések</h3>
+            <p>
+              A saját beszámolókhoz kapcsolódó, önkéntesen választható szerzői
+              gyakorlatok. A visszajelzésed befolyásolja a következő
+              áttekintést.
+            </p>
+            {profile?.recommendations.length === 0 && (
               <p>
-                A saját beszámolókhoz kapcsolódó, önkéntesen választható szerzői
-                gyakorlatok. A visszajelzésed befolyásolja a következő
-                áttekintést.
+                Még nincs elég mentett adat egy kapcsolódó javaslathoz. A
+                Gyakorlatok és saját célok oldalon önállóan is választhatsz.
               </p>
-              {profile?.recommendations.length === 0 && (
+            )}
+            {profile?.recommendations.map((r) => (
+              <article className={styles.card} key={r.id}>
+                <h4>{r.title}</h4>
+                <p>{r.what}</p>
+                <strong>Miért kapcsolódhat most?</strong>
+                <p>{r.why}</p>
+                <p className={styles.muted}>{r.uncertainty}</p>
                 <p>
-                  Még nincs elég mentett adat egy kapcsolódó javaslathoz. A
-                  Gyakorlatok és saját célok oldalon önállóan is választhatsz.
+                  Újranézés: {new Date(r.reviewAt).toLocaleDateString("hu-HU")}
                 </p>
-              )}
-              {profile?.recommendations.map((r) => (
-                <article className={styles.card} key={r.id}>
-                  <h4>{r.title}</h4>
-                  <p>{r.what}</p>
-                  <strong>Miért kapcsolódhat most?</strong>
-                  <p>{r.why}</p>
-                  <p className={styles.muted}>{r.uncertainty}</p>
-                  <p>
-                    Újranézés:{" "}
-                    {new Date(r.reviewAt).toLocaleDateString("hu-HU")}
-                  </p>
-                  {sourcesList(r.sourceRefs)}
-                  {r.feedback && (
-                    <p>Legutóbbi döntésed: {feedbackLabels[r.feedback]}</p>
-                  )}
-                  <GdsTextarea
-                    label="Saját megjegyzés (nem kötelező)"
-                    id={`feedback-${r.id}`}
-                    maxLength={2000}
-                    value={feedbackNotes[r.id] ?? ""}
-                    onChange={(e) =>
-                      setFeedbackNotes({
-                        ...feedbackNotes,
-                        [r.id]: e.currentTarget.value,
-                      })
-                    }
-                  />
-                  <div className={styles.suggestions}>
-                    {Object.entries(feedbackLabels).map(([value, label]) => (
-                      <GdsButton
-                        type="button"
-                        key={value}
-                        disabled={busy}
-                        aria-pressed={r.feedback === value}
-                        onClick={() =>
-                          void run(async () => {
-                            await request("/ai-profile", {
-                              kind: "feedback",
-                              targetId: r.id,
-                              text: feedbackNotes[r.id] ?? "",
-                              value,
-                              sourceRefs: r.sourceRefs,
-                            });
-                            await refreshProfile();
-                            setNotice("A visszajelzésed elmentve.");
-                          })
-                        }
-                      >
-                        {label}
-                      </GdsButton>
-                    ))}
-                  </div>
-                  <AiCoachButton
-                    context={{
-                      kind: "practice",
-                      id: r.practiceId,
-                      revision: 1,
-                    }}
-                    label="Kérdezek erről a gyakorlatról"
-                  />
-                </article>
-              ))}
-            </>
-          )}
-          {tab === "reviews" && (
-            <>
-              <h3>Külön megosztott AI-válaszok ellenőrzése</h3>
-              <p>
-                Csak az ellenőrzésre megosztott kérdés és válasz látható; a
-                privát beszélgetés többi része külön marad.
-              </p>
-              {reviews.length === 0 && (
-                <p>Nincs ellenőrzésre megosztott válasz.</p>
-              )}
-              {reviews.map(reviewCard)}
-            </>
-          )}
-        </div>
-      </dialog>
+                {sourcesList(r.sourceRefs)}
+                {r.feedback && (
+                  <p>Legutóbbi döntésed: {feedbackLabels[r.feedback]}</p>
+                )}
+                <GdsTextarea
+                  label="Saját megjegyzés (nem kötelező)"
+                  id={`feedback-${r.id}`}
+                  maxLength={2000}
+                  value={feedbackNotes[r.id] ?? ""}
+                  onChange={(e) =>
+                    setFeedbackNotes({
+                      ...feedbackNotes,
+                      [r.id]: e.currentTarget.value,
+                    })
+                  }
+                />
+                <div className={styles.suggestions}>
+                  {Object.entries(feedbackLabels).map(([value, label]) => (
+                    <GdsButton
+                      type="button"
+                      key={value}
+                      disabled={busy}
+                      aria-pressed={r.feedback === value}
+                      onClick={() =>
+                        void run(async () => {
+                          await request("/ai-profile", {
+                            kind: "feedback",
+                            targetId: r.id,
+                            text: feedbackNotes[r.id] ?? "",
+                            value,
+                            sourceRefs: r.sourceRefs,
+                          });
+                          await refreshProfile();
+                          setNotice("A visszajelzésed elmentve.");
+                        })
+                      }
+                    >
+                      {label}
+                    </GdsButton>
+                  ))}
+                </div>
+                <AiCoachButton
+                  context={{ kind: "practice", id: r.practiceId, revision: 1 }}
+                  label="Kérdezek erről a gyakorlatról"
+                />
+              </article>
+            ))}
+          </>
+        )}
+        {tab === "reviews" && (
+          <>
+            <h3>Külön megosztott AI-válaszok ellenőrzése</h3>
+            <p>
+              Csak az ellenőrzésre megosztott kérdés és válasz látható; a privát
+              beszélgetés többi része külön marad.
+            </p>
+            {reviews.length === 0 && (
+              <p>Nincs ellenőrzésre megosztott válasz.</p>
+            )}
+            {reviews.map(reviewCard)}
+          </>
+        )}
+      </div>
       <GdsConfirmDialog
         opened={confirmClose}
         onClose={() => setConfirmClose(false)}
@@ -1502,6 +1487,6 @@ function CoachPanel({
       >
         Van még el nem küldött szöveged. Ha bezárod, ez a szöveg elveszik.
       </GdsConfirmDialog>
-    </>
+    </dialog>
   );
 }
