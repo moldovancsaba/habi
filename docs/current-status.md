@@ -4,9 +4,9 @@ Checked **2026-12-02**. Habi **v0.2.0** is released at tag `v0.2.0` / commit `57
 
 ## In-progress production delivery · 2026-12-02
 
-- Commit `48561eda` implements KIDEX assignment expiration/reissue (#638), was pushed directly to `main`, and auto-deployed by the pre-existing Vercel Git integration before the new exact-SHA process was in place. Its GitHub CI is still the evidence source for that commit; production assignment flows require migration 026, which remains unapplied pending a successful readiness check.
-- The follow-up release-control change aligns local/CI with Vercel Node 24, disables Vercel Git auto-deployment on `main`, and adds `npm run release:production`; this command refuses to deploy unless the exact `origin/main` SHA has a successful `contracts.yml` CI run. It is not yet committed/deployed as of this snapshot.
-- No local test suite was run. GitHub CI runs automatically on each direct push under the checked-in workflow; its configured test jobs are repository automation, not manual test runs.
+- Commit `48561eda` implements KIDEX assignment expiration/reissue (#638) and was briefly auto-deployed by the pre-existing Vercel Git integration before the exact-SHA process existed. Its automatic CI failed because two existing assertions still expected migration 025 to be newest / required; no new runtime assertion failed. Production was rolled back to READY deployment `dpl_88sgYzrWNHJqmuJgjFnaCWVWUcAh` (`habi-k78j6nogl-narimato.vercel.app`). Production `/api/health` and `/api/ready` both returned 200 after rollback. Migration 026 is not applied; current Production retains the pre-change assignment behavior.
+- Direct-main commit `fb5c30dc` aligns local/CI with Vercel Node 24, disables Vercel Git auto-deployment on `main`, and adds `npm run release:production`, which checks exact `origin/main` and successful CI before Production deployment. Its CI run `46880053155` is in progress; no new Production deployment was observed after the auto-deployment setting entered the source. Its final CI and release state must be recorded before any migration run.
+- No local test suite was run. GitHub Actions starts the repository's configured CI jobs automatically on direct pushes; the failed run above is the first such repository automation for these changes. The test expectations for migration 026 have been updated locally and will ship with the next direct-main commit.
 
 ## Latest source and production release
 

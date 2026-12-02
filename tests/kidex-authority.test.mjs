@@ -182,13 +182,13 @@ test("grant endpoints require the checksummed migration and validated collection
   );
 });
 
-test("assignment routes verify the exact checksummed 025 migration and both stores", async () => {
+test("assignment routes verify the exact checksummed 026 migration and both stores", async () => {
   const db = {
     collection(name) {
       assert.equal(name, "_habi_migrations");
       return {
         findOne: async (filter) => {
-          assert.match(filter._id, /^02[345]-kidex-/);
+          assert.equal(filter._id, "026-kidex-assignment-expiration");
           assert.match(filter.checksum, /^[a-f0-9]{64}$/);
           return { _id: filter._id, checksum: filter.checksum };
         },
