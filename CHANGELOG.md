@@ -6,7 +6,7 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is v0.2.6 from exact source commit `fa0a7e591a96591e658a39db8e8a72515705f929`; see the [versioned release record](docs/releases/v0.2.6.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.6](https://github.com/moldovancsaba/habi/releases/tag/v0.2.6) from exact source commit `fa0a7e591a96591e658a39db8e8a72515705f929`; see the [versioned release record](docs/releases/v0.2.6.md). Whole-app GDS adoption remains partial.
 
 ## v0.2.6 — GDS 6.13.0 baseline · Production · 2026-12-02
 
