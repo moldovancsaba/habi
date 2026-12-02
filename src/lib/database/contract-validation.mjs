@@ -271,7 +271,6 @@ const kidexCapabilitySchema = {
         "ai_coach",
         "kidex_results",
         "observations",
-        "kidex_results",
         "workspace",
         "kidex_assignments",
         "kidex_surveys",
