@@ -127,7 +127,12 @@ test("coach assignment fences Conductor completion and exposes only completed at
             scoringModelRef: null,
             responseScale: { id: "custom", minimum: 1, maximum: 6 },
             sections: [
-              { id: "section-1", label: "Kérdések", domain: null, weight: null },
+              {
+                id: "section-1",
+                label: "Kérdések",
+                domain: "movement",
+                weight: null,
+              },
             ],
             items: [
               {
