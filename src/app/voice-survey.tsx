@@ -39,9 +39,10 @@ export default function VoiceSurvey() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
-  const [key] = useState(() => crypto.randomUUID());
+  const [key, setKey] = useState("");
 
   useEffect(() => {
+    setKey(crypto.randomUUID());
     const value = window.location.hash.slice(1);
     setToken(value);
     if (!value) return;
@@ -60,6 +61,7 @@ export default function VoiceSurvey() {
     if (
       !survey ||
       busy ||
+      !key ||
       survey.questions.some(({ key: questionKey }) => !answers[questionKey])
     )
       return;
@@ -148,6 +150,7 @@ export default function VoiceSurvey() {
           loading={busy}
           disabled={
             busy ||
+            !key ||
             survey.questions.some(
               ({ key: questionKey }) => !answers[questionKey],
             )
