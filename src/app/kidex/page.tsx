@@ -1,15 +1,39 @@
+import { Suspense } from "react";
+import { StateBlock } from "@sovereignsquad/gds/client";
 import KidexSurveys from "../kidex-surveys";
 import KidexCapabilities from "../kidex-capabilities";
 
-export default async function KidexPage({
+async function KidexPageContent({
   searchParams,
 }: {
   searchParams: Promise<{ view?: string }>;
 }) {
   const query = await searchParams;
+  return query.view === "capabilities" ? (
+    <KidexCapabilities />
+  ) : (
+    <KidexSurveys />
+  );
+}
+
+export default function KidexPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
   return (
     <main>
-      {query.view === "capabilities" ? <KidexCapabilities /> : <KidexSurveys />}
+      <Suspense
+        fallback={
+          <StateBlock
+            variant="loading"
+            title="A KIDEX megnyitása"
+            description="Betöltjük a Conductor munkaterületet."
+          />
+        }
+      >
+        <KidexPageContent searchParams={searchParams} />
+      </Suspense>
     </main>
   );
 }
