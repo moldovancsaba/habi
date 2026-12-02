@@ -1,6 +1,6 @@
 # Habi / KIDEX low-level design (LLD)
 
-**Version:** 0.2.4 deployed source; migration 027 pending
+**Version:** Production v0.2.40 (`3a413a06e68d66cd7b7f188fac2c3adfcefdf252`)
 **Reviewed:** 2026-12-02  
 **Implementation:** `src/lib/kidex`, `src/lib/workflows/kidex-*`, `src/app/api/kidex`, `src/app/api/v1/players/[playerId]/kidex-*`, `src/app/kidex-surveys.tsx`, `src/app/coach-kidex-assignments.tsx`, `src/app/kidex-results.tsx`.
 
@@ -65,8 +65,8 @@ Authentication failure is 401; authorization denial is 403; scope-safe unavailab
 
 ## Operational signals and privacy
 
-Audit records include request/actor/resource identifiers, operation, state transition, reason code and time. Exclude free text, answers, tokens, credentials, raw email, culture-pulse respondent identity and child data from telemetry. Investigate by request ID and deployment ID; do not log request bodies. Production migrations are run through the authenticated Habi Admin database update operation after web deployment. Source 0.2.4 is deployed; an Admin attempt to apply migration 027 returned a generic preparation failure after session expiry, so the migration remains unconfirmed until the applied ledger/checksum is read.
+Audit records include request/actor/resource identifiers, operation, state transition, reason code and time. Exclude free text, answers, tokens, credentials, raw email, culture-pulse respondent identity and child data from telemetry. Investigate by request ID and deployment ID; do not log request bodies. Production migrations are run through the authenticated Habi Admin database update operation after web deployment. Production is on v0.2.40. After a later authenticated Admin update, `GET /api/v1/conductor/capabilities` returned all 15 allowlisted rows at revision 15, confirming registry initialization. The Admin UI does not expose the `_habi_migrations` checksum receipt. All KIDEX settings remain disabled; activating any setting requires owner authorization and the relevant policy/quality gate.
 
 ## Verification boundary
 
-Unit and Mongo replica-set tests establish source workflow invariants. Production verification on 2026-12-01 established survey library/editor access, migration application, draft archive and empty assignment queue; it did not create an athlete assignment, attempt, answer or result. A full authenticated Production test is tracked by [#626](https://github.com/moldovancsaba/habi/issues/626). This LLD is not acceptance evidence by itself.
+Unit and Mongo replica-set tests establish source workflow invariants. Production verification on 2026-12-01 established survey library/editor access, draft archive and an empty assignment queue; the later 2026-12-02 Admin update returned 15 capability rows. These checks did not create an athlete assignment, attempt, answer or result. The v0.2.40 release also migrates unsent-text confirmations to GDS. A full authenticated Production test is tracked by [#626](https://github.com/moldovancsaba/habi/issues/626). This LLD is not acceptance evidence by itself.

@@ -1,6 +1,6 @@
 # Habi / KIDEX high-level design (HLD)
 
-**Version:** 0.2.4 deployed source; migration 027 pending
+**Version:** Production v0.2.40 (`3a413a06e68d66cd7b7f188fac2c3adfcefdf252`); migration 027 registry initialized, exact ledger checksum unavailable
 **Reviewed:** 2026-12-02  
 **Architecture authority:** [system architecture](../architecture.md), [product requirements](../product-requirements.md), [KIDEX contract](../contracts/kidex-integration-v1.md).
 
@@ -73,9 +73,9 @@ sequenceDiagram
 
 The survey lifecycle and result lifecycle are independent. Publishing a survey never publishes an athlete result. Revoking or expiring an assignment blocks the next athlete-scoped read/write/review while preserving historical records.
 
-## Production availability boundary after 0.2.4 source deployment
+## Production availability boundary
 
-Survey CRUD/versioning, coach assignment, Conductor attempt fill/resume, review/publication and parent/coach result projections are implemented in source. Role-aware Conductor navigation, same-key command recovery, explicit Superadmin/Conductor state and assignment expiry are live in Production. Authenticated Admin previously applied registered migrations through 026; this is dated historical evidence in [v0.2.3 release record](../releases/v0.2.3.md). Source 0.2.4 (`2ecb889e3ce984f5b97175cf887551214fdc3046`) is deployed after exact-SHA CI and guarded release checks passed. It adds a global 15-setting role/function registry and GDS operator console, server-side enforcement on role-scoped Habi/KIDEX routes, and rechecks for asynchronous AI worker context/completion. Settings seed existing Habi functions enabled and KIDEX-only functions disabled. Migration 027 was attempted from Admin but returned a generic preparation failure after the session expired; no applied ledger receipt is verified, so capability activation and authenticated console operation are pending. Instrument rights/population approval, culture pulse, AI Coach KIDEX result context, imported weekly plans/timeline/reliability/reassessment and safe-fixture full signed-in acceptance remain open. Refer to [current status](../current-status.md) for precise evidence.
+Survey CRUD/versioning, coach assignment, Conductor attempt fill/resume, review/publication and parent/coach result projections are implemented in source. Role-aware Conductor navigation, same-key command recovery, explicit Superadmin/Conductor state and assignment expiry are live in Production. Authenticated Admin previously applied registered migrations through 026; this is dated historical evidence in [v0.2.3 release record](../releases/v0.2.3.md). Source v0.2.4 introduced a global 15-setting role/function registry and GDS operator console, server-side enforcement on role-scoped Habi/KIDEX routes, and rechecks for asynchronous AI worker context/completion. Settings seed existing Habi functions enabled and KIDEX-only functions disabled. After the later authenticated Admin update, `GET /api/v1/conductor/capabilities` returned all 15 allowlisted settings at revision 15, confirming registry initialization. The Admin UI does not expose the `_habi_migrations` checksum receipt. All KIDEX settings remain disabled, and activation / full authenticated console acceptance remain open. Production is now v0.2.40; exact release evidence is in [current status](../current-status.md) and [release notes](../releases/v0.2.40.md). Instrument rights/population approval, culture pulse, AI Coach KIDEX result context, imported weekly plans/timeline/reliability/reassessment and safe-fixture full signed-in acceptance remain open. Refer to [current status](../current-status.md) for precise evidence.
 
 
 Assessment history uses bounded cursor pages ordered by creation time and stable ID. The API re-authorizes coach/player scope per page; the GDS coach screen appends older records and offers another page only while older history exists.
