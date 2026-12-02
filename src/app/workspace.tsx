@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { StateBlock } from "@sovereignsquad/gds/client";
+import { Select, StateBlock } from "@sovereignsquad/gds/client";
 import styles from "./workspace.module.css";
 import { AiCoachProvider, AiCoachButton } from "./ai-coach";
 import MetroTimeline, { ActorBadge, type TimelinePage } from "./metro-timeline";
@@ -2718,26 +2718,23 @@ export default function HabiWorkspace() {
             {active && active.memberships.length > 1 && (
               <label className={styles.roleSwitcher}>
                 <span className={styles.srOnly}>Szerepkör és játékos</span>
-                <select
+                <Select
                   aria-label="Szerepkör és játékos váltása"
-                  value={active.activeMembershipId ?? ""}
-                  onChange={(event) =>
-                    void switchMembership(event.target.value)
-                  }
-                  disabled={busy}
-                >
-                  {active.memberships.map((membership) => {
+                  data={active.memberships.map((membership) => {
                     const playerLabel = membership.playerDisplayName
                       ? ` · ${membership.playerDisplayName}`
                       : "";
-                    return (
-                      <option key={membership.id} value={membership.id}>
-                        {roleLabel(membership.role)}
-                        {playerLabel}
-                      </option>
-                    );
+                    return {
+                      value: membership.id,
+                      label: `${roleLabel(membership.role)}${playerLabel}`,
+                    };
                   })}
-                </select>
+                  value={active.activeMembershipId ?? null}
+                  onChange={(membershipId) => {
+                    if (membershipId) void switchMembership(membershipId);
+                  }}
+                  disabled={busy}
+                />
               </label>
             )}
             {active || app.state === "admin" || app.state === "no-role" ? (
