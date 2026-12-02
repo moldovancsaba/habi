@@ -4423,14 +4423,13 @@ export default function HabiWorkspace() {
                     támogatási ötletek, nem diagnózisok és nem egyéni
                     értékelések.
                   </p>
-                  <label className={styles.label} htmlFor="practice-search">
-                    Keresés a tudástárban
-                  </label>
-                  <input
+                  <GdsAdminTextInput
+                    name="practice-search"
                     id="practice-search"
+                    label="Keresés a tudástárban"
                     type="search"
                     value={practiceSearch}
-                    onChange={(event) => setPracticeSearch(event.target.value)}
+                    onChange={setPracticeSearch}
                   />
                   <div className={styles.knowledgeList}>
                     {(
@@ -4784,19 +4783,16 @@ export default function HabiWorkspace() {
                       </p>
                       {!guidedTreeDraft ? (
                         <>
-                          <label
-                            className={styles.label}
-                            htmlFor="guided-topic-input"
-                          >
-                            Vagy írd le röviden, mi foglalkoztat
-                          </label>
-                          <textarea
+                          <GdsTextarea
+                            name="guided-topic-input"
                             id="guided-topic-input"
+                            label="Vagy írd le röviden, mi foglalkoztat"
                             value={guidedTopicInput}
                             maxLength={1000}
-                            rows={3}
-                            onChange={(event) => {
-                              setGuidedTopicInput(event.target.value);
+                            autosize
+                            minRows={3}
+                            onChange={(value) => {
+                              setGuidedTopicInput(value);
                               setGuidedTopicSuggestions(null);
                             }}
                           />
@@ -5216,19 +5212,13 @@ export default function HabiWorkspace() {
                               : ""}
                             . Szeretnék segítséget kérni.
                           </p>
-                          <label
-                            className={styles.label}
-                            htmlFor="pain-place-detail"
-                          >
-                            Szeretnéd pontosítani, hol érzed? (nem kötelező)
-                          </label>
-                          <input
+                          <GdsAdminTextInput
+                            name="pain-place-detail"
                             id="pain-place-detail"
+                            label="Szeretnéd pontosítani, hol érzed? (nem kötelező)"
                             maxLength={160}
                             value={painPlaceDetail}
-                            onChange={(event) =>
-                              setPainPlaceDetail(event.target.value)
-                            }
+                            onChange={setPainPlaceDetail}
                           />
                           <p className={styles.muted}>
                             Ezt a mondatot itt nem mentjük el, és nem küldjük el
