@@ -19,8 +19,8 @@ test("API contract and response schemas are pinned to their canonical versions",
   const apiManifest = JSON.parse(apiManifestBytes.toString("utf8"));
   const responseManifest = JSON.parse(responseManifestBytes.toString("utf8"));
 
-  assert.equal(api.info.version, "2.9.0");
-  assert.equal(apiManifest.apiVersion, "2.9.0");
+  assert.equal(api.info.version, "2.10.0");
+  assert.equal(apiManifest.apiVersion, "2.10.0");
   assert.equal(responseManifest.apiVersion, "2.4.14");
   assert.equal(
     createHash("sha256").update(apiBytes).digest("hex"),
