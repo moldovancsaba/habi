@@ -1,4 +1,8 @@
 # Habi — ellenőrzési napló
+## Habi v0.2.22 · 2026-12-02
+
+Exact-SHA GitHub CI [46950230306](https://github.com/moldovancsaba/habi/actions/runs/46950230306) passed its configured lanes, including lint, typecheck, build and application checks. No test suites were run locally. Production aliases reported `/api/health` and `/api/ready` HTTP 200 and anonymous `/api/kidex/access` HTTP 401. This verifies the release gate and basic runtime endpoints, not full role-based UI/accessibility acceptance. No athlete/KIDEX data changed.
+
 ## Habi v0.2.21 · GDS charts and answer tables · Production · 2026-12-02
 
 Source `ba886e18d279c7f9f3aa65c639ec7492e5154460` passed exact-SHA [GitHub CI 46947045476](https://github.com/moldovancsaba/habi/actions/runs/46947045476). Guarded Vercel deployment [`dpl_4rjSX11wJDoM2HvmR6UgLNnYh8sn`](https://vercel.com/narimato/habi/dpl_4rjSX11wJDoM2HvmR6UgLNnYh8sn) reached READY at `https://habi-4e1rxs7ps-narimato.vercel.app` and was assigned to all three production aliases. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. The custom check-in trend SVG/CSS was replaced with GDS `GdsChart` and GDS answer tables. No local test suites were run, and no athlete/KIDEX data changed. See [v0.2.21 release notes](releases/v0.2.21.md).
