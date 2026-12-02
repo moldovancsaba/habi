@@ -153,7 +153,7 @@ export default function KidexCulturePulse() {
       <SectionPanel
         eyebrow="KIDEX · NÉVTELEN ÖSSZESÍTÉS"
         title="Kultúrafelmérés"
-        titleOrder={1}
+        titleOrder={2}
       >
         <BodyText>
           A kérdőív válaszadóihoz nem rögzítünk nevet, sportolói fiókot vagy
