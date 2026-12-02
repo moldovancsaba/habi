@@ -130,7 +130,7 @@ function message(error: unknown) {
   if (code === "ACCESS_DENIED")
     return "Ehhez a KIDEX Conductor aktív jogosultsága szükséges.";
   if (code === "CAPABILITY_DISABLED")
-    return "A KIDEX kérdőívkezelés jelenleg globálisan ki van kapcsolva. A Habi superadmin vagy Conductor a KIDEX funkciókezelésben tudja bekapcsolni; ez nem ad hozzáférést sportolói adatokhoz.";
+    return "A KIDEX-hez szükséges funkció jelenleg globálisan ki van kapcsolva. A Habi superadmin vagy Conductor a KIDEX funkciókezelésben tudja bekapcsolni; ez önmagában nem ad hozzáférést sportolói adatokhoz.";
   if (code === "DEPENDENCY_UNAVAILABLE")
     return "Az adatbázis-frissítés hiányzik, vagy a kapcsolat nem érhető el.";
   if (code === "REVISION_CONFLICT")
@@ -138,7 +138,7 @@ function message(error: unknown) {
   return "A művelet nem sikerült. Frissítsd az állapotot, majd próbáld újra.";
 }
 function capabilityDisabled(error: string) {
-  return error.includes("globálisan ki van kapcsolva");
+  return error.includes("szükséges funkció jelenleg globálisan ki van kapcsolva");
 }
 const fresh = () => crypto.randomUUID();
 const blankItem = (id: string): Item => ({
