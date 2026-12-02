@@ -4,10 +4,15 @@ import { getDatabase } from "../database/mongo";
 import {
   hasActiveKidexConductorGrant,
   requireKidexConductorGrantStore,
+  requireKidexCapabilityStore,
   requireKidexSurveyTemplateStore,
 } from "./authority.mjs";
+import { requireKidexCapability } from "../workflows/kidex-capabilities.mjs";
 
-export async function authorizeKidexConductorRequest(request) {
+export async function authorizeKidexConductorRequest(
+  request,
+  capability = "kidex_surveys",
+) {
   const db = await getDatabase();
   const session = await authenticateSsoOwnerRequest(db, request, {
     hmacKey: process.env.HG_SESSION_HMAC_KEY ?? "",
@@ -21,6 +26,8 @@ export async function authorizeKidexConductorRequest(request) {
     ))
   )
     throw new HabiApiError("ACCESS_DENIED");
+  await requireKidexCapabilityStore(db);
+  await requireKidexCapability(db, "conductor", capability);
   await requireKidexSurveyTemplateStore(db);
   return { db, session };
 }

@@ -123,6 +123,24 @@ export async function requireKidexAssignmentStore(db) {
     throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
 }
 
+export async function requireKidexCapabilityStore(db) {
+  const migration = migrationChecksums["027-kidex-capabilities"];
+  const [applied, collection] = await Promise.all([
+    db.collection("_habi_migrations").findOne({
+      _id: "027-kidex-capabilities",
+      checksum: migration?.checksum,
+    }),
+    db
+      .listCollections(
+        { name: "habi_kidex_capabilities" },
+        { nameOnly: true },
+      )
+      .hasNext(),
+  ]);
+  if (!migration || !applied || !collection)
+    throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
+}
+
 /**
  * @param {import("mongodb").Db} db
  * @param {{tenantId: string, actorIdentityHash: string, targetIdentityHash: string|null, action: string, revision: number|null, at: string, requestId: string, outcome?: "allowed"|"denied"|"failed", session?: import("mongodb").ClientSession}} options

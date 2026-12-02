@@ -1,8 +1,15 @@
 import KidexSurveys from "../kidex-surveys";
-export default function KidexPage() {
+import KidexCapabilities from "../kidex-capabilities";
+
+export default async function KidexPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
+  const query = await searchParams;
   return (
     <main>
-      <KidexSurveys />
+      {query.view === "capabilities" ? <KidexCapabilities /> : <KidexSurveys />}
     </main>
   );
 }

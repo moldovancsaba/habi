@@ -3,6 +3,7 @@ import { createHash, createHmac, randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { GridFSBucket } from "mongodb";
 import { HabiApiError } from "../api/error-response.mjs";
+import { requireKidexCapability } from "./kidex-capabilities.mjs";
 import { isValidApiInput } from "../api/input-validation.mjs";
 import { validateContractDocument } from "../database/contract-validation.mjs";
 import {
@@ -292,6 +293,7 @@ export async function getWorkerJobContext({
     ]);
     const principal = await requesterScope(db, job);
     if (!principal) throw new HabiApiError("NOT_FOUND");
+    await requireKidexCapability(db, principal.role, "ai_coach");
     const manifest = await promptManifest();
     manifest.promptHash = createHash("sha256")
       .update(
@@ -316,6 +318,7 @@ export async function getWorkerJobContext({
     throw new HabiApiError("INVALID_INPUT");
   const principal = await requesterScope(db, job);
   if (!principal) throw new HabiApiError("NOT_FOUND");
+  await requireKidexCapability(db, principal.role, "ai_coach");
   await verifySourceSet(db, principal, job.playerId, job.sourceRefs);
   const turn = await db.collection("turns").findOne({
     tenantId: job.tenantId,
@@ -601,12 +604,14 @@ export async function completeWorkerJob({
       if (job.kind === "coachConversation") {
         const principal = await requesterScope(tx, job, session);
         if (!principal) throw new HabiApiError("NOT_FOUND");
+        await requireKidexCapability(tx, principal.role, "ai_coach");
         return completeCoachTurn({ tx, session, job, principal, body, now });
       }
       if (job.kind !== "personalInterpretation" || !job.turnId)
         throw new HabiApiError("INVALID_INPUT");
       const principal = await requesterScope(tx, job, session);
       if (!principal) throw new HabiApiError("NOT_FOUND");
+      await requireKidexCapability(tx, principal.role, "ai_coach");
       await verifySourceSet(
         tx,
         principal,

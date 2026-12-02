@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "apiVersion": "2.7.0",
+  "apiVersion": "2.8.0",
   "baseline": "673d6c7",
   "operations": [
     {
@@ -1093,6 +1093,22 @@
       "state": "implemented",
       "reason": "Only approved result revisions can be published; family and coach reads filter to published results.",
       "ownerIssue": "https://github.com/moldovancsaba/habi/issues/619"
+    },
+    {
+      "operationId": "get_v1_conductor_capabilities",
+      "method": "GET",
+      "path": "/api/v1/conductor/capabilities",
+      "state": "implemented",
+      "reason": "System-wide allowlisted capability registry is read by an active KIDEX Conductor; no child or group records are returned.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/612"
+    },
+    {
+      "operationId": "patch_v1_conductor_capabilities_role_functionId",
+      "method": "PATCH",
+      "path": "/api/v1/conductor/capabilities/{role}/{functionId}",
+      "state": "implemented",
+      "reason": "A Conductor changes one allowlisted global capability using an expected revision, idempotency receipt and transaction-bound audit event.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/612"
     }
   ]
 }

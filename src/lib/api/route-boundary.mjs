@@ -25,6 +25,7 @@ const SSO_BROWSER_OPERATIONS = new Set([
   "admin.kidex-conductors",
   "kidex.surveys",
   "kidex.assignments",
+  "kidex.capabilities",
   "identity.claim",
   "identity.activate-role",
   "identity.role-requests",

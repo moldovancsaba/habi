@@ -1,28 +1,28 @@
 # Habi technical stack
 
 **Reviewed:** 2026-12-02  
-**Application release:** 0.2.3 (pre-1.0; private application repository marker, not an npm publication)
+**Production application release:** 0.2.3. **Current source candidate:** 0.2.4 (pre-1.0; private application repository marker, not an npm publication)
 
 This inventory records the checked-in runtime and dependencies. Production activation and provider configuration are verified per release in [current status](current-status.md) and [deployment history](deployment.md); this file contains no secrets.
 
 ## Runtime and dependencies
 
-| Layer | Technology | Repository source / constraint |
-| --- | --- | --- |
-| Web application and API | Next.js 16.4.6, React / React DOM 19.3.0, TypeScript 5 | `package.json`; Next App Router under `src/app` |
-| Node.js runtime | Node.js 24.x | `.nvmrc`, `package.json` engine, CI setup and linked Vercel project |
-| UI and accessibility system | `@sovereignsquad/gds`, `gds-a11y`, and `gds-compliance` 6.12.0 | GDS is mandatory for all UI changes. Whole-app migration remains partial; see `gds-adoption.json` and [GDS gap/request](gds/habigoal-gds-gap-request.md). |
-| Validation | Ajv 8.20.0 and Ajv formats 3.0.1 | API JSON Schema, domain validation, Mongo validators |
-| Database client | MongoDB Node driver 7.7.0+ | Replica-set transactions, compare-and-set revisions, idempotency receipts |
-| Hosted web/runtime | Vercel, `fra1` region | `vercel.json`; production host `habigoal.com` |
-| Canonical hosted persistence | MongoDB Atlas database `habi` | Server-side only. Local acceptance uses an isolated localhost replica set. |
-| Authentication | DoneIsBetter OpenID Connect (OIDC) | Authorization Code + PKCE, verified issuer/subject identities, session-bound Habi permissions |
-| Background processing | Python 3.9+ outbound worker, managed with `uv` | `worker/`; no direct Atlas or browser session credentials. The worker dependency list is maintained in `worker/pyproject.toml` and `worker/uv.lock`. |
-| Hosted AI | Shared HTTPS AI service called by the worker | Provider/model/data handling are deployment-specific; do not infer them from local tests. |
-| Local synthetic AI | Ollama `qwen2.5:7b` | Synthetic localhost workflow only; never Production evidence. |
-| Upload scanning | ClamAV (`clamscan`) on worker host | Required for local PDF scan workflow; scanner freshness/configuration is operational state. |
-| Package manager | npm with committed `package-lock.json`; Python `uv` with frozen lock | CI and Production use Node 24; `npm ci` and lockfiles are authoritative. |
-| CI and Production delivery | GitHub Actions, authenticated Vercel CLI | Production Git auto-deployment is disabled for `main`; `npm run release:production` gates exact-SHA deploy on successful `CI / web`. |
+| Layer                        | Technology                                                           | Repository source / constraint                                                                                                                            |
+| ---------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web application and API      | Next.js 16.4.6, React / React DOM 19.3.0, TypeScript 5               | `package.json`; Next App Router under `src/app`                                                                                                           |
+| Node.js runtime              | Node.js 24.x                                                         | `.nvmrc`, `package.json` engine, CI setup and linked Vercel project                                                                                       |
+| UI and accessibility system  | `@sovereignsquad/gds`, `gds-a11y`, and `gds-compliance` 6.12.0       | GDS is mandatory for all UI changes. Whole-app migration remains partial; see `gds-adoption.json` and [GDS gap/request](gds/habigoal-gds-gap-request.md). |
+| Validation                   | Ajv 8.20.0 and Ajv formats 3.0.1                                     | API JSON Schema, domain validation, Mongo validators                                                                                                      |
+| Database client              | MongoDB Node driver 7.7.0+                                           | Replica-set transactions, compare-and-set revisions, idempotency receipts                                                                                 |
+| Hosted web/runtime           | Vercel, `fra1` region                                                | `vercel.json`; production host `habigoal.com`                                                                                                             |
+| Canonical hosted persistence | MongoDB Atlas database `habi`                                        | Server-side only. Local acceptance uses an isolated localhost replica set.                                                                                |
+| Authentication               | DoneIsBetter OpenID Connect (OIDC)                                   | Authorization Code + PKCE, verified issuer/subject identities, session-bound Habi permissions                                                             |
+| Background processing        | Python 3.9+ outbound worker, managed with `uv`                       | `worker/`; no direct Atlas or browser session credentials. The worker dependency list is maintained in `worker/pyproject.toml` and `worker/uv.lock`.      |
+| Hosted AI                    | Shared HTTPS AI service called by the worker                         | Provider/model/data handling are deployment-specific; do not infer them from local tests.                                                                 |
+| Local synthetic AI           | Ollama `qwen2.5:7b`                                                  | Synthetic localhost workflow only; never Production evidence.                                                                                             |
+| Upload scanning              | ClamAV (`clamscan`) on worker host                                   | Required for local PDF scan workflow; scanner freshness/configuration is operational state.                                                               |
+| Package manager              | npm with committed `package-lock.json`; Python `uv` with frozen lock | CI and Production use Node 24; `npm ci` and lockfiles are authoritative.                                                                                  |
+| CI and Production delivery   | GitHub Actions, authenticated Vercel CLI                             | Production Git auto-deployment is disabled for `main`; `npm run release:production` gates exact-SHA deploy on successful `CI / web`.                      |
 
 ## Product and code boundaries
 

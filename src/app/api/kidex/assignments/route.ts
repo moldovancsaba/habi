@@ -4,7 +4,10 @@ import { authorizeKidexConductorRequest } from "@/lib/kidex/http-auth.mjs";
 import { listAssignedKidexAssessments } from "@/lib/workflows/kidex-assessments.mjs";
 export async function GET(request: Request) {
   return runApiRoute(request, "kidex.assignments", async () => {
-    const { db, session } = await authorizeKidexConductorRequest(request);
+    const { db, session } = await authorizeKidexConductorRequest(
+      request,
+      "kidex_assessments",
+    );
     await requireKidexAssignmentStore(db);
     return Response.json(
       await listAssignedKidexAssessments({

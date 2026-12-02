@@ -7,6 +7,8 @@ const targets = [
   "src/app/kidex-surveys.tsx",
   "src/app/coach-kidex-assignments.tsx",
   "src/app/kidex-results.tsx",
+  "src/app/kidex-capabilities.tsx",
+  "src/app/kidex-navigation.tsx",
   "src/app/kidex/page.tsx",
   "src/app/gds-provider.tsx",
 ];

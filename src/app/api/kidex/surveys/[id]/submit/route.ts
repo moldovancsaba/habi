@@ -5,8 +5,10 @@ import { getDatabase, getMongoClient } from "@/lib/database/mongo";
 import {
   hasActiveKidexConductorGrant,
   requireKidexConductorGrantStore,
+  requireKidexCapabilityStore,
   requireKidexSurveyTemplateStore,
 } from "@/lib/kidex/authority.mjs";
+import { requireKidexCapability } from "@/lib/workflows/kidex-capabilities.mjs";
 import { submitKidexSurvey } from "@/lib/workflows/kidex-surveys.mjs";
 
 async function authorize(request: Request) {
@@ -23,6 +25,8 @@ async function authorize(request: Request) {
     ))
   )
     throw new HabiApiError("ACCESS_DENIED");
+  await requireKidexCapabilityStore(db);
+  await requireKidexCapability(db, "conductor", "kidex_review_publish");
   await requireKidexSurveyTemplateStore(db);
   return { db, session };
 }

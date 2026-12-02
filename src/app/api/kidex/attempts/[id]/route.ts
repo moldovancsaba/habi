@@ -7,7 +7,10 @@ export async function GET(
   context: RouteContext<"/api/kidex/attempts/[id]">,
 ) {
   return runApiRoute(request, "kidex.assignments", async () => {
-    const { db, session } = await authorizeKidexConductorRequest(request);
+    const { db, session } = await authorizeKidexConductorRequest(
+      request,
+      "kidex_assessments",
+    );
     await requireKidexAssignmentStore(db);
     const { id } = await context.params;
     return Response.json(

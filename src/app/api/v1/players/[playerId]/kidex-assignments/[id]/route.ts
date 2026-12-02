@@ -1,5 +1,9 @@
 import { runAuthorizedHabiRoute } from "@/lib/api/runtime-route";
-import { requireKidexAssignmentStore } from "@/lib/kidex/authority.mjs";
+import {
+  requireKidexAssignmentStore,
+  requireKidexCapabilityStore,
+} from "@/lib/kidex/authority.mjs";
+import { requireKidexCapability } from "@/lib/workflows/kidex-capabilities.mjs";
 import { revokeCoachKidexAssignment } from "@/lib/workflows/kidex-assignments.mjs";
 export async function DELETE(
   request: Request,
@@ -11,6 +15,8 @@ export async function DELETE(
     "assessment.start.post",
     async ({ db, client, principal, requestId }) => {
       await requireKidexAssignmentStore(db);
+      await requireKidexCapabilityStore(db);
+      await requireKidexCapability(db, "coach", "kidex_assignments");
       const result = await revokeCoachKidexAssignment({
         request,
         db,

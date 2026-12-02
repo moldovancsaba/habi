@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Habi cloud API contract",
-    "version": "2.7.0",
+    "version": "2.8.0",
     "description": "Habi product API contract, maintained in the Habi repository. Relative same-origin servers; no deployment is implied."
   },
   "servers": [
@@ -14024,6 +14024,259 @@
             }
           }
         ]
+      }
+    },
+    "/api/v1/conductor/capabilities": {
+      "get": {
+        "operationId": "get_v1_conductor_capabilities",
+        "description": "Returns the allowlisted global role/function matrix to the current active KIDEX Conductor. Values are server-authoritative and never group-scoped.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Global capability registry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "revision",
+                    "items"
+                  ],
+                  "properties": {
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "role",
+                          "functionId",
+                          "enabled",
+                          "revision",
+                          "updatedAt",
+                          "updatedBy"
+                        ],
+                        "properties": {
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "player",
+                              "parent",
+                              "coach",
+                              "conductor"
+                            ]
+                          },
+                          "functionId": {
+                            "type": "string",
+                            "enum": [
+                              "daily_routines",
+                              "check_ins",
+                              "ai_coach",
+                              "kidex_results",
+                              "observations",
+                              "workspace",
+                              "kidex_assignments",
+                              "kidex_surveys",
+                              "kidex_assessments",
+                              "kidex_review_publish",
+                              "culture_pulse"
+                            ]
+                          },
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "revision": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "updatedBy": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated Habi SSO session required"
+          },
+          "403": {
+            "description": "Active KIDEX Conductor grant required"
+          },
+          "503": {
+            "description": "Capability registry migration or database unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/conductor/capabilities/{role}/{functionId}": {
+      "parameters": [
+        {
+          "name": "role",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "player",
+              "parent",
+              "coach",
+              "conductor"
+            ]
+          }
+        },
+        {
+          "name": "functionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "daily_routines",
+              "check_ins",
+              "ai_coach",
+              "kidex_results",
+              "observations",
+              "workspace",
+              "kidex_assignments",
+              "kidex_surveys",
+              "kidex_assessments",
+              "kidex_review_publish",
+              "culture_pulse"
+            ]
+          }
+        }
+      ],
+      "patch": {
+        "operationId": "patch_v1_conductor_capabilities_role_functionId",
+        "description": "Changes one allowlisted global role/function setting by expected revision. Mutation requires an active KIDEX Conductor, same-origin JSON, CSRF/origin validation and an idempotency key. Capability state never grants role or athlete-record authority.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "enabled",
+                  "expectedRevision"
+                ],
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated global capability setting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "role",
+                    "functionId",
+                    "enabled",
+                    "revision",
+                    "updatedAt",
+                    "updatedBy"
+                  ],
+                  "properties": {
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "player",
+                        "parent",
+                        "coach",
+                        "conductor"
+                      ]
+                    },
+                    "functionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "updatedBy": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown capability or invalid revision/payload"
+          },
+          "401": {
+            "description": "Authenticated Habi SSO session required"
+          },
+          "403": {
+            "description": "Active KIDEX Conductor grant required"
+          },
+          "409": {
+            "description": "Stale revision or idempotency key/body conflict"
+          },
+          "503": {
+            "description": "Capability registry, audit store or database unavailable"
+          }
+        }
       }
     },
     "/api/v1/players/{playerId}/kidex-assignments": {

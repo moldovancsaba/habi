@@ -17,6 +17,7 @@ type Access =
 
 export function KidexNavigation() {
   const [access, setAccess] = useState<Access>("loading");
+  const [capabilities, setCapabilities] = useState<Set<string>>(new Set());
 
   const load = useCallback(async () => {
     setAccess("loading");
@@ -30,8 +31,37 @@ export function KidexNavigation() {
       const body = await response.json().catch(() => null);
       if (typeof body?.conductorActive !== "boolean")
         throw new Error("ACCESS_STATUS_UNAVAILABLE");
-      if (body.conductorActive) setAccess("conductor");
-      else if (body.adminPermission === "superadmin") setAccess("superadmin");
+      if (body.conductorActive) {
+        const capabilityResponse = await fetch(
+          "/api/v1/conductor/capabilities",
+          {
+            cache: "no-store",
+            credentials: "same-origin",
+            signal: AbortSignal.timeout(10000),
+          },
+        );
+        if (capabilityResponse.ok) {
+          const registry = await capabilityResponse.json().catch(() => null);
+          setCapabilities(
+            new Set(
+              Array.isArray(registry?.items)
+                ? registry.items
+                    .filter(
+                      (item: { role?: string; enabled?: boolean }) =>
+                        item.role === "conductor" && item.enabled === true,
+                    )
+                    .map(
+                      (item: { functionId?: string }) =>
+                        "conductor." + item.functionId,
+                    )
+                : [],
+            ),
+          );
+        } else {
+          setCapabilities(new Set());
+        }
+        setAccess("conductor");
+      } else if (body.adminPermission === "superadmin") setAccess("superadmin");
       else if (body.adminPermission === "admin") setAccess("admin");
       else setAccess("other");
     } catch {
@@ -47,10 +77,20 @@ export function KidexNavigation() {
     return (
       <PublicNav
         items={[
+          ...(capabilities.has("conductor.kidex_surveys") ||
+          capabilities.has("conductor.kidex_assessments")
+            ? [
+                {
+                  id: "kidex-surveys",
+                  label: "KIDEX kérdőívek és felmérések",
+                  href: "/kidex",
+                },
+              ]
+            : []),
           {
-            id: "kidex-surveys",
-            label: "KIDEX kérdőívek és felmérések",
-            href: "/kidex",
+            id: "kidex-capabilities",
+            label: "KIDEX funkciók kezelése",
+            href: "/kidex?view=capabilities",
           },
         ]}
       />

@@ -42,7 +42,11 @@ export async function productRequest(
 }
 
 export function commandMessage(error: unknown) {
-  return error instanceof Error && error.message === "REVISION_CONFLICT"
-    ? "Ez az adat közben megváltozott. Töltsd újra a nézetet, majd ellenőrizd a legutóbbi változatot."
-    : "A művelet most nem sikerült. A beírt szöveg megmaradt; próbáld újra.";
+  if (!(error instanceof Error))
+    return "A művelet most nem sikerült. A beírt szöveg megmaradt; próbáld újra.";
+  if (error.message === "REVISION_CONFLICT")
+    return "Ez az adat közben megváltozott. Töltsd újra a nézetet, majd ellenőrizd a legutóbbi változatot.";
+  if (error.message === "CAPABILITY_DISABLED")
+    return "Ez a funkció jelenleg a szerepköröd számára globálisan ki van kapcsolva. Kérj segítséget a KIDEX Conductortól.";
+  return "A művelet most nem sikerült. A beírt szöveg megmaradt; próbáld újra.";
 }

@@ -243,6 +243,58 @@ const kidexConductorGrantSchema = {
   },
 };
 
+const kidexCapabilitySchema = {
+  bsonType: "object",
+  required: [
+    "_id",
+    "role",
+    "functionId",
+    "enabled",
+    "revision",
+    "createdAt",
+    "createdByIdentityHash",
+    "updatedAt",
+    "updatedByIdentityHash",
+  ],
+  additionalProperties: false,
+  properties: {
+    _id: {
+      bsonType: "string",
+      pattern:
+        "^(player\\.(daily_routines|check_ins|ai_coach|kidex_results)|parent\\.(observations|ai_coach|kidex_results)|coach\\.(workspace|ai_coach|kidex_assignments|kidex_results)|conductor\\.(kidex_surveys|kidex_assessments|kidex_review_publish|culture_pulse))$",
+    },
+    role: { enum: ["player", "parent", "coach", "conductor"] },
+    functionId: {
+      enum: [
+        "daily_routines",
+        "check_ins",
+        "ai_coach",
+        "kidex_results",
+        "observations",
+        "kidex_results",
+        "workspace",
+        "kidex_assignments",
+        "kidex_surveys",
+        "kidex_assessments",
+        "kidex_review_publish",
+        "culture_pulse",
+      ],
+    },
+    enabled: { bsonType: "bool" },
+    revision: { bsonType: "int", minimum: 1 },
+    createdAt: {
+      bsonType: "string",
+      pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+    },
+    createdByIdentityHash: { bsonType: "string", pattern: "^[a-f0-9]{64}$" },
+    updatedAt: {
+      bsonType: "string",
+      pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+    },
+    updatedByIdentityHash: { bsonType: "string", pattern: "^[a-f0-9]{64}$" },
+  },
+};
+
 const kidexSurveySourceSchema = {
   bsonType: "object",
   required: ["instrumentId", "version", "commit", "digest"],
@@ -950,6 +1002,8 @@ export function mongoValidatorForCollection(collection) {
     return { $jsonSchema: roleRequestSchema };
   if (collection === "habi_kidex_conductor_grants")
     return { $jsonSchema: kidexConductorGrantSchema };
+  if (collection === "habi_kidex_capabilities")
+    return { $jsonSchema: kidexCapabilitySchema };
   if (collection === "habi_kidex_survey_templates")
     return { $jsonSchema: kidexSurveyTemplateSchema };
   if (collection === "habi_kidex_conductor_assignments")

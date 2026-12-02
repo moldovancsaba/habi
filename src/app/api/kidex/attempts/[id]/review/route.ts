@@ -16,7 +16,7 @@ export async function POST(
     async (_request: Request, { requestId }: { requestId: string }) => {
       requireKidexSameOriginJson(request);
       const [{ db, session }, client] = await Promise.all([
-        authorizeKidexConductorRequest(request),
+        authorizeKidexConductorRequest(request, "kidex_review_publish"),
         getMongoClient(),
       ]);
       await requireKidexAssignmentStore(db);

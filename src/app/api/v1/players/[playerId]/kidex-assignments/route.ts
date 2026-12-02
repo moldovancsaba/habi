@@ -4,7 +4,11 @@ import {
   createCoachKidexAssignment,
   listCoachKidexAssignmentOptions,
 } from "@/lib/workflows/kidex-assignments.mjs";
-import { requireKidexAssignmentStore } from "@/lib/kidex/authority.mjs";
+import {
+  requireKidexAssignmentStore,
+  requireKidexCapabilityStore,
+} from "@/lib/kidex/authority.mjs";
+import { requireKidexCapability } from "@/lib/workflows/kidex-capabilities.mjs";
 
 export async function GET(
   request: Request,
@@ -16,6 +20,8 @@ export async function GET(
     "assessment.start.get",
     async ({ db, principal }) => {
       await requireKidexAssignmentStore(db);
+      await requireKidexCapabilityStore(db);
+      await requireKidexCapability(db, "coach", "kidex_assignments");
       return Response.json(
         await listCoachKidexAssignmentOptions({ db, principal, playerId }),
       );
@@ -32,6 +38,8 @@ export async function POST(
     "assessment.start.post",
     async ({ db, client, principal }) => {
       await requireKidexAssignmentStore(db);
+      await requireKidexCapabilityStore(db);
+      await requireKidexCapability(db, "coach", "kidex_assignments");
       const result = await createCoachKidexAssignment({
         request,
         db,

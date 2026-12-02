@@ -5,6 +5,11 @@
  * source path at runtime, where Next's traced deployment assets are renamed.
  */
 export const migrationChecksums = Object.freeze({
+  "027-kidex-capabilities": Object.freeze({
+    file: "027-kidex-capabilities.mjs",
+    checksum:
+      "ceaf397ce984b1e907ff25feed88685715aecdbbfa81fdefcbd7d872624c6495",
+  }),
   "026-kidex-assignment-expiration": Object.freeze({
     file: "026-kidex-assignment-expiration.mjs",
     checksum:

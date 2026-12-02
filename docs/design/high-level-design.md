@@ -1,6 +1,6 @@
 # Habi / KIDEX high-level design (HLD)
 
-**Version:** 0.2.3
+**Version:** 0.2.4 (source candidate)
 **Reviewed:** 2026-12-02  
 **Architecture authority:** [system architecture](../architecture.md), [product requirements](../product-requirements.md), [KIDEX contract](../contracts/kidex-integration-v1.md).
 
@@ -73,6 +73,6 @@ sequenceDiagram
 
 The survey lifecycle and result lifecycle are independent. Publishing a survey never publishes an athlete result. Revoking or expiring an assignment blocks the next athlete-scoped read/write/review while preserving historical records.
 
-## Availability boundary for 0.2.3
+## Availability boundary before 0.2.4 rollout
 
-Survey CRUD/versioning, coach assignment, Conductor attempt fill/resume, review/publication and parent/coach result projections are implemented in source. Role-aware Conductor navigation, same-key command recovery, explicit Superadmin/Conductor state and assignment expiry are live in Production. Authenticated Admin applied the registered migration set through 026 on 2026-12-02; see [release evidence](../releases/v0.2.3.md). Global role/function toggles, instrument provenance approval, culture pulse, AI Coach KIDEX context, imported weekly plans/timeline/reliability/reassessment and full signed-in role-flow production acceptance remain open. Refer to [current status](../current-status.md) for precise evidence.
+Survey CRUD/versioning, coach assignment, Conductor attempt fill/resume, review/publication and parent/coach result projections are implemented in source. Role-aware Conductor navigation, same-key command recovery, explicit Superadmin/Conductor state and assignment expiry are live in Production. Authenticated Admin applied the registered migration set through 026 on 2026-12-02; see [release evidence](../releases/v0.2.3.md). The 0.2.4 source candidate adds a global 15-setting role/function registry and GDS operator console, server-side enforcement on role-scoped Habi/KIDEX routes, and rechecks for asynchronous AI worker context/completion. Settings seed existing Habi functions enabled and KIDEX-only functions disabled. This source is not Production evidence until exact-SHA CI, deployment, and authenticated Admin migration 027 are complete. Instrument rights/population approval, culture pulse, AI Coach KIDEX result context, imported weekly plans/timeline/reliability/reassessment and the safe-fixture full signed-in acceptance remain open. Refer to [current status](../current-status.md) for precise evidence.
