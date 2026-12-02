@@ -3296,9 +3296,7 @@ export default function HabiWorkspace() {
                               <div key={metric}>
                                 <dt>
                                   <MetricGraphic metric={metric} code={code} />
-                                  <span>
-                                    {definition[1]}
-                                  </span>
+                                  <span>{definition[1]}</span>
                                 </dt>
                                 <dd>{definition[2][code] ?? "Nincs válasz"}</dd>
                               </div>
