@@ -246,10 +246,7 @@ async function publishedKidexSources(db, principal, playerId, session) {
   for (const attempt of attempts) {
     const template = await db
       .collection("habi_kidex_survey_templates")
-      .findOne(
-        { tenantId: principal.tenantId, id: attempt.templateId },
-        options,
-      );
+      .findOne({ tenantId: "habi", id: attempt.templateId }, options);
     const version = template?.publishedVersions.find(
       (item) => item.version === attempt.templateVersion,
     );

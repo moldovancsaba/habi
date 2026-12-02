@@ -2,6 +2,6 @@
   "artifact": "domain-schemas.source.json",
   "sourceRepository": "https://github.com/moldovancsaba/habi",
   "sourcePath": "contracts/domain-schemas.source.json",
-  "sha256": "e415265b442c1161980591d2ac61f24e9438b2517d8bcdfd4db507c9e79a004c",
+  "sha256": "d7cdfbbc05fb6c7ea63559bbcb86105260518366ecbb9e720ca0bd4ccee7d62c",
   "purpose": "Habi-owned versioned persistence contracts. The local SHA-256 records snapshot integrity; no external repository is needed at runtime."
 }
