@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Select, SemanticButton, StateBlock } from "@sovereignsquad/gds/client";
+import { StateBlock } from "@sovereignsquad/gds/client";
 import styles from "./workspace.module.css";
 import { AiCoachProvider, AiCoachButton } from "./ai-coach";
 import MetroTimeline, { ActorBadge, type TimelinePage } from "./metro-timeline";
@@ -21,6 +21,10 @@ import CoachAssessments from "./coach-assessments";
 import { CoachKidexAssignments } from "./coach-kidex-assignments";
 import { KidexResults } from "./kidex-results";
 import { KidexNavigation } from "./kidex-navigation";
+import {
+  WorkspaceLogoutButton,
+  WorkspaceRoleSwitcher,
+} from "./workspace-gds-controls";
 import RecordCorrection from "./record-correction";
 import CoachRecords from "./coach-records";
 import InterpretationReviews from "./interpretation-reviews";
@@ -2716,35 +2720,20 @@ export default function HabiWorkspace() {
               Közös sportolói támogatás
             </span>
             {active && active.memberships.length > 1 && (
-              <label
-                className={styles.roleSwitcher}
-                htmlFor="membership-switcher"
-              >
-                <span className={styles.srOnly}>Szerepkör és játékos</span>
-                <Select
-                  id="membership-switcher"
-                  data={active.memberships.map((membership) => {
-                    const playerLabel = membership.playerDisplayName
-                      ? ` · ${membership.playerDisplayName}`
-                      : "";
-                    return {
-                      value: membership.id,
-                      label: `${roleLabel(membership.role)}${playerLabel}`,
-                    };
-                  })}
-                  value={active.activeMembershipId ?? null}
-                  onChange={(membershipId) => {
-                    if (membershipId) void switchMembership(membershipId);
-                  }}
+              <div className={styles.roleSwitcher}>
+                <WorkspaceRoleSwitcher
+                  memberships={active.memberships}
+                  activeMembershipId={active.activeMembershipId}
                   disabled={busy}
+                  onChange={(membershipId) =>
+                    void switchMembership(membershipId)
+                  }
                 />
-              </label>
+              </div>
             )}
             {active || app.state === "admin" || app.state === "no-role" ? (
-              <SemanticButton
-                action="logout"
-                label="Kilépés"
-                onAction={() => (active ? signOut() : logOutFromHabi())}
+              <WorkspaceLogoutButton
+                onLogout={() => (active ? signOut() : logOutFromHabi())}
               />
             ) : null}
           </header>
