@@ -8,6 +8,10 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 The current Production source release is [v0.2.4](https://github.com/moldovancsaba/habi/releases/tag/v0.2.4). Migration 027 and capability activation remain pending; see the [versioned release record](docs/releases/v0.2.4.md).
 
+## Unreleased
+
+- Make expired Admin sessions during the database update explicit, provide a re-authentication path, and explain safe idempotent retry. KIDEX migration/activation still requires a successful authenticated Admin run.
+
 ## v0.2.4 — Global role/function capability controls · deployed source · 2026-12-02
 
 Published as [GitHub Release v0.2.4](https://github.com/moldovancsaba/habi/releases/tag/v0.2.4); annotated tag points to exact deployed source SHA `2ecb889e3ce984f5b97175cf887551214fdc3046`.

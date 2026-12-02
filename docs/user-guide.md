@@ -30,6 +30,8 @@ A Habi adminisztráció külön jogosultság, nem negyedik termékszerep. A `/ad
 
 Az admin UI és a claim API a Habi Production alkalmazás része. A belépéskor a DoneIsBetter Habi alkalmazás aktuális `admin` jogosultságát ellenőrizzük; a termék nem email-cím alapján ad adminjogot. Ha a tenant még nincs előkészítve, az admin felület egyszeri gombbal alkalmazza a migrációkat és létrehozza a `habi` tenantot az MVP konfigurációval.
 
+Ha az **Adatbázis frissítése** közben lejár az admin-munkamenet, a felület jelzi, hogy az eredmény nem ellenőrizhető, és új admin-belépésre mutató gombot ad. Jelentkezz be újra, majd ismételd meg a frissítést. A művelet idempotens: a már alkalmazott migrációkat a rendszer nyilvántartása alapján kihagyja. Csak az újrapróbálás utáni sikerüzenet igazolja a teljes frissítést.
+
 A működő MVP konfiguráció a jelenlegi tervezetek azonosítóira hivatkozik: [adatmegőrzés és törlés](policies/2026-10-26-retention-policy-draft.md), [adatkezelői/adatfeldolgozói szerepek](policies/2026-10-26-controller-policy-draft.md). Ez funkcionális MVP-beállítás, nem állítás jogi megfelelőségről.
 
 ## Adatok és hozzáférés

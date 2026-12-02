@@ -63,6 +63,7 @@ export default function AdminConsole() {
   const [playerDisplayName, setPlayerDisplayName] = useState("");
   const [createdUrl, setCreatedUrl] = useState("");
   const [message, setMessage] = useState("");
+  const [setupSessionExpired, setSetupSessionExpired] = useState(false);
   const [policyReadiness, setPolicyReadiness] =
     useState<PolicyReadiness | null>(null);
   const [busy, setBusy] = useState(false);
@@ -324,6 +325,7 @@ export default function AdminConsole() {
     setConfirmSetup(false);
     setBusy(true);
     setMessage("");
+    setSetupSessionExpired(false);
     try {
       const bootstrap = await jsonResponse<{
         policyReferences: PolicyReadiness;
@@ -359,6 +361,9 @@ export default function AdminConsole() {
           : "Az adatbázisfrissítés befejeződött. A meglévő szabályzathivatkozásokat nem módosítottuk.",
       );
     } catch (error) {
+      const sessionExpired =
+        error instanceof Error && error.message === "AUTHENTICATION_REQUIRED";
+      setSetupSessionExpired(sessionExpired);
       if (
         error instanceof Error &&
         error.message === "POLICY_CONFIGURATION_REQUIRED"
@@ -372,12 +377,14 @@ export default function AdminConsole() {
         });
       }
       setMessage(
-        error instanceof Error &&
-          error.message === "POLICY_CONFIGURATION_REQUIRED"
-          ? "Új tenant csak jóváhagyott adatkezelési és megőrzési szabályzattal hozható létre."
-          : error instanceof Error && error.message === "REVISION_CONFLICT"
-            ? "A tenant már létezik eltérő beállításokkal. A meglévő adatokat nem módosítottuk."
-            : "Az előkészítés nem sikerült. Ellenőrizd a szolgáltatás állapotát, majd próbáld újra.",
+        sessionExpired
+          ? "Az admin-munkamenet lejárt, ezért a frissítés eredményét nem tudtuk visszaigazolni. Jelentkezz be újra, majd ismételd meg. Az idempotens frissítés biztonságosan kihagyja a már alkalmazott migrációkat."
+          : error instanceof Error &&
+              error.message === "POLICY_CONFIGURATION_REQUIRED"
+            ? "Új tenant csak jóváhagyott adatkezelési és megőrzési szabályzattal hozható létre."
+            : error instanceof Error && error.message === "REVISION_CONFLICT"
+              ? "A tenant már létezik eltérő beállításokkal. A meglévő adatokat nem módosítottuk."
+              : "Az előkészítés nem sikerült. Ellenőrizd a szolgáltatás állapotát, majd próbáld újra.",
       );
     } finally {
       setBusy(false);
@@ -617,6 +624,14 @@ export default function AdminConsole() {
                     <p role="status" aria-live="polite">
                       {message}
                     </p>
+                  )}
+                  {setupSessionExpired && (
+                    <a
+                      className={styles.primary}
+                      href="/auth/login?returnTo=%2Fadmin&prompt=login"
+                    >
+                      Újra bejelentkezem adminisztrátorként
+                    </a>
                   )}
                 </section>
                 <section
