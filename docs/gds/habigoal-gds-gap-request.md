@@ -33,7 +33,7 @@ If the maintainers do not want a reusable event-timeline component in GDS core, 
 
 ## No request needed now
 
-- General charts, null/gap behavior, chart summaries, retry/error state and data-table fallback are already represented in 6.13.0. Habigoal should migrate `src/app/checkin-graphics.tsx` to the GDS chart API and use its table fallback rather than asking maintainers for another chart primitive.
+- General charts, null/gap behavior, chart summaries, retry/error state and data-table fallback are already represented in 6.13.0. Habigoal migrated `src/app/checkin-graphics.tsx` to `GdsChart` with its automatic accessible table fallback in v0.2.21. No chart primitive request was required.
 - Admin pages, accessible confirmation, data tables, form controls, loading/empty/error states and async action buttons are already represented by GDS templates/components. Habigoal should migrate `src/app/admin/workspace.tsx` and other live surfaces to those shipped contracts. Existing custom Habi styling is migration work, not a GDS feature gap.
 - Survey-authoring-specific semantics (one-item-at-a-time form, save/resume, draft/publish lifecycle and KIDEX validation) are composed from GDS forms and states in the delivered Habi module. The 2026-12-01 persona review found workflow wording/discoverability gaps, not a missing general GDS primitive. Keep those fixes in Habi under issue #81; request a GDS change only when a repeatable generic primitive gap is demonstrated.
 
@@ -42,9 +42,9 @@ If the maintainers do not want a reusable event-timeline component in GDS core, 
 1. Keep one provider, current GDS tokens and the coordinated 6.13.0 package versions current.
 2. Complete conductor authority and capability contracts before conductor screens; use GDS admin templates for #613 and #616.
 3. Use GDS form and async recovery primitives for guided attempt flow #618.
-4. Migrate charts to GDS chart types plus the shipped accessible tabular fallback.
-5. Keep the existing metro view only until GDS-REQUEST-1 (or the documented recipe) is available; isolate its geometry/data projection and retain an equivalent accessible chronological list.
-6. Migrate the remaining live application surfaces screen-by-screen, tracking scanner findings and manual keyboard/screen-reader evidence. Do not claim whole-app GDS compliance while legacy findings remain.
+4. **Complete in v0.2.21:** migrate check-in trends to GDS line/bar charts with the shipped accessible table fallback.
+5. Keep the event timeline migration scoped to GDS-REQUEST-1 (or the documented recipe); Habi continues to own authorization, event projection, and paged accessible event data.
+6. Migrate the remaining live application surfaces screen-by-screen, tracking scanner findings and keyboard/screen-reader evidence. Do not claim whole-app GDS compliance while legacy findings remain.
 
 ## Maintainer response checklist
 

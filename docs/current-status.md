@@ -4,6 +4,8 @@ Checked **2026-12-02**. Habi v0.2.20 is deployed from exact source commit `04ecf
 
 ## In-progress production delivery · 2026-12-02
 
+- v0.2.21 is the active #574 chart slice: custom check-in SVG/CSS is replaced by GDS `GdsChart` line/bar rendering and its accessible tabular fallback, with GDS tables for daily and exact answers. Production remains v0.2.20 until exact-SHA CI and guarded release complete. No local test suites or athlete/KIDEX data changes. See [v0.2.21](releases/v0.2.21.md).
+
 - v0.2.20 delivered the #574 selected-action slice across AI Coach, Home, support loop, knowledge workspace and shared conversations. GDS adoption remains partial; native controls and route acceptance stay open. No local test suites or athlete/KIDEX data changed. See [v0.2.20](releases/v0.2.20.md).
 
 - v0.2.19 delivered the #574 Admin action-button slice: actions use GDS `SemanticButton`, preserving busy states, confirmations and role/invitation operations. The admin guide and release record are updated. No local test suites or athlete/KIDEX data changes. See [v0.2.19](releases/v0.2.19.md).

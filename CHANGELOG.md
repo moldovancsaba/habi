@@ -8,6 +8,10 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 The current Production source release is [v0.2.20](https://github.com/moldovancsaba/habi/releases/tag/v0.2.20) from exact source commit `04ecf203ab94b6c597e393927948bc20a4a2e962`; see the [versioned release record](docs/releases/v0.2.20.md). Whole-app GDS adoption remains partial.
 
+## v0.2.21 — GDS charts and answer tables · In progress
+
+See the [versioned release record](docs/releases/v0.2.21.md). Production remains v0.2.20 until exact-SHA CI and the guarded release complete.
+
 ## v0.2.20 — GDS workspace actions · Production · 2026-12-02
 
 Published from exact source commit `04ecf203ab94b6c597e393927948bc20a4a2e962`; exact-SHA CI [46944553663](https://github.com/moldovancsaba/habi/actions/runs/46944553663) passed. Guarded Vercel deployment [`dpl_ARbHKmBkPrrCTfLyZpXQCT5D4Lp3`](https://vercel.com/narimato/habi/dpl_ARbHKmBkPrrCTfLyZpXQCT5D4Lp3) is READY at `https://habi-58g8tnuo3-narimato.vercel.app` and assigned to all three production aliases. Health/readiness returned 200; anonymous KIDEX access returned 401.
