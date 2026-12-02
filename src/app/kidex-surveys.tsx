@@ -111,6 +111,12 @@ type PendingSurveyCommand = {
   serializedBody: string;
   key: string;
 };
+type PendingAttemptCommand = {
+  path: string;
+  method: string;
+  body: string;
+  key: string;
+};
 
 async function json<T>(response: Response): Promise<T> {
   const body = await response.json().catch(() => null);
@@ -151,6 +157,9 @@ export default function KidexSurveys() {
   const [pendingCommand, setPendingCommand] =
     useState<PendingSurveyCommand | null>(null);
   const pendingCommandRef = useRef<PendingSurveyCommand | null>(null);
+  const [pendingAttemptCommand, setPendingAttemptCommand] =
+    useState<PendingAttemptCommand | null>(null);
+  const pendingAttemptCommandRef = useRef<PendingAttemptCommand | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [assigned, setAssigned] = useState<AssignedAssessment[]>([]);
@@ -262,6 +271,92 @@ export default function KidexSurveys() {
       setBusy(false);
     }
   }
+  async function attemptCommand<T>(
+    path: string,
+    method: string,
+    body: unknown,
+  ): Promise<T> {
+    const serializedBody = JSON.stringify(body);
+    const existing = pendingAttemptCommandRef.current;
+    if (
+      existing &&
+      (existing.path !== path ||
+        existing.method !== method ||
+        existing.body !== serializedBody)
+    )
+      throw new Error("ATTEMPT_COMMAND_PENDING");
+    const pending = existing ?? {
+      path,
+      method,
+      body: serializedBody,
+      key: fresh(),
+    };
+    if (!existing) {
+      pendingAttemptCommandRef.current = pending;
+      setPendingAttemptCommand(pending);
+    }
+    try {
+      const response = await fetch(path, {
+        method,
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": pending.key,
+        },
+        body: pending.body,
+        signal: AbortSignal.timeout(15000),
+      });
+      if (
+        !response.ok &&
+        response.status < 500 &&
+        response.status !== 408 &&
+        response.status !== 429
+      ) {
+        pendingAttemptCommandRef.current = null;
+        setPendingAttemptCommand(null);
+      }
+      const result = await json<T>(response);
+      pendingAttemptCommandRef.current = null;
+      setPendingAttemptCommand(null);
+      return result;
+    } catch (reason) {
+      if (
+        pendingAttemptCommandRef.current &&
+        !(
+          reason instanceof Error &&
+          reason.message === "ATTEMPT_COMMAND_PENDING"
+        )
+      )
+        setError(
+          "A kitöltés eredménye bizonytalan. Az újrapróbálás ugyanazt a mentést és verziót használja.",
+        );
+      throw reason;
+    }
+  }
+  async function retryAttemptCommand() {
+    const pending = pendingAttemptCommandRef.current;
+    if (!pending) return;
+    setBusy(true);
+    setError("");
+    try {
+      await attemptCommand(
+        pending.path,
+        pending.method,
+        JSON.parse(pending.body),
+      );
+      await loadAssigned();
+      setActiveAssessment(null);
+      setActiveAttempt(null);
+      setActiveScore(null);
+      setNotice(
+        "A korábbi művelet rendezve. Nyisd meg újra a hozzárendelést a friss állapot folytatásához.",
+      );
+    } catch (reason) {
+      setError(message(reason));
+    } finally {
+      setBusy(false);
+    }
+  }
   async function create(instrumentId?: string) {
     const item = await command(
       "/api/kidex/surveys",
@@ -325,17 +420,10 @@ export default function KidexSurveys() {
         await loadAssigned();
         return;
       }
-      const body = await json<{ attempt: Attempt; content: Content }>(
-        await fetch(`/api/kidex/assignments/${item.assignment.id}/attempts`, {
-          method: "POST",
-          credentials: "same-origin",
-          headers: {
-            "Content-Type": "application/json",
-            "Idempotency-Key": fresh(),
-          },
-          body: "{}",
-          signal: AbortSignal.timeout(15000),
-        }),
+      const body = await attemptCommand<{ attempt: Attempt; content: Content }>(
+        `/api/kidex/assignments/${item.assignment.id}/attempts`,
+        "POST",
+        {},
       );
       const selected = {
         ...item,
@@ -376,39 +464,23 @@ export default function KidexSurveys() {
     setBusy(true);
     setError("");
     try {
-      const body = await json<{ attempt: Attempt }>(
-        await fetch(`/api/kidex/attempts/${activeAttempt.id}/answers`, {
-          method: "PUT",
-          credentials: "same-origin",
-          headers: {
-            "Content-Type": "application/json",
-            "Idempotency-Key": fresh(),
-          },
-          body: JSON.stringify({
-            expectedRevision: activeAttempt.revision,
-            itemId: item.id,
-            value: responseValue,
-          }),
-          signal: AbortSignal.timeout(15000),
-        }),
+      const body = await attemptCommand<{ attempt: Attempt }>(
+        `/api/kidex/attempts/${activeAttempt.id}/answers`,
+        "PUT",
+        {
+          expectedRevision: activeAttempt.revision,
+          itemId: item.id,
+          value: responseValue,
+        },
       );
       setActiveAttempt(body.attempt);
       if (nextIndex >= activeAssessment.survey.items.length) {
-        const complete = await json<{
+        const complete = await attemptCommand<{
           attempt: Attempt;
           score: Score;
-        }>(
-          await fetch(`/api/kidex/attempts/${body.attempt.id}/complete`, {
-            method: "POST",
-            credentials: "same-origin",
-            headers: {
-              "Content-Type": "application/json",
-              "Idempotency-Key": fresh(),
-            },
-            body: JSON.stringify({ expectedRevision: body.attempt.revision }),
-            signal: AbortSignal.timeout(15000),
-          }),
-        );
+        }>(`/api/kidex/attempts/${body.attempt.id}/complete`, "POST", {
+          expectedRevision: body.attempt.revision,
+        });
         setActiveAttempt(complete.attempt);
         setActiveScore(complete.score);
         setNotice(
@@ -436,20 +508,13 @@ export default function KidexSurveys() {
     setBusy(true);
     setError("");
     try {
-      const result = await json<{ attempt: Attempt; score: Score }>(
-        await fetch(`/api/kidex/attempts/${activeAttempt.id}/review`, {
-          method: "POST",
-          credentials: "same-origin",
-          headers: {
-            "Content-Type": "application/json",
-            "Idempotency-Key": fresh(),
-          },
-          body: JSON.stringify({
-            expectedRevision: activeAttempt.revision,
-            decision,
-          }),
-          signal: AbortSignal.timeout(15000),
-        }),
+      const result = await attemptCommand<{ attempt: Attempt; score: Score }>(
+        `/api/kidex/attempts/${activeAttempt.id}/review`,
+        "POST",
+        {
+          expectedRevision: activeAttempt.revision,
+          decision,
+        },
       );
       setActiveAttempt(result.attempt);
       setActiveScore(result.score);
@@ -465,17 +530,10 @@ export default function KidexSurveys() {
     setBusy(true);
     setError("");
     try {
-      const result = await json<{ attempt: Attempt; score: Score }>(
-        await fetch(`/api/kidex/attempts/${activeAttempt.id}/publish`, {
-          method: "POST",
-          credentials: "same-origin",
-          headers: {
-            "Content-Type": "application/json",
-            "Idempotency-Key": fresh(),
-          },
-          body: JSON.stringify({ expectedRevision: activeAttempt.revision }),
-          signal: AbortSignal.timeout(15000),
-        }),
+      const result = await attemptCommand<{ attempt: Attempt; score: Score }>(
+        `/api/kidex/attempts/${activeAttempt.id}/publish`,
+        "POST",
+        { expectedRevision: activeAttempt.revision },
       );
       setActiveAttempt(result.attempt);
       setActiveScore(result.score);
@@ -528,19 +586,23 @@ export default function KidexSurveys() {
                 <SemanticButton
                   action="refresh"
                   label={
-                    pendingCommand
-                      ? "Ugyanannak a mentésnek az újrapróbálása"
-                      : "Újrapróbálás"
+                    pendingAttemptCommand
+                      ? "Ugyanannak a kitöltési műveletnek az újrapróbálása"
+                      : pendingCommand
+                        ? "Ugyanannak a mentésnek az újrapróbálása"
+                        : "Újrapróbálás"
                   }
                   disabled={busy}
                   onClick={() =>
-                    pendingCommand
-                      ? void command(
-                          pendingCommand.path,
-                          pendingCommand.method,
-                          pendingCommand.body,
-                        )
-                      : void load()
+                    pendingAttemptCommand
+                      ? void retryAttemptCommand()
+                      : pendingCommand
+                        ? void command(
+                            pendingCommand.path,
+                            pendingCommand.method,
+                            pendingCommand.body,
+                          )
+                        : void load()
                   }
                 />
               }
