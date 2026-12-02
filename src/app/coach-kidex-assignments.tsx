@@ -275,7 +275,7 @@ export function CoachKidexAssignments({
               <StateBlock
                 variant="info"
                 title="Vezetői név egyeztetése szükséges"
-                description={`A jogosult Conductor-fiókok közül ${data.conductorLabelsRequired} nem rendelkezik egyértelmű, ellenőrzött megjelenített névvel. Ezekhez nem adható sportolói hozzáférés. A rendszergazda végezze el a KIDEX identitás-egyeztetést (#639).`}
+                description={`A jogosult Conductor-fiókok közül ${data.conductorLabelsRequired} nem rendelkezik egyértelmű, ellenőrzött megjelenített névvel. Ezekhez nem adható sportolói hozzáférés. Kérd a rendszergazdától a KIDEX identitás-egyeztetését.`}
               />
             )}
             {!data.templates.length && (

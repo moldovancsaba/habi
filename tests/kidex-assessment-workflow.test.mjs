@@ -94,7 +94,7 @@ test("coach assignment fences Conductor completion and exposes only completed at
       identityHash: conductorHash,
       ownerHash: randomBytes(32).toString("hex"),
       displayName: "Synthetic KIDEX Conductor",
-      hmacKey: "synthetic-test-session-hmac-key",
+      hmacKey: "synthetic-test-session-hmac-key-0123456789",
       now,
     });
 
