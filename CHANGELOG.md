@@ -4,6 +4,10 @@ This file is the short, discoverable index of source changes and production rele
 
 The root `package.json` is private; its SemVer value is an application/repository marker, not a package published to npm. Git tags and GitHub Releases version the application source. A source tag is not proof of Production deployment; deployment evidence is recorded separately below and in [docs/deployment.md](docs/deployment.md). Release process and SemVer policy: [docs/tech-stack.md](docs/tech-stack.md) and [docs/releases/v0.2.0.md](docs/releases/v0.2.0.md).
 
+## v0.2.6 candidate — GDS 6.13.0 baseline
+
+Source changes are prepared but not yet released to Production. Align the core, accessibility and compliance packages to the current official GDS 6.13.0 release; correct the GDS adoption manifest, handover, tech-stack and component-gap inventory. The 6.13 client declaration still has no timeline/metro primitive, so the existing request remains open. This package update does not complete whole-app GDS adoption or accessibility acceptance. See [release record](docs/releases/v0.2.6.md).
+
 ## Current Production release
 
 The current Production source release is [v0.2.5](https://github.com/moldovancsaba/habi/releases/tag/v0.2.5), commit `ca30df34253e749a5f183690bf9d214628cb6ffc`. Migration 027 and capability activation remain pending; see the [versioned release record](docs/releases/v0.2.5.md).

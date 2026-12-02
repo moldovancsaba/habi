@@ -97,7 +97,7 @@ The code requires `HG_EXTERNAL_ENABLED=false`. This disables the separately gate
 
 Use Node **22** to match CI, npm and a `mongod` binary available on PATH. Mongo must support a replica set because the app uses transactions. For worker development, use Python/uv and its lockfile; the package declares Python >=3.9. ClamAV/Ollama are needed only for the corresponding scanner/local-model flows, not ordinary unit tests.
 
-**GDS is 6.11.0+ and installs from npmjs.** `.npmrc` explicitly selects `https://registry.npmjs.org` for `@sovereignsquad`. No GitHub Packages token is required. See [tech stack](docs/tech-stack.md), [GDS adoption manifest](gds-adoption.json) and [GDS gap/request](docs/gds/habigoal-gds-gap-request.md). New surfaces pass the targeted scanner; whole-app adoption remains partial.
+**GDS is 6.13.0 and installs from npmjs.** `.npmrc` explicitly selects `https://registry.npmjs.org` for `@sovereignsquad`. No GitHub Packages token is required. See [tech stack](docs/tech-stack.md), [GDS adoption manifest](gds-adoption.json) and [GDS gap/request](docs/gds/habigoal-gds-gap-request.md). New surfaces pass the targeted scanner; whole-app adoption remains partial.
 
 From a fresh shell with no production Atlas/SSO/provider credentials exported:
 
@@ -207,7 +207,7 @@ AI quality remains unfinished. The held-out gate has 19 synthetic turns and dige
 | Durable assessments | Backend/UI shipped in the audit batch, but #576–577 remain open for remaining acceptance. Per-answer save/skip, four-hour expiry, interruption, one completion record, eligible coach history. Latest-100 history lacks pagination; interrupted/unfinished attempts do not resume. |
 | Immutable corrections | Backend/UI shipped, #578–579 remain open. Original remains, successor/reason is recorded, current AI facts retire superseded records. Downstream answer/plan invalidation is separate #582. Finish outstanding race and full-state acceptance. |
 | User job cancellation | Backend/UI shipped, #580 remains open. Own pending job only; fence/lease invalidation; retain original question. Finish its broader race/recovery acceptance. |
-| GDS adoption | 6.11.0+ from npmjs, one provider; new audited controls use GDS. The workspace still has legacy screens. `test:gds-audit` covers only its explicit protected scope; it is not whole-product compliance. #574 remains open. |
+| GDS adoption | 6.13.0 from npmjs, one provider; new audited controls use GDS. The workspace still has legacy screens. `test:gds-audit` covers only its explicit protected scope; it is not whole-product compliance. #574 remains open. |
 | KIDEX foundation | v0.2.0 adds Conductor grants, survey drafts/versioning, coach assignment, Conductor attempt/review and parent/coach published results; see [requirements](docs/product-requirements.md) and [release record](docs/releases/v0.2.0.md). |
 | Source manifest | 16 entries / 88 currently enumerated product sections, 12 original sources unavailable, complete=false. Source integrity passes, full source parity does not. #573 remains open. |
 
