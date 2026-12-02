@@ -6,7 +6,15 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.6](https://github.com/moldovancsaba/habi/releases/tag/v0.2.6) from exact source commit `fa0a7e591a96591e658a39db8e8a72515705f929`; see the [versioned release record](docs/releases/v0.2.6.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.7](https://github.com/moldovancsaba/habi/releases/tag/v0.2.7) from exact source commit `61eafc5eabcb857468fd318d4551d4204ef20d61`; see the [versioned release record](docs/releases/v0.2.7.md). Whole-app GDS adoption remains partial.
+
+## v0.2.7 — GDS role switcher · Production · 2026-12-02
+
+Published from exact source commit `61eafc5eabcb857468fd318d4551d4204ef20d61`; exact-SHA CI [46929787186](https://github.com/moldovancsaba/habi/actions/runs/46929787186) passed. Guarded Vercel deployment [`dpl_Aeb2CaXpu6oMtL67Kt92eDAD1GTr`](https://vercel.com/narimato/habi/dpl_Aeb2CaXpu6oMtL67Kt92eDAD1GTr) is READY at `https://habi-cfia1tkz6-narimato.vercel.app` and assigned to all three production aliases; health/readiness returned 200 and anonymous KIDEX access returned 401.
+
+- Replace the main workspace's native role/membership select with the GDS `Select`, preserving the existing server-authorized membership switch behavior and explicit accessible label.
+- This is one #574 GDS migration slice. Remaining legacy surfaces and whole-app accessibility acceptance stay open.
+- No local test suites were run. No role, membership or player data was changed. See the [versioned release/deployment record](docs/releases/v0.2.7.md).
 
 ## v0.2.6 — GDS 6.13.0 baseline · Production · 2026-12-02
 
