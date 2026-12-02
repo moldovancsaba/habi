@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   BodyText,
   ChoiceChip,
@@ -104,6 +104,13 @@ type Score = {
   answered: number;
   total: number;
 };
+type PendingSurveyCommand = {
+  path: string;
+  method: string;
+  body: unknown;
+  serializedBody: string;
+  key: string;
+};
 
 async function json<T>(response: Response): Promise<T> {
   const body = await response.json().catch(() => null);
@@ -141,6 +148,9 @@ export default function KidexSurveys() {
   const [content, setContent] = useState<Content | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [pendingCommand, setPendingCommand] =
+    useState<PendingSurveyCommand | null>(null);
+  const pendingCommandRef = useRef<PendingSurveyCommand | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [assigned, setAssigned] = useState<AssignedAssessment[]>([]);
@@ -192,6 +202,30 @@ export default function KidexSurveys() {
     void loadAssigned();
   }, [load, loadAssigned]);
   async function command(path: string, method: string, body: unknown) {
+    const serializedBody = JSON.stringify(body);
+    const existing = pendingCommandRef.current;
+    if (
+      existing &&
+      (existing.path !== path ||
+        existing.method !== method ||
+        existing.serializedBody !== serializedBody)
+    ) {
+      setError(
+        "Az előző mentés eredménye még nem ismert. Ismételd meg ugyanazt a műveletet, mielőtt új módosítást küldenél.",
+      );
+      return null;
+    }
+    const pending = existing ?? {
+      path,
+      method,
+      body,
+      serializedBody,
+      key: fresh(),
+    };
+    if (!existing) {
+      pendingCommandRef.current = pending;
+      setPendingCommand(pending);
+    }
     setBusy(true);
     setError("");
     setNotice("");
@@ -202,13 +236,15 @@ export default function KidexSurveys() {
           credentials: "same-origin",
           headers: {
             "Content-Type": "application/json",
-            "Idempotency-Key": fresh(),
+            "Idempotency-Key": pending.key,
           },
-          body: JSON.stringify(body),
+          body: pending.serializedBody,
           signal: AbortSignal.timeout(15000),
         }),
       );
       const item = result;
+      pendingCommandRef.current = null;
+      setPendingCommand(null);
       if (item) {
         setCurrent(item);
         setContent(
@@ -218,7 +254,9 @@ export default function KidexSurveys() {
       await load();
       return item;
     } catch (e) {
-      setError(message(e));
+      setError(
+        `A mentés eredménye nem ismert. Ugyanennek a kérésnek az ismétlése biztonságos. ${message(e)}`,
+      );
       return null;
     } finally {
       setBusy(false);
@@ -489,9 +527,21 @@ export default function KidexSurveys() {
               action={
                 <SemanticButton
                   action="refresh"
-                  label="Újrapróbálás"
+                  label={
+                    pendingCommand
+                      ? "Ugyanannak a mentésnek az újrapróbálása"
+                      : "Újrapróbálás"
+                  }
                   disabled={busy}
-                  onClick={() => void load()}
+                  onClick={() =>
+                    pendingCommand
+                      ? void command(
+                          pendingCommand.path,
+                          pendingCommand.method,
+                          pendingCommand.body,
+                        )
+                      : void load()
+                  }
                 />
               }
             />
@@ -505,7 +555,7 @@ export default function KidexSurveys() {
                 <SemanticButton
                   action="add"
                   label="Egyedi kérdőív létrehozása"
-                  disabled={busy}
+                  disabled={busy || Boolean(pendingCommand)}
                   onClick={() => void create()}
                 />
               </GdsInline>
@@ -523,7 +573,7 @@ export default function KidexSurveys() {
                       <SemanticButton
                         action="add"
                         label={`${instrument.label} másolása piszkozatként`}
-                        disabled={busy}
+                        disabled={busy || Boolean(pendingCommand)}
                         onClick={() => void create(instrument.instrumentId)}
                       />
                     </GdsInline>
@@ -620,7 +670,7 @@ export default function KidexSurveys() {
                             ? "Új kitöltés indítása"
                             : "Felmérés kitöltése"
                     }
-                    disabled={busy}
+                    disabled={busy || Boolean(pendingCommand)}
                     onClick={() => void beginAssessment(item)}
                   />
                 )}
@@ -1128,7 +1178,11 @@ export default function KidexSurveys() {
                     <SemanticButton
                       action="send"
                       label="Beküldés ellenőrzésre"
-                      disabled={busy || content.items.length === 0}
+                      disabled={
+                        busy ||
+                        Boolean(pendingCommand) ||
+                        content.items.length === 0
+                      }
                       onClick={() =>
                         void command(
                           `/api/kidex/surveys/${current.id}/submit`,
@@ -1144,7 +1198,7 @@ export default function KidexSurveys() {
                 <SemanticButton
                   action="send"
                   label="Ellenőrzés és közzététel"
-                  disabled={busy}
+                  disabled={busy || Boolean(pendingCommand)}
                   onClick={async () => {
                     const result = await command(
                       `/api/kidex/surveys/${current.id}/publish`,
@@ -1162,7 +1216,7 @@ export default function KidexSurveys() {
                 <SemanticButton
                   action="delete"
                   label="Kérdőív archiválása"
-                  disabled={busy}
+                  disabled={busy || Boolean(pendingCommand)}
                   onClick={async () => {
                     const retired = await command(
                       `/api/kidex/surveys/${current.id}`,
