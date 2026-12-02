@@ -129,6 +129,8 @@ function message(error: unknown) {
     return "Jelentkezz be a Habi SSO-fiókoddal.";
   if (code === "ACCESS_DENIED")
     return "Ehhez a KIDEX Conductor aktív jogosultsága szükséges.";
+  if (code === "CAPABILITY_DISABLED")
+    return "A KIDEX kérdőívkezelés jelenleg globálisan ki van kapcsolva. A Habi superadmin vagy Conductor a KIDEX funkciókezelésben tudja bekapcsolni; ez nem ad hozzáférést sportolói adatokhoz.";
   if (code === "DEPENDENCY_UNAVAILABLE")
     return "Az adatbázis-frissítés hiányzik, vagy a kapcsolat nem érhető el.";
   if (code === "REVISION_CONFLICT")
