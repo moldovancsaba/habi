@@ -23,7 +23,7 @@ The current v0.2.45 release passed exact-SHA CI and the guarded Production relea
 
 ## Current status — 2026-12-02
 
-The [current status snapshot](docs/current-status.md) is the rolling authority for product identity, Production, GitHub main/CI, Project 14 and evidence limits. Habi v0.2.45 includes KIDEX survey authoring, assigned assessment workflows, review/publication projections, and a global role/function registry and console. Registry rows were observed in Production; KIDEX settings remain disabled, and end-to-end KIDEX acceptance remains open. Issues #611, #612–#622, and #625/#631–#633 remain partial; culture pulse (#624), AI Coach KIDEX context (#623), and legacy workflows (#627–#630) are not delivered; #626 is the full Production acceptance gate. The complete requirements matrix is [docs/product-requirements.md](docs/product-requirements.md).
+The [current status snapshot](docs/current-status.md) is the rolling authority for product identity, Production, GitHub main/CI, Project 14 and evidence limits. Habi v0.2.48 is the current Production source. It includes KIDEX survey authoring, assigned assessment workflows, review/publication projections, a global role/function registry, AI Coach published-result source adapter, and anonymous aggregate Culture Pulse compatibility. KIDEX settings remain disabled; Culture Pulse governance is unapproved and full end-to-end KIDEX acceptance remains open. Issues #611–#625 remain partial pending their explicit acceptance criteria; #626 is the full Production acceptance gate; original workflows #627–#630 are not delivered and have documented dependencies/blocked readiness. The complete requirements matrix is [docs/product-requirements.md](docs/product-requirements.md).
 
 Read [AGENTS.md](AGENTS.md), this document, the relevant feature handover, then the actual implementation and issue acceptance criteria. The installed Next.js documentation under `node_modules/next/dist/docs/` is required reading for framework changes. Several older documents are historical snapshots: for example, older architecture/verification text predates durable assessments, per-answer check-ins and the hosted Hungarian dialogue route. Use current code, manifests and linked release evidence to resolve discrepancies.
 
@@ -267,3 +267,8 @@ For a short starting sequence: read this document → reproduce setup → read #
 ## 2026-11-15 — Historical portfolio board review
 
 [Manual movement journal](docs/PROJECT_BOARD_MOVEMENT_LOG.md): full issue/board snapshot and conditional status proposals. Its read-only recommendation was superseded by the owner's explicit authorization on 2026-11-27 to update Project 14 and the related issue metadata. Current board moves and evidence are recorded in [docs/current-status.md](docs/current-status.md) and the journal's append-only 2026-11-27 entry. No audit issue was closed by that reconciliation.
+
+
+## v0.2.48 Production handover update · 2026-12-03
+
+Culture Pulse compatibility is present in Production source `7ad9c07af80f945c4c2bbb068605825d2715dada` and release v0.2.48. Capability remains disabled until owner-approved controller/retention policies and instrument rights, population, consent, scoring evidence are recorded. The signed-in Admin database update reported completion and preserved existing policy references, but the UI does not expose a migration ledger checksum. The follow-up documentation commits `52a1298` and `25995e1` passed exact-SHA CI. No local test suites ran, no production capability settings were changed, and no athlete/survey data was altered.
