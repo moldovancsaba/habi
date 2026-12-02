@@ -649,6 +649,112 @@ const kidexAttemptSchema = {
   },
 };
 
+const culturePulseSchema = {
+  bsonType: "object",
+  required: [
+    "_id",
+    "id",
+    "tenantId",
+    "schemaVersion",
+    "revision",
+    "retentionPolicyId",
+    "title",
+    "targetRole",
+    "status",
+    "minResponses",
+    "responseCount",
+    "dimensionSums",
+    "opensAt",
+    "closesAt",
+    "createdAt",
+    "updatedAt",
+    "createdByIdentityHash",
+    "closedAt",
+    "closedByIdentityHash",
+  ],
+  additionalProperties: false,
+  properties: {
+    _id: { bsonType: "string", pattern: "^[a-f0-9-]{36}$" },
+    id: { bsonType: "string", pattern: "^[a-f0-9-]{36}$" },
+    tenantId: { enum: ["habi"] },
+    schemaVersion: { bsonType: "int", enum: [1] },
+    revision: { bsonType: "int", minimum: 1 },
+    retentionPolicyId: {
+      bsonType: "string",
+      pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$",
+    },
+    title: { bsonType: "string", minLength: 1, maxLength: 120 },
+    targetRole: { enum: ["athlete", "caregiver", "staff"] },
+    status: { enum: ["active", "closed"] },
+    minResponses: { bsonType: "int", minimum: 3, maximum: 30 },
+    responseCount: { bsonType: "int", minimum: 0 },
+    dimensionSums: {
+      bsonType: "object",
+      required: [
+        "trust",
+        "belonging",
+        "enjoyment",
+        "voice",
+        "safety",
+        "adultBehavior",
+        "communication",
+        "pressure",
+      ],
+      additionalProperties: false,
+      properties: Object.fromEntries(
+        [
+          "trust",
+          "belonging",
+          "enjoyment",
+          "voice",
+          "safety",
+          "adultBehavior",
+          "communication",
+          "pressure",
+        ].map((key) => [key, { bsonType: "int", minimum: 0 }]),
+      ),
+    },
+    opensAt: { bsonType: "string" },
+    closesAt: { bsonType: ["string", "null"] },
+    createdAt: { bsonType: "string" },
+    updatedAt: { bsonType: "string" },
+    createdByIdentityHash: { bsonType: "string", pattern: "^[a-f0-9]{64}$" },
+    closedAt: { bsonType: ["string", "null"] },
+    closedByIdentityHash: {
+      bsonType: ["string", "null"],
+      pattern: "^[a-f0-9]{64}$",
+    },
+  },
+};
+const culturePulseTokenSchema = {
+  bsonType: "object",
+  required: [
+    "_id",
+    "launchId",
+    "createdAt",
+    "expiresAt",
+    "consumedAt",
+    "redemptionKeyHash",
+    "redemptionDigest",
+  ],
+  additionalProperties: false,
+  properties: {
+    _id: { bsonType: "string", pattern: "^[a-f0-9]{64}$" },
+    launchId: { bsonType: "string", pattern: "^[a-f0-9-]{36}$" },
+    createdAt: { bsonType: "string" },
+    expiresAt: { bsonType: "date" },
+    consumedAt: { bsonType: ["string", "null"] },
+    redemptionKeyHash: {
+      bsonType: ["string", "null"],
+      pattern: "^[a-f0-9]{64}$",
+    },
+    redemptionDigest: {
+      bsonType: ["string", "null"],
+      pattern: "^[a-f0-9]{64}$",
+    },
+  },
+};
+
 const ssoOwnerHandoffSchema = {
   bsonType: "object",
   required: [
@@ -740,6 +846,70 @@ export function validateContractDocument(collection, document) {
   if (collection === "habi_kidex_attempts") {
     if (!validateKidexAttempt(document))
       throw new Error("DOCUMENT_CONTRACT_INVALID:kidex_attempt");
+    return true;
+  }
+  if (
+    collection === "habi_kidex_culture_pulses" ||
+    collection === "habi_kidex_culture_pulse_tokens"
+  ) {
+    const schema = collection.endsWith("_tokens")
+      ? culturePulseTokenSchema
+      : culturePulseSchema;
+    const required = schema.required;
+    const shapeValid =
+      document &&
+      typeof document === "object" &&
+      !Array.isArray(document) &&
+      Object.keys(document).length === required.length &&
+      required.every((key) => Object.hasOwn(document, key));
+    const tokenValid =
+      collection.endsWith("_tokens") &&
+      shapeValid &&
+      /^[a-f0-9]{64}$/.test(document._id) &&
+      /^[a-f0-9-]{36}$/.test(document.launchId) &&
+      isIsoTimestamp(document.createdAt) &&
+      document.expiresAt instanceof Date &&
+      Number.isFinite(document.expiresAt.getTime()) &&
+      (document.consumedAt === null || isIsoTimestamp(document.consumedAt)) &&
+      (document.redemptionKeyHash === null ||
+        /^[a-f0-9]{64}$/.test(document.redemptionKeyHash)) &&
+      (document.redemptionDigest === null ||
+        /^[a-f0-9]{64}$/.test(document.redemptionDigest));
+    const pulseValid =
+      collection.endsWith("_pulses") &&
+      shapeValid &&
+      /^[a-f0-9-]{36}$/.test(document.id) &&
+      document._id === document.id &&
+      document.tenantId === "habi" &&
+      document.schemaVersion === 1 &&
+      Number.isSafeInteger(document.revision) &&
+      document.revision > 0 &&
+      /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(document.retentionPolicyId) &&
+      typeof document.title === "string" &&
+      document.title.length >= 1 &&
+      document.title.length <= 120 &&
+      ["athlete", "caregiver", "staff"].includes(document.targetRole) &&
+      ["active", "closed"].includes(document.status) &&
+      Number.isSafeInteger(document.minResponses) &&
+      document.minResponses >= 3 &&
+      document.minResponses <= 30 &&
+      Number.isSafeInteger(document.responseCount) &&
+      document.responseCount >= 0 &&
+      document.dimensionSums &&
+      Object.keys(document.dimensionSums).length === 8 &&
+      Object.values(document.dimensionSums).every(
+        (value) => Number.isSafeInteger(value) && value >= 0,
+      ) &&
+      isIsoTimestamp(document.opensAt) &&
+      (document.closesAt === null || isIsoTimestamp(document.closesAt)) &&
+      isIsoTimestamp(document.createdAt) &&
+      isIsoTimestamp(document.updatedAt) &&
+      /^[a-f0-9]{64}$/.test(document.createdByIdentityHash) &&
+      (document.closedAt === null || isIsoTimestamp(document.closedAt)) &&
+      (document.closedByIdentityHash === null ||
+        /^[a-f0-9]{64}$/.test(document.closedByIdentityHash));
+    if (!tokenValid && !pulseValid)
+      throw new Error("DOCUMENT_CONTRACT_INVALID:culture_pulse");
     return true;
   }
   if (collection === "session_sso_credentials") {
@@ -1009,6 +1179,10 @@ export function mongoValidatorForCollection(collection) {
     return { $jsonSchema: kidexAssignmentSchema };
   if (collection === "habi_kidex_attempts")
     return { $jsonSchema: kidexAttemptSchema };
+  if (collection === "habi_kidex_culture_pulses")
+    return { $jsonSchema: culturePulseSchema };
+  if (collection === "habi_kidex_culture_pulse_tokens")
+    return { $jsonSchema: culturePulseTokenSchema };
   const definition = COLLECTION_SCHEMA[collection];
   if (!definition) throw new Error("COLLECTION_SCHEMA_UNKNOWN");
   return {

@@ -15,6 +15,14 @@ const policyVersions = Object.freeze({
     document: "docs/policies/2026-10-26-retention-policy-draft.md",
     approval: null,
   }),
+  "kidex-culture-pulse-v1": Object.freeze({
+    kind: "culture-instrument",
+    version: "1.0",
+    status: "pending",
+    sha256: null,
+    document: "docs/policies/kidex-culture-pulse-governance.md",
+    approval: null,
+  }),
 });
 
 export function resolvePolicyReference(kind, id) {

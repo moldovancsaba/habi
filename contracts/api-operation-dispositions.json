@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "apiVersion": "2.9.0",
+  "apiVersion": "2.10.0",
   "baseline": "673d6c7",
   "operations": [
     {
@@ -1109,6 +1109,30 @@
       "state": "implemented",
       "reason": "A Conductor changes one allowlisted global capability using an expected revision, idempotency receipt and transaction-bound audit event.",
       "ownerIssue": "https://github.com/moldovancsaba/habi/issues/612"
+    },
+    {
+      "operationId": "get_culture_surveys",
+      "method": "GET",
+      "path": "/api/culture-surveys",
+      "state": "implemented",
+      "reason": "Conductor-authenticated aggregate-only culture pulse listing with fail-closed capability and governance gates.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/624"
+    },
+    {
+      "operationId": "post_culture_surveys",
+      "method": "POST",
+      "path": "/api/culture-surveys",
+      "state": "implemented",
+      "reason": "Conductor-authenticated launch creation, anonymous link issuance, and revision-fenced closure.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/624"
+    },
+    {
+      "operationId": "post_culture_voice",
+      "method": "POST",
+      "path": "/api/culture-voice",
+      "state": "implemented",
+      "reason": "Anonymous respondent flow sends one-time tokens in request bodies and persists aggregate values only.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/624"
     }
   ]
 }

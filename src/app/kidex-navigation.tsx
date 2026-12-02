@@ -87,6 +87,15 @@ export function KidexNavigation() {
                 },
               ]
             : []),
+          ...(capabilities.has("conductor.culture_pulse")
+            ? [
+                {
+                  id: "kidex-culture-pulse",
+                  label: "KIDEX kultúrafelmérés",
+                  href: "/kidex?view=culture",
+                },
+              ]
+            : []),
           {
             id: "kidex-capabilities",
             label: "KIDEX funkciók kezelése",

@@ -138,6 +138,30 @@ export async function requireKidexCapabilityStore(db) {
     throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
 }
 
+export async function requireKidexCulturePulseStore(db) {
+  const migration = migrationChecksums["028-kidex-culture-pulse"];
+  const [applied, pulses, tokens] = await Promise.all([
+    db.collection("_habi_migrations").findOne({
+      _id: "028-kidex-culture-pulse",
+      checksum: migration?.checksum,
+    }),
+    db
+      .listCollections(
+        { name: "habi_kidex_culture_pulses" },
+        { nameOnly: true },
+      )
+      .hasNext(),
+    db
+      .listCollections(
+        { name: "habi_kidex_culture_pulse_tokens" },
+        { nameOnly: true },
+      )
+      .hasNext(),
+  ]);
+  if (!migration || !applied || !pulses || !tokens)
+    throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
+}
+
 /**
  * @param {import("mongodb").Db} db
  * @param {{tenantId: string, actorIdentityHash: string, targetIdentityHash: string|null, action: string, revision: number|null, at: string, requestId: string, outcome?: "allowed"|"denied"|"failed", session?: import("mongodb").ClientSession}} options

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { StateBlock } from "@sovereignsquad/gds/client";
 import KidexSurveys from "../kidex-surveys";
 import KidexCapabilities from "../kidex-capabilities";
+import KidexCulturePulse from "../kidex-culture-pulse";
 
 async function KidexPageContent({
   searchParams,
@@ -11,6 +12,8 @@ async function KidexPageContent({
   const query = await searchParams;
   return query.view === "capabilities" ? (
     <KidexCapabilities />
+  ) : query.view === "culture" ? (
+    <KidexCulturePulse />
   ) : (
     <KidexSurveys />
   );

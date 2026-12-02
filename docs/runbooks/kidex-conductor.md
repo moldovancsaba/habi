@@ -73,7 +73,7 @@ For an application regression, deploy/alias the last known READY source using th
 
 ## Explicitly unavailable legacy KIDEX scopes
 
-The following original KIDEX scopes remain backlog or blocked and must not be presented as shipped: anonymous culture pulse compatibility (#624), KIDEX-aware AI Coach context (#623), parent improvement-plan delivery (#627), longitudinal development timeline (#628), Conductor reliability alerts (#629), and guided reassessment (#630). Their interfaces and data paths require their own implementation and policy review before activation.
+The Culture Pulse compatibility source for #624 adds anonymous one-use links and aggregate-only summaries, but it remains unavailable until the controller/retention policies and instrument governance record are approved and the global capability is explicitly enabled. The KIDEX-aware AI Coach context (#623) also remains unavailable while its capability is off. Parent improvement-plan delivery (#627), longitudinal development timeline (#628), Conductor reliability alerts (#629), and guided reassessment (#630) remain backlog. Never distribute Culture Pulse links before its approval gates are satisfied; do not identify a respondent or attach a result to an athlete.
 
 ## Documentation freshness checklist
 

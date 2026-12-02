@@ -1,5 +1,9 @@
 # Habi change and release notes
 
+## Unreleased · KIDEX Culture Pulse foundations
+
+- Add an aggregate-only Culture Pulse domain, one-use anonymous links, GDS Conductor and respondent surfaces, threshold suppression, and migration 028. The source remains unavailable until owner policy/instrument approval and explicit global capability activation. Exact-SHA CI, deployment, release version and authenticated acceptance are pending.
+
 ## 0.2.47 — 2026-12-02
 
 - Add optional, role-gated KIDEX published-result projections to parent/coach AI Coach context. Worker source revalidation rejects unpublished or stale revisions; prompts and raw answers are excluded.

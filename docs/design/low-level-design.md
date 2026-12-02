@@ -96,3 +96,6 @@ The KIDEX survey and assignment error mapper now handles `CAPABILITY_DISABLED` e
 ## Capability settings navigation (v0.2.45)
 
 Disabled KIDEX survey and assignment errors expose a GDS settings action linking to `/kidex?view=capabilities`. The link only navigates; it neither changes the capability nor grants athlete data access. Retry and server authorization remain unchanged.
+## Culture Pulse storage and routes (issue #624)
+
+`028-kidex-culture-pulse` creates strict `habi_kidex_culture_pulses` and `habi_kidex_culture_pulse_tokens` collections. Pulse documents contain launch metadata, a count, eight nonnegative sums and Conductor hashes; token documents contain SHA-256 token IDs, launch ID, expiry/consumption timestamps and idempotency hashes only. TTL removes expired invitations. `POST /api/culture-voice` accepts the token only in JSON and aggregates within a transaction; it never creates response documents. `GET/POST /api/culture-surveys` require an active Conductor grant and enabled capability. `/voice#token` keeps the invitation out of server request paths. Policy/instrument readiness is checked again for launch, link issuance and response. GDS UI uses explicit loading, error, threshold-suppressed and success states.

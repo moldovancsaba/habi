@@ -87,3 +87,6 @@ Survey CRUD/versioning, coach assignment, Conductor attempt fill/resume, review/
 
 
 Assessment history uses bounded cursor pages ordered by creation time and stable ID. The API re-authorizes coach/player scope per page; the GDS coach screen appends older records and offers another page only while older history exists.
+## Anonymous Culture Pulse (issue #624)
+
+A system-wide Conductor launch targets one respondent role. It issues opaque one-use invitation links; the browser reads the token from the URL fragment and posts it in JSON. A successful response consumes the token and increments only one launch aggregate in a majority-write MongoDB transaction. An HMAC digest plus idempotency-key hash permits same-request retry without storing raw answers. The Conductor summary suppresses the response count, index and every dimension until the configured minimum is reached. The global capability, controller/retention policy approvals and culture instrument approval all fail closed. No per-athlete result, family projection or AI context is produced.

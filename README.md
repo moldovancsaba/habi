@@ -38,6 +38,8 @@ A kiválasztott termékcím [habigoal.com](https://habigoal.com); a `www` cím e
 
 > **MVP:** a játékos napi állapotjelzést küldhet; a szülő és edző megfigyelést rögzíthet; a szülő forrásolt kérdést küldhet az AI-workernek; a riportfeltöltést helyi worker vizsgálja; az edző anyagokat publikálhat és vállalásokat követhet. A személyes AI-magyarázatok edzői ellenőrzésig nem jelennek meg kész válaszként. A `/admin` felület kezeli a meghívásokat és szerepkörök visszavonását.
 
+**KIDEX integration:** KIDEX keeps its professional survey workflows inside Habi. The anonymous Culture Pulse compatibility implementation is being delivered behind a disabled global capability and owner-approved controller, retention, and instrument governance. It exposes aggregate results only after its minimum threshold and never joins responses to athlete records. Production activation is not authorized by code delivery.
+
 ## Szükséges eszközök
 
 - Node.js 24.x (CI és Production runtime)

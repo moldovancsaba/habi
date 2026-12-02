@@ -41,3 +41,6 @@ This inventory records the checked-in runtime and dependencies. Production activ
 The root package is private. Its SemVer value is the Habi source/release marker and does not publish an npm package. The Python worker has its own package version; change it only when the worker itself changes. A Git tag and GitHub Release record the application release. A tag does not prove deployment: the release page must link the exact CI run and Production deployment evidence, and must say when the host does not expose a source SHA.
 
 For `0.y.z` releases, increment `y` for a backward-compatible feature set and `z` for compatible fixes/docs-only follow-up; `1.0.0` requires explicit product/acceptance readiness, not just a successful build. Database schema changes remain separately numbered migrations and do not follow the app package number.
+## KIDEX Culture Pulse storage
+
+The anonymous Culture Pulse uses two strict MongoDB collections and a checksummed additive migration. Only aggregate sums/count and token lifecycle hashes are persisted; the browser carries invitations in URL fragments and request bodies. GDS 6.13.0 supplies the conductor and respondent UI. Activation additionally requires an approved controller policy, retention policy and instrument governance record. The current policy artifact is explicitly a draft and production capability defaults off.

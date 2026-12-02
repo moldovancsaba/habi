@@ -58,6 +58,8 @@ export const INTERNAL_RUNTIME_COLLECTIONS = Object.freeze([
   "habi_kidex_survey_templates",
   "habi_kidex_conductor_assignments",
   "habi_kidex_attempts",
+  "habi_kidex_culture_pulses",
+  "habi_kidex_culture_pulse_tokens",
 ]);
 
 export const COLLECTION_SCHEMA = Object.freeze({
@@ -75,6 +77,8 @@ export const COLLECTION_SCHEMA = Object.freeze({
   habi_kidex_survey_templates: null,
   habi_kidex_conductor_assignments: null,
   habi_kidex_attempts: null,
+  habi_kidex_culture_pulses: null,
+  habi_kidex_culture_pulse_tokens: null,
   habi_experience_drafts: "ExperienceDraft",
   monthly_reflections: "MonthlyReflection",
   habi_coach_threads: "CoachThread",
@@ -120,6 +124,24 @@ export const COLLECTION_SCHEMA = Object.freeze({
 });
 
 export const INDEXES = Object.freeze({
+  habi_kidex_culture_pulses: [
+    {
+      key: { tenantId: 1, id: 1 },
+      name: "culture_pulse_tenant_id_unique",
+      unique: true,
+    },
+    {
+      key: { tenantId: 1, opensAt: -1, id: -1 },
+      name: "culture_pulse_tenant_opened",
+    },
+  ],
+  habi_kidex_culture_pulse_tokens: [
+    {
+      key: { expiresAt: 1 },
+      name: "culture_pulse_token_expiry_ttl",
+      expireAfterSeconds: 0,
+    },
+  ],
   habi_coach_threads: [
     { key: { tenantId: 1, id: 1 }, name: "tenant_id_unique", unique: true },
     {

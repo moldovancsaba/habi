@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Habi cloud API contract",
-    "version": "2.9.0",
+    "version": "2.10.0",
     "description": "Habi product API contract, maintained in the Habi repository. Relative same-origin servers; no deployment is implied."
   },
   "servers": [
@@ -15230,6 +15230,160 @@
           },
           "503": {
             "description": "Conductor grant migration or database unavailable"
+          }
+        }
+      }
+    },
+    "/api/culture-surveys": {
+      "get": {
+        "operationId": "get_culture_surveys",
+        "description": "Lists aggregate-only KIDEX culture pulses for an authorized Conductor. Values and counts remain suppressed below the launch threshold.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Culture pulse aggregate summaries"
+          },
+          "401": {
+            "description": "Authenticated Habi SSO session required"
+          },
+          "403": {
+            "description": "Active Conductor grant and enabled capability required"
+          },
+          "409": {
+            "description": "Owner policy or instrument approval gate is not satisfied"
+          },
+          "503": {
+            "description": "Required schema or database unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post_culture_surveys",
+        "description": "Creates or closes a culture pulse and issues one-time anonymous token links. Requires same-origin JSON and active Conductor authorization.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "action"
+                ],
+                "properties": {
+                  "action": {
+                    "enum": [
+                      "create",
+                      "issue-links",
+                      "close"
+                    ]
+                  },
+                  "input": {
+                    "type": "object"
+                  },
+                  "launchId": {
+                    "type": "string"
+                  },
+                  "tokenCount": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created pulse and one-time response links"
+          },
+          "200": {
+            "description": "Closed pulse"
+          },
+          "401": {
+            "description": "Authenticated Habi SSO session required"
+          },
+          "403": {
+            "description": "Active Conductor grant and enabled capability required"
+          },
+          "409": {
+            "description": "Owner policy or instrument approval gate is not satisfied"
+          },
+          "503": {
+            "description": "Required schema or database unavailable"
+          }
+        }
+      }
+    },
+    "/api/culture-voice": {
+      "post": {
+        "operationId": "post_culture_voice",
+        "description": "Resolves or submits an anonymous culture pulse response. Token is accepted only in the JSON body; raw answers and respondent identifiers are never persisted.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "action",
+                  "token"
+                ],
+                "properties": {
+                  "action": {
+                    "enum": [
+                      "read",
+                      "submit"
+                    ]
+                  },
+                  "token": {
+                    "type": "string",
+                    "minLength": 40,
+                    "maxLength": 64
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "minLength": 16,
+                    "maxLength": 128
+                  },
+                  "answers": {
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Survey form or accepted anonymous response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "404": {
+            "description": "Invalid, expired, closed, or consumed invitation"
+          },
+          "409": {
+            "description": "Capability or governance gate is closed; duplicate submission conflicts"
+          },
+          "503": {
+            "description": "Required schema or database unavailable"
           }
         }
       }

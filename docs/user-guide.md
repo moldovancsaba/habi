@@ -181,3 +181,6 @@ Prepare a conversation with a trusted adult, preview the message and choose whet
 Add an optional next-month focus and private note using the GDS fields. The saved reflection remains part of your diary and follows the existing draft and save behavior.
 
 Conductor rendszergazdáknak a globális funkciókapcsolók, assignment, forráskérdőívek publikálási kapuja és hibavisszaállítás részleteit a [KIDEX Conductor operations runbook](runbooks/kidex-conductor.md) foglalja össze.
+## KIDEX anonymous culture pulse
+
+The Culture Pulse conductor page supports role-targeted launches and one-time response links. Share each link directly with one intended respondent. The public page does not require an account. Respondents can answer once; a repeated network submission is safe to retry. The Conductor sees only aggregate values, and the count, index and all dimensions remain hidden until the configured minimum has responded. The feature is unavailable until Habi’s owner approves the data policy and source instrument and enables the global KIDEX capability. The draft governance record is in [kidex-culture-pulse-governance.md](policies/kidex-culture-pulse-governance.md).
