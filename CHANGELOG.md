@@ -6,7 +6,15 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.7](https://github.com/moldovancsaba/habi/releases/tag/v0.2.7) from exact source commit `61eafc5eabcb857468fd318d4551d4204ef20d61`; see the [versioned release record](docs/releases/v0.2.7.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.8](https://github.com/moldovancsaba/habi/releases/tag/v0.2.8) from exact source commit `91cbc9bf2ffd302057a54efc9923ea5d00836b32`; see the [versioned release record](docs/releases/v0.2.8.md). Whole-app GDS adoption remains partial.
+
+## v0.2.8 — GDS workspace actions · Production · 2026-12-02
+
+Published from exact source commit `91cbc9bf2ffd302057a54efc9923ea5d00836b32`; exact-SHA CI [46930792312](https://github.com/moldovancsaba/habi/actions/runs/46930792312) passed. Guarded Vercel deployment [`dpl_Dbr4vD6P1pM8NZyiENXCX528YrVP`](https://vercel.com/narimato/habi/dpl_Dbr4vD6P1pM8NZyiENXCX528YrVP) is READY at `https://habi-kgw1jfolp-narimato.vercel.app` and assigned to all three production aliases; health/readiness returned 200 and anonymous KIDEX access returned 401.
+
+- Replace the main workspace sign-out control with GDS `SemanticButton` and the `logout` action; retain the existing sign-out endpoint.
+- Together with v0.2.7, the role switcher uses GDS `Select`. This is a narrow #574 migration increment; remaining legacy surfaces and whole-app accessibility acceptance stay open.
+- No local test suites were run. No role, membership, or player data was changed. See the [versioned release/deployment record](docs/releases/v0.2.8.md).
 
 ## v0.2.7 — GDS role switcher · Production · 2026-12-02
 

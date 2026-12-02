@@ -164,3 +164,8 @@ After the audit checkpoint, the official GDS repository guide and all three npm 
 ### GDS role-switcher migration · 2026-12-02
 
 Habi v0.2.7 (`61eafc5eabcb857468fd318d4551d4204ef20d61`) replaces the main workspace role/membership native select with the official GDS Select and an associated hidden label. Production health/readiness and anonymous KIDEX authorization were verified by the guarded release. This is a narrow GDS adoption increment; #574 remains partial pending remaining legacy surfaces and full representative-shell accessibility acceptance.
+
+
+### GDS workspace actions follow-up · 2026-12-02
+
+Habi v0.2.8 (`91cbc9bf2ffd302057a54efc9923ea5d00836b32`) migrates the workspace sign-out control to GDS `SemanticButton` with the official `logout` action. The prior v0.2.7 slice migrated the role switcher to GDS `Select`. Both retain existing server authority. Remaining legacy screens/custom CSS and full representative-shell accessibility acceptance keep #574 partial.
