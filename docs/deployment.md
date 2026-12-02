@@ -15,15 +15,19 @@ The root package is private. Its SemVer value is an application marker, not an n
 
 The product remains pre-1.0 until the critical role journeys and acceptance gaps in [requirements](current-status.md) are closed. Do not mark 1.0 solely because CI/build succeeded.
 
-## Habi v0.2.4 deployed source · migration pending · 2026-12-02
+## Habi v0.2.4 deployed source · initial migration attempt · 2026-12-02
 
 Source commit `2ecb889e3ce984f5b97175cf887551214fdc3046` passed exact-SHA [GitHub CI 46913032024](https://github.com/moldovancsaba/habi/actions/runs/46913032024). Guarded Vercel Production deployment [`dpl_5aNws6CBA216jjsB5VYZWEMG1TLV`](https://vercel.com/narimato/habi/dpl_5aNws6CBA216jjsB5VYZWEMG1TLV) is READY at `https://habi-kcs2i1ru4-narimato.vercel.app`, assigned to `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401.
 
-Migration 027 (`habi_kidex_capabilities`, checksum `ceaf397ce984b1e907ff25feed88685715aecdbbfa81fdefcbd7d872624c6495`) was initiated from Admin but returned a generic preparation failure when the authenticated session expired. The [v0.2.4 source tag/release](https://github.com/moldovancsaba/habi/releases/tag/v0.2.4) points to the deployed build only; it does not mark #612/#613 complete or claim KIDEX capability activation. KIDEX capability settings remain unconfirmed until the owner reruns the idempotent database update and the applied migration ledger is verified. No child/assessment data was changed; no local test suite was run.
+Migration 027 (`habi_kidex_capabilities`, expected checksum `ceaf397ce984b1e907ff25feed88685715aecdbbfa81fdefcbd7d872624c6495`) was first attempted here; the session expired before its result could be confirmed. After v0.2.5, the owner reran the Admin database update under authenticated Superadmin SSO. The UI reported completion and the authenticated capability endpoint returned 15 allowlisted rows at revision 15 with KIDEX functions still disabled. This verifies registry initialization. The Admin UI does not expose the `_habi_migrations` ledger receipt, so the exact applied checksum remains unverified. No capabilities were enabled and no child/assessment data was changed. See the [v0.2.5 follow-up](releases/v0.2.5.md).
 
 ## Habi v0.2.1 release · 2026-12-02
 
 Source commit `d457ddcee7a65d3d37bc70f45e5f0a3ce17a5cbe` passed [CI run 46891881293](https://github.com/moldovancsaba/habi/actions/runs/46891881293). Guarded deployment [`dpl_7LTg24XtaeFaiBDq9gAcHvM9wCyD`](https://vercel.com/narimato/habi/dpl_7LTg24XtaeFaiBDq9gAcHvM9wCyD) reached READY at `https://habi-7847015nj-narimato.vercel.app`, Node 24.x. The release guard assigned all three production domains. Cache-busting requests verified `/api/health` 200, `/api/ready` 200, and `/api/kidex/access` 401 when anonymous; the root page deployment marker matched this deployment. The auth-protected route was not manually exercised with a signed-in role during release. Migration 026 remains unapplied and is not included in the release claim.
+
+## v0.2.5 Admin recovery and KIDEX registry follow-up · 2026-12-02
+
+The owner authenticated to `habigoal.com/admin` as verified Habi Superadmin; the page also showed KIDEX Conductor active. The idempotent existing-tenant database update completed; the UI stated that existing policy references were preserved and that policy review is still required before activating a new tenant. The authenticated `GET /api/v1/conductor/capabilities` returned all 15 role/function rows at revision 15. All KIDEX capabilities remain disabled at their initial revision; no toggle was changed. The UI does not show the migration ledger checksum receipt, so this record treats registry initialization as verified but exact ledger-checksum confirmation as unavailable. No KIDEX/athlete data was modified.
 
 ## Habi v0.2.3 release · Production · 2026-12-02
 
