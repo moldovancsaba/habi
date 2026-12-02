@@ -116,6 +116,12 @@ Commit `cc87390d62a99fc626b04308bf3d893158d99278` is READY in Vercel Production 
 6. Verify deployment state, `/`, `/admin`, `/api/health`, `/api/ready`, and SSO login/callback. A successful first login should create only the SSO `user` app permission. A Habi product role still requires an administrator-issued invitation and verified claim.
 7. The `hosted` worker is installed as the `com.doneisbetter.habi-worker` LaunchAgent on the Mac. It connects outward to Habi and to the shared Hetzner AI API over HTTPS. Tailscale Funnel is not part of this flow. The shared API receives the selected player source bundle; provider data handling and Hungarian answer quality are separate verification items.
 
+## Exact-SHA production deployment · 2026-12-02
+
+Main commit `3b84e3dffe270143861c1f2956e291c30004a43c` passed [GitHub Actions CI run 46884422614](https://github.com/moldovancsaba/habi/actions/runs/46884422614). The guarded `npm run release:production` command confirmed a clean working tree, `main` branch, exact equality with `origin/main`, and successful CI on that SHA before invoking the authenticated Vercel CLI. Production deployment [`dpl_a4s34kwVjzvz1AJ3mFKup5frLqsN`](https://vercel.com/narimato/habi/a4s34kwVjzvz1AJ3mFKup5frLqsN) reached READY with Node 24.x. Vercel inspection did not expose the source SHA; the pre-deploy release guard is the source-to-deployment evidence. Public `/api/health` and `/api/ready` both returned HTTP 200 after release.
+
+This deployment includes KIDEX assignment expiration/reissue, the draft-policy activation gate, GDS 6.12.0 dependencies and the updated GDS timeline-gap inventory. Migration `026-kidex-assignment-expiration` remains pending the authenticated `/admin` idempotent update. Until its receipt is read back, assignment expiry/reissue is source-deployed but not active against Production data. Existing assignments/results were not changed. The new-tenant policy gate blocks activation until owner/legal-approved immutable controller and retention policies are supplied; it does not rewrite existing tenant references.
+
 ## Canonical SSO origin and retired data-transfer path
 
 The canonical origin and registered callback are `https://habigoal.com` and `https://habigoal.com/api/oauth/callback`. `www.habigoal.com` redirects to the apex. This keeps the login transaction cookie on the callback host. Real browser callback verification remains required.
