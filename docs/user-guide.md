@@ -169,3 +169,7 @@ Edit or replace an existing goal, record a review note, and choose a new check-i
 
 
 Prepare a conversation with a trusted adult, preview the message and choose whether to save it to your diary. You can also set your own goal and a review interval, then choose whether to include goal history in a download. GDS controls preserve these user-controlled save and download actions.
+
+## Monthly reflection
+
+Add an optional next-month focus and private note using the GDS fields. The saved reflection remains part of your diary and follows the existing draft and save behavior.
