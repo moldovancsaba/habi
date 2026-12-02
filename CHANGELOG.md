@@ -6,7 +6,14 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.16](https://github.com/moldovancsaba/habi/releases/tag/v0.2.16) from exact source commit `bc33991bfc07518cfa3af74dd07abb97ff12d0c4`; see the [versioned release record](docs/releases/v0.2.16.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.17](https://github.com/moldovancsaba/habi/releases/tag/v0.2.17) from exact source commit `d65c292968a0e86e5045ddbdf4d3b794f5cbb7b4`; see the [versioned release record](docs/releases/v0.2.17.md). Whole-app GDS adoption remains partial.
+
+## v0.2.17 — GDS Admin selectors · Production · 2026-12-02
+
+Published from exact source commit `d65c292968a0e86e5045ddbdf4d3b794f5cbb7b4`; exact-SHA CI [46940480205](https://github.com/moldovancsaba/habi/actions/runs/46940480205) passed. Guarded Vercel deployment [`dpl_6kDPGwQCsenNJgJPWFsxRnUmpqfe`](https://vercel.com/narimato/habi/dpl_6kDPGwQCsenNJgJPWFsxRnUmpqfe) is READY at `https://habi-9smrezmqp-narimato.vercel.app` and assigned to all three production aliases. Health/readiness returned 200; anonymous KIDEX access returned 401.
+
+- Migrate Admin Console tenant and role selectors plus parent-to-player selectors to the protected GDS `Select` adapter, preserving role allowlists, tenant scope and explicit parent-player selection.
+- Update the admin user guide. Other Admin forms and workspace screens remain in #574. No local test suites were run; GitHub CI ran configured checks. No athlete or KIDEX data changed. See the [versioned release record](docs/releases/v0.2.17.md).
 
 ## v0.2.16 — GDS Admin sign-out · Production · 2026-12-02
 
