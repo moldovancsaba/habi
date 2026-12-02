@@ -40,7 +40,28 @@ Commits `6a150ff`/`0a1d020` delivered the original grant panel and self-revocati
 
 ## KIDEX remaining delivery and board reconciliation · 2026-12-02
 
-Implemented KIDEX authoring/assignment/result-flow issues are marked `status:partial` until their end-to-end acceptance criteria close: #611, #615–#622, #625, #632, and #633. #631 role-status clarity and #638 assignment expiry are delivered and closed. #626 remains the not-delivered Production conductor-to-family release gate. Source candidate (Production pending): global role/function registry and console (#612/#613). Not delivered: AI Coach KIDEX context (#623), anonymous culture pulse (#624), and original KIDEX weekly plans, longitudinal timeline, reliability alerts, and guided reassessment (#627–#630). #614 is partial: versioned Rapid/Full manifests with pinned source and wording are present, while rights/intended-population approval and frozen scoring-parity evidence remain open. Remaining persona gaps include survey/result lifecycle wording, coach assignment scope confirmation, and no player KIDEX results UI. See the [requirements register](product-requirements.md) and [HLD/LLD](design/high-level-design.md).
+Implemented KIDEX authoring/assignment/result-flow issues are marked `status:partial` until their end-to-end acceptance criteria close: #611, #615–#622, #625, #632, and #633. #631 role-status clarity and #638 assignment expiry are delivered and closed. #626 remains the not-delivered Production conductor-to-family release gate. Global role/function registry and console (#612/#613) are deployed in v0.2.4, but migration/activation remain unverified. Not delivered: AI Coach KIDEX context (#623), anonymous culture pulse (#624), and original KIDEX weekly plans, longitudinal timeline, reliability alerts, and guided reassessment (#627–#630). #614 is partial: versioned Rapid/Full manifests with pinned source and wording are present, while rights/intended-population approval and frozen scoring-parity evidence remain open. Remaining persona gaps include survey/result lifecycle wording, coach assignment scope confirmation, and no player KIDEX results UI. See the [requirements register](product-requirements.md) and [HLD/LLD](design/high-level-design.md).
+
+## Project 14 KIDEX sequence snapshot · 2026-12-02
+
+Snapshot read from the project item list after the v0.2.4 source release. Sequence and Dependencies fields remain authoritative; status labels alone do not satisfy acceptance.
+
+| Sequence / issue | Project status | Readiness / next condition |
+| --- | --- | --- |
+| 1 · #611 Conductor authority foundation | In Progress (NOW), `status:partial` | Blocked readiness; grant write/identity acceptance remains open. |
+| 2 · #631 role-status clarity | Done | Delivered. |
+| 3 · #612 capability registry | In Progress (NOW), `status:partial` | Blocked readiness until migration 027 ledger/checksum and capability enforcement state are confirmed. |
+| 4 · #613 GDS capability console | In Progress (NOW), `status:partial` | Blocked readiness until migration 027 and authenticated console acceptance. |
+| 5 · #614 instrument registry | Backlog (SOONER), `status:partial` | Blocked by usage-rights/intended-population/consent approvals and frozen scoring-parity evidence. The exact item/wording source comparison is recorded on the issue. |
+| 6–15 · #615–#622 survey, assessment, review and result views | In Progress or Backlog (SOONER), `status:partial` | Keep sequence/dependencies; full acceptance and policy/consent gates remain. |
+| 16 · #623 AI Coach KIDEX context | Backlog (SOONER), `status:not-delivered` | Blocked by #619/#620/#622; no KIDEX source adapter is shipped. |
+| 17 · #624 anonymous culture pulse | Backlog (SOONER), `status:not-delivered` | Blocked by #610/#612/#614; anonymous aggregation remains a distinct non-athlete workflow. |
+| 18 · #625 KIDEX operating/user docs | Backlog (SOONER), `status:partial` | This repository now documents the delivered source and gates; issue remains open for its complete acceptance/handover. |
+| 19 · #626 production conductor-to-family release gate | Backlog (SOONER), `status:not-delivered` | Requires owner-authorized safe fixture and authenticated role acceptance; public health checks are not equivalent. |
+| 130–190 · #627–#630 imported legacy workflows | Backlog (SOONER), `status:not-delivered` | Each stays independently sequenced and behind its explicit dependencies. |
+| #631, #637, #638, #640–#642 | Done | Closed/delivered slices; do not reopen without new evidence. |
+
+The Project 14 items for #612/#613 are In Progress (NOW), while their `KIDEX Readiness` field remains Blocked pending migration/console evidence. #614 remains sequence 5 and not ready for rights-sensitive publication. The readiness fields for completed #631, #638, #640, #641 and #642 were reconciled to `Ready`; they had been left incorrectly `Blocked` despite Done status. No policy, recovery target, operator assignment, legacy SSO mapping, or synthetic/real athlete fixture was inferred from repository state.
 
 ## Capability control delivery · 2026-12-02
 
