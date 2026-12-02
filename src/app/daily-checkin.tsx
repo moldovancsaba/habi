@@ -5,6 +5,7 @@ import { checkinMetrics } from "../lib/workflows/checkin-chart.mjs";
 import {
   ChoiceChip,
   GdsInline,
+  SectionPanel,
   SemanticButton,
 } from "@sovereignsquad/gds/client";
 import { productRequest, commandMessage } from "./product-request";
@@ -113,11 +114,11 @@ export default function DailyCheckin({
   const question = checkinMetrics[step];
   const saved = session?.answers.find((a) => a.metric === question?.[0]);
   return (
-    <section className={styles.panel}>
-      <p className={styles.eyebrow}>NAPI ÁLLAPOTJELZÉS</p>
-      <h2>
-        {session ? "Elmondhatod, hogy vagy." : "Egy rövid megálló magadra."}
-      </h2>
+    <SectionPanel
+      eyebrow="NAPI ÁLLAPOTJELZÉS"
+      title={session ? "Elmondhatod, hogy vagy." : "Egy rövid megálló magadra."}
+      titleOrder={2}
+    >
       <p>
         A megérintett válasz azonnal mentődik, és a jogosult szüleid és edzőid
         láthatják. A félbehagyott jelzés később folytatható.
@@ -322,6 +323,6 @@ export default function DailyCheckin({
           />
         </>
       )}
-    </section>
+    </SectionPanel>
   );
 }
