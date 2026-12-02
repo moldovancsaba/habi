@@ -19,7 +19,7 @@
     }
   ],
   "approvedExceptions": [],
-  "migrationStatus": "partial \u2014 GDS 6.13.0 is the coordinated package baseline; new assessment/correction/KIDEX flows, AI entry/cancellation, workspace role switching, role requests, observation capture selectors and player-switch confirmation, Admin invitation/role revocation confirmation, sign-out, role requests/reminders, coach shared-plan editor fields, observation capture, and parent/coach question, plan follow-up, and coach material fields use GDS; legacy workspace screens remain in migration and full representative-shell accessibility acceptance is open",
+  "migrationStatus": "partial \u2014 GDS 6.13.0 is the coordinated package baseline; new assessment/correction/KIDEX flows, AI entry/cancellation, workspace role switching, role requests, observation capture selectors and player-switch confirmation, Admin invitation/role revocation confirmation, sign-out, role requests/reminders, coach shared-plan editor fields, observation capture, and parent/coach question, plan follow-up, and coach material fields, and timeline filters use GDS; legacy workspace screens remain in migration and full representative-shell accessibility acceptance is open",
   "owner": "habi-maintainers",
   "lastReviewedAt": "2026-12-02",
   "compliance": {

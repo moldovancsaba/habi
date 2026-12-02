@@ -6,9 +6,15 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.34](https://github.com/moldovancsaba/habi/releases/tag/v0.2.34) from exact source commit `5d727b030d692cbc97d40c37ee5044aeede9c5ca`; see the [versioned release record](docs/releases/v0.2.34.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.35](https://github.com/moldovancsaba/habi/releases/tag/v0.2.35) from exact source commit `935efa904ac0242e466e635b699cb40462cb7146`; see the [versioned release record](docs/releases/v0.2.35.md). Whole-app GDS adoption remains partial.
 
 
+
+
+## v0.2.35 — GDS timeline filters · Production · 2026-12-02
+
+- Migrate event type, source, time range and selected-day timeline controls to GDS components. Preserve loaded-event filtering and date selection behavior.
+- Exact-SHA CI [46964178724](https://github.com/moldovancsaba/habi/actions/runs/46964178724) passed. Guarded Vercel Production deployment [`dpl_9PgySD4ZZEezEXALKGXRUy8BcRfN`](https://vercel.com/narimato/habi/dpl_9PgySD4ZZEezEXALKGXRUy8BcRfN) is READY with all aliases assigned. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Other workspace fields and representative accessibility acceptance remain open. No local test suites were run; no athlete/KIDEX data changed.
 
 ## v0.2.34 — GDS plan follow-up and coach material fields · Production · 2026-12-02
 
