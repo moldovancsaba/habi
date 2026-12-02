@@ -6252,38 +6252,27 @@ export default function HabiWorkspace() {
                               },
                             )}
                           </div>
-                          <label
-                            className={styles.label}
-                            htmlFor="monthly-next-step"
-                          >
-                            Mire szeretnél figyelni a következő hónapban? (nem
-                            kötelező)
-                          </label>
-                          <textarea
+                          <GdsTextarea
+                            name="monthly-next-step"
                             id="monthly-next-step"
-                            rows={2}
+                            label="Mire szeretnél figyelni a következő hónapban? (nem kötelező)"
+                            autosize
+                            minRows={2}
                             maxLength={500}
                             disabled={!experienceDraftsReady}
                             value={monthlyNextStep}
-                            onChange={(event) =>
-                              setMonthlyNextStep(event.target.value)
-                            }
+                            onChange={setMonthlyNextStep}
                           />
-                          <label
-                            className={styles.label}
-                            htmlFor="monthly-note"
-                          >
-                            Saját megjegyzés (nem kötelező)
-                          </label>
-                          <textarea
+                          <GdsTextarea
+                            name="monthly-note"
                             id="monthly-note"
-                            rows={2}
+                            label="Saját megjegyzés (nem kötelező)"
+                            autosize
+                            minRows={2}
                             maxLength={1000}
                             disabled={!experienceDraftsReady}
                             value={monthlyNote}
-                            onChange={(event) =>
-                              setMonthlyNote(event.target.value)
-                            }
+                            onChange={setMonthlyNote}
                           />
                           <div className={styles.actions}>
                             <GdsButton
@@ -6377,37 +6366,38 @@ export default function HabiWorkspace() {
                           </GdsButton>
                         ))}
                       </fieldset>
-                      <label htmlFor="practice-goal">
-                        Kapcsolódó saját cél (nem kötelező)
-                      </label>
-                      <select
+                      <GdsAdminSelect
+                        name="practice-goal"
                         id="practice-goal"
+                        label="Kapcsolódó saját cél (nem kötelező)"
                         disabled={!continuity.loaded}
-                        value={practiceGoalId}
-                        onChange={(e) => setPracticeGoalId(e.target.value)}
-                      >
-                        <option value="">Most nem kapcsolom célhoz</option>
-                        {ownGoals.map((goal) => (
-                          <option key={goal.id} value={goal.id}>
-                            {ownGoalText(goal)}
-                          </option>
-                        ))}
-                      </select>
-                      <label
-                        className={styles.label}
-                        htmlFor="practice-feedback"
-                      >
-                        Saját megjegyzés a gyakorlathoz (nem kötelező)
-                      </label>
-                      <textarea
+                        value={practiceGoalId || "no-goal"}
+                        onChange={(value) =>
+                          setPracticeGoalId(
+                            value === "no-goal" ? "" : (value ?? ""),
+                          )
+                        }
+                        data={[
+                          {
+                            value: "no-goal",
+                            label: "Most nem kapcsolom célhoz",
+                          },
+                          ...ownGoals.map((goal) => ({
+                            value: goal.id,
+                            label: ownGoalText(goal),
+                          })),
+                        ]}
+                      />
+                      <GdsTextarea
+                        name="practice-feedback"
                         id="practice-feedback"
+                        label="Saját megjegyzés a gyakorlathoz (nem kötelező)"
                         disabled={!continuity.loaded}
-                        rows={2}
+                        autosize
+                        minRows={2}
                         maxLength={1000}
                         value={practiceFeedback}
-                        onChange={(event) =>
-                          setPracticeFeedback(event.target.value)
-                        }
+                        onChange={setPracticeFeedback}
                       />
                       <div className={styles.knowledgeList}>
                         {(
@@ -6674,47 +6664,42 @@ export default function HabiWorkspace() {
                                 )}
                               {plan.status === "active" && (
                                 <div className={styles.formGroup}>
-                                  <label
-                                    className={styles.label}
-                                    htmlFor={`task-outcome-${plan.id}-${action.id}`}
-                                  >
-                                    Hogyan alakult?
-                                  </label>
-                                  <select
+                                  <GdsAdminSelect
+                                    name={`task-outcome-${plan.id}-${action.id}`}
                                     id={`task-outcome-${plan.id}-${action.id}`}
+                                    label="Hogyan alakult?"
                                     value={followupOutcome}
-                                    onChange={(event) =>
+                                    onChange={(value) =>
                                       setFollowupOutcome(
-                                        event.target
-                                          .value as typeof followupOutcome,
+                                        (value ??
+                                          "unknown") as typeof followupOutcome,
                                       )
                                     }
-                                  >
-                                    <option value="helped">Segített</option>
-                                    <option value="not_helped">
-                                      Nem segített
-                                    </option>
-                                    <option value="adjust">
-                                      Módosítani kell
-                                    </option>
-                                    <option value="unknown">
-                                      Még nem tudom
-                                    </option>
-                                  </select>
-                                  <label
-                                    className={styles.label}
-                                    htmlFor={`task-feedback-${plan.id}-${action.id}`}
-                                  >
-                                    Visszajelzés
-                                  </label>
-                                  <textarea
+                                    data={[
+                                      { value: "helped", label: "Segített" },
+                                      {
+                                        value: "not_helped",
+                                        label: "Nem segített",
+                                      },
+                                      {
+                                        value: "adjust",
+                                        label: "Módosítani kell",
+                                      },
+                                      {
+                                        value: "unknown",
+                                        label: "Még nem tudom",
+                                      },
+                                    ]}
+                                  />
+                                  <GdsTextarea
+                                    name={`task-feedback-${plan.id}-${action.id}`}
                                     id={`task-feedback-${plan.id}-${action.id}`}
-                                    rows={3}
+                                    label="Visszajelzés"
+                                    autosize
+                                    minRows={3}
                                     maxLength={4000}
                                     value={followupText}
-                                    onChange={(event) =>
-                                      setFollowupText(event.target.value)
-                                    }
+                                    onChange={setFollowupText}
                                   />
                                   <GdsButton
                                     className={styles.primary}
