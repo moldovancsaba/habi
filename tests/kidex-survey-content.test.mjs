@@ -78,14 +78,18 @@ test("sourced KIDEX instruments remain unpublished until governance approvals ex
   const rapid = createKidexSurveyDraft({ instrumentId: "kidex-rapid" });
   assert.throws(
     () => normalizeKidexSurveyContent(rapid, { publish: true }),
-    (error) => error instanceof HabiApiError && error.code === "INSTRUMENT_APPROVAL_REQUIRED",
+    (error) =>
+      error instanceof HabiApiError &&
+      error.code === "INSTRUMENT_APPROVAL_REQUIRED",
   );
   const provenanceRemoved = structuredClone(rapid);
   provenanceRemoved.sourceInstrumentRef = null;
   provenanceRemoved.scoringModelRef = null;
   assert.throws(
     () => normalizeKidexSurveyContent(provenanceRemoved, { publish: true }),
-    (error) => error instanceof HabiApiError && error.code === "INSTRUMENT_APPROVAL_REQUIRED",
+    (error) =>
+      error instanceof HabiApiError &&
+      error.code === "INSTRUMENT_APPROVAL_REQUIRED",
   );
 });
 

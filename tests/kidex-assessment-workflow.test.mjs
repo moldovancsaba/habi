@@ -100,12 +100,7 @@ test("coach assignment fences Conductor completion and exposes only completed at
     });
 
     const create = await createKidexSurvey({
-      request: request(
-        "/api/kidex/surveys",
-        "POST",
-        {},
-        key("create"),
-      ),
+      request: request("/api/kidex/surveys", "POST", {}, key("create")),
       client,
       db,
       identityHash: conductorHash,

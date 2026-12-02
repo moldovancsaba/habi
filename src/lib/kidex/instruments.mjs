@@ -81,7 +81,8 @@ function validateGovernance(record) {
 function validInstrumentItems(instrument) {
   const sectionIds = new Set(instrument.sections.map(({ id }) => id));
   const itemIds = new Set();
-  return instrument.items.every((item) =>
+  return instrument.items.every(
+    (item) =>
       item.id &&
       !itemIds.has(item.id) &&
       itemIds.add(item.id) &&
@@ -96,15 +97,16 @@ function validInstrumentItems(instrument) {
       item.min === 1 &&
       item.max === 6 &&
       item.title.trim().length > 0 &&
-      item.prompt.trim().length > 0
+      item.prompt.trim().length > 0,
   );
 }
 
 if (
   content.registryVersion !== "1.0.0" ||
   content.instruments.length !== Object.keys(EXPECTED_ITEMS).length ||
-  !content.instruments.every((instrument) =>
-    validateInstrument(instrument) && validInstrumentItems(instrument),
+  !content.instruments.every(
+    (instrument) =>
+      validateInstrument(instrument) && validInstrumentItems(instrument),
   ) ||
   governance.registryVersion !== "1.0.0" ||
   governance.instruments.length !== content.instruments.length ||
@@ -137,12 +139,14 @@ export function kidexInstrumentPublicationBlockers(instrument) {
 // Prevent a draft from dropping its source reference to bypass publication review.
 export function findUnapprovedKidexInstrumentItems(items) {
   return kidexInstruments.some((instrument) => {
-    if (kidexInstrumentPublicationBlockers(instrument).length === 0) return false;
+    if (kidexInstrumentPublicationBlockers(instrument).length === 0)
+      return false;
     return instrument.items.some((sourceItem) =>
       items.some(
         (item) =>
           item.id === sourceItem.id ||
-          (item.title === sourceItem.title && item.prompt === sourceItem.prompt),
+          (item.title === sourceItem.title &&
+            item.prompt === sourceItem.prompt),
       ),
     );
   });
@@ -150,8 +154,7 @@ export function findUnapprovedKidexInstrumentItems(items) {
 
 export function listKidexInstruments() {
   return kidexInstruments.map((instrument) => {
-    const publicationBlockers =
-      kidexInstrumentPublicationBlockers(instrument);
+    const publicationBlockers = kidexInstrumentPublicationBlockers(instrument);
     return {
       instrumentId: instrument.instrumentId,
       version: instrument.version,
