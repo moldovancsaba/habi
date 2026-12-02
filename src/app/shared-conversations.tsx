@@ -1,7 +1,11 @@
 "use client";
 import { AiCoachButton } from "./ai-coach";
 import { useCallback, useEffect, useState } from "react";
-import { SemanticButton } from "@sovereignsquad/gds/client";
+import {
+  Select as GdsSelect,
+  SemanticButton,
+  Textarea as GdsTextarea,
+} from "@sovereignsquad/gds/client";
 import { commandMessage, productRequest } from "./product-request";
 import styles from "./workspace.module.css";
 type Thread = {
@@ -114,18 +118,17 @@ export default function SharedConversations({
       {notice && <p role="status">{notice}</p>}
       <details>
         <summary>Új beszélgetés indítása</summary>
-        <label htmlFor="new-conversation">
-          Milyen helyzetet szeretnél megbeszélni?
-        </label>
-        <textarea
+        <GdsTextarea
+          label="Milyen helyzetet szeretnél megbeszélni?"
           id="new-conversation"
           value={opening}
           maxLength={4000}
-          onChange={(e) => setOpening(e.target.value)}
+          onChange={(e) => setOpening(e.currentTarget.value)}
         />
-        <button
-          className={styles.primary}
-          type="button"
+        <SemanticButton
+          action="add"
+          label="Beszélgetés indítása"
+          loading={busy}
           disabled={busy || !opening.trim()}
           onClick={() =>
             void run(async () => {
@@ -140,14 +143,13 @@ export default function SharedConversations({
               setNotice("A beszélgetés elindult.");
             })
           }
-        >
-          Beszélgetés indítása
-        </button>
+        />
       </details>
       {threadCursor && (
-        <button
-          className={styles.secondary}
-          type="button"
+        <SemanticButton
+          action="back"
+          label="Korábbi beszélgetések betöltése"
+          loading={busy}
           disabled={busy}
           onClick={() =>
             void run(async () => {
@@ -161,29 +163,24 @@ export default function SharedConversations({
               setThreadCursor(body.nextCursor);
             })
           }
-        >
-          Korábbi beszélgetések betöltése
-        </button>
+        />
       )}
       {threads.length ? (
         <>
-          <label htmlFor="shared-thread">Beszélgetés kiválasztása</label>
-          <select
-            id="shared-thread"
+          <GdsSelect
+            label="Beszélgetés kiválasztása"
             value={selected}
-            onChange={(e) => setSelected(e.target.value)}
-          >
-            {threads.map((t) => (
-              <option key={t.id} value={t.id}>
-                {new Date(t.latestActivityAt).toLocaleString("hu-HU")} ·{" "}
-                {t.status === "open" ? "Nyitott" : "Lezárt"}
-              </option>
-            ))}
-          </select>
+            onChange={(value) => setSelected(value ?? "")}
+            data={threads.map((t) => ({
+              value: t.id,
+              label: `${new Date(t.latestActivityAt).toLocaleString("hu-HU")} · ${t.status === "open" ? "Nyitott" : "Lezárt"}`,
+            }))}
+          />
           {cursor && (
-            <button
-              className={styles.secondary}
-              type="button"
+            <SemanticButton
+              action="back"
+              label="Korábbi üzenetek betöltése"
+              loading={busy}
               disabled={busy}
               onClick={() =>
                 void run(async () => {
@@ -200,9 +197,7 @@ export default function SharedConversations({
                   setCursor(body.nextCursor);
                 })
               }
-            >
-              Korábbi üzenetek betöltése
-            </button>
+            />
           )}
           <ol className={styles.messageList}>
             {messages.map((m) => (
@@ -248,16 +243,16 @@ export default function SharedConversations({
                   />
                 </p>
               )}
-              <label htmlFor="shared-reply">Hozzászólás</label>
-              <textarea
-                id="shared-reply"
+              <GdsTextarea
+                label="Hozzászólás"
                 value={draft}
                 maxLength={4000}
-                onChange={(e) => setDraft(e.target.value)}
+                onChange={(e) => setDraft(e.currentTarget.value)}
               />
-              <button
-                className={styles.primary}
-                type="button"
+              <SemanticButton
+                action="save"
+                label="Hozzászólás mentése"
+                loading={busy}
                 disabled={busy || !draft.trim()}
                 onClick={() =>
                   void run(async () => {
@@ -272,15 +267,18 @@ export default function SharedConversations({
                     await load();
                   })
                 }
-              >
-                Hozzászólás mentése
-              </button>
+              />
             </>
           )}
           {role === "coach" && thread && (
-            <button
-              className={styles.secondary}
-              type="button"
+            <SemanticButton
+              action={thread.status === "open" ? "complete" : "refresh"}
+              label={
+                thread.status === "open"
+                  ? "Beszélgetés lezárása"
+                  : "Beszélgetés újranyitása"
+              }
+              loading={busy}
               disabled={busy}
               onClick={() =>
                 void run(async () => {
@@ -298,11 +296,7 @@ export default function SharedConversations({
                   await load();
                 })
               }
-            >
-              {thread.status === "open"
-                ? "Beszélgetés lezárása"
-                : "Beszélgetés újranyitása"}
-            </button>
+            />
           )}
         </>
       ) : (

@@ -8,6 +8,12 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 The current Production source release is [v0.2.25](https://github.com/moldovancsaba/habi/releases/tag/v0.2.25) from exact source commit `dfdcfad29c167373dcfdd7cb50874c89d68c89ef`; see the [versioned release record](docs/releases/v0.2.25.md). Whole-app GDS adoption remains partial.
 
+## v0.2.26 — GDS shared conversations · Candidate
+
+- Replace shared conversation start/reply, paging and close/reopen actions with GDS controls; use GDS textareas and thread selector.
+- Preserve thread/message contracts, selected-thread behavior, coach-only close/reopen eligibility and revision-checked status changes. No API, persistence or policy behavior changed.
+- Whole-app GDS migration and accessibility acceptance remain open. No local test suites were run; GitHub CI is the exact-SHA release gate.
+
 ## v0.2.25 — GDS athlete support loop · Production · 2026-12-02
 
 - Replace the athlete support-loop's event/date/phase fields, return source/time fields, note fields, submit/save actions and return-outcome actions with GDS controls.

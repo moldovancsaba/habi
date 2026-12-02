@@ -4,6 +4,8 @@ Checked **2026-12-02**. Habi v0.2.25 is deployed from exact source commit `dfdcf
 
 ## Recent production delivery · 2026-12-02
 
+- v0.2.26 is the next #574 delivery candidate: shared-conversation forms, thread selection, paging and lifecycle actions now use GDS controls. Source/API behavior is unchanged; changed-file lint and the exact-SHA CI/Production gate are pending. See [candidate release notes](releases/v0.2.26.md).
+
 - v0.2.25 delivered the athlete support-loop form and return actions with GDS controls. Exact-SHA CI [46953948193](https://github.com/moldovancsaba/habi/actions/runs/46953948193) passed; Vercel Production [`dpl_4ahXhrCt2AWeB2z5UsHRHZuu58GA`](https://vercel.com/narimato/habi/dpl_4ahXhrCt2AWeB2z5UsHRHZuu58GA) is READY, all aliases were assigned, health/readiness returned 200 and anonymous KIDEX access returned 401. No API or data behavior changed. See [v0.2.25](releases/v0.2.25.md).
 
 - v0.2.24 delivered daily check-in actions and rating choices with GDS controls and removed custom rating-button styling. Exact-SHA CI [46952941373](https://github.com/moldovancsaba/habi/actions/runs/46952941373) passed; Vercel Production [`dpl_7XdRTLMhsEw7NER3bzFj3v2RSmop`](https://vercel.com/narimato/habi/dpl_7XdRTLMhsEw7NER3bzFj3v2RSmop) is READY, all aliases were assigned, health/readiness returned 200 and anonymous KIDEX access returned 401. No API or data behavior changed. See [v0.2.24](releases/v0.2.24.md).

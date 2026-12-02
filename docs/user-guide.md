@@ -116,6 +116,10 @@ Start a new check-in or resume an unfinished one. Each selected rating is saved 
 
 Record an event from before or after it, choose a previous personal record to revisit, and set a return time. The GDS form controls preserve draft recovery and the same save rules. When a return becomes due, select the outcome that fits and add an optional note.
 
+## Shared conversations
+
+Start a conversation about a specific situation, choose an existing thread, page back to older threads or messages, and reply in context. Coaches can close or reopen a thread; each status change still uses the server's current revision check.
+
 ## Routine history and knowledge review
 
 Routine history uses the General Design System (GDS) actions and text field for trying, pausing and editing routines. Knowledge review and submission use GDS text fields, review actions and approval checkboxes. Coach record sharing uses GDS actions; disabled and busy states remain visible while requests are in progress. These controls do not change who may access or publish data.
