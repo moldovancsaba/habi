@@ -6,11 +6,14 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.19](https://github.com/moldovancsaba/habi/releases/tag/v0.2.19) from exact source commit `d128ccf355949a882a9f1ae2645f1a7e5dfde47c`; see the [versioned release record](docs/releases/v0.2.19.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.20](https://github.com/moldovancsaba/habi/releases/tag/v0.2.20) from exact source commit `04ecf203ab94b6c597e393927948bc20a4a2e962`; see the [versioned release record](docs/releases/v0.2.20.md). Whole-app GDS adoption remains partial.
 
-## v0.2.20 — GDS workspace actions · In progress
+## v0.2.20 — GDS workspace actions · Production · 2026-12-02
 
-See the [versioned release record](docs/releases/v0.2.20.md). Production remains v0.2.19 until exact-SHA CI and the guarded release complete.
+Published from exact source commit `04ecf203ab94b6c597e393927948bc20a4a2e962`; exact-SHA CI [46944553663](https://github.com/moldovancsaba/habi/actions/runs/46944553663) passed. Guarded Vercel deployment [`dpl_ARbHKmBkPrrCTfLyZpXQCT5D4Lp3`](https://vercel.com/narimato/habi/dpl_ARbHKmBkPrrCTfLyZpXQCT5D4Lp3) is READY at `https://habi-58g8tnuo3-narimato.vercel.app` and assigned to all three production aliases. Health/readiness returned 200; anonymous KIDEX access returned 401.
+
+- Migrate selected AI Coach, Home, support-loop, knowledge workspace and shared-conversation actions to GDS `SemanticButton`, preserving form submission, labels, disabled state and API behavior.
+- Update the user guide. GDS adoption remains partial and #574 stays open. No local test suites were run; GitHub CI ran configured checks. No athlete or KIDEX data changed. See the [versioned release record](docs/releases/v0.2.20.md).
 
 ## v0.2.19 — GDS Admin actions · Production · 2026-12-02
 

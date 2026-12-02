@@ -1,4 +1,8 @@
 # Habi deployment and operations
+## Habi v0.2.20 · GDS workspace actions · Production · 2026-12-02
+
+Source `04ecf203ab94b6c597e393927948bc20a4a2e962` passed exact-SHA [GitHub CI 46944553663](https://github.com/moldovancsaba/habi/actions/runs/46944553663). Guarded Vercel deployment [`dpl_ARbHKmBkPrrCTfLyZpXQCT5D4Lp3`](https://vercel.com/narimato/habi/dpl_ARbHKmBkPrrCTfLyZpXQCT5D4Lp3) reached READY at `https://habi-58g8tnuo3-narimato.vercel.app` and was assigned to all three production aliases. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Selected AI Coach, Home, support-loop, knowledge workspace and shared-conversation actions now use GDS `SemanticButton`. No local test suites were run, and no athlete/KIDEX data changed. See [v0.2.20 release notes](releases/v0.2.20.md).
+
 ## Habi v0.2.19 · GDS Admin actions · Production · 2026-12-02
 
 Source `d128ccf355949a882a9f1ae2645f1a7e5dfde47c` passed exact-SHA [GitHub CI 46943562124](https://github.com/moldovancsaba/habi/actions/runs/46943562124). Guarded Vercel deployment [`dpl_AkL8iWxK4QfkEetSF2hzmUSVYSh3`](https://vercel.com/narimato/habi/dpl_AkL8iWxK4QfkEetSF2hzmUSVYSh3) reached READY at `https://habi-5vt6tid80-narimato.vercel.app` and was assigned to all three production aliases. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Admin action buttons now use GDS `SemanticButton`. No local test suites were run, and no athlete/KIDEX data changed. See [v0.2.19 release notes](releases/v0.2.19.md).
