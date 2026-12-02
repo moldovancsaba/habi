@@ -192,12 +192,12 @@ export default function KidexCapabilities() {
       {notice && <StateBlock variant="success" title={notice} />}
       {registry &&
         groups.map(({ role, items }) => (
-          <section key={role} aria-labelledby={"capabilities-" + role}>
-            <h2 id={"capabilities-" + role}>{ROLE_LABEL[role]}</h2>
+          <section key={role} aria-labelledby={`capabilities-${role}`}>
+            <h2 id={`capabilities-${role}`}>{ROLE_LABEL[role]}</h2>
             {items.length ? (
               <GdsStack>
                 {items.map((item) => (
-                  <article key={item.role + "." + item.functionId}>
+                  <article key={`${item.role}.${item.functionId}`}>
                     <h3>
                       {FUNCTION_LABEL[item.functionId] ?? item.functionId}
                     </h3>

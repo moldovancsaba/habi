@@ -465,11 +465,6 @@ export async function submitCulturePulse({
   )
     throw new HabiApiError("INVALID_INPUT");
   const answers = normalizeCultureAnswers(inputAnswers);
-  const tokenHash = sha256(
-    typeof token === "string" && TOKEN_PATTERN.test(token)
-      ? token
-      : "invalid-token",
-  );
   const requestKeyHash = sha256(idempotencyKey);
   const digest = answerDigest(answers);
   const at = now.toISOString();

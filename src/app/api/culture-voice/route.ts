@@ -34,20 +34,23 @@ export async function POST(request: Request): Promise<Response> {
       requireKidexCulturePulseStore(db),
     ]);
     await requireKidexCapability(db, "conductor", "culture_pulse");
-    let result;
     if (body?.action === "read") {
-      result = await readCulturePulse({ db, token: body.token });
-    } else if (body?.action === "submit") {
-      result = await submitCulturePulse({
-        client: await getMongoClient(),
-        db,
-        token: body.token,
-        idempotencyKey: body.idempotencyKey,
-        inputAnswers: body.answers,
+      return Response.json(await readCulturePulse({ db, token: body.token }), {
+        headers,
       });
-    } else {
-      throw new HabiApiError("INVALID_INPUT");
     }
-    return Response.json(result, { headers });
+    if (body?.action === "submit") {
+      return Response.json(
+        await submitCulturePulse({
+          client: await getMongoClient(),
+          db,
+          token: body.token,
+          idempotencyKey: body.idempotencyKey,
+          inputAnswers: body.answers,
+        }),
+        { headers },
+      );
+    }
+    throw new HabiApiError("INVALID_INPUT");
   });
 }

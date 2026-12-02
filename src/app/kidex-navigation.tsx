@@ -52,7 +52,7 @@ export function KidexNavigation() {
                     )
                     .map(
                       (item: { functionId?: string }) =>
-                        "conductor." + item.functionId,
+                        `conductor.${item.functionId}`,
                     )
                 : [],
             ),
