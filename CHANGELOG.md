@@ -16,6 +16,7 @@ Pre-1.0 patch release. See the [versioned release record](docs/releases/v0.2.1.m
 - Preserves survey and assigned-assessment command keys and exact request bodies after uncertain responses; retries cannot silently become new writes.
 - Adds a fail-closed policy gate for new tenant activation and aligns GDS/accessibility/compliance packages at 6.12.0.
 - Adds assignment-expiry/reissue source and a Node 24 exact-SHA Production release gate. Migration 026 still requires authenticated admin apply/readback before expiry behavior is active on Production data.
+- Explicitly assigns the READY deployment to all three Production domains and verifies health, readiness and the expected unauthenticated access response before reporting release success.
 - Leaves controller/retention approval, full KIDEX parity, global function controls, player result UI and whole-app GDS adoption open.
 
 ## v0.2.0 — KIDEX survey and assigned assessment foundation · 2026-12-02

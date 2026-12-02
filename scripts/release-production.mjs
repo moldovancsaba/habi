@@ -11,18 +11,30 @@ function fail(message) {
 
 const branch = run("git", ["branch", "--show-current"]);
 const sha = run("git", ["rev-parse", "HEAD"]);
-if (branch !== "main") fail(`checked out branch is ${branch || "detached"}, expected main`);
+if (branch !== "main")
+  fail(`checked out branch is ${branch || "detached"}, expected main`);
 if (
   run("git", ["status", "--porcelain", "--untracked-files=all"]) ||
   run("git", ["diff", "--cached", "--name-only"])
 )
   fail("tracked working tree has local changes");
 
-const mainSha = run("git", ["ls-remote", "origin", "refs/heads/main"]).split("\t")[0];
+const mainSha = run("git", ["ls-remote", "origin", "refs/heads/main"]).split(
+  "\t",
+)[0];
 if (!mainSha || mainSha !== sha)
-  fail(`local SHA ${sha} does not match origin/main (${mainSha || "unavailable"})`);
+  fail(
+    `local SHA ${sha} does not match origin/main (${mainSha || "unavailable"})`,
+  );
 
-const repository = run("gh", ["repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner"]);
+const repository = run("gh", [
+  "repo",
+  "view",
+  "--json",
+  "nameWithOwner",
+  "--jq",
+  ".nameWithOwner",
+]);
 const runs = JSON.parse(
   run("gh", [
     "run",
@@ -45,9 +57,55 @@ const successfulRun = runs.find(
     item.status === "completed" &&
     item.conclusion === "success",
 );
-if (!successfulRun)
-  fail(`CI / web has not succeeded for exact commit ${sha}`);
+if (!successfulRun) fail(`CI / web has not succeeded for exact commit ${sha}`);
 
 console.log(`CI passed for ${sha}; creating the Production deployment.`);
-const deployment = run("vercel", ["deploy", "--prod", "--yes"]);
-console.log(`Production deployment: ${deployment}`);
+const deploymentOutput = run("vercel", ["deploy", "--prod", "--yes"]);
+const deploymentUrl = deploymentOutput.match(
+  /^Production:\s+(https:\/\/[^\s]+)/m,
+)?.[1];
+if (!deploymentUrl)
+  fail("Vercel completed without returning a recognizable Production URL");
+console.log(`Production deployment: ${deploymentUrl}`);
+
+const productionAliases = [
+  "habigoal.com",
+  "www.habigoal.com",
+  "habi.doneisbetter.com",
+];
+for (const alias of productionAliases) {
+  run("vercel", ["alias", "set", deploymentUrl, alias]);
+  console.log(`Production alias set: ${alias}`);
+}
+
+async function verifyProductionAlias() {
+  const checks = [
+    ["/api/health", 200],
+    ["/api/ready", 200],
+    ["/api/kidex/access", 401],
+  ];
+  for (const [path, expectedStatus] of checks) {
+    let response;
+    let lastStatus = "unavailable";
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      try {
+        response = await fetch(
+          `https://habigoal.com${path}?release=${encodeURIComponent(sha)}`,
+          { cache: "no-store", signal: AbortSignal.timeout(10000) },
+        );
+        lastStatus = response.status;
+        if (response.status === expectedStatus) break;
+      } catch (error) {
+        lastStatus = error instanceof Error ? error.message : "request failed";
+      }
+      await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
+    }
+    if (!response || response.status !== expectedStatus)
+      fail(
+        `Production alias check ${path} returned ${lastStatus}; expected HTTP ${expectedStatus}`,
+      );
+    console.log(`Production alias verified: ${path} HTTP ${expectedStatus}`);
+  }
+}
+
+await verifyProductionAlias();
