@@ -12,7 +12,12 @@ import {
   TextInput as GdsTextInput,
   StateBlock,
 } from "@sovereignsquad/gds/client";
-import { AdminCheckbox as GdsCheckbox } from "@sovereignsquad/gds-admin/client";
+import {
+  AdminCheckbox as GdsCheckbox,
+  AdminSelect as GdsAdminSelect,
+  AdminTextarea as GdsTextarea,
+  AdminTextInput as GdsAdminTextInput,
+} from "@sovereignsquad/gds-admin/client";
 import styles from "./workspace.module.css";
 import { AiCoachProvider, AiCoachButton } from "./ai-coach";
 import MetroTimeline, { ActorBadge, type TimelinePage } from "./metro-timeline";
@@ -3962,73 +3967,66 @@ export default function HabiWorkspace() {
                   <AiCoachButton />
                   {active.activeRole === "coach" && (
                     <div className={styles.formGroup}>
-                      <label className={styles.label} htmlFor="plan-action">
-                        Mi legyen a következő kipróbálható lépés?
-                      </label>
-                      <textarea
+                      <GdsTextarea
+                        name="plan-action"
                         id="plan-action"
-                        rows={3}
+                        label="Mi legyen a következő kipróbálható lépés?"
+                        autosize
+                        minRows={3}
                         maxLength={1000}
                         value={planDraft}
-                        onChange={(event) => setPlanDraft(event.target.value)}
+                        onChange={setPlanDraft}
                         placeholder="Egy konkrét, a játékossal egyeztetett teendő"
                       />
-                      <label htmlFor="plan-source">Kapcsolódó forrás</label>
-                      <select
+                      <GdsAdminSelect
+                        name="plan-source"
+                        label="Kapcsolódó forrás"
                         id="plan-source"
-                        value={questionSource?.id ?? ""}
-                        onChange={(e) => setEvidenceId(e.target.value)}
-                      >
-                        {evidenceOptions.map((item) => (
-                          <option key={item.id} value={item.id}>
-                            {item.text?.split("\n")[0].slice(0, 100) ??
-                              `Állapotjelzés · ${new Date(item.completedAt ?? "").toLocaleString("hu-HU")}`}
-                          </option>
-                        ))}
-                      </select>
-                      <label htmlFor="plan-owner">
-                        Ki vállalja a következő lépést?
-                      </label>
-                      <select
+                        value={questionSource?.id ?? null}
+                        onChange={(value) => setEvidenceId(value ?? "")}
+                        data={evidenceOptions.map((item) => ({
+                          value: item.id,
+                          label:
+                            item.text?.split("\n")[0].slice(0, 100) ??
+                            `Állapotjelzés · ${new Date(item.completedAt ?? "").toLocaleString("hu-HU")}`,
+                        }))}
+                      />
+                      <GdsAdminSelect
+                        name="plan-owner"
+                        label="Ki vállalja a következő lépést?"
                         id="plan-owner"
                         value={planOwnerId || active.actorId}
-                        onChange={(e) => setPlanOwnerId(e.target.value)}
-                      >
-                        {participants.map((participant) => (
-                          <option
-                            key={participant.actorId}
-                            value={participant.actorId}
-                          >
-                            {participant.label}
-                          </option>
-                        ))}
-                      </select>
-                      <label htmlFor="plan-why">
-                        Miért ezt a lépést választjuk?
-                      </label>
-                      <textarea
-                        id="plan-why"
-                        value={planWhy}
-                        maxLength={1000}
-                        onChange={(e) => setPlanWhy(e.target.value)}
+                        onChange={(value) =>
+                          setPlanOwnerId(value ?? active.actorId)
+                        }
+                        data={participants.map((participant) => ({
+                          value: participant.actorId,
+                          label: participant.label,
+                        }))}
                       />
-                      <label htmlFor="plan-due">
-                        Mikor beszéljük meg a tapasztalatot?
-                      </label>
-                      <input
+                      <GdsTextarea
+                        name="plan-why"
+                        label="Miért ezt a lépést választjuk?"
+                        id="plan-why"
+                        maxLength={1000}
+                        value={planWhy}
+                        onChange={setPlanWhy}
+                      />
+                      <GdsAdminTextInput
+                        name="plan-due"
+                        label="Mikor beszéljük meg a tapasztalatot?"
                         id="plan-due"
                         type="datetime-local"
                         value={planDue}
-                        onChange={(e) => setPlanDue(e.target.value)}
+                        onChange={setPlanDue}
                       />
-                      <label htmlFor="plan-stop">
-                        Mikor álljunk meg vagy módosítsuk?
-                      </label>
-                      <textarea
+                      <GdsTextarea
+                        name="plan-stop"
+                        label="Mikor álljunk meg vagy módosítsuk?"
                         id="plan-stop"
                         value={planStop}
                         maxLength={1000}
-                        onChange={(e) => setPlanStop(e.target.value)}
+                        onChange={setPlanStop}
                       />
                       <GdsButton
                         className={styles.primary}
