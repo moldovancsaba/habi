@@ -22,7 +22,7 @@ Review sequence:
 
 | Persona | Can do in the current UI | Cannot infer / cannot do | Clear next action |
 | --- | --- | --- | --- |
-| Habi Superadmin | Open `/admin`; grant or revoke another eligible account's KIDEX Conductor system role; open the KIDEX survey library. | Superadmin is not itself a Conductor grant, and grants no athlete data access. The current user's own Conductor grant cannot be revoked in UI or API. | If `/kidex` denies access, check that the account has an active Conductor grant; use the grant panel to assign another account. |
+| Habi Superadmin | Open `/admin`; see separate Habi Superadmin and own KIDEX Conductor status; grant or revoke another eligible account's system role; open the KIDEX survey library. If ungranted, grant the current verified SSO identity. | Superadmin is not itself a Conductor grant, and grants no athlete data access. The current user's own Conductor grant cannot be revoked in UI or API. | Read the explicit status; when Conductor is missing, grant the current verified account or another eligible active SSO identity. |
 | KIDEX Conductor | From the role-aware KIDEX navigation or `/kidex`, create/edit drafts, clone Rapid 12/Full 50, submit for review, publish/retire survey versions; fill/resume only the exact active coach assignment; review, approve/reject/request revision, and separately publish an assigned result. | A system grant alone does not expose any athlete. No global capability toggle UI is delivered yet. Survey review/publish is separate from completed-result review/publish. | Build and publish the survey first, then ask the athlete's active coach to assign that published version and this Conductor to the athlete. |
 | Coach | In the selected athlete's workspace, assign one published survey version to one active Conductor; revoke the assignment; read eligible published results. | Cannot grant system Conductor access, fill the survey on the Conductor's behalf, or review/publish the result in v1. | Select the athlete, choose a published survey and a Conductor, then create the assignment. |
 | Parent | In linked-player workspace, read only eligible published KIDEX results. | Cannot author, assign, fill, or see a pending/unpublished result. | Ask the coach/conductor about timing when no published result is listed. |
@@ -32,19 +32,14 @@ Review sequence:
 
 ### P1 — Superadmin and Conductor look like one access problem
 
-The admin screen presents a KIDEX Conductor grant panel and a link into KIDEX. The roles are technically separate and explained in copy, but the actionable distinction is not prominent: “I am superadmin” does not guarantee `/kidex` access; the account needs the additional Conductor grant. An empty “verified SSO accounts” selector means there is no eligible ungranted active SSO identity (or all listed active identities are already granted), not that the current user's SSO is missing. This confusion was visible in the user's question and screenshot.
+The admin screen presents a KIDEX Conductor grant panel and a link into KIDEX. The roles are technically separate: “I am superadmin” does not guarantee `/kidex` access; the account also needs the Conductor grant. An empty “verified SSO accounts” selector means there is no eligible ungranted active SSO identity, not that the current user's SSO is missing. This confusion was visible in the user's question and screenshot.
 
-**Change made in this review:** architecture and user guidance now state the two-step relationship and how to interpret the empty state. The UI already hides self-revoke and the API denies it; this protection is documented.  
-**Follow-up:** make the signed-in user's two statuses explicit in the panel (Superadmin: active; KIDEX Conductor: active/inactive) and make the empty selector state say whether it is “no eligible SSO accounts” or “all eligible accounts already granted.” Add an explicit “Open KIDEX” success/denial destination.  
+**Delivered in v0.2.2 source:** the `/admin` grant panel displays “Habi Superadmin: active” and the current account's Conductor state separately. The empty selector copy distinguishes no active Habi SSO sessions from no ungranted eligible account and refers the user to the visible current-account status. Self-revoke remains unavailable in UI and API.
 **Acceptance:** a Superadmin without Conductor sees exactly why `/kidex` is unavailable and how to grant it; a dual-role user sees both grants and cannot mistake the selector for their own SSO session.
 
 ### P1 — A non-Superadmin Conductor cannot discover the KIDEX entry point
 
-**Resolved in Production 2026-12-02 (#640):** the authenticated workspace now renders a GDS role-aware KIDEX navigation entry for active Conductors. Superadmins without a Conductor grant are routed to the grant panel, Habi admins see the distinction, and other roles do not see survey-authoring navigation. The API continues to authorize every survey request independently of navigation state.
-
-**Change made in this review:** the guide now gives the direct Production route.  
-**Follow-up:** provide an authenticated, role-aware KIDEX entry point after SSO for active Conductors, without requiring Superadmin. If Habi's session model cannot safely express this system grant in primary navigation, add a dedicated lightweight route shell. Keep unauthenticated and ungranted access denied.  
-**Acceptance:** a Conductor who is not a Superadmin signs in, sees a clear KIDEX entry point and reaches the survey library; a player/parent/coach without the Conductor grant never sees authoring controls.
+**Resolved in Production 2026-12-02 (#640):** the authenticated workspace renders a GDS role-aware KIDEX navigation entry for active Conductors. Superadmins without a Conductor grant are directed to role management; Habi admins see the distinction; other roles do not see survey-authoring navigation. Every survey API continues to authorize independently. Full signed-in Conductor workflow acceptance remains #626.
 
 ### P1 — “Review and publish” describes two different objects
 

@@ -89,6 +89,7 @@ export function KidexConductorAccess() {
     [items],
   );
   const rows = items.filter((item) => item.status !== "ungranted");
+  const currentAccount = items.find((item) => item.isCurrentAccount) ?? null;
 
   async function grant() {
     if (!selected) return;
@@ -180,6 +181,23 @@ export function KidexConductorAccess() {
         )}
         {state === "ready" && (
           <GdsStack gap="md">
+            {currentAccount && (
+              <StateBlock
+                variant={
+                  currentAccount.status === "active" ? "success" : "info"
+                }
+                title={
+                  currentAccount.status === "active"
+                    ? "Habi Superadmin: aktív · KIDEX Conductor: aktív"
+                    : "Habi Superadmin: aktív · KIDEX Conductor: nincs megadva"
+                }
+                description={
+                  currentAccount.status === "active"
+                    ? "A Superadmin és a Conductor jogosultság különálló. A Conductor-joggal megnyithatod a kérdőívtárat; sportolói felméréshez továbbra is aktív edzői hozzárendelés kell."
+                    : "A Superadmin jogosultság önmagában nem ad hozzáférést a kérdőívtárhoz. Válaszd ki ezt az ellenőrzött SSO-fiókot a listában, majd add meg a külön Conductor-jogot."
+                }
+              />
+            )}
             <GdsInline gap="sm" align="end">
               <AdminSelect
                 id="kidex-conductor-account"
@@ -208,13 +226,13 @@ export function KidexConductorAccess() {
                 variant="empty"
                 title={
                   items.some((item) => item.lastSeenAt !== null)
-                    ? "Minden aktív Habi SSO-fiók már rendelkezik Conductor-hozzáféréssel"
+                    ? "Nincs új, jogosulatlan aktív SSO-fiók"
                     : "Nincs aktív Habi SSO-munkamenet"
                 }
                 description={
                   items.some((item) => item.lastSeenAt !== null)
-                    ? "Új jogosultsághoz a fiók tulajdonosának aktív Habi SSO-munkamenete szükséges."
-                    : "Jelentkeztesd be a jogosultságot kapó fiókot, majd frissítsd ezt a listát."
+                    ? "Minden jelenleg bejelentkezett fiók már rendelkezik Conductor-joggal. A saját jogosultságod állapotát a fenti jelzés mutatja. Új címzettnek aktív Habi SSO-munkamenettel kell bejelentkeznie."
+                    : "A lista csak aktív Habi SSO-munkamenettel rendelkező címzetteket tartalmaz. Jelentkeztesd be a jogosultságot kapó fiókot, majd frissítsd ezt a listát."
                 }
               />
             )}

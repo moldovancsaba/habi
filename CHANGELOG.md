@@ -8,6 +8,10 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 No unreleased product changes are currently recorded.
 
+## v0.2.2 — Clear Superadmin and Conductor status · 2026-12-02
+
+Pre-1.0 patch release candidate; see the [versioned release record](docs/releases/v0.2.2.md). Adds an explicit, accessible current-account Conductor status to the Superadmin panel and clearer eligible-account empty states. This does not change role assignment or athlete-access contracts.
+
 ## v0.2.1 — Production access and command recovery · 2026-12-02
 
 Pre-1.0 patch release. See the [versioned release record](docs/releases/v0.2.1.md) for source scope, CI, deployment and operational limits.
