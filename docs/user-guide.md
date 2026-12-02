@@ -108,6 +108,10 @@ Az **Amit Habi tud** nézet megmutatja a profilodban rendezett információkat, 
 A saját AI-memóriád a kérdező szerepköréhez kötött. A játékoshoz hozzáférő edző az Idővonalon és a korábbi AI-beszélgetések között minden résztvevő beküldött AI-üzenetét, frissítését, pontosítását, visszajelzését és válaszát megtekintheti. Más résztvevő beszélgetését olvasási nézetben nyitja meg; a résztvevő nevében nem írhat. A játékos és a szülő továbbra is csak a saját AI-beszélgetéseit olvashatja. Egy személyes következtetést külön megoszthatsz edzői ellenőrzésre; ekkor az adott kérdés, válasz és hivatkozott források válnak elérhetővé, a teljes beszélgetés külön marad. Az edző az **Ellenőrzés** nézetben indokolt döntést rögzíthet.
 # User guide
 
+## Daily status check-in
+
+Start a new check-in or resume an unfinished one. Each selected rating is saved immediately; the GDS choice control shows the selected answer. You may move back, skip a question, return later or finish. The API's idempotency key and session revision behavior are unchanged.
+
 ## Routine history and knowledge review
 
 Routine history uses the General Design System (GDS) actions and text field for trying, pausing and editing routines. Knowledge review and submission use GDS text fields, review actions and approval checkboxes. Coach record sharing uses GDS actions; disabled and busy states remain visible while requests are in progress. These controls do not change who may access or publish data.

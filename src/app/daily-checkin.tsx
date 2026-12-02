@@ -2,6 +2,11 @@
 import { AiCoachButton } from "./ai-coach";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { checkinMetrics } from "../lib/workflows/checkin-chart.mjs";
+import {
+  ChoiceChip,
+  GdsInline,
+  SemanticButton,
+} from "@sovereignsquad/gds/client";
 import { productRequest, commandMessage } from "./product-request";
 import { MetricGraphic } from "./checkin-graphics";
 import styles from "./workspace.module.css";
@@ -120,9 +125,10 @@ export default function DailyCheckin({
       {notice && <p role="status">{notice}</p>}
       {!session ? (
         <>
-          <button
-            className={styles.primary}
-            type="button"
+          <SemanticButton
+            action="add"
+            label="Új állapotjelzés"
+            loading={busy}
             disabled={busy}
             onClick={() =>
               void run(async () => {
@@ -138,18 +144,17 @@ export default function DailyCheckin({
                 setChosen(null);
               })
             }
-          >
-            Új állapotjelzés
-          </button>
+          />
           {sessions.map((s) => (
             <div className={styles.dataCard} key={s.id}>
               <p>
                 {new Date(s.startedAt).toLocaleString("hu-HU")} ·{" "}
                 {s.answers.length} beküldött válasz
               </p>
-              <button
-                className={styles.secondary}
-                type="button"
+              <SemanticButton
+                action="play"
+                label="Félbehagyott jelzés folytatása"
+                loading={busy}
                 disabled={busy}
                 onClick={() =>
                   void run(async () => {
@@ -162,9 +167,7 @@ export default function DailyCheckin({
                     setChosen(null);
                   })
                 }
-              >
-                Félbehagyott jelzés folytatása
-              </button>
+              />
             </div>
           ))}
         </>
@@ -188,91 +191,87 @@ export default function DailyCheckin({
             <summary>Hogyan válasszak?</summary>
             <p>{hints[question[0]]}</p>
           </details>
-          <fieldset className={styles.questionChoices}>
+          <fieldset>
             <legend>
               {step + 1} / {checkinMetrics.length}
             </legend>
-            {question[2].map((label, code) => (
-              <button
-                className={styles.questionChoice}
-                type="button"
-                key={label}
-                disabled={busy || Boolean(saved)}
-                aria-pressed={
-                  saved ? saved.answerCode === code : chosen === code
-                }
-                onClick={() => {
-                  setChosen(code);
-                  void run(async () => {
-                    try {
-                      await send(
-                        `/api/v1/checkin-sessions/${encodeURIComponent(session.id)}/answers`,
-                        {
-                          expectedRevision: session.revision,
-                          metric: question[0],
-                          answerCode: code,
-                        },
-                      );
-                      await refresh(session.id);
-                      setStep(step + 1);
-                      onSaved();
-                    } finally {
-                      setChosen(null);
-                    }
-                  });
-                }}
-              >
-                <MetricGraphic metric={question[0]} code={code} />
-                {label}
-              </button>
-            ))}
+            <GdsInline gap="sm">
+              {question[2].map((label, code) => (
+                <ChoiceChip
+                  key={label}
+                  active={saved ? saved.answerCode === code : chosen === code}
+                  label={
+                    <>
+                      <MetricGraphic metric={question[0]} code={code} />
+                      {label}
+                    </>
+                  }
+                  onClick={() => {
+                    if (busy || saved) return;
+                    setChosen(code);
+                    void run(async () => {
+                      try {
+                        await send(
+                          `/api/v1/checkin-sessions/${encodeURIComponent(session.id)}/answers`,
+                          {
+                            expectedRevision: session.revision,
+                            metric: question[0],
+                            answerCode: code,
+                          },
+                        );
+                        await refresh(session.id);
+                        setStep(step + 1);
+                        onSaved();
+                      } finally {
+                        setChosen(null);
+                      }
+                    });
+                  }}
+                />
+              ))}
+            </GdsInline>
           </fieldset>
           {saved && (
             <>
               <p>A korábban beküldött válasz megmaradt.</p>
-              <button
-                className={styles.primary}
-                type="button"
+              <SemanticButton
+                action="forward"
+                label="Következő kérdés"
                 onClick={() => {
                   setStep(step + 1);
                   setChosen(null);
                 }}
-              >
-                Következő kérdés
-              </button>
+              />
             </>
           )}
           <div className={styles.checkinFooter}>
             {step > 0 && (
-              <button
-                className={styles.textButton}
-                type="button"
+              <SemanticButton
+                action="back"
+                label="Vissza"
                 disabled={busy}
                 onClick={() => {
                   setStep(step - 1);
                   setChosen(null);
                 }}
-              >
-                Vissza
-              </button>
+              />
             )}
             {!saved && (
-              <button
-                className={styles.textButton}
-                type="button"
+              <SemanticButton
+                action="forward"
+                label="Most kihagyom"
                 disabled={busy}
                 onClick={() => {
                   setStep(step + 1);
                   setChosen(null);
                 }}
-              >
-                Most kihagyom
-              </button>
+              />
             )}
             <span className={styles.checkinFooterEnd}>
-              <button
-                className={styles.secondary}
-                type="button"
+              <SemanticButton
+                action="pause"
+                label="Később folytatom"
+                loading={busy}
                 disabled={busy}
                 onClick={() =>
                   void run(async () => {
@@ -280,17 +279,14 @@ export default function DailyCheckin({
                     await load();
                   })
                 }
-              >
-                Később folytatom
-              </button>
-              <button
-                className={styles.secondary}
-                type="button"
+              />
+              <SemanticButton
+                action="complete"
+                label="Most befejezem"
+                loading={busy}
                 disabled={busy}
                 onClick={() => void run(finish)}
-              >
-                Most befejezem
-              </button>
+              />
             </span>
           </div>
         </>
@@ -308,25 +304,22 @@ export default function DailyCheckin({
               }
             </p>
           ))}
-          <button
-            className={styles.primary}
-            type="button"
+          <SemanticButton
+            action="complete"
+            label="Állapotjelzés lezárása"
+            loading={busy}
             disabled={busy}
             onClick={() => void run(finish)}
-          >
-            Állapotjelzés lezárása
-          </button>
-          <button
-            className={styles.secondary}
-            type="button"
+          />
+          <SemanticButton
+            action="edit"
+            label="Átnézem a válaszaimat"
             disabled={busy}
             onClick={() => {
               setStep(0);
               setChosen(null);
             }}
-          >
-            Átnézem a válaszaimat
-          </button>
+          />
         </>
       )}
     </section>

@@ -4,6 +4,8 @@ Checked **2026-12-02**. Habi v0.2.23 is deployed from exact source commit `5583b
 
 ## Recent production delivery · 2026-12-02
 
+- v0.2.24 is the next #574 delivery candidate: daily check-in actions and rating choices now use GDS controls, and the custom rating-button styling was removed. Source/API behavior is unchanged; changed-file lint and the exact-SHA CI/Production gate are pending. See [candidate release notes](releases/v0.2.24.md).
+
 - v0.2.23 delivered the #574 GDS control slice for coach interpretation review and timeline conversation export/paging. Exact-SHA CI [46951713432](https://github.com/moldovancsaba/habi/actions/runs/46951713432) passed; Vercel Production [`dpl_8fYGjJ3xG1v5Amash4am4XoamAwS`](https://vercel.com/narimato/habi/dpl_8fYGjJ3xG1v5Amash4am4XoamAwS) is READY, all aliases were assigned, health/readiness returned 200 and anonymous KIDEX access returned 401. No API or data behavior changed. See [v0.2.23](releases/v0.2.23.md).
 
 - v0.2.22 delivered the #574 GDS control slice for routine history, knowledge review/entry and coach record sharing. Exact-SHA CI passed; Production deployment is READY on all aliases with health/readiness and anonymous KIDEX access verified. No API or data behavior changed. See [v0.2.22](releases/v0.2.22.md).
