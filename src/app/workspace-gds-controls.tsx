@@ -45,11 +45,13 @@ export function WorkspaceChoiceSelect({
 export function WorkspacePlayerSwitchConfirmation({
   opened,
   playerName,
+  draftLabels,
   onClose,
   onConfirm,
 }: {
   opened: boolean;
   playerName: string;
+  draftLabels: string[];
   onClose: () => void;
   onConfirm: () => void;
 }) {
@@ -58,15 +60,15 @@ export function WorkspacePlayerSwitchConfirmation({
       opened={opened}
       onClose={onClose}
       onConfirm={onConfirm}
-      title="Elveted a be nem küldött jegyzetet?"
+      title="Elveted a nem mentett tartalmat?"
       confirmAction="delete"
       cancelAction="cancel"
       isDanger
-      confirmLabel="Jegyzet elvetése és váltás"
-      cancelLabel="Vissza a jegyzethez"
+      confirmLabel="Elvetés és játékosváltás"
+      cancelLabel="Vissza a munkához"
     >
-      A be nem küldött megfigyelés törlődik. Ezután a kiválasztott játékos
-      munkaterülete nyílik meg: {playerName}.
+      A következő nem mentett tartalmak elvesznek: {draftLabels.join(", ")}.
+      Ezután a kiválasztott játékos munkaterülete nyílik meg: {playerName}.
     </ConfirmDialog>
   );
 }

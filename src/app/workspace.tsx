@@ -1600,6 +1600,15 @@ export default function HabiWorkspace() {
     setQuestionStatusUnavailable(false);
   }
 
+  function unsavedPlayerDraftLabels() {
+    return [
+      ...(observation.trim() ? ["megfigyelés"] : []),
+      ...(planDraft.trim() ? ["terv"] : []),
+      ...(materialTitle.trim() || materialText.trim() ? ["anyag"] : []),
+      ...(materialSupersedes ? ["forrásanyag módosítása"] : []),
+    ];
+  }
+
   async function submitObservation() {
     if (!active || !playerId || !observation.trim()) return;
     setBusy(true);
@@ -3177,7 +3186,7 @@ export default function HabiWorkspace() {
                             )
                           )
                             return;
-                          if (observation.trim()) {
+                          if (unsavedPlayerDraftLabels().length > 0) {
                             setPendingPlayerId(nextPlayerId);
                             return;
                           }
@@ -6843,6 +6852,7 @@ export default function HabiWorkspace() {
       </main>
       <WorkspacePlayerSwitchConfirmation
         opened={pendingPlayerId !== null}
+        draftLabels={unsavedPlayerDraftLabels()}
         playerName={
           players.find((player) => player.id === pendingPlayerId)
             ?.displayName ?? "Kapcsolt játékos"
