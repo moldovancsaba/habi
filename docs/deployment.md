@@ -1,3 +1,7 @@
+## Habi v0.2.40 · GDS unsent-text confirmations · Production · 2026-12-02
+
+Source `3a413a06e68d66cd7b7f188fac2c3adfcefdf252` passed exact-SHA [GitHub CI 46969206776](https://github.com/moldovancsaba/habi/actions/runs/46969206776). Guarded Vercel deployment [`dpl_NUst557B5fhSwxC8FR3eGZ8oRXPN`](https://vercel.com/narimato/habi/dpl_NUst557B5fhSwxC8FR3eGZ8oRXPN) reached READY at `https://habi-c9fod84yu-narimato.vercel.app`; aliases `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com` were assigned. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Native browser confirms for abandoning an unsent observation and closing AI Coach with unsent text now use GDS confirmation dialogs. No local test suites were run; remote CI ran the repository release gate. No athlete/KIDEX data changed. This does not constitute full authenticated browser or accessibility acceptance.
+
 # Habi deployment and operations
 ## Habi v0.2.39 · GDS reflection, practice and plan follow-up fields · Production · 2026-12-02
 

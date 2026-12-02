@@ -6,7 +6,7 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.39](https://github.com/moldovancsaba/habi/releases/tag/v0.2.39) from exact source commit `c75fc242fcd5f9a7a1cc80c813b0480559f35d1e`; see the [versioned release record](docs/releases/v0.2.39.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.40](https://github.com/moldovancsaba/habi/releases/tag/v0.2.40) from exact source commit `3a413a06e68d66cd7b7f188fac2c3adfcefdf252`; see the [versioned release record](docs/releases/v0.2.40.md). Whole-app GDS adoption remains partial.
 
 
 
@@ -14,6 +14,11 @@ The current Production source release is [v0.2.39](https://github.com/moldovancs
 
 
 
+
+## v0.2.40 — GDS unsent-text confirmations · Production · 2026-12-02
+
+- Replace native confirmation prompts for unsent workspace observations and AI Coach text with GDS ConfirmDialog flows.
+- Exact-SHA CI [46969206776](https://github.com/moldovancsaba/habi/actions/runs/46969206776) passed. Guarded Vercel deployment [`dpl_NUst557B5fhSwxC8FR3eGZ8oRXPN`](https://vercel.com/narimato/habi/dpl_NUst557B5fhSwxC8FR3eGZ8oRXPN) is READY with all aliases assigned; `/api/health` and `/api/ready` returned 200, anonymous `/api/kidex/access` returned 401. No local test suites or athlete/KIDEX data changes. Full authenticated browser/accessibility acceptance remains open.
 
 ## v0.2.39 — GDS reflection, practice and plan follow-up fields · Production · 2026-12-02
 

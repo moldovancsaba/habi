@@ -90,3 +90,8 @@ A `contracts/api.json`, `contracts/schemas.json`, `contracts/policy.json`, `cont
 # Recent interface implementation
 
 Routine history, knowledge review/entry, coach record sharing, interpretation review, timeline download/paging, daily check-in actions/choices, athlete support-loop controls, shared-conversation controls, coach report upload/extraction/review, invitation acceptance, AI Coach controls, multi-role workspace actions, and role-request/reminder fields, and coach shared-plan editor fields, observation date/text capture, and parent/coach question, plan follow-up, coach material fields, and timeline filter controls, knowledge search and guided entry, trusted-adult preparation, athlete goal controls, goal editing/review, routine capture, diary reflection, practice feedback and assigned-plan follow-up controls use GDS components. Existing API calls, authorization, validation and persistence contracts remain unchanged. The migration is incremental: native form fields and all representative accessibility acceptance remain tracked under Project 14 issue #574.
+
+
+## GDS confirmation flow (v0.2.40)
+
+The workspace unsent-observation navigation guard and AI Coach unsent-text close guard use the shared `ConfirmDialog` from `@sovereignsquad/gds/client`. The former preserves the pending draft when the user cancels navigation; the latter warns that unsent text is cleared after confirmation. Dialog choices are explicit and use the shared design-system interaction/accessibility contract. This change migrates these two flows only; remaining app-wide native controls and complete screen-level accessibility acceptance remain tracked separately. Release evidence is in [v0.2.40](releases/v0.2.40.md).

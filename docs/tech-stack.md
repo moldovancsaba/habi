@@ -1,7 +1,7 @@
 # Habi technical stack
 
 **Reviewed:** 2026-12-02  
-**Production deployed source:** v0.2.39 (`c75fc242fcd5f9a7a1cc80c813b0480559f35d1e`), exact-SHA CI [46967973274](https://github.com/moldovancsaba/habi/actions/runs/46967973274), guarded Production deployment [`dpl_Ef5MAPdRjTANh4bM7MuzinjnvNeV`](https://vercel.com/narimato/habi/dpl_Ef5MAPdRjTANh4bM7MuzinjnvNeV). The version is a pre-1.0 private application marker, not an npm publication.
+**Production deployed source:** v0.2.40 (`3a413a06e68d66cd7b7f188fac2c3adfcefdf252`), exact-SHA CI [46969206776](https://github.com/moldovancsaba/habi/actions/runs/46969206776), guarded Production deployment [`dpl_NUst557B5fhSwxC8FR3eGZ8oRXPN](https://vercel.com/narimato/habi/dpl_NUst557B5fhSwxC8FR3eGZ8oRXPN). The version is a pre-1.0 private application marker, not an npm publication.
 
 This inventory records the checked-in runtime and dependencies. Production activation and provider configuration are verified per release in [current status](current-status.md) and [deployment history](deployment.md); this file contains no secrets.
 

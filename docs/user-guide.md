@@ -2,6 +2,10 @@
 
 A termék címe: [habigoal.com](https://habigoal.com). A felület magyar nyelvű. A gyökéroldal a játékos/szülő/edző munkaterület; az admin belépési pont közvetlenül [habigoal.com/admin](https://habigoal.com/admin). Ez az útmutató a production Habi alkalmazást írja le; a Prototype workspace `prototype/habi` könyvtára különálló review-prototípus, nem a production forrás. A Production v0.2.4 alkalmazásforrás és a KIDEX aktiválási korlátok aktuális állapotát a [követelményjegyzék](product-requirements.md) és a [státuszjelentés](current-status.md) tartalmazza. A 027-es capability-migráció még nincs visszaigazolva; az új globális KIDEX kapcsolók jelenleg nem használhatók, és ez az útmutató nem ígér aktivált funkciókat.
 
+## Unsaved text confirmation
+
+When leaving an observation with unsent text, choose whether to stay and keep editing or leave the screen. The GDS confirmation dialog explains the draft consequence. When closing AI Coach with unsent question, memory, or correction text, the GDS dialog warns that the pending text will be cleared; cancel to continue editing or confirm to close.
+
 ## KIDEX: szerepkörönkénti útmutató
 
 KIDEX a szakmai felmérésmodul. A Habi Superadmin és a KIDEX Conductor két külön jogosultság. A `/admin` KIDEX panel a bejelentkezett Superadminnál külön kiírja a Habi Superadmin és a saját Conductor-jog állapotát. Conductor-jog nélkül a Superadmin a saját ellenőrzött SSO-fiókját is kiválaszthatja a rendszerjog megadásához; Conductor-joggal a munkaterületi navigáció KIDEX menüpontjából nyílik meg a [habigoal.com/kidex](https://habigoal.com/kidex) kérdőívtár. A Conductor kérdőívet készíthet, szerkeszthet és közzétehet. A Conductor-jog önmagában nem mutat sportolói adatot; minden sportolói felméréshez aktív edzői hozzárendelés szükséges. A Superadmin saját Conductor jogát az oldal nem engedi visszavonni. A jogosultságválasztó csak ellenőrzött, aktív Habi SSO-munkamenettel rendelkező és még Conductor-jog nélküli fiókokat ajánl fel; ez a lista nem azonos a rendszerben ismert összes felhasználóval.

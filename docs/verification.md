@@ -1,3 +1,7 @@
+## Habi v0.2.40 · 2026-12-02
+
+Exact-SHA GitHub CI [46969206776](https://github.com/moldovancsaba/habi/actions/runs/46969206776) passed configured lanes, including lint, typecheck, build and application checks. No test suites were run locally. Production aliases reported `/api/health` and `/api/ready` HTTP 200 and anonymous `/api/kidex/access` HTTP 401. Unsent observation navigation and AI Coach close prompts now use GDS confirmation dialogs. This verifies release gate and basic runtime endpoints, not full role-based UI/accessibility acceptance. No athlete/KIDEX data changed.
+
 # Habi — ellenőrzési napló
 ## Habi v0.2.39 · 2026-12-02
 

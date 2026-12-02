@@ -19,7 +19,7 @@
     }
   ],
   "approvedExceptions": [],
-  "migrationStatus": "partial \u2014 GDS 6.13.0 is the coordinated package baseline; new assessment/correction/KIDEX flows, AI entry/cancellation, workspace role switching, role requests, observation capture selectors and player-switch confirmation, Admin invitation/role revocation confirmation, sign-out, role requests/reminders, coach shared-plan editor fields, observation capture, and parent/coach question, plan follow-up, and coach material fields, and timeline filters, knowledge search, and guided entry, trusted-adult preparation, and athlete goal controls, goal editing/review, routine capture, and diary reflection, practice feedback, and assigned-plan follow-up controls use GDS; legacy workspace screens remain in migration and full representative-shell accessibility acceptance is open",
+  "migrationStatus": "partial — GDS 6.13.0 is the coordinated package baseline; new assessment/correction/KIDEX flows, AI entry/cancellation, workspace role switching, role requests, observation capture selectors and player-switch confirmation, Admin invitation/role revocation confirmation, sign-out, role requests/reminders, coach shared-plan editor fields, observation capture, and parent/coach question, plan follow-up, and coach material fields, and timeline filters, knowledge search, and guided entry, trusted-adult preparation, and athlete goal controls, goal editing/review, routine capture, and diary reflection, practice feedback, and assigned-plan follow-up controls use GDS; legacy workspace screens remain in migration and full representative-shell accessibility acceptance is open",
   "owner": "habi-maintainers",
   "lastReviewedAt": "2026-12-02",
   "compliance": {
@@ -42,5 +42,15 @@
       "@mui/material",
       "@chakra-ui/react"
     ]
+  },
+  "releaseEvidence": {
+    "version": "0.2.40",
+    "sourceCommit": "3a413a06e68d66cd7b7f188fac2c3adfcefdf252",
+    "githubCiRun": "46969206776",
+    "migratedFlows": [
+      "workspace unsent observation navigation confirmation",
+      "AI Coach unsent text close confirmation"
+    ],
+    "fullApplicationAdoption": "partial"
   }
 }
