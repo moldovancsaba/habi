@@ -5,6 +5,10 @@ import styles from "./workspace.module.css";
 import { KidexConductorAccess } from "./kidex-conductors";
 import { ConfirmDialog, StateBlock } from "@sovereignsquad/gds/client";
 import {
+  AdminTextInput,
+  AdminTextarea,
+} from "@sovereignsquad/gds-admin/client";
+import {
   WorkspaceChoiceSelect,
   WorkspaceLogoutButton,
 } from "../workspace-gds-controls";
@@ -725,21 +729,16 @@ export default function AdminConsole() {
                       </>
                     )}
                     {ownRole === "player" && (
-                      <>
-                        <label htmlFor="own-player-name">
-                          Játékosként használt név
-                        </label>
-                        <input
-                          id="own-player-name"
-                          value={ownPlayerName}
-                          onChange={(event) =>
-                            setOwnPlayerName(event.target.value)
-                          }
-                          autoComplete="name"
-                          maxLength={100}
-                          required
-                        />
-                      </>
+                      <AdminTextInput
+                        id="own-player-name"
+                        name="own-player-name"
+                        label="Játékosként használt név"
+                        value={ownPlayerName}
+                        onChange={setOwnPlayerName}
+                        autoComplete="name"
+                        maxLength={100}
+                        required
+                      />
                     )}
                     <button
                       className={styles.primary}
@@ -840,11 +839,10 @@ export default function AdminConsole() {
                   )}
                   {requestInviteUrl && (
                     <div className={styles.created}>
-                      <label htmlFor="request-invite-url">
-                        Személyre kötött meghívó hivatkozása
-                      </label>
-                      <input
+                      <AdminTextInput
                         id="request-invite-url"
+                        name="request-invite-url"
+                        label="Személyre kötött meghívó hivatkozása"
                         readOnly
                         value={requestInviteUrl}
                         onFocus={(event) => event.currentTarget.select()}
@@ -913,13 +911,12 @@ export default function AdminConsole() {
                   )}
                   {role === "player" && (
                     <>
-                      <label htmlFor="player-display-name">Játékos neve</label>
-                      <input
+                      <AdminTextInput
                         id="player-display-name"
+                        name="player-display-name"
+                        label="Játékos neve"
                         value={playerDisplayName}
-                        onChange={(event) =>
-                          setPlayerDisplayName(event.target.value)
-                        }
+                        onChange={setPlayerDisplayName}
                         maxLength={100}
                         autoComplete="name"
                         required
@@ -945,11 +942,10 @@ export default function AdminConsole() {
                   {message && <p role="status">{message}</p>}
                   {createdUrl && (
                     <div className={styles.created}>
-                      <label htmlFor="invite-link">
-                        Egyszer használatos meghívólink
-                      </label>
-                      <textarea
+                      <AdminTextarea
                         id="invite-link"
+                        name="invite-link"
+                        label="Egyszer használatos meghívólink"
                         readOnly
                         value={createdUrl}
                         rows={3}

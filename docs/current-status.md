@@ -4,6 +4,8 @@ Checked **2026-12-02**. Habi v0.2.17 is deployed from exact source commit `d65c2
 
 ## In-progress production delivery · 2026-12-02
 
+- v0.2.18 is the active #574 delivery: Admin Console player-name and generated-link text controls now use GDS Admin fields, with the admin user guide updated. Production remains v0.2.17 until its exact-SHA CI and guarded release complete. No local test suites were run and no athlete/KIDEX data changed. See the [v0.2.18 release record](releases/v0.2.18.md).
+
 - Historical v0.2.4 deployment evidence is recorded in its [release record](releases/v0.2.4.md). The migration attempt there was inconclusive after the SSO session expired. After v0.2.5, the owner reran the idempotent Admin update; the UI reported completion and the authenticated capability API returned all 15 registry rows. Exact migration checksum receipt remains unavailable from the UI; KIDEX capability activation remains pending owner authorization. No athlete/survey/attempt/answer/result data was modified.
 
 - v0.2.3 delivered the coach assignment journey improvements: readable, unique active SSO recipient labels; bounded expiry selection; and GDS confirmation before create/revoke. #632/#633 remain partial pending full authenticated journey acceptance and legacy identity reconciliation; no assignment or child data was changed for this delivery.

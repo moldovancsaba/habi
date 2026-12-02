@@ -6,7 +6,11 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.17](https://github.com/moldovancsaba/habi/releases/tag/v0.2.17) from exact source commit `d65c292968a0e86e5045ddbdf4d3b794f5cbb7b4`; see the [versioned release record](docs/releases/v0.2.17.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.17](https://github.com/moldovancsaba/habi/releases/tag/v0.2.17) from exact source commit `d65c292968a0e86e5045ddbdf4d3b794f5cbb7b4`; v0.2.18 delivery is in progress. Whole-app GDS adoption remains partial.
+
+## v0.2.18 — GDS Admin text fields · In progress
+
+See the [versioned release record](docs/releases/v0.2.18.md). Production is still v0.2.17 until exact-SHA CI and the guarded release finish.
 
 ## v0.2.17 — GDS Admin selectors · Production · 2026-12-02
 
