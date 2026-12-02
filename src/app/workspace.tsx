@@ -6016,7 +6016,9 @@ export default function HabiWorkspace() {
                         value={reflectionType}
                         disabled={!experienceDraftsReady}
                         onChange={(value) =>
-                          setReflectionType(value ?? "daily")
+                          setReflectionType(
+                            (value ?? "daily") as "daily" | "weekly",
+                          )
                         }
                         data={[
                           { value: "daily", label: "A napom" },
