@@ -6,7 +6,12 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.31](https://github.com/moldovancsaba/habi/releases/tag/v0.2.31) from exact source commit `7a09d0f50bb7a7c05076deb76ece78fee8854533`; see the [versioned release record](docs/releases/v0.2.31.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.32](https://github.com/moldovancsaba/habi/releases/tag/v0.2.32) from exact source commit `03ad934bc2dcee29b951a24f6c0a4bf3698210ab`; see the [versioned release record](docs/releases/v0.2.32.md). Whole-app GDS adoption remains partial.
+
+## v0.2.32 — GDS coach shared-plan fields · Production · 2026-12-02
+
+- Migrate the coach shared-plan action, evidence source, owner, rationale, due time and stop-condition controls to GDS Admin fields. Preserve existing plan validation, role gating, callbacks, and API/persistence contract.
+- Exact-SHA CI [46961268929](https://github.com/moldovancsaba/habi/actions/runs/46961268929) passed. Guarded Vercel Production deployment [`dpl_6dJyptRPB68GY8PMcpTtnmPXTKwZ`](https://vercel.com/narimato/habi/dpl_6dJyptRPB68GY8PMcpTtnmPXTKwZ) is READY with all aliases assigned. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Other workspace fields and representative accessibility acceptance remain open. No local test suites were run; no athlete/KIDEX data changed.
 
 ## v0.2.31 — GDS role request and reminders · Production · 2026-12-02
 

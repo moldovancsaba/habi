@@ -132,6 +132,10 @@ Review the granted Habi role and organization, then continue through DoneIsBette
 
 Use the GDS conversation, source, review and profile controls to ask questions, open cited records, request coach review, save personal memory, correct outdated profile facts and leave optional recommendation feedback. Existing access and source-review rules remain in force.
 
+## Coach shared plans
+
+Coaches can create a shared next-step plan using GDS governed fields for the action, linked evidence, accountable participant, rationale, review time and stop/change condition. Existing role, source and save rules apply.
+
 ## Multi-role workspace actions
 
 Role entry, screen navigation and actions across the player, parent and coach workspace use the shared GDS button component. Existing role visibility and action permissions are unchanged.
