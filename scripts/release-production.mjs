@@ -74,7 +74,7 @@ const productionAliases = [
   "habi.doneisbetter.com",
 ];
 for (const alias of productionAliases) {
-  run("vercel", ["alias", "set", deploymentUrl, alias]);
+  run("vercel", ["alias", "set", deploymentUrl, alias, "--scope", "narimato"]);
   console.log(`Production alias set: ${alias}`);
 }
 
