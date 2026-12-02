@@ -1,0 +1,143 @@
+# Habigoal production system audit and completion plan
+
+**Audit date:** 2026-12-02 (Europe/Budapest)  
+**Scope:** Production configuration and public reachability; Habi and KIDEX application architecture; backend workflows and persisted contracts; role UX; business rules; privacy/retention operations; worker/runtime; release workflow; documentation and issue tracking.  
+**Method:** Source, contract, documentation, issue-board, deployment metadata and public GET inspection. No test suites or mutations to production user data were performed. This is a source/operations audit, not a penetration test, legal opinion, or real-user task study.  
+**Decision rule:** The audit is a delivery baseline, not a new release gate. New findings go into maintenance triage (Now / Next / Later) and do not reset unrelated work. Stop only for an active privacy, access-control, data-loss, or production-availability incident.
+
+## Executive state
+
+Habigoal is serving production at `habigoal.com`; the latest observed Vercel deployment was READY and the public home, `/api/health`, and `/api/ready` routes returned HTTP 200. The production project contains the named SSO, Atlas, tenant, worker and session configuration. The Mac LaunchAgent `com.doneisbetter.habi-worker` was loaded during this audit. These observations establish a reachable deployment and configured dependencies; they do not prove authenticated journeys, backup recovery, operator coverage, or the end-to-end athlete-to-family KIDEX result path.
+
+The repository is clean on `main` and aligned with `origin/main` at the start of this audit. The product is **not feature-complete**: the KIDEX feature board has 23 open items, including 13 partial and 10 not delivered. The Habi board also tracks substantial coach-support, knowledge, privacy, import/export and programme work. Treat those as sequenced product work; the 484-item Project 14 board is not a single launch-blocker list.
+
+The highest operational concern is that the tenant bootstrap references policy documents explicitly marked as drafts. The highest confirmed KIDEX code defect is that an expired assignment remains stored as `active` and blocks a replacement assignment. Other confirmed gaps concern role discoverability, conductor identity labels, mutation recovery after ambiguous timeouts, missing player result UI, and runtime/documentation drift.
+
+## Evidence boundaries
+
+- **Observed:** Vercel deployment state/aliases and env-variable names (values were not read); public GET status; loaded local LaunchAgent; local git state; source/contracts/docs; open GitHub issues and labels.
+- **Not established:** exact Git commit deployed by the latest Vercel deployment; authenticated role journeys; successful real-data KIDEX assessment; production backup configuration or restore proof; legal approval; continuous worker availability; human usability or assistive-technology outcomes.
+- **No tests run:** This report does not ask for a new suite run as a prerequisite. Normal issue delivery may use the narrow operational acceptance needed to ship that issue, without turning routine changes into a recurring full-system test gate.
+
+## Elephant–Goldfish review
+
+This uses the five review passes: system approach, new-reader clarity, design and business-rule choices, consistency after implementation, and production readiness. It was performed in one audit context with fresh reads of primary source and documents; it is **not** an independent Goldfish reviewer or participant usability study. Findings below are evidence-backed and should be treated as the baseline for ongoing delivery.
+
+### 1. System approach
+
+The product model is coherent at the top level: Habi owns daily habit/check-in and support workflows; KIDEX is the professional survey and assessment module; a Habi Superadmin manages system access; a KIDEX Conductor manages surveys and only receives athlete-specific work through an active coach-authorized assignment. Parent and coach result views are intended to be restricted to active relationships and published revisions.
+
+The architecture follows a web/API + MongoDB Atlas + outbound Mac worker pattern. Browser access is session-authenticated, role-scoped API access is separate from Superadmin controls, and migration history is additive. The operational weak point is that the production worker is a single local Mac service, while health/readiness endpoints only establish API reachability. No continuously available second worker, paging/alert ownership, backup recovery record, or documented restore evidence was established here.
+
+### 2. New-reader clarity and persona action review
+
+| Persona | Intended action | Current clarity / mismatch |
+| --- | --- | --- |
+| Athlete | Build daily routine, submit feedback, complete an assigned KIDEX assessment, understand their own result if product policy allows | Routine UX exists. KIDEX has guided fill workflow, but own-result API intent is not mounted in the player workspace. The athlete's next action and result visibility are unclear. |
+| Parent | Support athlete and see permitted published results | Published result surface exists for linked players. Empty states and consent/revision limits need plain-language explanation. |
+| Coach | Support athlete, assign a published survey to an eligible Conductor, review relationship-scoped progress and results | Assignment exists, but Conductor labels are opaque identity hashes and the row does not give a clear identity/scope confirmation. Expired assignments can appear active. |
+| KIDEX Conductor | Create/edit/review/publish survey; complete only coach-assigned athlete assessment; review and publish result | `/kidex` works for granted accounts, but non-Superadmin Conductors lack a normal navigation entry. Survey publication and result publication use similar language in one workspace. Assignment eligibility and why work is unavailable need explicit next-step states. |
+| Habi Superadmin | Manage Habi system access and separately grant/revoke KIDEX Conductor role | Technically separate roles are correct, but the UI does not make the signed-in user's two statuses and empty SSO selector meaning sufficiently explicit. Superadmin does not automatically grant KIDEX access; this distinction previously confused the owner. |
+| KIDEX Conductor reviewing a result | Check evidence/quality, request correction, then publish an exact revision | Review and publication endpoints exist, but independent-review policy and the meaning of score/provenance/consent gates are not fully established. |
+
+### 3. Design and business rules
+
+- **System role versus athlete scope:** The agreed rule is system-wide survey/function administration for Conductors, with athlete data available only through explicit per-athlete assignment created by the active coach. Preserve this distinction in UI and API.
+- **Survey versus assessment lifecycle:** Survey drafts move through submission/review/publication; athlete attempts move through assignment, answer, completion, result review and publication. Use distinct labels, progress, and confirmation copy so publishing a survey cannot be confused with publishing a result.
+- **Scoring provenance:** Code has a legacy default composite weight (movement 0.5, social 0.3, mental 0.2) and renders `/6`. The contract points to a source model, but instrument rights/provenance and scoring quality/consent work remain open (#614, #619). The audit cannot establish that the source rights, validity and intended population are approved. Preserve provenance and quality review before broad real-world claims.
+- **Consent and visibility:** The contract requires consent/revision checks for parent projections. Open result/consent work means implementation should be reconciled against the exact policy and all endpoints before expanding use. This report does not infer a legal basis from a role or relationship.
+- **Capabilities:** Global role/function switches (#612–613) are not delivered. They are an agreed admin function but should be implemented as explicit capability policy, default-deny for disabled features, with UI state matching server enforcement.
+
+### 4. Confirmed findings register
+
+Severity definitions: **P0** active incident or unsafe data/access behavior; **P1** production safety/reliability or core journey defect to resolve in the next delivery slice; **P2** important product/operations gap that can be sequenced after P1; **P3** maintenance/documentation polish. P0 findings were not established by this audit.
+
+| ID | Priority | Finding and evidence | User/operational effect | Delivery disposition |
+| --- | --- | --- | --- | --- |
+| A01 | P1 | Tenant bootstrap uses `habi-controller-v1-draft` and `habi-retention-v1-draft`; both policy docs say draft and identify unresolved controller, legal basis, child/special-category handling, supplier terms, retention, deletion and backup decisions. | Production can be configured against explicitly unapproved policy references. This is a production governance/real-data onboarding risk, not a claim of legal noncompliance. | Resolve named owner decisions; publish approved versioned policy IDs; update bootstrap so draft policy IDs cannot be activated. Track product/legal decisions separately from code. |
+| A02 | P1 | Retention draft says sensitive profile data must not be created without approved basis; automated expiry/deletion, blob deletion, restore reconciliation and Atlas backup settings are not evidenced. | Data can outlive intended retention; deletion could be undone by restore; recovery expectations unknown. | Approve retention schedule, implement idempotent deletion ledger including GridFS/worker/provider data, verify backup settings and restore/re-delete runbook before broad personal-data onboarding. |
+| A03 | P1 | Production worker is one Mac LaunchAgent (`com.doneisbetter.habi-worker`); loaded during audit. | Machine, power, network, OS update or operator-session failure interrupts AI/scan jobs; no HA or alert coverage established. | Add worker heartbeat/queue-age alert, named operator and restart/recovery runbook; decide whether to move to durable hosted worker or retain Mac with explicit availability target and backup operator. |
+| A04 | P1 | `createCoachKidexAssignment` checks for existing same player/template/version rows with `status: "active"`, without excluding assignments whose `expiresAt` has passed; active unique index also uses stored status. | A naturally expired assignment can block the coach from assigning the same survey version again; list can still label it active. | Treat expired as inactive in conflict query, active index/lifecycle, DTO and UI; preserve history and audit event. |
+| A05 | P1 | Assignment options/UI expose Conductor as `Conductor · <first 10 chars of identity hash>` and row shows only a hash prefix. | Coach cannot confidently identify the person assigned to a child; risk of wrong recipient and confusion. | Return privacy-approved display identity (or roster alias), show athlete, exact survey version, Conductor and expiry together, require clear confirmation. |
+| A06 | P1 | KIDEX has a separate `/kidex` route; standard workspace has no persistent KIDEX navigation for non-Superadmin Conductors. Existing review says only visible entry is in Superadmin panel. | A valid non-Superadmin role cannot readily find its workspace; authorization may look like missing functionality. | Add role-aware GDS navigation and explicit denied/ungranted route guidance. |
+| A07 | P1 | Survey `command()` generates a fresh `Idempotency-Key` on every click; create returns a new survey identity. Existing backend supports key-based dedupe, but a timeout followed by a new click is a new logical command. | Ambiguous network outcome can create duplicate drafts or leave the user uncertain whether save/publish occurred. | Persist one key per pending logical action, retry same request/key/body, reconcile by command receipt/current state before offering a new action. |
+| A08 | P1 | Result API permits a player own-result projection, but player workspace mounts results only for coach and parent (`workspace.tsx`); contract and UI diverge. | Player cannot access the result flow implied by the API/contract; unclear whether this is intentional child agency or missing access. | Decide own-result scope and age-appropriate presentation; then align contract, endpoint, navigation, consent and UI. |
+| A09 | P1 | KIDEX published result, score, consent and review issues #617–622 remain partial; provenance/rights #614 is not delivered. | Present code path is not a complete governed, visible and explainable assessment-to-family journey. | Close in dependency order: source registry/rights → immutable answer/result derivation → quality/review → publication/consent gates → parent/coach/player projections. |
+| A10 | P1 | GitHub KIDEX issue board shows 23 open issues: 14 partial and 9 not delivered; see #611–633. The conductor-to-family production path #626 is not delivered. | Feature availability and board status are materially behind the desired merged product. | Keep these issues as the KIDEX execution lane; do not mark whole module shipped based on survey library alone. |
+| A11 | P1 | CI uses Node 22 while Vercel project config specifies Node 24; README/tooling notes are not consistently aligned. | Local/CI and production runtime behavior can diverge; dependency support may differ. | Pick a supported runtime and align CI, local docs, Vercel, worker expectations and lockfile; record the chosen version in one source. |
+| A12 | P1 | Deployment instructions require local test/build checks before direct push, but GitHub branch rules report PR-only required checks while owner has explicitly prohibited PR workflow; Vercel auto-deploys on push. | Direct-main delivery can start production deployment before CI finishes, while current docs/process imply a pre-deploy gate that cannot run as described. | Replace with an owner-approved direct-main release sequence that waits for exact-SHA CI before promoting/aliasing production, or configure a direct-push-safe workflow. Do not silently restore PRs. |
+| A13 | P2 | Package manifest/lock resolves GDS packages on 6.11.x, while npm registry reports 6.12.0 as current. Canonical GDS issue #81 requires GDS-only UI and accessibility. | Current code may miss fixes/new components and written component-request inventory may be stale. | Review 6.12 changelog/API and issue #81; upgrade coherently when compatible; rescan current UI and revise the GDS request list based on verified gaps. |
+| A14 | P2 | Existing GDS gap/request doc identifies a metro/event timeline requirement; 6.12 changes have not yet been reconciled against that request. | Habi may maintain custom chart/timeline UI or ask GDS for a component already delivered. | Check 6.12 package changelog and current exports, remove resolved requests, keep only reproducible missing capabilities with use cases/accessibility/API expectations. |
+| A15 | P2 | Habi high-level docs, README, current status and release notes are not synchronized to the latest deployment. `docs/current-status.md` cites an older production deployment; README release wording and issue states are also snapshots. | Operator/user can mistake an older state for current production and misunderstand shipped limits. | Make current status a dated concise source with deployment ID, source SHA (if verifiable), open release scope and evidence boundary; historical release notes remain immutable. |
+| A16 | P2 | Open core Habi issues remain across coach safety/support (#582–586), reviewed knowledge (#587–591), contextual decision support (#592–596), privacy workflow/external ledger (#597–603), conditional programmes/source proof (#604–606); related audit issues #573–580 are partial. | Core Habi product outcomes (daily practice supported by coach/parent/AI) remain incomplete beyond current shipped workflows. | Sequence by core Habi value and privacy/safety; keep external/conditional capabilities disabled until ownership, contracts and data flow are approved. |
+| A17 | P2 | AI coach documents describe authored safety/pain routing, but also state some pain/illness or unrecognized hopelessness language does not receive a supported route and safety signal is an in-app coach indicator, not an alert to parent. | Product users may overestimate monitoring or emergency coverage; some phrases have no explicit escalation path. | Clarify UI limits and who receives signals; create a maintained escalation/safeguarding process and narrow routing coverage with documented operational ownership. |
+| A18 | P2 | Production route checks are anonymous GET only; exact commit of latest Vercel deployment and complete authenticated player/parent/coach/Conductor journeys were not established. | Operators cannot infer a functioning role workflow from 200 responses or READY deployment. | Add an operator-facing release evidence record with exact deployment/source SHA, migration state, SSO, role reachability and queue/worker state. This is a release record, not a recurring broad test gate. |
+| A19 | P2 | Old KIDEX conductor identity mapping/cutover is not evidenced; contract disallows email-only account linkage and requires verified issuer+subject binding. | Existing KIDEX users may be omitted or mapped to the wrong Habi identity if migration is improvised. | Provide a reviewed explicit identity binding/import ledger, dry-run report and reversible grant migration; do not auto-map by email. |
+| A20 | P2 | Survey author and result reviewer/publisher can be the same Conductor in the current workflow; no independent-review requirement was established. | If governance expects separation of duties, current workflow does not enforce it. | Product owner sets policy; if required, enforce independent reviewer identity in API and UI. Do not assume it is required from the phrase “review and publish first.” |
+| A21 | P2 | Parent/coach publication and consent contract is more specific than the visible issue delivery status; endpoint paths and UI need one field-by-field scope reconciliation. | A correct UI relationship may still expose stale or overbroad projection if route logic drifts. | Reconcile every result endpoint, role membership, publication revision, consent snapshot and private field against contract; document the allowed projection. |
+| A22 | P3 | User guides describe available flows, but Conductor/coach guidance does not yet resolve all empty states, hash identities, assignment expiry, player-result decision and review-vs-publish distinction. | Users need operator explanation for ordinary next actions. | Update role guide and inline help with the actual delivered state after each corresponding UI slice; keep docs in the same issue/commit as behavior. |
+| A23 | P3 | The 2026-12-01 EGM persona review explicitly was a one-context cold read, not independent review or participant study. | Findings are useful static evidence but do not claim independent comprehension validation. | Use the EGM register as baseline; any later fresh-context or field observation is optional product learning, not a prerequisite imposed on unrelated delivery. |
+
+## Completion plan
+
+This plan is the stable production baseline. Work can proceed continuously; newly discovered issues are added and triaged without restarting completed phases. Suggested ordering is dependency-based, with parallel implementation only where artifacts/contracts are independent.
+
+### Phase 0 — Set the operating baseline (Now)
+
+1. Keep one dated production status record. Capture production project/domain, READY deployment ID, source commit where available, runtime, applied migrations, worker health/queue age, policy IDs, and outstanding user-visible limitations. Never claim authenticated flow from anonymous HTTP status.
+2. Define who owns production availability, worker restarts, privacy requests, security incidents, and child-safety escalation. Add runbooks and alert thresholds for deployment health, worker heartbeat/queue age, and failed job backlog.
+3. Resolve controller/processor, legal basis, child notice, special-category data, provider contracts/region, retention and backup decisions with the responsible owner. Replace draft tenant identifiers only after approved documents exist. This is a decision workstream, not a reason to block unrelated code delivery.
+4. Check Atlas backup settings and define recovery point/time objectives; document restore and deletion-ledger reconciliation. Keep a safe production rollback: revert app deployment, preserve additive schema/data and do not delete assessment history.
+5. Resolve Node 22 versus Node 24 and direct-main CI/deploy ordering while honoring the no-PR delivery rule.
+
+### Phase 1 — Close operational defects and clarify access (Next)
+
+1. Fix expired KIDEX assignment lifecycle and repeat assignment behavior (A04).
+2. Replace hashed Conductor labels with a safe roster identity and confirmation of athlete + survey revision + recipient + expiry (A05).
+3. Add non-Superadmin Conductor navigation and make Superadmin/Conductor status and empty states explicit (A06; related #631, #633).
+4. Make KIDEX mutations recoverable after timeouts using stable idempotency keys and receipt/state reconciliation (A07).
+5. Publish the exact role permissions, route map, worker operations and recovery steps in user/operator docs (A15, A22).
+
+### Phase 2 — Complete the KIDEX professional workflow (Soon)
+
+Follow the existing issue graph, not title order alone:
+
+1. **Authority and identity:** #611, #631; add safe explicit migration of original KIDEX Conductor identities (A19). Preserve global Conductor authority without athlete access.
+2. **Existing instruments:** #614; record source, version, rights, intended population, wording and scoring provenance. Resolve any rights/quality/consent conditions before new publication.
+3. **Author and publish surveys:** #615–616; distinguish draft, submitted, reviewed, published and retired states; immutable version after publication.
+4. **Coach assignment:** #632–633 plus A04/A05; bind an active coach, athlete, Conductor, exact survey version, expiry and revoke reason. Expiry must not prevent renewal.
+5. **Assessment capture and recovery:** #617–618; one-item-at-a-time UX, save/resume, interruption, correction history and timeout recovery. Define offline/network state and accessible focus/announcement behavior.
+6. **Scoring, quality and result governance:** #619–621; immutable result revision, version-bound scoring, evidence completeness, quality flags, consent snapshot, review decision and publication rule. Decide whether review must be independent.
+7. **Result audiences:** #620, #622; parent/coach only see exact active published revision under current membership and consent. Decide and implement the athlete's own result UI consistently with the API/contract.
+8. **Operational acceptance:** #625–626; update docs/runbook and record the conductor→coach assignment→assessment→review→parent/coach projection as release evidence when delivered. Acceptance should be scoped to that changed workflow and not become a whole-system stop gate.
+9. **Later capability expansion:** #612–613 global capability registry/console; #623 AI context; #624 anonymous culture pulse; #627–630 remaining imported KIDEX workflows. Keep each disabled until its own data, consent, accessibility and operator conditions are addressed.
+
+### Phase 3 — Habi core outcomes and governed data operations (Next, sequenced by user value)
+
+- Finish partial foundation/record correction/cancellation scope (#573–580).
+- Deliver coach support, feedback, safeguarding and derived-evidence invalidation (#582–586, #604–606). Make stale AI/plans visible as stale after source changes.
+- Deliver reviewed knowledge activation/discovery and provenance-aware coach/player answers (#587–591).
+- Deliver contextual charts, response planning, recommendations, PDF source explanation and import/export (#592–596), each based on approved GDS components and explicit data contracts.
+- Implement privacy request intake, export, erasure, restore reconciliation, external knowledge ledger/worker/UI (#597–603). Gate activation on the approved retention/controller policy and provider/data-flow decisions.
+- Keep conditional programmes/external imports disabled until their source, owner, consent, fallback, deletion and operating model are documented (#601–606 as applicable).
+
+### Phase 4 — GDS and maintenance loop (Continuous)
+
+- Use [General Design System issue #81](https://github.com/sovereignsquad/general-design-system/issues/81) as the exclusive UI/UX implementation standard. Refresh against GDS 6.12 release notes/exports; current lockfile is 6.11.x. Keep accessibility, keyboard behavior, responsive states, loading/empty/error/retry states and reduced-motion behavior in each UI issue's scope.
+- Reconcile `docs/gds/habigoal-gds-gap-request.md` after 6.12 review. Keep a request only for a verified missing GDS capability with Habi use cases, API/state contract, responsive behavior and accessibility acceptance; metro/event timeline is an explicit candidate, not an assumed gap until checked against 6.12.
+- Maintain a rolling triage with **Now / Next / Later** and product-area owners. New findings are assigned once; they do not reset completed work. Reserve maintenance time for dependency/security/runtime refresh, retention/deletion operations, worker uptime and docs drift.
+- Keep release notes versioned and factual. Use SemVer deliberately: 0.x means pre-1.0; patch for compatible fixes, minor for additive product functionality, major only for an intentional breaking contract. Record deployment ID/source SHA and migration/policy state with each production release.
+
+## Current execution order summary
+
+1. Policy/data safety and production ownership decisions; runtime/deploy workflow alignment.
+2. KIDEX assignment expiry, identity clarity, navigation and timeout recovery.
+3. KIDEX instrument provenance, survey authoring, assignments, assessment capture, scoring/review/publication, family/athlete views.
+4. Habi coach/knowledge/privacy work by value and dependency; hold external/conditional capabilities until governed.
+5. GDS 6.12 reconciliation and continuous operations/docs maintenance.
+
+## External standards and source records
+
+- General Design System quality and structure: [issue #81](https://github.com/sovereignsquad/general-design-system/issues/81).
+- Elephant–Goldfish review method: [Review](https://egm.dev/skills/egm-review/) and [workflow](https://egm.dev/workflow/).
+- Repository status and issue source: `docs/current-status.md`, GitHub Project 14, Habi issues #573–633, KIDEX source repository issue import labels, `docs/contracts/kidex-integration-v1.md` and `.json`.

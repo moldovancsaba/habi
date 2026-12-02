@@ -2,6 +2,9 @@
   "name": "habi",
   "version": "0.2.0",
   "private": true,
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -18,7 +21,8 @@
     "test:workflow:local": "node scripts/database-reset-test.mjs && node scripts/database-migrate.mjs && node scripts/database-seed.mjs && node scripts/test-workflow-local.mjs",
     "test:api-coverage": "node scripts/check-api-coverage.mjs",
     "test:source-content": "node scripts/verify-source-content.mjs",
-    "test:gds-audit": "node scripts/check-audited-gds.mjs"
+    "test:gds-audit": "node scripts/check-audited-gds.mjs",
+    "release:production": "node scripts/release-production.mjs"
   },
   "dependencies": {
     "@sovereignsquad/gds": "^6.11.0",

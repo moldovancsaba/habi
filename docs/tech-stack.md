@@ -10,6 +10,7 @@ This inventory records the checked-in runtime and dependencies. Production activ
 | Layer | Technology | Repository source / constraint |
 | --- | --- | --- |
 | Web application and API | Next.js 16.4.6, React / React DOM 19.3.0, TypeScript 5 | `package.json`; Next App Router under `src/app` |
+| Node.js runtime | Node.js 24.x | `.nvmrc`, `package.json` engine, CI setup and linked Vercel project |
 | UI and accessibility system | `@sovereignsquad/gds` 6.11.0+, `gds-a11y` and `gds-compliance` 6.11.0+ | GDS is mandatory for new UI. Whole-app migration remains partial; see `gds-adoption.json` and [GDS gap/request](gds/habigoal-gds-gap-request.md). |
 | Validation | Ajv 8.20.0 and Ajv formats 3.0.1 | API JSON Schema, domain validation, Mongo validators |
 | Database client | MongoDB Node driver 7.7.0+ | Replica-set transactions, compare-and-set revisions, idempotency receipts |
@@ -20,8 +21,8 @@ This inventory records the checked-in runtime and dependencies. Production activ
 | Hosted AI | Shared HTTPS AI service called by the worker | Provider/model/data handling are deployment-specific; do not infer them from local tests. |
 | Local synthetic AI | Ollama `qwen2.5:7b` | Synthetic localhost workflow only; never Production evidence. |
 | Upload scanning | ClamAV (`clamscan`) on worker host | Required for local PDF scan workflow; scanner freshness/configuration is operational state. |
-| Package manager | npm with committed `package-lock.json`; Python `uv` with frozen lock | CI uses Node 22 and `npm ci`; lockfiles are authoritative. |
-| CI | GitHub Actions | API/source/GDS audit plus Mongo-backed application regression, lint, typecheck and production build. |
+| Package manager | npm with committed `package-lock.json`; Python `uv` with frozen lock | CI and Production use Node 24; `npm ci` and lockfiles are authoritative. |
+| CI and Production delivery | GitHub Actions, authenticated Vercel CLI | Production Git auto-deployment is disabled for `main`; `npm run release:production` gates exact-SHA deploy on successful `CI / web`. |
 
 ## Product and code boundaries
 

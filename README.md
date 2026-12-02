@@ -2,6 +2,8 @@
 
 A **Habi** repository tartalmazza a production alkalmazás forrását, amely a [habigoal.com](https://habigoal.com) címen fut. A `prototype/habi` könyvtár a különálló Prototype workspace review-prototípusa, nem a production forrás. A könyvtárnév megkülönbözteti a checkoutokat; a GitHub repository neve `habi` marad.
 
+A lokális és Production Node.js runtime **24.x**. A `main` push után a GitHub Actions fut; Vercel Git auto-deploy a `main` ágra le van tiltva. Production kiadás kizárólag a sikeres, azonos commit-SHA-ra futott `CI / web` után indítható a `npm run release:production` paranccsal. Részletek: [deployment eljárás](docs/deployment.md#versioned-application-release-procedure-v020).
+
 A fejlesztői átadás és a [2026. december 2-i aktuális állapot](docs/current-status.md) tartalmazza a production, forráskód, board és acceptance állapotát. A változások és kiadási állítások összefoglalója a [CHANGELOG.md](CHANGELOG.md), a kiadás szabályai és a verzió a [Release v0.2.0](docs/releases/v0.2.0.md), a részletes telepítési bizonyíték pedig a [deployment naplóban](docs/deployment.md) található.
 
 ## Állapot

@@ -4,6 +4,11 @@ This file is the short, discoverable index of source changes and production rele
 
 The root `package.json` is private; its SemVer value is an application/repository marker, not a package published to npm. Git tags and GitHub Releases version the application source. A source tag is not proof of Production deployment; deployment evidence is recorded separately below and in [docs/deployment.md](docs/deployment.md). Release process and SemVer policy: [docs/tech-stack.md](docs/tech-stack.md) and [docs/releases/v0.2.0.md](docs/releases/v0.2.0.md).
 
+## Unreleased
+
+- Persist expired KIDEX assignments as auditable history and allow safe coach reissue of the same published survey version.
+- Align Node.js 24 across local development, GitHub Actions and Vercel; require successful exact-SHA CI before the authenticated Production release command runs.
+
 ## v0.2.0 — KIDEX survey and assigned assessment foundation · 2026-12-02
 
 Pre-1.0 feature release. See the [versioned release record](docs/releases/v0.2.0.md) for scope, verification, limitations, and deployment caveat.

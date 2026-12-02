@@ -7,9 +7,9 @@ For a short source/release summary, see [CHANGELOG.md](../CHANGELOG.md). This fi
 The root package is private. Its SemVer value is an application marker, not an npm publication. For a release, update `package.json` and the root package entry in `package-lock.json`; add a versioned note under `docs/releases/` and an entry in `CHANGELOG.md`; update the current requirements/design/status records. Database migration numbers remain independent.
 
 1. Reconcile delivered behavior and explicit not-delivered scope against the code, current Project 14 issues and production evidence.
-2. Run the required GitHub CI on the exact candidate commit. The `CI / web` aggregate must pass; a previous commit's CI is not evidence for the candidate.
-3. Push the direct-to-main release candidate under the owner-authorized workflow. Confirm the Vercel Production deployment is READY and aliases the production host; check `/`, `/api/health`, `/api/ready`, and protected route denial without treating HTTP 200 as authenticated acceptance.
-4. Confirm and record the deployment's source commit if Vercel exposes it. If not, record the deployment as READY with the source SHA unconfirmed; do not claim exact tag-to-deployment identity.
+2. Push the candidate directly to `main`. Vercel Git auto-deployment is disabled for `main`; GitHub Actions runs CI on the exact SHA.
+3. After the `CI / web` aggregate succeeds for that SHA, run `npm run release:production` from a clean checkout of `main`. The script verifies the local SHA matches `origin/main`, rejects tracked changes, and requires a successful `contracts.yml` CI run for that same SHA before invoking the authenticated Vercel CLI Production deployment. A prior commit's CI is not evidence for the candidate.
+4. Confirm the Vercel Production deployment is READY and aliases the production host; check `/`, `/api/health`, `/api/ready`, and protected route denial without treating HTTP 200 as authenticated acceptance. The CLI-created deployment is tied to the checked-out exact source SHA.
 5. After CI and deployment evidence are recorded, create the `vX.Y.Z` Git tag on the exact release commit and publish the GitHub Release from the matching release notes. The tag is source provenance; it does not deploy the site by itself.
 6. For database changes, confirm the authenticated admin migration operation applied the exact numbered/checksummed migrations before claiming the feature active. Verify a rollback preserves data and previous app compatibility.
 

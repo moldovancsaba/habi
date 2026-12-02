@@ -1,6 +1,12 @@
 # Habigoal production status
 
-Checked **2026-12-02**. Habi **v0.2.0** is released at tag `v0.2.0` / commit `57aeda8`; its CI passed and a new Vercel Production deployment reached READY with production aliases. Vercel inspection did not expose a source SHA, so exact tag-to-deployment linkage is unconfirmed. Package/release semantics are documented in [tech stack](tech-stack.md) and [the v0.2.0 release record](releases/v0.2.0.md). Project 14 KIDEX work is partial, not complete KIDEX parity. Older dated entries in deployment/verification records remain historical evidence.
+Checked **2026-12-02**. Habi **v0.2.0** is released at tag `v0.2.0` / commit `57aeda8`; its CI passed and a Vercel Production deployment reached READY with production aliases. Vercel did not expose a source SHA, so exact tag-to-deployment linkage is unconfirmed. The full source/operations review and dependency-ordered completion plan is in the [2026-12-02 Elephant–Goldfish audit](audits/2026-12-02-system-elephant-goldfish-audit.md). Direct-main delivery continues; Project 14 KIDEX work is partial, not complete KIDEX parity. Older dated entries in deployment/verification records remain historical evidence.
+
+## In-progress production delivery · 2026-12-02
+
+- Commit `48561eda` implements KIDEX assignment expiration/reissue (#638), was pushed directly to `main`, and auto-deployed by the pre-existing Vercel Git integration before the new exact-SHA process was in place. Its GitHub CI is still the evidence source for that commit; production assignment flows require migration 026, which remains unapplied pending a successful readiness check.
+- The follow-up release-control change aligns local/CI with Vercel Node 24, disables Vercel Git auto-deployment on `main`, and adds `npm run release:production`; this command refuses to deploy unless the exact `origin/main` SHA has a successful `contracts.yml` CI run. It is not yet committed/deployed as of this snapshot.
+- No local test suite was run. GitHub CI runs automatically on each direct push under the checked-in workflow; its configured test jobs are repository automation, not manual test runs.
 
 ## Latest source and production release
 
