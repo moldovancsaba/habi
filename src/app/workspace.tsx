@@ -4076,45 +4076,42 @@ export default function HabiWorkspace() {
                             </p>
                             {plan.status === "active" && (
                               <div className={styles.formGroup}>
-                                <label
-                                  className={styles.label}
-                                  htmlFor={`followup-outcome-${plan.id}-${action.id}`}
-                                >
-                                  Hogyan alakult a kipróbálás?
-                                </label>
-                                <select
+                                <GdsAdminSelect
+                                  name={`followup-outcome-${plan.id}-${action.id}`}
                                   id={`followup-outcome-${plan.id}-${action.id}`}
+                                  label="Hogyan alakult a kipróbálás?"
                                   value={followupOutcome}
-                                  onChange={(event) =>
+                                  onChange={(value) =>
                                     setFollowupOutcome(
-                                      event.target
-                                        .value as typeof followupOutcome,
+                                      (value ??
+                                        "unknown") as typeof followupOutcome,
                                     )
                                   }
-                                >
-                                  <option value="helped">Segített</option>
-                                  <option value="not_helped">
-                                    Nem segített
-                                  </option>
-                                  <option value="adjust">
-                                    Módosítani kell
-                                  </option>
-                                  <option value="unknown">Még nem tudom</option>
-                                </select>
-                                <label
-                                  className={styles.label}
-                                  htmlFor={`followup-text-${plan.id}-${action.id}`}
-                                >
-                                  Mit szeretnél hozzáfűzni?
-                                </label>
-                                <textarea
+                                  data={[
+                                    { value: "helped", label: "Segített" },
+                                    {
+                                      value: "not_helped",
+                                      label: "Nem segített",
+                                    },
+                                    {
+                                      value: "adjust",
+                                      label: "Módosítani kell",
+                                    },
+                                    {
+                                      value: "unknown",
+                                      label: "Még nem tudom",
+                                    },
+                                  ]}
+                                />
+                                <GdsTextarea
+                                  name={`followup-text-${plan.id}-${action.id}`}
                                   id={`followup-text-${plan.id}-${action.id}`}
-                                  rows={2}
+                                  label="Mit szeretnél hozzáfűzni?"
+                                  autosize
+                                  minRows={2}
                                   maxLength={4000}
                                   value={followupText}
-                                  onChange={(event) =>
-                                    setFollowupText(event.target.value)
-                                  }
+                                  onChange={setFollowupText}
                                 />
                                 <GdsButton
                                   className={styles.secondary}
@@ -4215,28 +4212,23 @@ export default function HabiWorkspace() {
                       <p className={styles.eyebrow}>EDZŐI ANYAG</p>
                       <h3>Ossz meg egy pontosan verziózott anyagot</h3>
                       <AiCoachButton />
-                      <label className={styles.label} htmlFor="material-title">
-                        Anyag címe
-                      </label>
-                      <input
+                      <GdsAdminTextInput
+                        name="material-title"
                         id="material-title"
+                        label="Anyag címe"
                         value={materialTitle}
                         maxLength={200}
-                        onChange={(event) =>
-                          setMaterialTitle(event.target.value)
-                        }
+                        onChange={setMaterialTitle}
                       />
-                      <label className={styles.label} htmlFor="material-text">
-                        Az edzői anyag szövege
-                      </label>
-                      <textarea
+                      <GdsTextarea
+                        name="material-text"
                         id="material-text"
-                        rows={5}
+                        label="Az edzői anyag szövege"
+                        autosize
+                        minRows={5}
                         maxLength={8000}
                         value={materialText}
-                        onChange={(event) =>
-                          setMaterialText(event.target.value)
-                        }
+                        onChange={setMaterialText}
                       />
                       <GdsButton
                         className={styles.secondary}
