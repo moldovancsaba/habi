@@ -3,8 +3,7 @@ const policyVersions = Object.freeze({
     kind: "controller",
     version: "0.1",
     status: "draft",
-    sha256:
-      "e819bda3e855a9b116c017261a0128c2daa5a18445e7d3c8a1ed8e914f8b37ac",
+    sha256: "e819bda3e855a9b116c017261a0128c2daa5a18445e7d3c8a1ed8e914f8b37ac",
     document: "docs/policies/2026-10-26-controller-policy-draft.md",
     approval: null,
   }),
@@ -12,8 +11,7 @@ const policyVersions = Object.freeze({
     kind: "retention",
     version: "0.1",
     status: "draft",
-    sha256:
-      "4eedf283194c02c18e648013c7bac3ccaae5ca878201503eca4a8b4b253f5987",
+    sha256: "4eedf283194c02c18e648013c7bac3ccaae5ca878201503eca4a8b4b253f5987",
     document: "docs/policies/2026-10-26-retention-policy-draft.md",
     approval: null,
   }),
@@ -35,7 +33,10 @@ export function resolvePolicyReference(kind, id) {
   });
 }
 
-export function evaluatePolicyReferences({ controllerPolicyId, retentionPolicyId }) {
+export function evaluatePolicyReferences({
+  controllerPolicyId,
+  retentionPolicyId,
+}) {
   const controller = resolvePolicyReference("controller", controllerPolicyId);
   const retention = resolvePolicyReference("retention", retentionPolicyId);
   const blockers = [];

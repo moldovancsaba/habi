@@ -353,9 +353,11 @@ export default function AdminConsole() {
         }),
       );
       setRoleRequests(requests.items ?? []);
-      setMessage(bootstrap.policyReferences.activationReady
-        ? "Az adatbázisfrissítés befejeződött. A meglévő naplóbejegyzések változatlanok maradtak."
-        : "Az adatbázisfrissítés befejeződött. A meglévő szabályzathivatkozásokat nem módosítottuk.");
+      setMessage(
+        bootstrap.policyReferences.activationReady
+          ? "Az adatbázisfrissítés befejeződött. A meglévő naplóbejegyzések változatlanok maradtak."
+          : "Az adatbázisfrissítés befejeződött. A meglévő szabályzathivatkozásokat nem módosítottuk.",
+      );
     } catch (error) {
       if (
         error instanceof Error &&
@@ -363,15 +365,19 @@ export default function AdminConsole() {
       ) {
         setPolicyReadiness({
           activationReady: false,
-          blockers: ["controller_policy_not_approved", "retention_policy_not_approved"],
+          blockers: [
+            "controller_policy_not_approved",
+            "retention_policy_not_approved",
+          ],
         });
       }
       setMessage(
-        error instanceof Error && error.message === "POLICY_CONFIGURATION_REQUIRED"
+        error instanceof Error &&
+          error.message === "POLICY_CONFIGURATION_REQUIRED"
           ? "Új tenant csak jóváhagyott adatkezelési és megőrzési szabályzattal hozható létre."
           : error instanceof Error && error.message === "REVISION_CONFLICT"
-          ? "A tenant már létezik eltérő beállításokkal. A meglévő adatokat nem módosítottuk."
-          : "Az előkészítés nem sikerült. Ellenőrizd a szolgáltatás állapotát, majd próbáld újra.",
+            ? "A tenant már létezik eltérő beállításokkal. A meglévő adatokat nem módosítottuk."
+            : "Az előkészítés nem sikerült. Ellenőrizd a szolgáltatás állapotát, majd próbáld újra.",
       );
     } finally {
       setBusy(false);
@@ -1012,9 +1018,9 @@ export default function AdminConsole() {
               </>
             ))}
         </section>
-        {state === "ready" && tenants.length > 0 &&
-          adminLevel === "superadmin" &&
-          <KidexConductorAccess />}
+        {state === "ready" &&
+          tenants.length > 0 &&
+          adminLevel === "superadmin" && <KidexConductorAccess />}
         <ConfirmDialog
           opened={confirmSetup}
           onClose={() => setConfirmSetup(false)}
