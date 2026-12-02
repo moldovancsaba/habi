@@ -1,7 +1,7 @@
 # Habi technical stack
 
 **Reviewed:** 2026-12-02  
-**Production deployed source:** v0.2.42 (`62304a0b7d2f5fccd0c732797c4196945406d2e1`), exact-SHA CI [46973911828](https://github.com/moldovancsaba/habi/actions/runs/46973911828), guarded Production deployment [`dpl_FvtQf6GncXhjPTp2oe2xGetNiBdv`](https://vercel.com/narimato/habi/dpl_FvtQf6GncXhjPTp2oe2xGetNiBdv). GDS umbrella/core/theme/admin packages are locked to 6.13.0, the latest official release as of this deployment. The version is a pre-1.0 private application marker, not an npm publication.
+**Production deployed source:** v0.2.43 (`caa2df24795ebb79b1ed784436b0af7a6ca0f068`), exact-SHA CI [46974931335](https://github.com/moldovancsaba/habi/actions/runs/46974931335), guarded Production deployment [`dpl_4idpnb9beBtBec8kPxbBxnjq1Fb2`](https://vercel.com/narimato/habi/dpl_4idpnb9beBtBec8kPxbBxnjq1Fb2). GDS umbrella/core/theme/admin packages are locked to 6.13.0, the latest official release as of this deployment. The version is a pre-1.0 private application marker, not an npm publication.
 
 This inventory records the checked-in runtime and dependencies. Production activation and provider configuration are verified per release in [current status](current-status.md) and [deployment history](deployment.md); this file contains no secrets.
 

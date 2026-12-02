@@ -105,3 +105,7 @@ The athlete daily check-in outer panel uses the GDS 6.13.0 `SectionPanel` from t
 ## GDS player overview update (v0.2.42)
 
 The player overview now uses GDS 6.13.0 `SectionPanel` for the main surface, `SemanticButton` for check-in, timeline, goal, conversation and reminder actions, and `GdsInline` for action groups. Navigation destinations and existing reminder save/dismiss handlers remain unchanged. Other role-workspace local panels remain tracked under #549/#574.
+
+## GDS coach and parent linked-player panels (v0.2.43)
+
+Coach and parent linked-player overview and timeline panels use GDS 6.13.0 `SectionPanel`; their actions use `SemanticButton` and `GdsInline`. Route targets, timeline request/loading behavior, authorization, and persistence are unchanged. Remaining legacy workspace surfaces and representative accessibility acceptance are still tracked under Project 14 issues #549 and #574. Release evidence is recorded in [v0.2.43](releases/v0.2.43.md).

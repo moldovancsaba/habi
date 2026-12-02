@@ -1,3 +1,7 @@
+## Habi v0.2.43 · 2026-12-02
+
+Remote exact-SHA GitHub CI [run 46974931335](https://github.com/moldovancsaba/habi/actions/runs/46974931335) passed for `caa2df24795ebb79b1ed784436b0af7a6ca0f068` (application regression, lint, typecheck, build, API coverage, source-content audit and GDS audit). Guarded Production deployment [`dpl_4idpnb9beBtBec8kPxbBxnjq1Fb2](https://vercel.com/narimato/habi/dpl_4idpnb9beBtBec8kPxbBxnjq1Fb2) is READY; all three production aliases assigned; `/api/health` and `/api/ready` returned 200 and anonymous `/api/kidex/access` returned 401. No local test suites were run.
+
 ## Habi v0.2.42 · 2026-12-02
 
 Exact-SHA GitHub CI [46973911828](https://github.com/moldovancsaba/habi/actions/runs/46973911828) passed configured lanes, including lint, typecheck, build and application checks. No test suites were run locally. Production aliases reported `/api/health` and `/api/ready` HTTP 200 and anonymous `/api/kidex/access` HTTP 401. Player overview controls and surface now use GDS 6.13.0 primitives. The release gate and endpoint check do not prove full signed-in task completion or accessibility acceptance. No athlete/KIDEX data changed.

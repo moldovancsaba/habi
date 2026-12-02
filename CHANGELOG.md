@@ -1,3 +1,8 @@
+## 0.2.43 — 2026-12-02
+
+- Migrate coach and parent linked-player overview and timeline panels to GDS 6.13.0 panels and semantic actions.
+- Production exact-SHA CI passed; guarded deployment READY with all aliases and health/readiness checks verified. See [release record](docs/releases/v0.2.43.md).
+
 # Habi change and release notes
 
 This file is the short, discoverable index of source changes and production releases. A merged commit is not evidence that it reached Production. Deployment IDs, verification detail, and limitations belong in the [deployment log](docs/deployment.md) and [verification log](docs/verification.md); the live status snapshot is [here](docs/current-status.md).
