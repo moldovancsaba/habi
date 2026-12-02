@@ -5491,22 +5491,19 @@ export default function HabiWorkspace() {
                             ] as const
                           ).map(([key, label]) => (
                             <div key={key}>
-                              <label
-                                className={styles.label}
-                                htmlFor={`trusted-adult-${key}`}
-                              >
-                                {label}
-                              </label>
-                              <textarea
+                              <GdsTextarea
+                                name={`trusted-adult-${key}`}
                                 id={`trusted-adult-${key}`}
+                                label={label}
                                 disabled={!continuity.loaded}
-                                rows={2}
+                                autosize
+                                minRows={2}
                                 maxLength={1000}
                                 value={trustedAdultPrep[key]}
-                                onChange={(event) =>
+                                onChange={(value) =>
                                   setTrustedAdultPrep((current) => ({
                                     ...current,
-                                    [key]: event.target.value,
+                                    [key]: value,
                                   }))
                                 }
                               />
@@ -5567,48 +5564,39 @@ export default function HabiWorkspace() {
                       )}
                     </form>
                     <form className={styles.formGroup} onSubmit={saveOwnGoal}>
-                      <label htmlFor="goal-when">
-                        Mikor férne bele? (nem kötelező)
-                      </label>
-                      <input
+                      <GdsAdminTextInput
+                        name="goal-when"
                         id="goal-when"
+                        label="Mikor férne bele? (nem kötelező)"
                         disabled={!continuity.loaded}
                         value={goalWhen}
                         maxLength={200}
-                        onChange={(e) => setGoalWhen(e.target.value)}
+                        onChange={setGoalWhen}
                       />
-                      <label className={styles.label} htmlFor="own-goal">
-                        Saját cél
-                      </label>
-                      <textarea
+                      <GdsTextarea
+                        name="own-goal"
                         id="own-goal"
+                        label="Saját cél"
                         disabled={!continuity.loaded}
-                        rows={2}
+                        autosize
+                        minRows={2}
                         maxLength={500}
                         value={playerGoalDraft}
-                        onChange={(event) =>
-                          setPlayerGoalDraft(event.target.value)
-                        }
+                        onChange={setPlayerGoalDraft}
                         placeholder="Például: edzés előtt elvégzem a bemelegítést."
                       />
-                      <label
-                        className={styles.label}
-                        htmlFor="goal-review-days"
-                      >
-                        Mikor nézzünk rá újra?
-                      </label>
-                      <select
+                      <WorkspaceChoiceSelect
                         id="goal-review-days"
+                        label="Mikor nézzünk rá újra?"
                         value={goalReviewDays}
-                        onChange={(event) =>
-                          setGoalReviewDays(event.target.value)
-                        }
-                      >
-                        <option value="7">Egy hét múlva</option>
-                        <option value="14">Két hét múlva</option>
-                        <option value="28">Négy hét múlva</option>
-                        <option value="none">Ne emlékeztess</option>
-                      </select>
+                        onChange={setGoalReviewDays}
+                        options={[
+                          { value: "7", label: "Egy hét múlva" },
+                          { value: "14", label: "Két hét múlva" },
+                          { value: "28", label: "Négy hét múlva" },
+                          { value: "none", label: "Ne emlékeztess" },
+                        ]}
+                      />
                       <GdsButton
                         className={styles.primary}
                         type="submit"
@@ -5686,19 +5674,12 @@ export default function HabiWorkspace() {
                               </GdsButton>
                               {exportingGoalId === record.id && (
                                 <div className={styles.formGroup}>
-                                  <label className={styles.label}>
-                                    <input
-                                      type="checkbox"
-                                      checked={includeGoalHistory}
-                                      onChange={(event) =>
-                                        setIncludeGoalHistory(
-                                          event.target.checked,
-                                        )
-                                      }
-                                    />
-                                    A cél módosításait, állapotait és
-                                    visszatekintéseit is hozzáadom
-                                  </label>
+                                  <GdsCheckbox
+                                    name="include-goal-history"
+                                    label="A cél módosításait, állapotait és visszatekintéseit is hozzáadom"
+                                    checked={includeGoalHistory}
+                                    onChange={setIncludeGoalHistory}
+                                  />
                                   <p className={styles.muted}>
                                     A fájl csak a saját eszközödre töltődik le.
                                   </p>
