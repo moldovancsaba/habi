@@ -4,6 +4,7 @@ import { type FormEvent, useEffect, useState } from "react";
 import styles from "./workspace.module.css";
 import { KidexConductorAccess } from "./kidex-conductors";
 import { ConfirmDialog, StateBlock } from "@sovereignsquad/gds/client";
+import { WorkspaceLogoutButton } from "../workspace-gds-controls";
 
 type State = "loading" | "signed-out" | "denied" | "ready" | "error";
 type Role = "player" | "parent" | "coach";
@@ -471,13 +472,7 @@ export default function AdminConsole() {
           </a>
           <p>Adminisztráció</p>
           {state !== "loading" && (
-            <button
-              className={styles.secondary}
-              type="button"
-              onClick={() => void logOutFromHabi()}
-            >
-              Kilépés
-            </button>
+            <WorkspaceLogoutButton onLogout={logOutFromHabi} />
           )}
         </header>
         <section
