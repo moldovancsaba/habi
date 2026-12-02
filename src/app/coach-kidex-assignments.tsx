@@ -196,12 +196,13 @@ export function CoachKidexAssignments({
                         entry.templateId === item.templateId &&
                         entry.version === item.templateVersion,
                     )?.title ?? "KIDEX kérdőív"}{" "}
-                    · {item.status === "active"
+                    ·{" "}
+                    {item.status === "active"
                       ? "Aktív"
                       : item.status === "expired"
                         ? "Lejárt"
-                        : "Visszavonva"} ·{" "}
-                    {item.conductorIdentityHash.slice(0, 10)}
+                        : "Visszavonva"}{" "}
+                    · {item.conductorIdentityHash.slice(0, 10)}
                     {item.expiresAt
                       ? ` · lejár ${new Date(item.expiresAt).toLocaleDateString("hu-HU")}`
                       : ""}
