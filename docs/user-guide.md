@@ -128,6 +128,10 @@ Upload a PDF result, record extracted fields with their original page numbers, a
 
 Review the granted Habi role and organization, then continue through DoneIsBetter SSO to bind it to the verified signed-in identity. Invitation acceptance does not match accounts by email.
 
+## AI Coach conversations and profile
+
+Use the GDS conversation, source, review and profile controls to ask questions, open cited records, request coach review, save personal memory, correct outdated profile facts and leave optional recommendation feedback. Existing access and source-review rules remain in force.
+
 ## Routine history and knowledge review
 
 Routine history uses the General Design System (GDS) actions and text field for trying, pausing and editing routines. Knowledge review and submission use GDS text fields, review actions and approval checkboxes. Coach record sharing uses GDS actions; disabled and busy states remain visible while requests are in progress. These controls do not change who may access or publish data.

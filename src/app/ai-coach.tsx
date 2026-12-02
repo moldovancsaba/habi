@@ -1,7 +1,9 @@
 "use client";
 import {
+  Button as GdsButton,
   FloatingActionPlacement,
   SemanticButton,
+  Textarea as GdsTextarea,
 } from "@sovereignsquad/gds/client";
 import {
   createContext,
@@ -500,7 +502,7 @@ function CoachPanel({
     return (
       <div className={styles.sources}>
         {refs.map((ref) => (
-          <button
+          <GdsButton
             className={styles.sourceButton}
             type="button"
             key={`${ref.id}-${ref.revision}`}
@@ -509,7 +511,7 @@ function CoachPanel({
             Forrás ·{" "}
             {ref.id.startsWith("habi-") ? "Habi-tartalom" : ref.id.slice(0, 8)}{" "}
             · v{ref.revision}
-          </button>
+          </GdsButton>
         ))}
       </div>
     );
@@ -530,17 +532,17 @@ function CoachPanel({
             )}
           </div>
         ))}
-        <label htmlFor={`review-${turn.id}`}>Ellenőrzés indoklása</label>
-        <textarea
+        <GdsTextarea
+          label="Ellenőrzés indoklása"
           id={`review-${turn.id}`}
           maxLength={2000}
           value={reviewNotes[turn.id] ?? ""}
           onChange={(e) =>
-            setReviewNotes({ ...reviewNotes, [turn.id]: e.target.value })
+            setReviewNotes({ ...reviewNotes, [turn.id]: e.currentTarget.value })
           }
         />
         {["approved", "rejected"].map((decision) => (
-          <button
+          <GdsButton
             type="button"
             key={decision}
             disabled={
@@ -566,7 +568,7 @@ function CoachPanel({
             }
           >
             {decision === "approved" ? "Jóváhagyom" : "Elutasítom"}
-          </button>
+          </GdsButton>
         ))}
       </article>
     );
@@ -638,7 +640,7 @@ function CoachPanel({
             ["recommendations", "Javaslatok"],
             ...(role === "coach" ? [["reviews", "Ellenőrzés"]] : []),
           ].map(([id, label]) => (
-            <button
+            <GdsButton
               type="button"
               key={id}
               aria-current={tab === id ? "page" : undefined}
@@ -654,7 +656,7 @@ function CoachPanel({
               }}
             >
               {label}
-            </button>
+            </GdsButton>
           ))}
         </nav>
         {notice && (
@@ -690,7 +692,7 @@ function CoachPanel({
               </summary>
               <div className={styles.history}>
                 {threads.map((t) => (
-                  <button
+                  <GdsButton
                     type="button"
                     key={t.id}
                     onClick={() =>
@@ -705,10 +707,10 @@ function CoachPanel({
                       : ""}
                     {t.opening.split("\n")[0]} ·{" "}
                     {new Date(t.updatedAt).toLocaleString("hu-HU")}
-                  </button>
+                  </GdsButton>
                 ))}
                 {olderThreads && (
-                  <button
+                  <GdsButton
                     type="button"
                     onClick={() =>
                       void run(async () => {
@@ -721,17 +723,17 @@ function CoachPanel({
                     }
                   >
                     Régebbi beszélgetések
-                  </button>
+                  </GdsButton>
                 )}
               </div>
             </details>
-            <button
+            <GdsButton
               type="button"
               disabled={busy}
               onClick={() => void run(() => send("", true))}
             >
               Új beszélgetés erről a tartalomról
-            </button>
+            </GdsButton>
             {thread &&
               (turns.length > 0 ? (
                 <details className={styles.assistant}>
@@ -745,7 +747,7 @@ function CoachPanel({
                 </article>
               ))}
             {older && (
-              <button
+              <GdsButton
                 type="button"
                 onClick={() =>
                   void run(async () => {
@@ -758,7 +760,7 @@ function CoachPanel({
                 }
               >
                 Korábbi üzenetek betöltése
-              </button>
+              </GdsButton>
             )}
             {turns.map((turn) => (
               <section key={turn.id} className={styles.turn}>
@@ -860,7 +862,7 @@ function CoachPanel({
                               A válasz most nem készült el. A kérdésed
                               megmaradt.
                             </p>
-                            <button
+                            <GdsButton
                               type="button"
                               disabled={busy || readOnly}
                               onClick={() =>
@@ -868,7 +870,7 @@ function CoachPanel({
                               }
                             >
                               Újra kérdezem
-                            </button>
+                            </GdsButton>
                           </>
                         )}
                       {turn.answer?.reply ? (
@@ -993,7 +995,7 @@ function CoachPanel({
                                       <li key={text}>{text}</li>
                                     ))}
                                   </ul>
-                                  <button
+                                  <GdsButton
                                     type="button"
                                     onClick={() => {
                                       composer.current?.focus();
@@ -1004,7 +1006,7 @@ function CoachPanel({
                                     }}
                                   >
                                     Válaszolok
-                                  </button>
+                                  </GdsButton>
                                 </div>
                               )}
                             </>
@@ -1019,7 +1021,7 @@ function CoachPanel({
                           {turn.reviewState === "requested" ? (
                             <p>Az ellenőrzési kérés elküldve.</p>
                           ) : role !== "coach" ? (
-                            <button
+                            <GdsButton
                               type="button"
                               disabled={busy}
                               onClick={() =>
@@ -1036,7 +1038,7 @@ function CoachPanel({
                             >
                               Ezt a választ és forrásait megosztom edzői
                               ellenőrzésre
-                            </button>
+                            </GdsButton>
                           ) : (
                             reviewCard(turn)
                           )}
@@ -1065,15 +1067,15 @@ function CoachPanel({
                   void run(() => send(question));
                 }}
               >
-                <label htmlFor="coach-question">Írj a Habi AI-edzőnek</label>
-                <textarea
+                <GdsTextarea
+                  label="Írj a Habi AI-edzőnek"
                   ref={composer}
                   id="coach-question"
                   disabled={busy}
                   value={question}
                   maxLength={2000}
                   rows={3}
-                  onChange={(e) => setQuestion(e.target.value)}
+                  onChange={(e) => setQuestion(e.currentTarget.value)}
                   placeholder="Kérdezz, mondd el, mi változott, vagy jelezd, mi segített."
                 />
                 <div className={styles.suggestions}>
@@ -1082,22 +1084,22 @@ function CoachPanel({
                     "Milyen korábbi adatok kapcsolódnak ehhez?",
                     "Mit próbálhatnék ki?",
                   ].map((text) => (
-                    <button
+                    <GdsButton
                       type="button"
                       key={text}
                       onClick={() => setQuestion(text)}
                     >
                       {text}
-                    </button>
+                    </GdsButton>
                   ))}
                 </div>
-                <button
+                <GdsButton
                   className={styles.primary}
                   type="submit"
                   disabled={busy || !question.trim()}
                 >
                   Üzenet elküldése
-                </button>
+                </GdsButton>
               </form>
             )}
           </>
@@ -1169,7 +1171,7 @@ function CoachPanel({
                       </details>
                     )}
                     {item.canManage !== false && (
-                      <button
+                      <GdsButton
                         type="button"
                         disabled={busy}
                         onClick={() =>
@@ -1193,14 +1195,14 @@ function CoachPanel({
                         }
                       >
                         Ne használd a továbbiakban
-                      </button>
+                      </GdsButton>
                     )}
                   </>
                 )}
               </article>
             ))}
             {history.nextCursor && (
-              <button
+              <GdsButton
                 type="button"
                 disabled={busy}
                 onClick={() =>
@@ -1216,7 +1218,7 @@ function CoachPanel({
                 }
               >
                 Korábbi üzenetek
-              </button>
+              </GdsButton>
             )}
           </>
         )}
@@ -1257,14 +1259,12 @@ function CoachPanel({
                 });
               }}
             >
-              <label htmlFor="coach-memory">
-                Mit szeretnél, hogy Habi megjegyezzen?
-              </label>
-              <textarea
+              <GdsTextarea
+                label="Mit szeretnél, hogy Habi megjegyezzen?"
                 id="coach-memory"
                 maxLength={2000}
                 value={memory}
-                onChange={(e) => setMemory(e.target.value)}
+                onChange={(e) => setMemory(e.currentTarget.value)}
               />
               <SemanticButton
                 action="save"
@@ -1292,7 +1292,7 @@ function CoachPanel({
                   </details>
                 )}
                 {fact.status === "candidate" && (
-                  <button
+                  <GdsButton
                     type="button"
                     disabled={busy}
                     onClick={() =>
@@ -1309,9 +1309,9 @@ function CoachPanel({
                     }
                   >
                     Ezt megjegyezheted
-                  </button>
+                  </GdsButton>
                 )}
-                <button
+                <GdsButton
                   type="button"
                   onClick={() => {
                     setEditing(fact);
@@ -1319,7 +1319,7 @@ function CoachPanel({
                   }}
                 >
                   Pontosítom / már nem aktuális
-                </button>
+                </GdsButton>
                 {editing?.id === fact.id && (
                   <form
                     onSubmit={(e) => {
@@ -1338,14 +1338,12 @@ function CoachPanel({
                       });
                     }}
                   >
-                    <label htmlFor="coach-correction">
-                      Mi változott, vagy mit pontosítanál?
-                    </label>
-                    <textarea
+                    <GdsTextarea
+                      label="Mi változott, vagy mit pontosítanál?"
                       id="coach-correction"
                       maxLength={2000}
                       value={correction}
-                      onChange={(e) => setCorrection(e.target.value)}
+                      onChange={(e) => setCorrection(e.currentTarget.value)}
                     />
                     <SemanticButton
                       action="save"
@@ -1377,12 +1375,12 @@ function CoachPanel({
               </article>
             ))}
             {profile && profile.facts.length > factLimit && (
-              <button
+              <GdsButton
                 type="button"
                 onClick={() => setFactLimit(factLimit + 20)}
               >
                 További profilinformációk
-              </button>
+              </GdsButton>
             )}
           </>
         )}
@@ -1414,23 +1412,21 @@ function CoachPanel({
                 {r.feedback && (
                   <p>Legutóbbi döntésed: {feedbackLabels[r.feedback]}</p>
                 )}
-                <label htmlFor={`feedback-${r.id}`}>
-                  Saját megjegyzés (nem kötelező)
-                </label>
-                <textarea
+                <GdsTextarea
+                  label="Saját megjegyzés (nem kötelező)"
                   id={`feedback-${r.id}`}
                   maxLength={2000}
                   value={feedbackNotes[r.id] ?? ""}
                   onChange={(e) =>
                     setFeedbackNotes({
                       ...feedbackNotes,
-                      [r.id]: e.target.value,
+                      [r.id]: e.currentTarget.value,
                     })
                   }
                 />
                 <div className={styles.suggestions}>
                   {Object.entries(feedbackLabels).map(([value, label]) => (
-                    <button
+                    <GdsButton
                       type="button"
                       key={value}
                       disabled={busy}
@@ -1450,7 +1446,7 @@ function CoachPanel({
                       }
                     >
                       {label}
-                    </button>
+                    </GdsButton>
                   ))}
                 </div>
                 <AiCoachButton
