@@ -6,9 +6,15 @@
 
 Governance record schema: each gate is `unverified` with null evidence fields, or `approved` with non-empty `evidenceRef`, `approvedBy`, `scope`, and parseable `approvedAt`. A malformed/missing registry causes dependency failure at startup. Approval changes are reviewed source changes with linked evidence; they must never be guessed from imported KIDEX content. Existing instrument digest and version remain stable when governance metadata changes.
 
-**Version:** Production v0.2.46 (`86809321be4fc36f60d20e9c24fe8ce4988d6e65`)
+**Version:** v0.2.47 release candidate; current Production v0.2.46
 **Reviewed:** 2026-12-02  
 **Implementation:** `src/lib/kidex`, `src/lib/workflows/kidex-*`, `src/app/api/kidex`, `src/app/api/v1/players/[playerId]/kidex-*`, `src/app/kidex-surveys.tsx`, `src/app/coach-kidex-assignments.tsx`, `src/app/kidex-results.tsx`.
+
+## KIDEX AI Coach source adapter · v0.2.47
+
+`collectCoachSources` calls `publishedKidexSources` only for parent/coach principals. The adapter checks `requireKidexCapability(role, "kidex_results")`; `CAPABILITY_DISABLED` omits this optional source and other failures propagate. It queries same-tenant/player completed and published attempts, resolves the exact published template version, requires its SHA-256 digest and valid timestamps, and derives the same score projection used by the assessment workflow. The source ID is deterministic from result ID and projection digest. Metadata includes result revision, template/instrument version, publication revision, digest and timestamps. Source text contains only the approved aggregate projection and safety boundary, never item prompts or raw answers.
+
+Existing AI Coach source verification is reused before provider invocation and before output acceptance. Exact ID/revision matching means an unpublished, withdrawn, changed or no-longer-authorized projection cannot satisfy a queued source reference. The worker's separate `ai_coach` capability check remains required. No new public endpoint, frontend interaction, migration or provider retry path is introduced. CI covers capability omission, published projection lineage, exclusion of answer content, and stale publication rejection; Production KIDEX switches remain owner-controlled and disabled.
 
 ## Application/API boundary
 

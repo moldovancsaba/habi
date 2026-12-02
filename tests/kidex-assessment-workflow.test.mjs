@@ -24,6 +24,8 @@ import {
   reviewAssignedKidexResult,
   publishAssignedKidexResult,
 } from "../src/lib/workflows/kidex-assessments.mjs";
+import { collectCoachSources } from "../src/lib/workflows/coach-memory.mjs";
+import { verifyCoachSources } from "../src/lib/workflows/ai-coach.mjs";
 
 const uri = process.env.HABI_TEST_MONGODB_URI;
 const localMongo = (() => {
@@ -342,6 +344,72 @@ test("coach assignment fences Conductor completion and exposes only completed at
     });
     assert.equal(afterPublish.items.length, 1);
     assert.equal(afterPublish.items[0].responses.length, 1);
+    const coachActor = await db
+      .collection("actors")
+      .findOne({ id: coach.actorId, status: "active" });
+    const coachPrincipal = {
+      ...coach,
+      accessRevision: coachActor.accessRevision,
+    };
+    const coachCapability = db.collection("habi_kidex_capabilities");
+    await coachCapability.updateOne(
+      { _id: "coach.kidex_results" },
+      { $set: { enabled: false } },
+    );
+    const disabledSources = await collectCoachSources(
+      db,
+      coachPrincipal,
+      "seed-player-001",
+    );
+    assert.ok(
+      !disabledSources.sources.some((source) => source.kind === "kidex_result"),
+    );
+    await coachCapability.updateOne(
+      { _id: "coach.kidex_results" },
+      { $set: { enabled: true } },
+    );
+    const authorizedSources = await collectCoachSources(
+      db,
+      coachPrincipal,
+      "seed-player-001",
+    );
+    const kidexSource = authorizedSources.sources.find(
+      (source) => source.kind === "kidex_result",
+    );
+    assert.ok(kidexSource);
+    assert.equal(kidexSource.kidexResult.resultId, completed.attempt.id);
+    assert.equal(
+      kidexSource.kidexResult.resultRevision,
+      publishedResult.attempt.revision,
+    );
+    assert.match(kidexSource.kidexResult.projectionDigest, /^[a-f0-9]{64}$/);
+    assert.ok(!kidexSource.text.includes("Hogy érzed magad?"));
+    assert.ok(!kidexSource.text.includes("Hangulat"));
+    const staleRef = {
+      id: kidexSource.id,
+      revision: kidexSource.revision,
+      span: null,
+    };
+    await db
+      .collection("habi_kidex_attempts")
+      .updateOne(
+        { id: completed.attempt.id, resultStatus: "published" },
+        { $set: { resultStatus: "approved" } },
+      );
+    await assert.rejects(
+      verifyCoachSources(db, coachPrincipal, "seed-player-001", [staleRef]),
+      (error) => error.code === "NOT_FOUND",
+    );
+    await db
+      .collection("habi_kidex_attempts")
+      .updateOne(
+        { id: completed.attempt.id, resultStatus: "approved" },
+        { $set: { resultStatus: "published" } },
+      );
+    await coachCapability.updateOne(
+      { _id: "coach.kidex_results" },
+      { $set: { enabled: false } },
+    );
     await assert.rejects(
       listPublishedKidexResults({
         db,
@@ -388,6 +456,9 @@ test("coach assignment fences Conductor completion and exposes only completed at
       (error) => error.code === "NOT_FOUND",
     );
   } finally {
+    await db
+      .collection("habi_kidex_capabilities")
+      .updateOne({ _id: "coach.kidex_results" }, { $set: { enabled: false } });
     if (assignmentId) {
       await db.collection("habi_kidex_attempts").deleteMany({ assignmentId });
       await db

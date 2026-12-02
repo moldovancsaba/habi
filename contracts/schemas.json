@@ -8522,6 +8522,23 @@
         "eventKind": {
           "type": "string",
           "maxLength": 100
+        },
+        "kidexResult": {
+          "type": "object",
+          "properties": {
+            "resultId": { "type": "string", "maxLength": 128 },
+            "resultRevision": { "type": "integer", "minimum": 1 },
+            "templateId": { "type": "string", "maxLength": 128 },
+            "templateVersion": { "type": "integer", "minimum": 1 },
+            "instrumentId": { "anyOf": [{ "type": "string", "maxLength": 128 }, { "type": "null" }] },
+            "instrumentVersion": { "anyOf": [{ "type": "string", "maxLength": 40 }, { "type": "null" }] },
+            "publicationRevision": { "type": "integer", "minimum": 1 },
+            "projectionDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "completedAt": { "type": "string", "format": "date-time" },
+            "publishedAt": { "type": "string", "format": "date-time" }
+          },
+          "required": ["resultId", "resultRevision", "templateId", "templateVersion", "instrumentId", "instrumentVersion", "publicationRevision", "projectionDigest", "completedAt", "publishedAt"],
+          "additionalProperties": false
         }
       },
       "required": [

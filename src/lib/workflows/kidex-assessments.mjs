@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { HabiApiError } from "../api/error-response.mjs";
+import { scoreKidexResult as score } from "../kidex/scoring.mjs";
 import { runIdempotentCommand } from "../database/idempotent-command.mjs";
 import { validateContractDocument } from "../database/contract-validation.mjs";
 import { hasAssignedKidexConductorAccess } from "../kidex/authority.mjs";
@@ -75,58 +76,6 @@ async function publishedContent(db, assignment, session) {
   );
   if (!version) throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
   return version.content;
-}
-function score(content, answers) {
-  const valueById = new Map(
-    answers.map((answer) => [answer.itemId, answer.value]),
-  );
-  const domains = { movement: [], social: [], mental: [] };
-  for (const section of content.sections) {
-    if (!Object.hasOwn(domains, section.domain)) continue;
-    for (const item of content.items.filter(
-      (candidate) => candidate.sectionId === section.id,
-    )) {
-      const value = valueById.get(item.id);
-      if (
-        item.type === "rating" &&
-        Number.isSafeInteger(value) &&
-        value >= 1 &&
-        value <= 6
-      )
-        domains[section.domain].push(value);
-    }
-  }
-  const averages = Object.fromEntries(
-    Object.entries(domains).map(([domain, values]) => [
-      domain,
-      values.length
-        ? Number(
-            (
-              values.reduce((sum, value) => sum + value, 0) / values.length
-            ).toFixed(4),
-          )
-        : null,
-    ]),
-  );
-  const weights = { movement: 0.5, social: 0.3, mental: 0.2 };
-  const ski =
-    content.scoringModelRef === "kidex-standard-0.5-0.3-0.2-v1" &&
-    Object.values(averages).every((value) => value !== null)
-      ? Number(
-          Object.entries(weights)
-            .reduce(
-              (total, [domain, weight]) => total + averages[domain] * weight,
-              0,
-            )
-            .toFixed(4),
-        )
-      : null;
-  return {
-    domainAverages: averages,
-    ski,
-    answered: answers.length,
-    total: content.items.length,
-  };
 }
 function attemptDto(attempt) {
   return {

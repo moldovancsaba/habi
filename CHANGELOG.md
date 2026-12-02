@@ -15,6 +15,11 @@
 
 # Habi change and release notes
 
+## 0.2.47 — 2026-12-02
+
+- Add optional, role-gated KIDEX published-result projections to parent/coach AI Coach context. Worker source revalidation rejects unpublished or stale revisions; prompts and raw answers are excluded.
+- Exact-SHA CI and Production deployment evidence will be recorded after the release gate completes. No KIDEX capability or real athlete/survey data changed.
+
 ## 0.2.46 — 2026-12-02
 
 - Add fail-closed rights, population, consent, and scoring-parity approval gates for publishing sourced KIDEX instruments. Keep immutable source content/digests separate from governance status; allow draft editing and display actionable GDS blocker states.

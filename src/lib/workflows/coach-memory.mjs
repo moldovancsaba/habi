@@ -13,6 +13,8 @@ import assessments from "../content/coach-assessments-v1.json" with {
 import { ownGoalLineageStatus, ownGoalText } from "./goal-lineage.mjs";
 import { checkinMetrics } from "./checkin-chart.mjs";
 import { validateContractDocument } from "../database/contract-validation.mjs";
+import { scoreKidexResult } from "../kidex/scoring.mjs";
+import { requireKidexCapability } from "./kidex-capabilities.mjs";
 
 export const coachPages = {
   overview: [
@@ -215,6 +217,112 @@ const permitted = (principal, collection, doc, publications) => {
     );
   return true;
 };
+
+async function publishedKidexSources(db, principal, playerId, session) {
+  if (!["parent", "coach"].includes(principal.role)) return [];
+  try {
+    await requireKidexCapability(db, principal.role, "kidex_results");
+  } catch (error) {
+    if (error?.code === "CAPABILITY_DISABLED") return [];
+    throw error;
+  }
+  const options = session ? { session } : undefined;
+  const attempts = await db
+    .collection("habi_kidex_attempts")
+    .find(
+      {
+        tenantId: principal.tenantId,
+        playerId,
+        status: "completed",
+        resultStatus: "published",
+        publishedAt: { $type: "string" },
+      },
+      options,
+    )
+    .sort({ publishedAt: -1, id: -1 })
+    .limit(20)
+    .toArray();
+  const sources = [];
+  for (const attempt of attempts) {
+    const template = await db
+      .collection("habi_kidex_survey_templates")
+      .findOne(
+        { tenantId: principal.tenantId, id: attempt.templateId },
+        options,
+      );
+    const version = template?.publishedVersions.find(
+      (item) => item.version === attempt.templateVersion,
+    );
+    if (
+      !version ||
+      !Number.isSafeInteger(attempt.revision) ||
+      typeof version.digest !== "string" ||
+      !/^[a-f0-9]{64}$/.test(version.digest) ||
+      typeof attempt.completedAt !== "string" ||
+      !Number.isFinite(Date.parse(attempt.completedAt)) ||
+      typeof attempt.publishedAt !== "string" ||
+      !Number.isFinite(Date.parse(attempt.publishedAt))
+    )
+      continue;
+    const instrumentRef = version.content.sourceInstrumentRef;
+    const projection = {
+      schemaVersion: 1,
+      resultId: attempt.id,
+      resultRevision: attempt.revision,
+      templateId: attempt.templateId,
+      templateVersion: version.version,
+      templateDigest: version.digest,
+      instrumentId: instrumentRef?.instrumentId ?? null,
+      instrumentVersion: instrumentRef?.version ?? null,
+      completedAt: attempt.completedAt,
+      publishedAt: attempt.publishedAt,
+      score: scoreKidexResult(version.content, attempt.answers),
+    };
+    const projectionDigest = hash(projection);
+    const sourceMetadata = {
+      resultId: attempt.id,
+      resultRevision: attempt.revision,
+      templateId: attempt.templateId,
+      templateVersion: version.version,
+      instrumentId: projection.instrumentId,
+      instrumentVersion: projection.instrumentVersion,
+      publicationRevision: attempt.revision,
+      projectionDigest,
+      completedAt: attempt.completedAt,
+      publishedAt: attempt.publishedAt,
+    };
+    const domainSummary = Object.entries(projection.score.domainAverages)
+      .filter(([, value]) => value !== null)
+      .map(([domain, value]) => `${domain}: ${value}/6`)
+      .join("; ");
+    const scoreSummary =
+      projection.score.ski === null
+        ? `Nincs standard összpontszám; rögzített válaszok: ${projection.score.answered}/${projection.score.total}.`
+        : `Rögzített standard összpontszám: ${projection.score.ski}/6; ${domainSummary}.`;
+    const text = [
+      "Közzétett és Conductor által ellenőrzött KIDEX felmérés-eredmény.",
+      `Kérdőív: ${version.content.title} · v${version.version}.`,
+      `Befejezve: ${attempt.completedAt} · közzétéve: ${attempt.publishedAt}.`,
+      scoreSummary,
+      "Ez a rögzített felmérési eredmény nem diagnózis, klinikai értékelés vagy edzéselőírás.",
+      `Projection SHA-256: ${projectionDigest}.`,
+    ].join("\n");
+    sources.push({
+      id: `kidex-result-${attempt.id}-${projectionDigest}`,
+      revision: attempt.revision,
+      span: null,
+      kind: "kidex_result",
+      title: `KIDEX eredmény · ${version.content.title}`.slice(0, 200),
+      text: text.slice(0, 4000),
+      at: attempt.publishedAt,
+      role: "KIDEX Conductor",
+      eventKind: "kidex.result.published",
+      kidexResult: sourceMetadata,
+    });
+  }
+  return sources;
+}
+
 function readableText(collection, doc) {
   if (collection === "checkin_results")
     return doc.answerCodes
@@ -355,6 +463,9 @@ export async function collectCoachSources(
       });
     }
   }
+  sources.push(
+    ...(await publishedKidexSources(db, principal, playerId, session)),
+  );
   const events = await db
     .collection("habi_coach_profile_events")
     .find(conversationScope, options)
