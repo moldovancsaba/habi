@@ -6,12 +6,17 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Unreleased
 
-- Persist expired KIDEX assignments as auditable history and allow safe coach reissue of the same published survey version.
-- Align Node.js 24 across local development, GitHub Actions and Vercel; require successful exact-SHA CI before the authenticated Production release command runs.
-- Fail closed when tenant bootstrap references draft controller/retention policies; expose readiness through GDS status and confirmation surfaces. Owner/legal approval remains required.
-- Upgrade GDS, accessibility and compliance dependencies together to 6.12.0; package export review confirms the metro/event timeline gap remains.
-- Correct the migration-store authority test fixture to recognize the separate 023, 024 and 026 ledger checks.
-- Add caller-scoped KIDEX access status and a GDS role-aware entry/denial surface for Conductor and Superadmin personas.
+No unreleased product changes are currently recorded.
+
+## v0.2.1 — Production access and command recovery · 2026-12-02
+
+Pre-1.0 patch release. See the [versioned release record](docs/releases/v0.2.1.md) for source scope, CI, deployment and operational limits.
+
+- Adds a caller-only KIDEX access API and role-aware GDS navigation for Conductors and Habi admins.
+- Preserves survey and assigned-assessment command keys and exact request bodies after uncertain responses; retries cannot silently become new writes.
+- Adds a fail-closed policy gate for new tenant activation and aligns GDS/accessibility/compliance packages at 6.12.0.
+- Adds assignment-expiry/reissue source and a Node 24 exact-SHA Production release gate. Migration 026 still requires authenticated admin apply/readback before expiry behavior is active on Production data.
+- Leaves controller/retention approval, full KIDEX parity, global function controls, player result UI and whole-app GDS adoption open.
 
 ## v0.2.0 — KIDEX survey and assigned assessment foundation · 2026-12-02
 
