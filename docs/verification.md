@@ -1,3 +1,7 @@
+## Habi v0.2.41 · 2026-12-02
+
+Exact-SHA GitHub CI [46971958954](https://github.com/moldovancsaba/habi/actions/runs/46971958954) passed configured lanes, including lint, typecheck, build and application checks. No test suites were run locally. Production aliases reported `/api/health` and `/api/ready` HTTP 200 and anonymous `/api/kidex/access` HTTP 401. The player daily check-in panel now uses GDS 6.13.0 SectionPanel. This release gate and endpoint check do not prove full signed-in task completion or accessibility acceptance. No athlete/KIDEX data changed.
+
 ## Habi v0.2.40 · 2026-12-02
 
 Exact-SHA GitHub CI [46969206776](https://github.com/moldovancsaba/habi/actions/runs/46969206776) passed configured lanes, including lint, typecheck, build and application checks. No test suites were run locally. Production aliases reported `/api/health` and `/api/ready` HTTP 200 and anonymous `/api/kidex/access` HTTP 401. Unsent observation navigation and AI Coach close prompts now use GDS confirmation dialogs. This verifies release gate and basic runtime endpoints, not full role-based UI/accessibility acceptance. No athlete/KIDEX data changed.

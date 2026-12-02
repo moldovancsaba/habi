@@ -1,6 +1,6 @@
 # Habi / KIDEX low-level design (LLD)
 
-**Version:** Production v0.2.40 (`3a413a06e68d66cd7b7f188fac2c3adfcefdf252`)
+**Version:** Production v0.2.41 (`58541870e98e25ee30a99126870c6daf56b3ea2a`)
 **Reviewed:** 2026-12-02  
 **Implementation:** `src/lib/kidex`, `src/lib/workflows/kidex-*`, `src/app/api/kidex`, `src/app/api/v1/players/[playerId]/kidex-*`, `src/app/kidex-surveys.tsx`, `src/app/coach-kidex-assignments.tsx`, `src/app/kidex-results.tsx`.
 

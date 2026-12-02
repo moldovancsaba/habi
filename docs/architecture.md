@@ -95,3 +95,8 @@ Routine history, knowledge review/entry, coach record sharing, interpretation re
 ## GDS confirmation flow (v0.2.40)
 
 The workspace unsent-observation navigation guard and AI Coach unsent-text close guard use the shared `ConfirmDialog` from `@sovereignsquad/gds/client`. The former preserves the pending draft when the user cancels navigation; the latter warns that unsent text is cleared after confirmation. Dialog choices are explicit and use the shared design-system interaction/accessibility contract. This change migrates these two flows only; remaining app-wide native controls and complete screen-level accessibility acceptance remain tracked separately. Release evidence is in [v0.2.40](releases/v0.2.40.md).
+
+
+## GDS check-in surface update (v0.2.41)
+
+The athlete daily check-in outer panel uses the GDS 6.13.0 `SectionPanel` from the client entry point. The check-in question order, auto-save, interrupted-session resume and existing same-origin API contract remain unchanged. Other local surfaces are still being migrated under #549.

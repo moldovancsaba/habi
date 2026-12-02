@@ -44,13 +44,15 @@
     ]
   },
   "releaseEvidence": {
-    "version": "0.2.40",
-    "sourceCommit": "3a413a06e68d66cd7b7f188fac2c3adfcefdf252",
-    "githubCiRun": "46969206776",
+    "version": "0.2.41",
+    "sourceCommit": "58541870e98e25ee30a99126870c6daf56b3ea2a",
+    "githubCiRun": "46971958954",
     "migratedFlows": [
       "workspace unsent observation navigation confirmation",
-      "AI Coach unsent text close confirmation"
+      "AI Coach unsent text close confirmation",
+      "athlete daily check-in SectionPanel"
     ],
+    "gdsVersion": "6.13.0",
     "fullApplicationAdoption": "partial"
   }
 }

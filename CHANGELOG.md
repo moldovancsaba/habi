@@ -6,7 +6,7 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.40](https://github.com/moldovancsaba/habi/releases/tag/v0.2.40) from exact source commit `3a413a06e68d66cd7b7f188fac2c3adfcefdf252`; see the [versioned release record](docs/releases/v0.2.40.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.41](https://github.com/moldovancsaba/habi/releases/tag/v0.2.41) from exact source commit `58541870e98e25ee30a99126870c6daf56b3ea2a`; see the [versioned release record](docs/releases/v0.2.41.md). Whole-app GDS adoption remains partial.
 
 
 
@@ -14,6 +14,11 @@ The current Production source release is [v0.2.40](https://github.com/moldovancs
 
 
 
+
+## v0.2.41 — GDS daily check-in section · Production · 2026-12-02
+
+- Replace the player daily check-in local panel with GDS 6.13.0 SectionPanel; preserve answer/save/resume behavior.
+- Exact-SHA CI [46971958954](https://github.com/moldovancsaba/habi/actions/runs/46971958954) passed. READY Production deployment [`dpl_84tTG8Spdy93EKpktHzH2QLPaBo7](https://vercel.com/narimato/habi/dpl_84tTG8Spdy93EKpktHzH2QLPaBo7) assigned all three aliases; health/readiness 200 and anonymous KIDEX access 401. No local test suites or athlete/KIDEX data changes. Whole-app GDS adoption remains partial.
 
 ## v0.2.40 — GDS unsent-text confirmations · Production · 2026-12-02
 
