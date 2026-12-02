@@ -131,10 +131,7 @@ export async function requireKidexCapabilityStore(db) {
       checksum: migration?.checksum,
     }),
     db
-      .listCollections(
-        { name: "habi_kidex_capabilities" },
-        { nameOnly: true },
-      )
+      .listCollections({ name: "habi_kidex_capabilities" }, { nameOnly: true })
       .hasNext(),
   ]);
   if (!migration || !applied || !collection)
