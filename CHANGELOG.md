@@ -6,11 +6,15 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.4](https://github.com/moldovancsaba/habi/releases/tag/v0.2.4). Migration 027 and capability activation remain pending; see the [versioned release record](docs/releases/v0.2.4.md).
+The current Production source release is [v0.2.5](https://github.com/moldovancsaba/habi/releases/tag/v0.2.5), commit `ca30df34253e749a5f183690bf9d214628cb6ffc`. Migration 027 and capability activation remain pending; see the [versioned release record](docs/releases/v0.2.5.md).
 
-## Unreleased
+## v0.2.5 — Clear Admin migration session recovery · Production · 2026-12-02
 
-- Make expired Admin sessions during the database update explicit, provide a re-authentication path, and explain safe idempotent retry. KIDEX migration/activation still requires a successful authenticated Admin run.
+Published from exact source commit `ca30df34253e749a5f183690bf9d214628cb6ffc`; exact-SHA CI [46925364715](https://github.com/moldovancsaba/habi/actions/runs/46925364715) passed. Guarded Vercel Production deployment [`dpl_GqyzA4At9axLGbG1LgoL4cyo2xfM`](https://vercel.com/narimato/habi/dpl_GqyzA4At9axLGbG1LgoL4cyo2xfM) is READY and assigned to all three production aliases; health/readiness returned 200 and anonymous KIDEX access returned 401.
+
+- Clearly identify an expired Admin session during a database update, explain that the outcome is unconfirmed, and offer a fresh SSO login plus safe idempotent retry.
+- This release does not apply migration 027 or enable KIDEX capabilities. Authenticated migration and console acceptance remain pending. No athlete/survey/attempt/answer/result data was modified.
+- No local test suites were run; automatic exact-SHA GitHub Actions checks passed. See the [versioned release and deployment record](docs/releases/v0.2.5.md).
 
 ## v0.2.4 — Global role/function capability controls · deployed source · 2026-12-02
 
