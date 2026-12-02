@@ -100,3 +100,8 @@ The workspace unsent-observation navigation guard and AI Coach unsent-text close
 ## GDS check-in surface update (v0.2.41)
 
 The athlete daily check-in outer panel uses the GDS 6.13.0 `SectionPanel` from the client entry point. The check-in question order, auto-save, interrupted-session resume and existing same-origin API contract remain unchanged. Other local surfaces are still being migrated under #549.
+
+
+## GDS player overview update (v0.2.42)
+
+The player overview now uses GDS 6.13.0 `SectionPanel` for the main surface, `SemanticButton` for check-in, timeline, goal, conversation and reminder actions, and `GdsInline` for action groups. Navigation destinations and existing reminder save/dismiss handlers remain unchanged. Other role-workspace local panels remain tracked under #549/#574.
