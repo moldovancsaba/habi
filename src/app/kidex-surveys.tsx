@@ -239,18 +239,26 @@ export default function KidexSurveys() {
     setError("");
     setNotice("");
     try {
-      const result = await json<Survey>(
-        await fetch(path, {
-          method,
-          credentials: "same-origin",
-          headers: {
-            "Content-Type": "application/json",
-            "Idempotency-Key": pending.key,
-          },
-          body: pending.serializedBody,
-          signal: AbortSignal.timeout(15000),
-        }),
-      );
+      const response = await fetch(path, {
+        method,
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": pending.key,
+        },
+        body: pending.serializedBody,
+        signal: AbortSignal.timeout(15000),
+      });
+      if (
+        !response.ok &&
+        response.status < 500 &&
+        response.status !== 408 &&
+        response.status !== 429
+      ) {
+        pendingCommandRef.current = null;
+        setPendingCommand(null);
+      }
+      const result = await json<Survey>(response);
       const item = result;
       pendingCommandRef.current = null;
       setPendingCommand(null);
@@ -264,7 +272,9 @@ export default function KidexSurveys() {
       return item;
     } catch (e) {
       setError(
-        `A mentés eredménye nem ismert. Ugyanennek a kérésnek az ismétlése biztonságos. ${message(e)}`,
+        pendingCommandRef.current
+          ? `A mentés eredménye nem ismert. Ugyanennek a kérésnek az ismétlése biztonságos. ${message(e)}`
+          : message(e),
       );
       return null;
     } finally {
