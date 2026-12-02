@@ -240,3 +240,8 @@ Commit `34cd94cfc776ceaa0229cbe384c61f7bb24f5ace` is live as READY Production de
 ## GDS player-switch confirmation · Production release 2026-12-02
 
 Commit `b3600ed9ddabe7fc4f41322f0c6bd88c6b0187cd` is live as READY Production deployment [`dpl_XZhvV7X2wD68FRVa4953yCQL9wH7`](https://vercel.com/narimato/habi/dpl_XZhvV7X2wD68FRVa4953yCQL9wH7), at `https://habi-2wrt4loww-narimato.vercel.app`. Exact-SHA GitHub CI [46933772476](https://github.com/moldovancsaba/habi/actions/runs/46933772476) passed. The guarded release assigned `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`; `/api/health` and `/api/ready` returned HTTP 200, and anonymous `/api/kidex/access` returned HTTP 401. No local suites were run. GDS Select and ConfirmDialog now govern the player-switch flow when an unsent observation would be discarded. See [v0.2.12 release notes](releases/v0.2.12.md).
+
+
+## Complete player-switch draft warning · Production release 2026-12-02
+
+Commit `5ce73869361ac3c41801918112b10fb3eb4f8865` is live as READY Production deployment [`dpl_4Sm6838K4tjyN2QfvG59Jf3Wn3gG`](https://vercel.com/narimato/habi/dpl_4Sm6838K4tjyN2QfvG59Jf3Wn3gG), at `https://habi-olduec7jh-narimato.vercel.app`. Exact-SHA GitHub CI [46934076250](https://github.com/moldovancsaba/habi/actions/runs/46934076250) passed. The guarded release assigned `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`; `/api/health` and `/api/ready` returned HTTP 200, and anonymous `/api/kidex/access` returned HTTP 401. The GDS confirmation now describes all local draft state that the player switch clears. No local suites were run. See [v0.2.13 release notes](releases/v0.2.13.md).

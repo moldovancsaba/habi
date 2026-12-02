@@ -6,7 +6,15 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.12](https://github.com/moldovancsaba/habi/releases/tag/v0.2.12) from exact source commit `b3600ed9ddabe7fc4f41322f0c6bd88c6b0187cd`; see the [versioned release record](docs/releases/v0.2.12.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.13](https://github.com/moldovancsaba/habi/releases/tag/v0.2.13) from exact source commit `5ce73869361ac3c41801918112b10fb3eb4f8865`; see the [versioned release record](docs/releases/v0.2.13.md). Whole-app GDS adoption remains partial.
+
+## v0.2.13 — Complete player-switch draft warning · Production · 2026-12-02
+
+Published from exact source commit `5ce73869361ac3c41801918112b10fb3eb4f8865`; exact-SHA CI [46934076250](https://github.com/moldovancsaba/habi/actions/runs/46934076250) passed. Guarded Vercel deployment [`dpl_4Sm6838K4tjyN2QfvG59Jf3Wn3gG`](https://vercel.com/narimato/habi/dpl_4Sm6838K4tjyN2QfvG59Jf3Wn3gG) is READY at `https://habi-olduec7jh-narimato.vercel.app` and assigned to all three production aliases. Health/readiness returned 200; anonymous KIDEX access returned 401.
+
+- Expand the GDS player-switch confirmation to cover unsaved observation, plan, material content, and selected material-correction source state that the action clears.
+- The dialog names draft categories and target player without exposing or logging content; cancel preserves current work and confirm clears/switches.
+- Whole-app GDS and representative-shell accessibility acceptance remain open in #574. No local test suites were run; no KIDEX or athlete data changed. See the [versioned release/deployment record](docs/releases/v0.2.13.md).
 
 ## v0.2.12 — GDS player-switch confirmation · Production · 2026-12-02
 
