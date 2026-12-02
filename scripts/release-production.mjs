@@ -1,7 +1,17 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 
 function run(command, args) {
   return execFileSync(command, args, { encoding: "utf8" }).trim();
+}
+
+function runCollectingOutput(command, args) {
+  const result = spawnSync(command, args, {
+    encoding: "utf8",
+    maxBuffer: 10 * 1024 * 1024,
+  });
+  if (result.error || result.status !== 0)
+    fail(`${command} failed while collecting its deployment receipt`);
+  return `${result.stdout ?? ""}\n${result.stderr ?? ""}`;
 }
 
 function fail(message) {
@@ -60,7 +70,11 @@ const successfulRun = runs.find(
 if (!successfulRun) fail(`CI / web has not succeeded for exact commit ${sha}`);
 
 console.log(`CI passed for ${sha}; creating the Production deployment.`);
-const deploymentOutput = run("vercel", ["deploy", "--prod", "--yes"]);
+const deploymentOutput = runCollectingOutput("vercel", [
+  "deploy",
+  "--prod",
+  "--yes",
+]);
 const deploymentUrl = deploymentOutput.match(
   /Production:\s+(https:\/\/[^\s]+)/,
 )?.[1];
