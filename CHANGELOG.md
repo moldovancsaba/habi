@@ -6,12 +6,18 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.37](https://github.com/moldovancsaba/habi/releases/tag/v0.2.37) from exact source commit `01e239f291cd52ad78fe7c2e7d19bf7859d316bd`; see the [versioned release record](docs/releases/v0.2.37.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.38](https://github.com/moldovancsaba/habi/releases/tag/v0.2.38) from exact source commit `f4b8924035f64d33c6d85265f94daa8ebcbc9169`; see the [versioned release record](docs/releases/v0.2.38.md). Whole-app GDS adoption remains partial.
 
 
 
 
 
+
+
+## v0.2.38 — GDS goal, routine and reflection fields · Production · 2026-12-02
+
+- Migrate own-goal replacement/edit/review, routine capture, and daily/weekly reflection controls to GDS components. Preserve existing save handlers, review schedules and diary records.
+- Exact-SHA GitHub CI [46967137886](https://github.com/moldovancsaba/habi/actions/runs/46967137886) passed. Guarded Vercel Production deployment [`dpl_5wPBnv8KDNbTSTEgnvvwbhFFG6T8`](https://vercel.com/narimato/habi/dpl_5wPBnv8KDNbTSTEgnvvwbhFFG6T8) is READY with all aliases assigned. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Other workspace fields and representative accessibility acceptance remain open. No local test suites were run; no athlete/KIDEX data changed.
 
 ## v0.2.37 — GDS athlete goal and support preparation fields · Production · 2026-12-02
 

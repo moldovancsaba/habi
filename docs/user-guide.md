@@ -165,4 +165,7 @@ Search the coach knowledge library, describe a topic in your own words, and opti
 
 ## Athlete goals and trusted-adult preparation
 
+Edit or replace an existing goal, record a review note, and choose a new check-in interval with GDS controls. You can also add a personal routine and save a daily or weekly reflection in your journal.
+
+
 Prepare a conversation with a trusted adult, preview the message and choose whether to save it to your diary. You can also set your own goal and a review interval, then choose whether to include goal history in a download. GDS controls preserve these user-controlled save and download actions.
