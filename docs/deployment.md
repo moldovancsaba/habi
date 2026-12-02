@@ -1,4 +1,8 @@
 # Habi deployment and operations
+## Habi v0.2.36 · GDS knowledge and guided entry fields · Production · 2026-12-02
+
+Source `d6cdf92fbeb592ba6085ac18259f7f0a5ce91805` passed exact-SHA [GitHub CI 46964936279](https://github.com/moldovancsaba/habi/actions/runs/46964936279). Guarded Vercel deployment [`dpl_EawttZEWcekuZKDy86hnveUJkt5m`](https://vercel.com/narimato/habi/dpl_EawttZEWcekuZKDy86hnveUJkt5m) reached READY at `https://habi-mzct1zum7-narimato.vercel.app` and was assigned to `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Knowledge search and guided-entry controls use GDS fields. No local test suites were run; no athlete/KIDEX data changed. See [v0.2.36 release notes](releases/v0.2.36.md).
+
 ## Habi v0.2.35 · GDS timeline filters · Production · 2026-12-02
 
 Source `935efa904ac0242e466e635b699cb40462cb7146` passed exact-SHA [GitHub CI 46964178724](https://github.com/moldovancsaba/habi/actions/runs/46964178724). Guarded Vercel deployment [`dpl_9PgySD4ZZEezEXALKGXRUy8BcRfN`](https://vercel.com/narimato/habi/dpl_9PgySD4ZZEezEXALKGXRUy8BcRfN) reached READY at `https://habi-bucex1tf6-narimato.vercel.app` and was assigned to `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Timeline event/source/time/day filters now use GDS controls. No local test suites were run; no athlete/KIDEX data changed. See [v0.2.35 release notes](releases/v0.2.35.md).

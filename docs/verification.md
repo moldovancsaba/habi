@@ -1,4 +1,8 @@
 # Habi — ellenőrzési napló
+## Habi v0.2.36 · 2026-12-02
+
+Exact-SHA GitHub CI [46964936279](https://github.com/moldovancsaba/habi/actions/runs/46964936279) passed its configured lanes, including lint, typecheck, build and application checks. No test suites were run locally. Production aliases reported `/api/health` and `/api/ready` HTTP 200 and anonymous `/api/kidex/access` HTTP 401. This verifies the release gate and basic runtime endpoints, not full role-based UI/accessibility acceptance. No athlete/KIDEX data changed.
+
 ## Habi v0.2.35 · 2026-12-02
 
 Exact-SHA GitHub CI [46964178724](https://github.com/moldovancsaba/habi/actions/runs/46964178724) passed its configured lanes, including lint, typecheck, build and application checks. No test suites were run locally. Production aliases reported `/api/health` and `/api/ready` HTTP 200 and anonymous `/api/kidex/access` HTTP 401. This verifies the release gate and basic runtime endpoints, not full role-based UI/accessibility acceptance. No athlete/KIDEX data changed.

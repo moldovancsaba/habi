@@ -158,3 +158,7 @@ Coach interpretation review uses a GDS rationale field, source-verification chec
 ## Event timeline filters
 
 Filter loaded events by type, source or time range, and select a day using the GDS controls. These filters change only the displayed timeline.
+
+## Knowledge search and guided entry
+
+Search the coach knowledge library, describe a topic in your own words, and optionally add a pain-location detail using GDS fields. The guided suggestions and support request retain their existing behavior.
