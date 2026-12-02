@@ -6,7 +6,14 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.15](https://github.com/moldovancsaba/habi/releases/tag/v0.2.15) from exact source commit `20764ac4cdf30a5dab9f028b08311e669a5c37cc`; see the [versioned release record](docs/releases/v0.2.15.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.16](https://github.com/moldovancsaba/habi/releases/tag/v0.2.16) from exact source commit `bc33991bfc07518cfa3af74dd07abb97ff12d0c4`; see the [versioned release record](docs/releases/v0.2.16.md). Whole-app GDS adoption remains partial.
+
+## v0.2.16 — GDS Admin sign-out · Production · 2026-12-02
+
+Published from exact source commit `bc33991bfc07518cfa3af74dd07abb97ff12d0c4`; exact-SHA CI [46937471637](https://github.com/moldovancsaba/habi/actions/runs/46937471637) passed. Guarded Vercel deployment [`dpl_986TduMMHhSBHXn1NnLTEghLSHXa`](https://vercel.com/narimato/habi/dpl_986TduMMHhSBHXn1NnLTEghLSHXa) is READY at `https://habi-dwpcncfol-narimato.vercel.app` and assigned to all three production aliases. Health/readiness returned 200; anonymous KIDEX access returned 401.
+
+- Replace the Admin Console's native logout button with the existing protected GDS `SemanticButton` logout control. Preserve the same-origin logout API and redirect.
+- #574 remains partial; other Admin and workspace surfaces still need screen-by-screen GDS migration and accessibility acceptance. No local test suites were run; GitHub CI ran configured checks. No athlete or KIDEX data changed. See the [versioned release record](docs/releases/v0.2.16.md).
 
 ## v0.2.15 — Confirm admin access revocation with GDS · Production · 2026-12-02
 
