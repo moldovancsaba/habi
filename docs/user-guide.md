@@ -179,3 +179,5 @@ Prepare a conversation with a trusted adult, preview the message and choose whet
 ## Monthly reflection
 
 Add an optional next-month focus and private note using the GDS fields. The saved reflection remains part of your diary and follows the existing draft and save behavior.
+
+Conductor rendszergazdáknak a globális funkciókapcsolók, assignment, forráskérdőívek publikálási kapuja és hibavisszaállítás részleteit a [KIDEX Conductor operations runbook](runbooks/kidex-conductor.md) foglalja össze.

@@ -4,6 +4,8 @@
 
 Original KIDEX Rapid 12 and Full 50 content remains pinned and digest-stable. Draft copies are available to Conductors, while publication fails closed until four approval records are backed by evidence: usage rights, intended population, consent basis, and scoring parity. The current gate states are recorded in [the governance registry](src/lib/content/kidex-instrument-governance-v1.json); no approval is inferred. See [architecture](docs/architecture.md), [HLD](docs/design/high-level-design.md), [LLD](docs/design/low-level-design.md), and the [user guide](docs/user-guide.md).
 
+Conductor activation, recovery and owner-input gates are documented in the [KIDEX Conductor operations runbook](docs/runbooks/kidex-conductor.md).
+
 A **Habi** repository tartalmazza a production alkalmazás forrását, amely a [habigoal.com](https://habigoal.com) címen fut. A `prototype/habi` könyvtár a különálló Prototype workspace review-prototípusa, nem a production forrás. A könyvtárnév megkülönbözteti a checkoutokat; a GitHub repository neve `habi` marad.
 
 A lokális és Production Node.js runtime **24.x**. A `main` push után a GitHub Actions fut; Vercel Git auto-deploy a `main` ágra le van tiltva. Production kiadás kizárólag a sikeres, azonos commit-SHA-ra futott `CI / web` után indítható a `npm run release:production` paranccsal. Részletek: [deployment eljárás](docs/deployment.md#versioned-application-release-procedure-v020).

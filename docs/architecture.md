@@ -127,3 +127,5 @@ The survey library maps `CAPABILITY_DISABLED` to explicit Hungarian guidance ins
 ## Direct KIDEX capability-settings path (v0.2.45)
 
 When an API returns `CAPABILITY_DISABLED`, the KIDEX library and assigned-assessment error states keep the GDS retry action and add a GDS `SemanticButton` to open `/kidex?view=capabilities`. This removes the navigation hunt while keeping the global toggle and athlete-assignment authorization separate. No capability value is changed by navigation.
+
+A KIDEX Conductor Production üzemeltetési sorrendjét, role boundary-ket, kikapcsolt funkcióállapotot, hibavisszaállítást és nyitott owner gate-eket a [Conductor operations runbook](runbooks/kidex-conductor.md) tartalmazza.
