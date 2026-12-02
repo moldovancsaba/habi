@@ -45,25 +45,13 @@ const repository = run("gh", [
   "--jq",
   ".nameWithOwner",
 ]);
-const runs = JSON.parse(
-  run("gh", [
-    "run",
-    "list",
-    "--repo",
-    repository,
-    "--workflow",
-    "contracts.yml",
-    "--commit",
-    sha,
-    "--limit",
-    "20",
-    "--json",
-    "headSha,status,conclusion",
-  ]),
+const checkRuns = JSON.parse(
+  run("gh", ["api", `repos/${repository}/commits/${sha}/check-runs`]),
 );
-const successfulRun = runs.find(
+const successfulRun = checkRuns.check_runs?.find(
   (item) =>
-    item.headSha === sha &&
+    item.name === "web" &&
+    item.head_sha === sha &&
     item.status === "completed" &&
     item.conclusion === "success",
 );
