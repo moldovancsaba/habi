@@ -118,3 +118,8 @@ Follow-up after the 2026-12-01 persona review: the 0.2.4 Conductor-only global c
 | Parent / Player | Their feature availability follows the role’s server-side switch. Existing Habi scope and account/job controls are not switched off with product features. | A disabled function is different from “no records”; the product request maps `CAPABILITY_DISABLED` to explicit user-facing copy. KIDEX result visibility still needs publication and relationship scope.   |
 
 The GDS console has loading, empty, unavailable/retry, confirmation, success, and conflict/reload states; the latest value is reloaded after any ambiguous PATCH result. Keyboard/screen-reader/zoom and narrow viewport acceptance evidence is still required through the project CI and release acceptance. This code-level review is not participant usability evidence.
+
+
+## Production capability evidence update — 2026-12-02
+
+After the Admin update, authenticated `GET /api/v1/conductor/capabilities` returned all 15 allowlisted settings at registry revision 15. This supersedes the earlier statement that the registry itself was unconfirmed. The Admin interface does not expose the `_habi_migrations` checksum receipt, so the exact applied migration checksum remains unverified. Every KIDEX function remains disabled, and no function was enabled. The full Conductor-to-family task path and usability acceptance remain unverified; this evidence does not close persona findings. See [current status](../current-status.md).
