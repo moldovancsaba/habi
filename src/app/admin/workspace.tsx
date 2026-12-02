@@ -35,6 +35,9 @@ type RoleRequest = {
   displayName: string;
   createdAt: string;
 };
+type PendingRevoke =
+  | { kind: "invitation"; id: string }
+  | { kind: "membership"; membership: Membership };
 type PolicyReadiness = {
   activationReady: boolean;
   blockers: string[];
@@ -68,6 +71,7 @@ export default function AdminConsole() {
     useState<PolicyReadiness | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmSetup, setConfirmSetup] = useState(false);
+  const [pendingRevoke, setPendingRevoke] = useState<PendingRevoke | null>(null);
   const [ownRole, setOwnRole] = useState<Role>("player");
   const [ownPlayerId, setOwnPlayerId] = useState("");
   const [ownPlayerName, setOwnPlayerName] = useState("");
@@ -391,53 +395,52 @@ export default function AdminConsole() {
     }
   }
 
-  async function revokeInvitation(invitationId: string) {
-    if (!window.confirm("Visszavonod ezt a még fel nem használt meghívót?"))
-      return;
-    setBusy(true);
-    setMessage("");
-    try {
-      await jsonResponse(
-        await fetch(
-          `/api/admin/invitations?id=${encodeURIComponent(invitationId)}`,
-          { method: "DELETE", credentials: "same-origin" },
-        ),
-      );
-      setInvitations((current) =>
-        current.map((item) =>
-          item.id === invitationId ? { ...item, status: "revoked" } : item,
-        ),
-      );
-      setMessage("A fel nem használt meghívót visszavontuk.");
-    } catch {
-      setMessage("A meghívó most nem vonható vissza. Frissítsd a listát.");
-    } finally {
-      setBusy(false);
-    }
+  function revokeInvitation(invitationId: string) {
+    setPendingRevoke({ kind: "invitation", id: invitationId });
   }
 
-  async function revokeMembership(membership: Membership) {
-    if (
-      !window.confirm(
-        "Visszavonod ezt a szerepkört? Az érintett munkamenetei megszűnnek.",
-      )
-    )
-      return;
+  function revokeMembership(membership: Membership) {
+    setPendingRevoke({ kind: "membership", membership });
+  }
+
+  async function confirmRevoke() {
+    if (!pendingRevoke || busy) return;
+    const action = pendingRevoke;
     setBusy(true);
     setMessage("");
     try {
-      await jsonResponse(
-        await fetch(
-          `/api/admin/memberships/${encodeURIComponent(membership.id)}`,
-          { method: "DELETE", credentials: "same-origin" },
-        ),
-      );
-      setMemberships((current) =>
-        current.filter((item) => item.id !== membership.id),
-      );
-      setMessage("A szerepkört visszavontuk; az érintett hozzáférés megszűnt.");
+      if (action.kind === "invitation") {
+        await jsonResponse(
+          await fetch(
+            `/api/admin/invitations?id=${encodeURIComponent(action.id)}`,
+            { method: "DELETE", credentials: "same-origin" },
+          ),
+        );
+        setInvitations((current) =>
+          current.map((item) =>
+            item.id === action.id ? { ...item, status: "revoked" } : item,
+          ),
+        );
+        setMessage("A fel nem használt meghívót visszavontuk.");
+      } else {
+        await jsonResponse(
+          await fetch(
+            `/api/admin/memberships/${encodeURIComponent(action.membership.id)}`,
+            { method: "DELETE", credentials: "same-origin" },
+          ),
+        );
+        setMemberships((current) =>
+          current.filter((item) => item.id !== action.membership.id),
+        );
+        setMessage("A szerepkört visszavontuk; az érintett hozzáférés megszűnt.");
+      }
+      setPendingRevoke(null);
     } catch {
-      setMessage("A szerepkör most nem vonható vissza. Frissítsd a listát.");
+      setMessage(
+        action.kind === "invitation"
+          ? "A meghívó most nem vonható vissza. Frissítsd a listát."
+          : "A szerepkör most nem vonható vissza. Frissítsd a listát.",
+      );
     } finally {
       setBusy(false);
     }
@@ -1036,6 +1039,28 @@ export default function AdminConsole() {
         {state === "ready" &&
           tenants.length > 0 &&
           adminLevel === "superadmin" && <KidexConductorAccess />}
+        <ConfirmDialog
+          opened={pendingRevoke !== null}
+          onClose={() => {
+            if (!busy) setPendingRevoke(null);
+          }}
+          onConfirm={() => void confirmRevoke()}
+          title={
+            pendingRevoke?.kind === "membership"
+              ? "Visszavonod ezt a szerepkört?"
+              : "Visszavonod ezt a meghívót?"
+          }
+          confirmAction="delete"
+          cancelAction="cancel"
+          isDanger
+          loading={busy}
+          confirmLabel="Hozzáférés visszavonása"
+          cancelLabel="Mégse"
+        >
+          {pendingRevoke?.kind === "membership"
+            ? "A művelet csak a kiválasztott Habi-szerepkört szünteti meg, és lezárja az érintett munkameneteket. A külön kezelt Habi superadmin és KIDEX Conductor jogosultságot nem módosítja."
+            : "A művelet visszavonja a még fel nem használt meghívót. A már felhasznált meghívó nem módosít szerepkört."}
+        </ConfirmDialog>
         <ConfirmDialog
           opened={confirmSetup}
           onClose={() => setConfirmSetup(false)}

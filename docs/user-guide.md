@@ -50,7 +50,7 @@ Ha be vagy jelentkezve, de még nincs Habi-szerepköröd, a kezdőlapon a **Szer
 2. Az admin létrehoz egy játékos-, szülő- vagy edzőmeghívót.
 3. A meghívott megnyitja az egyszer használatos linket, saját DoneIsBetter-fiókjával belép, majd elfogadja a hozzáférést.
 4. A játékos egy indítóképernyőről egyesével halad végig az elfogadott öt állapotjelző kérdésen; bármelyiket átugorhatja, visszaléphet, majd az érvényes válaszok mentődnek. Szülőnél megfigyelés, előzmények és forrásolt helyi AI-kérdés jelenik meg. Kérdéshez előbb elérhető napi állapotjelzés kell; enélkül a küldés kikapcsolt, és a magyarázat közvetlenül az űrlapnál látható. Küldés után ugyanott követhető a várakozás, feldolgozás és edzői ellenőrzés, majd a jóváhagyott válasz is. Edzőnél megfigyelés és játékosadat-hozzáférés jelenik meg.
-5. A szerepkör visszavonható az admin felületen; a visszavonás megszünteti a hozzáférést.
+5. A szerepkör visszavonása előtt a Habi GDS megerősítő ablaka megnevezi a művelet hatását. A megerősítés csak a kijelölt Habi meghívót vagy szerepkört vonja vissza; a külön kezelt Habi Superadmin és KIDEX Conductor jogosultság nem változik. A sikeres visszavonás az érintett munkameneteket is megszünteti.
 
 ## A Habigoal-prototípus munkaterületei a Habi-ban
 
