@@ -1,4 +1,8 @@
 # Habi deployment and operations
+## Habi v0.2.29 · GDS AI Coach controls · Production · 2026-12-02
+
+Source `555b4c00f34512eeb76608a209837b50094bae5d` passed exact-SHA [GitHub CI 46958064468](https://github.com/moldovancsaba/habi/actions/runs/46958064468). Guarded Vercel deployment [`dpl_7NmiHVmvUoVZSXcWyMPpkjFVAgHN`](https://vercel.com/narimato/habi/dpl_7NmiHVmvUoVZSXcWyMPpkjFVAgHN) reached READY at `https://habi-onx44lpt5-narimato.vercel.app` and was assigned to `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. AI Coach actions and text inputs now use GDS controls. No local test suites were run, and no athlete/KIDEX data changed. See [v0.2.29 release notes](releases/v0.2.29.md).
+
 ## Habi v0.2.28 · GDS invitation claim action · Production · 2026-12-02
 
 Source `460717d7a3aa93022499cdd7bac5eec769431e83` passed exact-SHA [GitHub CI 46956792705](https://github.com/moldovancsaba/habi/actions/runs/46956792705). Guarded Vercel deployment [`dpl_D7Gb6uiGXWDPs7odB3QWLCC7sArk`](https://vercel.com/narimato/habi/dpl_D7Gb6uiGXWDPs7odB3QWLCC7sArk) reached READY at `https://habi-kpj2dm26v-narimato.vercel.app` and was assigned to `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. The invitation claim's SSO action now uses GDS. No local test suites were run, and no athlete/KIDEX data changed. See [v0.2.28 release notes](releases/v0.2.28.md).
