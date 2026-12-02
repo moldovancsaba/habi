@@ -67,6 +67,6 @@ Repository and board reconciliation; not an application release.
 
 ## Latest exact Production deployment evidence found
 
-The 2026-12-01 verification records Vercel deployment `dpl_CeE2UjTRLirXN1Lj5eeoZrNtb2od` as READY with the production aliases after KIDEX commits ending at `ffc139f`; Vercel inspection did not expose its source SHA. The v0.2.0 release record therefore distinguishes the Production deployment evidence from the exact version tag and does not claim that Vercel is serving the release tag until a commit/deployment link is confirmed.
+The v0.2.0 source release is tag [`v0.2.0`](https://github.com/moldovancsaba/habi/releases/tag/v0.2.0) at commit `57aeda8e0430437ce1f2d514717fbd7a47fca732`. Its CI run [46867659212](https://github.com/moldovancsaba/habi/actions/runs/46867659212) passed. Vercel Production deployment [`dpl_8XWgUR15ueEEoSkU9JpgehU5fHmB`](https://habi-9k28n7apr-narimato.vercel.app) is READY and aliases the production domains; `/api/health` returned 200. Vercel did not expose a source SHA, so the exact tag-to-deployment link is unconfirmed. See [deployment history](docs/deployment.md) and [verification history](docs/verification.md).
 
 See the complete dated history in [docs/deployment.md](docs/deployment.md) and [docs/verification.md](docs/verification.md).

@@ -10,15 +10,16 @@ Originally prepared **2 November 2026**; rolling snapshot reconciled **2 Decembe
 | Production | https://habigoal.com — canonical host; administration at `/admin` |
 | Repository / branch | https://github.com/moldovancsaba/habi — `main` |
 | Application version | `0.2.0` — private repository SemVer marker, pre-1.0; see [release record](docs/releases/v0.2.0.md) |
+| Source release | [GitHub Release v0.2.0](https://github.com/moldovancsaba/habi/releases/tag/v0.2.0), tag at `57aeda8` |
 | Latest KIDEX code release | `ffc139f` — survey authoring, assignments and Conductor assessment; see [current status](docs/current-status.md) |
-| Latest inspected Production deployment (2026-12-01) | `dpl_CeE2UjTRLirXN1Lj5eeoZrNtb2od`, Vercel project `narimato/habi`, READY with Production aliases; source SHA not exposed by inspection |
-| Latest code CI | [Run 46702005240](https://github.com/moldovancsaba/habi/actions/runs/46702005240) passed for `ffc139f`; release-tag CI/deployment relationship is recorded in the v0.2.0 release record when confirmed |
+| Latest inspected Production deployment (2026-12-02) | `dpl_8XWgUR15ueEEoSkU9JpgehU5fHmB`, Vercel project `narimato/habi`, READY with Production aliases; source SHA not exposed by inspection |
+| Release CI | [Run 46867659212](https://github.com/moldovancsaba/habi/actions/runs/46867659212) passed for `57aeda8` |
 | Worker unit suite (2026-11-02) | 119 tests passed during preparation of this handover |
 | Delivery board | https://github.com/users/moldovancsaba/projects/14 — current Habi audit columns and evidence are recorded in [the status snapshot](docs/current-status.md) |
 | Engineering issue standard | https://github.com/sovereignsquad/general-design-system/issues/81 |
 | Design system | https://github.com/sovereignsquad/general-design-system — mandatory for all new UI/frontend work; accessibility is mandatory |
 
-On 2026-12-01, the authenticated Superadmin ran the idempotent migrations 024/025 update; `/kidex` loaded survey clones/editor and the empty assignment queue; a temporary empty draft was archived. No real survey publication, athlete assignment, attempt, answer or result was created. Vercel marked deployment `dpl_CeE2UjTRLirXN1Lj5eeoZrNtb2od` READY with Production aliases but did not expose its source SHA. This does **not** certify the full role journey, full accessibility or AI quality.
+On 2026-12-02, commit `57aeda8` passed CI and was tagged/released as v0.2.0. Vercel marked deployment `dpl_8XWgUR15ueEEoSkU9JpgehU5fHmB` READY with Production aliases; `/api/health` returned 200. Vercel did not expose its source SHA, so exact source-to-deployment identity is not confirmed. The 2026-12-01 authenticated Superadmin check applied migrations 024/025 and verified survey library/editor access, draft archive and the empty assignment queue. No real athlete assignment, attempt, answer or result was created. This does **not** certify the full role journey, full accessibility or AI quality.
 
 ## Current status — 2026-12-02
 
