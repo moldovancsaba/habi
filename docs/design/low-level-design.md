@@ -6,7 +6,7 @@
 
 Governance record schema: each gate is `unverified` with null evidence fields, or `approved` with non-empty `evidenceRef`, `approvedBy`, `scope`, and parseable `approvedAt`. A malformed/missing registry causes dependency failure at startup. Approval changes are reviewed source changes with linked evidence; they must never be guessed from imported KIDEX content. Existing instrument digest and version remain stable when governance metadata changes.
 
-**Version:** Production v0.2.45 (`749ca4bbf62136a46e089da608e45b8468bb4a2d`)
+**Version:** Production v0.2.46 (`86809321be4fc36f60d20e9c24fe8ce4988d6e65`)
 **Reviewed:** 2026-12-02  
 **Implementation:** `src/lib/kidex`, `src/lib/workflows/kidex-*`, `src/app/api/kidex`, `src/app/api/v1/players/[playerId]/kidex-*`, `src/app/kidex-surveys.tsx`, `src/app/coach-kidex-assignments.tsx`, `src/app/kidex-results.tsx`.
 
@@ -71,7 +71,7 @@ Authentication failure is 401; authorization denial is 403; scope-safe unavailab
 
 ## Operational signals and privacy
 
-Audit records include request/actor/resource identifiers, operation, state transition, reason code and time. Exclude free text, answers, tokens, credentials, raw email, culture-pulse respondent identity and child data from telemetry. Investigate by request ID and deployment ID; do not log request bodies. Production migrations are run through the authenticated Habi Admin database update operation after web deployment. Production is on v0.2.45. After a later authenticated Admin update, `GET /api/v1/conductor/capabilities` returned all 15 allowlisted rows at revision 15, confirming registry initialization. The Admin UI does not expose the `_habi_migrations` checksum receipt. All KIDEX settings remain disabled; activating any setting requires owner authorization and the relevant policy/quality gate.
+Audit records include request/actor/resource identifiers, operation, state transition, reason code and time. Exclude free text, answers, tokens, credentials, raw email, culture-pulse respondent identity and child data from telemetry. Investigate by request ID and deployment ID; do not log request bodies. Production migrations are run through the authenticated Habi Admin database update operation after web deployment. Production is on v0.2.46. After a later authenticated Admin update, `GET /api/v1/conductor/capabilities` returned all 15 allowlisted rows at revision 15, confirming registry initialization. The Admin UI does not expose the `_habi_migrations` checksum receipt. All KIDEX settings remain disabled; activating any setting requires owner authorization and the relevant policy/quality gate.
 
 ## Verification boundary
 

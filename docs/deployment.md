@@ -1,3 +1,9 @@
+## Habi v0.2.46 · KIDEX source publication approval gate · Production · 2026-12-02
+
+Source `86809321be4fc36f60d20e9c24fe8ce4988d6e65` passed [GitHub CI 46982485576](https://github.com/moldovancsaba/habi/actions/runs/46982485576) and is live in READY Vercel deployment [`dpl_qtLxi6U8sZv68yN1AEYuHvJSuC3C`](https://vercel.com/narimato/habi/dpl_qtLxi6U8sZv68yN1AEYuHvJSuC3C) at https://habi-j33i248lf-narimato.vercel.app. All production aliases are assigned; `/api/health` and `/api/ready` returned 200 and anonymous `/api/kidex/access` returned 401. Original KIDEX source publication now fails closed until rights, intended-population, consent-basis and scoring-parity approvals are documented. Draft authoring remains available. All four governance gates are unverified. No KIDEX capability settings or athlete/survey data changed. No local test suites were run. See [v0.2.46 release record](releases/v0.2.46.md).
+
+Guarded deployment command: `npm run release:production`; exact-SHA CI is a mandatory precondition.
+
 ## Habi v0.2.45 · KIDEX capability settings route · Production · 2026-12-02
 
 Exact-SHA CI [46978633880](https://github.com/moldovancsaba/habi/actions/runs/46978633880) passed for `749ca4bbf62136a46e089da608e45b8468bb4a2d`. Production deployment [`dpl_AModyqntvk3q2iz7FsM4QG5W8tDn`](https://vercel.com/narimato/habi/dpl_AModyqntvk3q2iz7FsM4QG5W8tDn) is READY; all aliases assigned; `/api/health` and `/api/ready` returned 200; anonymous KIDEX access returned 401. The survey page now links disabled-capability states to the console. No setting or data changed.

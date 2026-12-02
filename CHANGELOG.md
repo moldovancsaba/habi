@@ -18,7 +18,7 @@
 ## 0.2.46 — 2026-12-02
 
 - Add fail-closed rights, population, consent, and scoring-parity approval gates for publishing sourced KIDEX instruments. Keep immutable source content/digests separate from governance status; allow draft editing and display actionable GDS blocker states.
-- Release evidence: pending exact-SHA CI and guarded Production rollout.
+- Exact-SHA CI [46982485576](https://github.com/moldovancsaba/habi/actions/runs/46982485576) passed and guarded Production deployment [`dpl_qtLxi6U8sZv68yN1AEYuHvJSuC3C`](https://vercel.com/narimato/habi/dpl_qtLxi6U8sZv68yN1AEYuHvJSuC3C) is READY. See [release record](docs/releases/v0.2.46.md).
 
 This file is the short, discoverable index of source changes and production releases. A merged commit is not evidence that it reached Production. Deployment IDs, verification detail, and limitations belong in the [deployment log](docs/deployment.md) and [verification log](docs/verification.md); the live status snapshot is [here](docs/current-status.md).
 
