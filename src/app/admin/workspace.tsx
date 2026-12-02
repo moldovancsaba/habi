@@ -4,7 +4,10 @@ import { type FormEvent, useEffect, useState } from "react";
 import styles from "./workspace.module.css";
 import { KidexConductorAccess } from "./kidex-conductors";
 import { ConfirmDialog, StateBlock } from "@sovereignsquad/gds/client";
-import { WorkspaceLogoutButton } from "../workspace-gds-controls";
+import {
+  WorkspaceChoiceSelect,
+  WorkspaceLogoutButton,
+} from "../workspace-gds-controls";
 
 type State = "loading" | "signed-out" | "denied" | "ready" | "error";
 type Role = "player" | "parent" | "coach";
@@ -36,6 +39,12 @@ type RoleRequest = {
   displayName: string;
   createdAt: string;
 };
+const NO_PLAYER_SELECTION = "__select_player__";
+const ROLE_OPTIONS = [
+  { value: "player", label: "Játékos" },
+  { value: "parent", label: "Szülő" },
+  { value: "coach", label: "Edző" },
+];
 type PendingRevoke =
   | { kind: "invitation"; id: string }
   | { kind: "membership"; membership: Membership };
@@ -678,36 +687,41 @@ export default function AdminConsole() {
                   </p>
                   <form className={styles.form} onSubmit={requestOwnRole}>
                     <label htmlFor="own-role">Kért szerepkör</label>
-                    <select
+                    <WorkspaceChoiceSelect
                       id="own-role"
+                      label="Kért szerepkör"
+                      options={ROLE_OPTIONS}
                       value={ownRole}
-                      onChange={(event) =>
-                        setOwnRole(event.target.value as Role)
-                      }
-                    >
-                      <option value="player">Játékos</option>
-                      <option value="parent">Szülő</option>
-                      <option value="coach">Edző</option>
-                    </select>
+                      onChange={(next) => setOwnRole(next as Role)}
+                    />
                     {ownRole === "parent" && (
                       <>
                         <label htmlFor="own-player">Kapcsolódó játékos</label>
-                        <select
+                        <WorkspaceChoiceSelect
                           id="own-player"
-                          value={ownPlayerId}
-                          onChange={(event) =>
-                            setOwnPlayerId(event.target.value)
+                          label="Kapcsolódó játékos"
+                          options={[
+                            {
+                              value: NO_PLAYER_SELECTION,
+                              label: "Válassz játékost",
+                            },
+                            ...players.map((player) => ({
+                              value: player.id,
+                              label:
+                                String(
+                                  player.displayName ?? "Név nincs megadva",
+                                ) +
+                                " · " +
+                                player.id,
+                            })),
+                          ]}
+                          value={ownPlayerId || NO_PLAYER_SELECTION}
+                          onChange={(next) =>
+                            setOwnPlayerId(
+                              next === NO_PLAYER_SELECTION ? "" : next,
+                            )
                           }
-                          required
-                        >
-                          <option value="">Válassz játékost</option>
-                          {players.map((player) => (
-                            <option key={player.id} value={player.id}>
-                              {player.displayName ?? "Név nincs megadva"} ·{" "}
-                              {player.id}
-                            </option>
-                          ))}
-                        </select>
+                        />
                       </>
                     )}
                     {ownRole === "player" && (
@@ -734,7 +748,7 @@ export default function AdminConsole() {
                         busy ||
                         !tenantId ||
                         ownRoleAlreadyAssigned ||
-                        (ownRole === "parent" && players.length === 0) ||
+                        (ownRole === "parent" && !ownPlayerId) ||
                         (ownRole === "player" && !ownPlayerName.trim())
                       }
                     >
@@ -777,22 +791,31 @@ export default function AdminConsole() {
                           {item.role === "parent" && (
                             <label className={styles.form}>
                               Kapcsolódó játékos
-                              <select
-                                value={requestPlayers[item.id] ?? ""}
-                                onChange={(event) =>
+                              <WorkspaceChoiceSelect
+                                id={"request-player-" + item.id}
+                                label="Kapcsolódó játékos"
+                                options={[
+                                  {
+                                    value: NO_PLAYER_SELECTION,
+                                    label: "Válassz játékost",
+                                  },
+                                  ...players.map((player) => ({
+                                    value: player.id,
+                                    label:
+                                      player.displayName ?? "Név nincs megadva",
+                                  })),
+                                ]}
+                                value={
+                                  requestPlayers[item.id] ?? NO_PLAYER_SELECTION
+                                }
+                                onChange={(next) =>
                                   setRequestPlayers((current) => ({
                                     ...current,
-                                    [item.id]: event.target.value,
+                                    [item.id]:
+                                      next === NO_PLAYER_SELECTION ? "" : next,
                                   }))
                                 }
-                              >
-                                <option value="">Válassz játékost</option>
-                                {players.map((player) => (
-                                  <option key={player.id} value={player.id}>
-                                    {player.displayName ?? "Név nincs megadva"}
-                                  </option>
-                                ))}
-                              </select>
+                              />
                             </label>
                           )}
                           <button
@@ -829,27 +852,24 @@ export default function AdminConsole() {
                 </section>
                 <form className={styles.form} onSubmit={createInvitation}>
                   <label htmlFor="tenant">Szervezet</label>
-                  <select
+                  <WorkspaceChoiceSelect
                     id="tenant"
+                    label="Szervezet"
+                    options={tenants.map((tenant) => ({
+                      value: tenant.tenantId,
+                      label: tenant.id,
+                    }))}
                     value={tenantId}
-                    onChange={(event) => setTenantId(event.target.value)}
-                  >
-                    {tenants.map((tenant) => (
-                      <option key={tenant.tenantId} value={tenant.tenantId}>
-                        {tenant.id}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={setTenantId}
+                  />
                   <label htmlFor="role">Habi-szerepkör</label>
-                  <select
+                  <WorkspaceChoiceSelect
                     id="role"
+                    label="Habi-szerepkör"
+                    options={ROLE_OPTIONS}
                     value={role}
-                    onChange={(event) => setRole(event.target.value as Role)}
-                  >
-                    <option value="player">Játékos</option>
-                    <option value="parent">Szülő</option>
-                    <option value="coach">Edző</option>
-                  </select>
+                    onChange={(next) => setRole(next as Role)}
+                  />
                   <div className="story-legend">
                     {(["player", "parent", "coach"] as const).map((item) => (
                       <span key={item} className={`role-badge actor-${item}`}>
@@ -864,19 +884,29 @@ export default function AdminConsole() {
                   {role === "parent" && (
                     <>
                       <label htmlFor="player">Kapcsolódó játékos</label>
-                      <select
+                      <WorkspaceChoiceSelect
                         id="player"
-                        value={playerId}
-                        onChange={(event) => setPlayerId(event.target.value)}
-                        required
-                      >
-                        {players.map((player) => (
-                          <option key={player.id} value={player.id}>
-                            {player.displayName ?? "Név nincs megadva"} ·{" "}
-                            {player.id}
-                          </option>
-                        ))}
-                      </select>
+                        label="Kapcsolódó játékos"
+                        options={[
+                          {
+                            value: NO_PLAYER_SELECTION,
+                            label: "Válassz játékost",
+                          },
+                          ...players.map((player) => ({
+                            value: player.id,
+                            label:
+                              String(
+                                player.displayName ?? "Név nincs megadva",
+                              ) +
+                              " · " +
+                              player.id,
+                          })),
+                        ]}
+                        value={playerId || NO_PLAYER_SELECTION}
+                        onChange={(next) =>
+                          setPlayerId(next === NO_PLAYER_SELECTION ? "" : next)
+                        }
+                      />
                     </>
                   )}
                   {role === "player" && (
@@ -904,7 +934,7 @@ export default function AdminConsole() {
                       busy ||
                       !tenantId ||
                       (role === "player" && !playerDisplayName.trim()) ||
-                      (role === "parent" && players.length === 0)
+                      (role === "parent" && !playerId)
                     }
                     type="submit"
                   >
