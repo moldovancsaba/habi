@@ -137,6 +137,9 @@ function message(error: unknown) {
     return "A kérdőív időközben megváltozott. Töltsd újra, és ellenőrizd a piszkozatot.";
   return "A művelet nem sikerült. Frissítsd az állapotot, majd próbáld újra.";
 }
+function capabilityDisabled(error: string) {
+  return error.includes("globálisan ki van kapcsolva");
+}
 const fresh = () => crypto.randomUUID();
 const blankItem = (id: string): Item => ({
   id,
@@ -595,28 +598,39 @@ export default function KidexSurveys() {
               title="Nem sikerült betölteni vagy menteni"
               description={error}
               action={
-                <SemanticButton
-                  action="refresh"
-                  label={
-                    pendingAttemptCommand
-                      ? "Ugyanannak a kitöltési műveletnek az újrapróbálása"
-                      : pendingCommand
-                        ? "Ugyanannak a mentésnek az újrapróbálása"
-                        : "Újrapróbálás"
-                  }
-                  disabled={busy}
-                  onClick={() =>
-                    pendingAttemptCommand
-                      ? void retryAttemptCommand()
-                      : pendingCommand
-                        ? void command(
-                            pendingCommand.path,
-                            pendingCommand.method,
-                            pendingCommand.body,
-                          )
-                        : void load()
-                  }
-                />
+                <GdsInline gap="sm">
+                  <SemanticButton
+                    action="refresh"
+                    label={
+                      pendingAttemptCommand
+                        ? "Ugyanannak a kitöltési műveletnek az újrapróbálása"
+                        : pendingCommand
+                          ? "Ugyanannak a mentésnek az újrapróbálása"
+                          : "Újrapróbálás"
+                    }
+                    disabled={busy}
+                    onClick={() =>
+                      pendingAttemptCommand
+                        ? void retryAttemptCommand()
+                        : pendingCommand
+                          ? void command(
+                              pendingCommand.path,
+                              pendingCommand.method,
+                              pendingCommand.body,
+                            )
+                          : void load()
+                    }
+                  />
+                  {capabilityDisabled(error) && (
+                    <SemanticButton
+                      action="settings"
+                      label="KIDEX funkciók kezelése"
+                      onClick={() =>
+                        window.location.assign("/kidex?view=capabilities")
+                      }
+                    />
+                  )}
+                </GdsInline>
               }
             />
           )}
@@ -692,12 +706,23 @@ export default function KidexSurveys() {
               title="A hozzárendelések nem tölthetők be"
               description={assignedError}
               action={
-                <SemanticButton
-                  action="refresh"
-                  label="Hozzárendelések újratöltése"
-                  disabled={busy}
-                  onClick={() => void loadAssigned()}
-                />
+                <GdsInline gap="sm">
+                  <SemanticButton
+                    action="refresh"
+                    label="Hozzárendelések újratöltése"
+                    disabled={busy}
+                    onClick={() => void loadAssigned()}
+                  />
+                  {capabilityDisabled(assignedError) && (
+                    <SemanticButton
+                      action="settings"
+                      label="KIDEX funkciók kezelése"
+                      onClick={() =>
+                        window.location.assign("/kidex?view=capabilities")
+                      }
+                    />
+                  )}
+                </GdsInline>
               }
             />
           )}
