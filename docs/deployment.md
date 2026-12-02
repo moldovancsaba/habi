@@ -225,3 +225,8 @@ A `018-contextual-ai-coach` migráció a hitelesített új AI-útvonalakon idemp
 ## Protected GDS workspace controls · Production release 2026-12-02
 
 Commit `b9bd416f7a0e92b5bcfa5f9c99208fbe44c0a3fe` is live as READY Production deployment [`dpl_As1kgdGz36TF58U21SvJQoN2WLq6`](https://vercel.com/narimato/habi/dpl_As1kgdGz36TF58U21SvJQoN2WLq6), at `https://habi-18ahaisj6-narimato.vercel.app`. Exact-SHA GitHub CI [46932310494](https://github.com/moldovancsaba/habi/actions/runs/46932310494) passed. The guarded release assigned `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`; `/api/health` and `/api/ready` returned HTTP 200, and anonymous `/api/kidex/access` returned HTTP 401. No local suites were run. No KIDEX capability, role, membership, or athlete data changed. Whole-app GDS adoption remains partial; see [v0.2.9 release notes](releases/v0.2.9.md) and issue #574.
+
+
+## GDS role request control · Production release 2026-12-02
+
+Commit `b627406de8a1c64c58a24e8e51381013d5545aeb` is live as READY Production deployment [`dpl_7Ro51vNJkdeHnxYkzBnzgdsn6AGA`](https://vercel.com/narimato/habi/dpl_7Ro51vNJkdeHnxYkzBnzgdsn6AGA), at `https://habi-5qqh8vy4z-narimato.vercel.app`. Exact-SHA GitHub CI [46932942161](https://github.com/moldovancsaba/habi/actions/runs/46932942161) passed. The guarded release assigned `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`; `/api/health` and `/api/ready` returned HTTP 200, and anonymous `/api/kidex/access` returned HTTP 401. No local suites were run. This release changes one GDS role-request control; whole-app GDS adoption remains partial. See [v0.2.10 release notes](releases/v0.2.10.md).

@@ -6,7 +6,15 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.9](https://github.com/moldovancsaba/habi/releases/tag/v0.2.9) from exact source commit `b9bd416f7a0e92b5bcfa5f9c99208fbe44c0a3fe`; see the [versioned release record](docs/releases/v0.2.9.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.10](https://github.com/moldovancsaba/habi/releases/tag/v0.2.10) from exact source commit `b627406de8a1c64c58a24e8e51381013d5545aeb`; see the [versioned release record](docs/releases/v0.2.10.md). Whole-app GDS adoption remains partial.
+
+## v0.2.10 — GDS role request control · Production · 2026-12-02
+
+Published from exact source commit `b627406de8a1c64c58a24e8e51381013d5545aeb`; exact-SHA CI [46932942161](https://github.com/moldovancsaba/habi/actions/runs/46932942161) passed. Guarded Vercel deployment [`dpl_7Ro51vNJkdeHnxYkzBnzgdsn6AGA`](https://vercel.com/narimato/habi/dpl_7Ro51vNJkdeHnxYkzBnzgdsn6AGA) is READY at `https://habi-5qqh8vy4z-narimato.vercel.app` and assigned to all three production aliases. Health/readiness returned 200; anonymous KIDEX access returned 401.
+
+- Replace the signed-in access-request role selector with GDS `Select`, preserving its visible label and the existing submission/API flow.
+- GDS adoption remains partial; the workspace has many remaining legacy controls and full representative-shell accessibility acceptance remains open in #574.
+- No local test suites were run. No KIDEX or athlete data changed. See the [versioned release/deployment record](docs/releases/v0.2.10.md).
 
 ## v0.2.9 — Protected GDS workspace controls · Production · 2026-12-02
 
