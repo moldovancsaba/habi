@@ -6,7 +6,7 @@
 
 Governance record schema: each gate is `unverified` with null evidence fields, or `approved` with non-empty `evidenceRef`, `approvedBy`, `scope`, and parseable `approvedAt`. A malformed/missing registry causes dependency failure at startup. Approval changes are reviewed source changes with linked evidence; they must never be guessed from imported KIDEX content. Existing instrument digest and version remain stable when governance metadata changes.
 
-**Version:** v0.2.47 release candidate; current Production v0.2.46
+**Version:** Production v0.2.47 (`94e40f759ba6a3aedcd7b8e4a25346ab635cb2ff`)
 **Reviewed:** 2026-12-02  
 **Implementation:** `src/lib/kidex`, `src/lib/workflows/kidex-*`, `src/app/api/kidex`, `src/app/api/v1/players/[playerId]/kidex-*`, `src/app/kidex-surveys.tsx`, `src/app/coach-kidex-assignments.tsx`, `src/app/kidex-results.tsx`.
 
@@ -14,7 +14,7 @@ Governance record schema: each gate is `unverified` with null evidence fields, o
 
 `collectCoachSources` calls `publishedKidexSources` only for parent/coach principals. The adapter checks `requireKidexCapability(role, "kidex_results")`; `CAPABILITY_DISABLED` omits this optional source and other failures propagate. It queries same-tenant/player completed and published attempts, resolves the exact published template version, requires its SHA-256 digest and valid timestamps, and derives the same score projection used by the assessment workflow. The source ID is deterministic from result ID and projection digest. Metadata includes result revision, template/instrument version, publication revision, digest and timestamps. Source text contains only the approved aggregate projection and safety boundary, never item prompts or raw answers.
 
-Existing AI Coach source verification is reused before provider invocation and before output acceptance. Exact ID/revision matching means an unpublished, withdrawn, changed or no-longer-authorized projection cannot satisfy a queued source reference. The worker's separate `ai_coach` capability check remains required. No new public endpoint, frontend interaction, migration or provider retry path is introduced. CI covers capability omission, published projection lineage, exclusion of answer content, and stale publication rejection; Production KIDEX switches remain owner-controlled and disabled.
+Existing AI Coach source verification is reused before provider invocation and before output acceptance. Exact ID/revision matching means an unpublished, withdrawn, changed or no-longer-authorized projection cannot satisfy a queued source reference. The worker's separate `ai_coach` capability check remains required. No new public endpoint, frontend interaction, migration or provider retry path is introduced. CI covers capability omission, published projection lineage, exclusion of answer content, and stale publication rejection; Production KIDEX switches remain owner-controlled and disabled. Exact release evidence is in [v0.2.47](../releases/v0.2.47.md).
 
 ## Application/API boundary
 
@@ -77,7 +77,7 @@ Authentication failure is 401; authorization denial is 403; scope-safe unavailab
 
 ## Operational signals and privacy
 
-Audit records include request/actor/resource identifiers, operation, state transition, reason code and time. Exclude free text, answers, tokens, credentials, raw email, culture-pulse respondent identity and child data from telemetry. Investigate by request ID and deployment ID; do not log request bodies. Production migrations are run through the authenticated Habi Admin database update operation after web deployment. Production is on v0.2.46. After a later authenticated Admin update, `GET /api/v1/conductor/capabilities` returned all 15 allowlisted rows at revision 15, confirming registry initialization. The Admin UI does not expose the `_habi_migrations` checksum receipt. All KIDEX settings remain disabled; activating any setting requires owner authorization and the relevant policy/quality gate.
+Audit records include request/actor/resource identifiers, operation, state transition, reason code and time. Exclude free text, answers, tokens, credentials, raw email, culture-pulse respondent identity and child data from telemetry. Investigate by request ID and deployment ID; do not log request bodies. Production migrations are run through the authenticated Habi Admin database update operation after web deployment. Production is on v0.2.47. After a later authenticated Admin update, `GET /api/v1/conductor/capabilities` returned all 15 allowlisted rows at revision 15, confirming registry initialization. The Admin UI does not expose the `_habi_migrations` checksum receipt. All KIDEX settings remain disabled; activating any setting requires owner authorization and the relevant policy/quality gate.
 
 ## Verification boundary
 

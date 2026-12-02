@@ -3,7 +3,7 @@
 KIDEX source content and publication approvals are stored as separate versioned JSON registries so governance updates do not alter the source-content digest. The server validates both registries at startup and blocks sourced survey submission/publication until every required approval is evidence-backed.
 
 **Reviewed:** 2026-12-02  
-**Production deployed source:** v0.2.46 (`86809321be4fc36f60d20e9c24fe8ce4988d6e65`), exact-SHA CI [46982485576](https://github.com/moldovancsaba/habi/actions/runs/46982485576), guarded Production deployment [`dpl_qtLxi6U8sZv68yN1AEYuHvJSuC3C`](https://vercel.com/narimato/habi/dpl_qtLxi6U8sZv68yN1AEYuHvJSuC3C). GDS umbrella/core/theme/admin packages are locked to 6.13.0, the latest official release as of this deployment. The version is a pre-1.0 private application marker, not an npm publication.
+**Production deployed source:** v0.2.47 (`94e40f759ba6a3aedcd7b8e4a25346ab635cb2ff`), exact-SHA CI [46988296455](https://github.com/moldovancsaba/habi/actions/runs/46988296455), guarded Production deployment [`dpl_5qjkg8WUbYhTY6QaWZP7pTrcvByU`](https://vercel.com/narimato/habi/dpl_5qjkg8WUbYhTY6QaWZP7pTrcvByU). GDS umbrella/core/theme/admin packages are locked to 6.13.0. The version is a pre-1.0 private application marker, not an npm publication.
 
 This inventory records the checked-in runtime and dependencies. Production activation and provider configuration are verified per release in [current status](current-status.md) and [deployment history](deployment.md); this file contains no secrets.
 

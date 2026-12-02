@@ -1,3 +1,16 @@
+# Habi change and release notes
+
+## 0.2.47 — 2026-12-02
+
+- Add optional, role-gated KIDEX published-result projections to parent/coach AI Coach context. Worker source revalidation rejects unpublished or stale revisions; prompts and raw answers are excluded.
+- Exact-SHA CI [46988296455](https://github.com/moldovancsaba/habi/actions/runs/46988296455) passed; READY Production deployment [`dpl_5qjkg8WUbYhTY6QaWZP7pTrcvByU`](https://vercel.com/narimato/habi/dpl_5qjkg8WUbYhTY6QaWZP7pTrcvByU) has all three production aliases. No KIDEX capability or real athlete/survey data changed. See [release record](docs/releases/v0.2.47.md).
+
+## 0.2.46 — 2026-12-02
+
+- Add fail-closed rights, population, consent, and scoring-parity approval gates for publishing sourced KIDEX instruments. Keep immutable source content/digests separate from governance status; allow draft editing and display actionable GDS blocker states.
+- Add an operator runbook with current roles, recovery paths, activation gates and unavailable legacy scopes.
+- Exact-SHA CI [46982485576](https://github.com/moldovancsaba/habi/actions/runs/46982485576) passed and guarded Production deployment [`dpl_qtLxi6U8sZv68yN1AEYuHvJSuC3C`](https://vercel.com/narimato/habi/dpl_qtLxi6U8sZv68yN1AEYuHvJSuC3C) is READY. See [release record](docs/releases/v0.2.46.md).
+
 ## 0.2.45 — 2026-12-02
 
 - Add a direct GDS route from disabled KIDEX capability states to global feature settings; explain the distinction from athlete-data access.
@@ -13,26 +26,13 @@
 - Migrate coach and parent linked-player overview and timeline panels to GDS 6.13.0 panels and semantic actions.
 - Production exact-SHA CI passed; guarded deployment READY with all aliases and health/readiness checks verified. See [release record](docs/releases/v0.2.43.md).
 
-# Habi change and release notes
-
-## 0.2.47 — 2026-12-02
-
-- Add optional, role-gated KIDEX published-result projections to parent/coach AI Coach context. Worker source revalidation rejects unpublished or stale revisions; prompts and raw answers are excluded.
-- Exact-SHA CI and Production deployment evidence will be recorded after the release gate completes. No KIDEX capability or real athlete/survey data changed.
-
-## 0.2.46 — 2026-12-02
-
-- Add fail-closed rights, population, consent, and scoring-parity approval gates for publishing sourced KIDEX instruments. Keep immutable source content/digests separate from governance status; allow draft editing and display actionable GDS blocker states.
-- Add an operator runbook with current roles, recovery paths, activation gates and unavailable legacy scopes.
-- Exact-SHA CI [46982485576](https://github.com/moldovancsaba/habi/actions/runs/46982485576) passed and guarded Production deployment [`dpl_qtLxi6U8sZv68yN1AEYuHvJSuC3C`](https://vercel.com/narimato/habi/dpl_qtLxi6U8sZv68yN1AEYuHvJSuC3C) is READY. See [release record](docs/releases/v0.2.46.md).
-
 This file is the short, discoverable index of source changes and production releases. A merged commit is not evidence that it reached Production. Deployment IDs, verification detail, and limitations belong in the [deployment log](docs/deployment.md) and [verification log](docs/verification.md); the live status snapshot is [here](docs/current-status.md).
 
 The root `package.json` is private; its SemVer value is an application/repository marker, not a package published to npm. Git tags and GitHub Releases version the application source. A source tag is not proof of Production deployment; deployment evidence is recorded separately below and in [docs/deployment.md](docs/deployment.md). Release process and SemVer policy: [docs/tech-stack.md](docs/tech-stack.md) and [docs/releases/v0.2.0.md](docs/releases/v0.2.0.md).
 
 ## Current Production release
 
-The current Production source release is [v0.2.42](https://github.com/moldovancsaba/habi/releases/tag/v0.2.42) from exact source commit `62304a0b7d2f5fccd0c732797c4196945406d2e1`; see the [versioned release record](docs/releases/v0.2.42.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.47](https://github.com/moldovancsaba/habi/releases/tag/v0.2.47) from exact source commit `94e40f759ba6a3aedcd7b8e4a25346ab635cb2ff`; see the [versioned release record](docs/releases/v0.2.47.md). Whole-app GDS adoption remains partial.
 
 
 
