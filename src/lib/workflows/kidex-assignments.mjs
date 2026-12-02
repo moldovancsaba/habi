@@ -40,7 +40,13 @@ async function coachMayAssign(db, principal, playerId, session) {
   ]);
   if (!player || !actor || !membership) throw new HabiApiError("NOT_FOUND");
 }
-function assignmentDto(item) {
+function assignmentDto(item, now = new Date()) {
+  const status =
+    item.status === "active" &&
+    item.expiresAt !== null &&
+    Date.parse(item.expiresAt) <= now.getTime()
+      ? "expired"
+      : item.status;
   return {
     id: item.id,
     tenantId: item.tenantId,
@@ -48,7 +54,7 @@ function assignmentDto(item) {
     templateId: item.templateId,
     templateVersion: item.templateVersion,
     conductorIdentityHash: item.conductorIdentityHash,
-    status: item.status,
+    status,
     revision: item.revision,
     createdAt: item.createdAt,
     expiresAt: item.expiresAt,
@@ -123,7 +129,7 @@ export async function listCoachKidexAssignmentOptions({
       identityHash,
       label: `Conductor · ${identityHash.slice(0, 10)}`,
     })),
-    assignments: assignments.map(assignmentDto),
+    assignments: assignments.map((item) => assignmentDto(item)),
   };
 }
 
@@ -210,6 +216,41 @@ export async function createCoachKidexAssignment({
         (candidate) => candidate.version === input.templateVersion,
       );
       if (!grant || !version) throw new HabiApiError("NOT_FOUND");
+      const at = now.toISOString();
+      const assignments = tx.collection("habi_kidex_conductor_assignments");
+      const expired = await assignments
+        .find(
+          {
+            tenantId: principal.tenantId,
+            playerId,
+            templateId: input.templateId,
+            templateVersion: input.templateVersion,
+            status: "active",
+            expiresAt: { $lte: at },
+          },
+          { session },
+        )
+        .toArray();
+      for (const prior of expired) {
+        const revision = prior.revision + 1;
+        const result = await assignments.updateOne(
+          { id: prior.id, revision: prior.revision, status: "active" },
+          { $set: { status: "expired", updatedAt: at, revision } },
+          { session },
+        );
+        if (result.modifiedCount !== 1)
+          throw new HabiApiError("REVISION_CONFLICT");
+        await recordAudit(
+          tx,
+          principal,
+          prior.id,
+          revision,
+          requestId,
+          "kidex.assignment.expire",
+          at,
+          session,
+        );
+      }
       const prior = await tx
         .collection("habi_kidex_conductor_assignments")
         .findOne(
@@ -223,7 +264,6 @@ export async function createCoachKidexAssignment({
           { session },
         );
       if (prior) throw new HabiApiError("REVISION_CONFLICT");
-      const at = now.toISOString();
       const id = randomBytes(24).toString("hex");
       const assignment = {
         _id: id,
@@ -267,7 +307,7 @@ export async function createCoachKidexAssignment({
   if (!item) throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
   return {
     status: receipt.status,
-    item: assignmentDto(item),
+    item: assignmentDto(item, now),
     replayed: receipt.replayed,
   };
 }
@@ -355,7 +395,7 @@ export async function revokeCoachKidexAssignment({
   if (!item) throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
   return {
     status: receipt.status,
-    item: assignmentDto(item),
+    item: assignmentDto(item, now),
     replayed: receipt.replayed,
   };
 }

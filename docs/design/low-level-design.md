@@ -30,6 +30,7 @@ Canonical API JSON schemas and operation dispositions remain in `contracts/api.j
 | `023-kidex-conductor-grants` | `habi_kidex_conductor_grants` | Identity-bound system grants, status/revision and audit-safe authority. |
 | `024-kidex-survey-templates` | `habi_kidex_survey_templates` | Drafts and immutable published survey versions. |
 | `025-kidex-assignments-and-attempts` | `habi_kidex_conductor_assignments`, `habi_kidex_attempts` | Narrow coach assignments, answer snapshots, review and published result state. |
+| `026-kidex-assignment-expiration` | `habi_kidex_conductor_assignments` | Allows explicit expired state while retaining prior assignments and the active-only uniqueness index. |
 
 All migrations are additive and checksum-recorded in `_habi_migrations`. Do not reverse by dropping collections. Survey published content is pinned by version and digest. Attempt snapshots pin assignment, survey version and scoring reference. Mutable commands require current revision; a conflict returns a stable conflict response and does not overwrite the concurrent record.
 
@@ -38,7 +39,7 @@ All migrations are additive and checksum-recorded in `_habi_migrations`. Do not 
 - Survey: `draft → in_review → published → retired`; published versions are immutable. Changes to a published survey produce a new draft/version.
 - Attempt: `started → completed`; answers are saved incrementally and completion creates a private result awaiting review. Existing stored `interrupted`/`abandoned` compatibility states do not imply a screen action unless provided in the UI.
 - Result review: `pending_review → approved | rejected | needs_revision`; publication is a separate `unpublished → published` transition after approval. Rejection/revision requests do not publish.
-- Assignment: active until expiry or coach revocation. Both the system grant and assignment are checked for every athlete-specific operation. Revocation does not erase attempts/results.
+- Assignment: active until expiry or coach revocation. Expired records remain in history and do not block a fresh assignment for the same instrument version. Both the system grant and an active, unexpired assignment are checked for every athlete-specific operation. Revocation does not erase attempts/results.
 - Access: Superadmin ≠ Conductor; Conductor ≠ athlete assignment; email is not identity proof; opaque IDs do not authorize access.
 - Result readers: parent/coach receive only current authorized publication revisions. No pending result or answer enters telemetry. Player-facing KIDEX result UI is not implemented in 0.2.0.
 

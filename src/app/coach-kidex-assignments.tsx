@@ -24,7 +24,7 @@ type Options = {
     templateId: string;
     templateVersion: number;
     conductorIdentityHash: string;
-    status: string;
+    status: "active" | "expired" | "revoked";
     revision: number;
     expiresAt: string | null;
   }>;
@@ -196,7 +196,11 @@ export function CoachKidexAssignments({
                         entry.templateId === item.templateId &&
                         entry.version === item.templateVersion,
                     )?.title ?? "KIDEX kérdőív"}{" "}
-                    · {item.status === "active" ? "Aktív" : "Visszavonva"} ·{" "}
+                    · {item.status === "active"
+                      ? "Aktív"
+                      : item.status === "expired"
+                        ? "Lejárt"
+                        : "Visszavonva"} ·{" "}
                     {item.conductorIdentityHash.slice(0, 10)}
                     {item.expiresAt
                       ? ` · lejár ${new Date(item.expiresAt).toLocaleDateString("hu-HU")}`

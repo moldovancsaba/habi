@@ -467,7 +467,7 @@ const kidexAssignmentSchema = {
       bsonType: "string",
       pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$",
     },
-    status: { enum: ["active", "revoked"] },
+    status: { enum: ["active", "expired", "revoked"] },
     revision: { bsonType: "int", minimum: 1 },
     createdAt: {
       bsonType: "string",
@@ -1232,7 +1232,7 @@ function validateKidexAssignment(document) {
     document.templateVersion > 0 &&
     /^[a-f0-9]{64}$/.test(document.conductorIdentityHash) &&
     /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(document.coachActorId) &&
-    ["active", "revoked"].includes(document.status) &&
+    ["active", "expired", "revoked"].includes(document.status) &&
     Number.isSafeInteger(document.revision) &&
     document.revision > 0 &&
     isIsoTimestamp(document.createdAt) &&
@@ -1241,6 +1241,7 @@ function validateKidexAssignment(document) {
     (document.revokedAt === null || isIsoTimestamp(document.revokedAt)) &&
     /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(document.retentionPolicyId) &&
     ((document.status === "active" && document.revokedAt === null) ||
+      (document.status === "expired" && document.revokedAt === null) ||
       (document.status === "revoked" && document.revokedAt !== null))
   );
 }

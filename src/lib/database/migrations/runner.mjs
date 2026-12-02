@@ -2,6 +2,7 @@ import { migration as stableTimelineOrder } from "./022-stable-timeline-order.mj
 import { migration as kidexConductorGrants } from "./023-kidex-conductor-grants.mjs";
 import { migration as kidexSurveyTemplates } from "./024-kidex-survey-templates.mjs";
 import { migration as kidexAssignmentsAndAttempts } from "./025-kidex-assignments-and-attempts.mjs";
+import { migration as kidexAssignmentExpiration } from "./026-kidex-assignment-expiration.mjs";
 import { migration as recordCorrectionLineage } from "./021-record-correction-lineage.mjs";
 import { migration as durableAssessmentAttempts } from "./020-durable-assessment-attempts.mjs";
 import { migrationChecksums } from "./checksums.mjs";
@@ -53,6 +54,7 @@ const MIGRATIONS = [
   kidexConductorGrants,
   kidexSurveyTemplates,
   kidexAssignmentsAndAttempts,
+  kidexAssignmentExpiration,
 ];
 
 /** @param {string[] | null} migrationIds */
