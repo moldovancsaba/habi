@@ -4,11 +4,13 @@ This file is the short, discoverable index of source changes and production rele
 
 The root `package.json` is private; its SemVer value is an application/repository marker, not a package published to npm. Git tags and GitHub Releases version the application source. A source tag is not proof of Production deployment; deployment evidence is recorded separately below and in [docs/deployment.md](docs/deployment.md). Release process and SemVer policy: [docs/tech-stack.md](docs/tech-stack.md) and [docs/releases/v0.2.0.md](docs/releases/v0.2.0.md).
 
-## Unreleased
+## Current Production release
 
-The deployed application source is v0.2.4. Migration 027 and capability activation remain pending; see the [v0.2.4 source release record](docs/releases/v0.2.4.md).
+The current Production source release is [v0.2.4](https://github.com/moldovancsaba/habi/releases/tag/v0.2.4). Migration 027 and capability activation remain pending; see the [versioned release record](docs/releases/v0.2.4.md).
 
 ## v0.2.4 — Global role/function capability controls · deployed source · 2026-12-02
+
+Published as [GitHub Release v0.2.4](https://github.com/moldovancsaba/habi/releases/tag/v0.2.4); annotated tag points to exact deployed source SHA `2ecb889e3ce984f5b97175cf887551214fdc3046`.
 
 - Add the global role/function registry and Conductor capability console (#612/#613), with safe defaults that preserve Habi routines and leave KIDEX capabilities disabled.
 - Enforce role capabilities in server APIs and recheck asynchronous AI work before context loading and result completion.

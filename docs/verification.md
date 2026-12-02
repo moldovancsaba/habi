@@ -2,7 +2,7 @@
 
 ## Habi v0.2.4 deployed source · migration pending · 2026-12-02
 
-Source `2ecb889e3ce984f5b97175cf887551214fdc3046` passed exact-SHA [GitHub CI 46913032024](https://github.com/moldovancsaba/habi/actions/runs/46913032024). Guarded deployment `dpl_5aNws6CBA216jjsB5VYZWEMG1TLV` is READY with all three production aliases; `/api/health` and `/api/ready` returned 200 and anonymous `/api/kidex/access` returned 401. The authenticated Admin operation for migration 027 returned a generic preparation failure after session expiry. No success receipt or applied ledger/checksum evidence exists, so the capability registry and values are not claimed active. No child/assessment data was changed. No local test suites were run. The signed tag/release and authenticated capability console acceptance remain pending.
+Source `2ecb889e3ce984f5b97175cf887551214fdc3046` passed exact-SHA [GitHub CI 46913032024](https://github.com/moldovancsaba/habi/actions/runs/46913032024) and is tagged/released as [v0.2.4](https://github.com/moldovancsaba/habi/releases/tag/v0.2.4). Guarded deployment `dpl_5aNws6CBA216jjsB5VYZWEMG1TLV` is READY with all three production aliases; `/api/health` and `/api/ready` returned 200 and anonymous `/api/kidex/access` returned 401. The authenticated Admin operation for migration 027 returned a generic preparation failure after session expiry. No success receipt or applied ledger/checksum evidence exists, so the capability registry and values are not claimed active. No child/assessment data was changed. No local test suites were run. Authenticated capability-console acceptance remains pending.
 
 ## Habi v0.2.3 Production release · 2026-12-02
 
