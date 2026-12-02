@@ -4523,21 +4523,21 @@ export default function HabiWorkspace() {
                   <AiCoachButton />
                   <fieldset className={styles.timelineFilter}>
                     <legend>Betöltött események szűrése</legend>
-                    <label htmlFor="history-kind">
-                      Típus
-                      <select
-                        id="history-kind"
-                        value={timelineKind}
-                        onChange={(e) => setTimelineKind(e.target.value)}
-                      >
-                        <option value="all">Minden típus</option>
-                        {[
+                    <WorkspaceChoiceSelect
+                      id="history-kind"
+                      label="Típus"
+                      value={timelineKind}
+                      onChange={setTimelineKind}
+                      options={[
+                        { value: "all", label: "Minden típus" },
+                        ...[
                           ...new Set(
                             timeline?.nodes.map((node) => node.kind) ?? [],
                           ),
-                        ].map((kind) => (
-                          <option key={kind} value={kind}>
-                            {(
+                        ].map((kind) => ({
+                          value: kind,
+                          label:
+                            (
                               {
                                 "coach.message": "AI-kérdés vagy üzenet",
                                 "coach.update": "AI-beszélgetési közlés",
@@ -4571,52 +4571,46 @@ export default function HabiWorkspace() {
                                 follow_up: "Utánkövetés",
                                 report: "Riport",
                               } as Record<string, string>
-                            )[kind] ?? "Kapcsolódó esemény"}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label htmlFor="history-role">
-                      Forrás
-                      <select
-                        id="history-role"
-                        value={timelineRole}
-                        onChange={(e) => setTimelineRole(e.target.value)}
-                      >
-                        <option value="all">Minden szereplő</option>
-                        <option value="player">Játékos</option>
-                        <option value="parent">Szülő</option>
-                        <option value="coach">Edző</option>
-                      </select>
-                    </label>
-                    <label htmlFor="history-period">
-                      Időszak
-                      <select
-                        id="history-period"
-                        value={timelinePeriod}
-                        onChange={(e) =>
-                          setTimelinePeriod(Number(e.target.value))
-                        }
-                      >
-                        <option value={0}>Minden betöltött esemény</option>
-                        <option value={7}>7 nap</option>
-                        <option value={14}>14 nap</option>
-                        <option value={28}>28 nap</option>
-                        <option value={42}>42 nap</option>
-                      </select>
-                    </label>
+                            )[kind] ?? "Kapcsolódó esemény",
+                        })),
+                      ]}
+                    />
+                    <WorkspaceChoiceSelect
+                      id="history-role"
+                      label="Forrás"
+                      value={timelineRole}
+                      onChange={setTimelineRole}
+                      options={[
+                        { value: "all", label: "Minden szereplő" },
+                        { value: "player", label: "Játékos" },
+                        { value: "parent", label: "Szülő" },
+                        { value: "coach", label: "Edző" },
+                      ]}
+                    />
+                    <WorkspaceChoiceSelect
+                      id="history-period"
+                      label="Időszak"
+                      value={String(timelinePeriod)}
+                      onChange={(value) => setTimelinePeriod(Number(value))}
+                      options={[
+                        { value: "0", label: "Minden betöltött esemény" },
+                        { value: "7", label: "7 nap" },
+                        { value: "14", label: "14 nap" },
+                        { value: "28", label: "28 nap" },
+                        { value: "42", label: "42 nap" },
+                      ]}
+                    />
                   </fieldset>
                   <div className={styles.timelineFilter}>
                     <div>
-                      <label className={styles.label} htmlFor="timeline-day">
-                        Egy nap eseményei
-                      </label>
-                      <input
+                      <GdsAdminTextInput
+                        name="timeline-day"
                         id="timeline-day"
+                        label="Egy nap eseményei"
                         type="date"
                         value={timelineDayFilter}
                         onChange={(event) => {
-                          setTimelineDayFilter(event.target.value);
+                          setTimelineDayFilter(event);
                           setLoadingOlder(false);
                         }}
                       />
