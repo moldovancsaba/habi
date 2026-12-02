@@ -1,6 +1,6 @@
 # Habi / KIDEX low-level design (LLD)
 
-**Version:** 0.2.2
+**Version:** 0.2.3
 **Reviewed:** 2026-12-02  
 **Implementation:** `src/lib/kidex`, `src/lib/workflows/kidex-*`, `src/app/api/kidex`, `src/app/api/v1/players/[playerId]/kidex-*`, `src/app/kidex-surveys.tsx`, `src/app/coach-kidex-assignments.tsx`, `src/app/kidex-results.tsx`.
 
@@ -17,7 +17,7 @@ All browser requests are same-origin. Mutations use the route's authentication/C
 | Start/resume attempt | `POST /api/kidex/assignments/{id}/attempts` | Conductor grant + exact active unexpired assignment; pins published survey version. |
 | Save answer/complete | `POST /api/kidex/attempts/{id}/answers`, `POST /api/kidex/attempts/{id}/complete` | Exact assigned Conductor and active assignment; item validation; durable answer state; completion enters review state. |
 | Read/review/publish result | `GET /api/kidex/attempts/{id}`, `POST /api/kidex/attempts/{id}/review`, `POST /api/kidex/attempts/{id}/publish` | Exact assigned Conductor; review and publication are distinct revisioned transitions. |
-| Coach assignment choices/create/revoke | `GET/POST /api/v1/players/{playerId}/kidex-assignments`, `DELETE .../{id}` | Active coach for the selected athlete; binds one Conductor and published template version; default expiry is 90 days. |
+| Coach assignment choices/create/revoke | `GET/POST /api/v1/players/{playerId}/kidex-assignments`, `DELETE .../{id}` | Active coach for the selected athlete; binds one Conductor and published template version; default expiry is 90 days and the maximum is 180 days; the coach UI confirms the exact athlete, Conductor, survey version and expiry before creation and confirms before revocation. Readable labels come only from unique active verified SSO names and are derived at read time. |
 | Parent/coach results | `GET /api/v1/players/{playerId}/kidex-results` | Parent link or coach tenant/athlete scope plus publication/consent policy; published result projection only. Player UI is not wired. |
 | Conductor grant admin | `GET/POST /api/admin/kidex-conductors`, `DELETE /api/admin/kidex-conductors/{identityHash}` | Session-bound Habi Superadmin only; active verified SSO account target; self-revocation denied and audited. |
 | KIDEX access status | `GET /api/kidex/access` | Current SSO identity only; returns Conductor grant boolean and its own Habi admin permission level, no child or survey fields. |
@@ -50,7 +50,7 @@ All migrations are additive and checksum-recorded in `_habi_migrations`. Do not 
 - Result review: `pending_review → approved | rejected | needs_revision`; publication is a separate `unpublished → published` transition after approval. Rejection/revision requests do not publish.
 - Assignment: active until expiry or coach revocation. Expired records remain in history and do not block a fresh assignment for the same instrument version. Both the system grant and an active, unexpired assignment are checked for every athlete-specific operation. Revocation does not erase attempts/results.
 - Access: Superadmin ≠ Conductor; Conductor ≠ athlete assignment; email is not identity proof; opaque IDs do not authorize access.
-- Result readers: parent/coach receive only current authorized publication revisions. No pending result or answer enters telemetry. Player-facing KIDEX result UI is not implemented in 0.2.2.
+- Result readers: parent/coach receive only current authorized publication revisions. No pending result or answer enters telemetry. Player-facing KIDEX result UI is not implemented in 0.2.3.
 
 ## Failure, retry and recovery
 

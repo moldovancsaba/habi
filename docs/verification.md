@@ -1,5 +1,9 @@
 # Habi — ellenőrzési napló
 
+## Habi v0.2.3 Production release · 2026-12-02
+
+Exact source `ed08d9ee532f0c7f5747919ae252500b57b7a1c7` passed [GitHub CI 46901289918](https://github.com/moldovancsaba/habi/actions/runs/46901289918): application regression, lint, typecheck, production build, API coverage, source-content and targeted GDS audit. No local test suite was run. The guarded Vercel release is READY as `dpl_2tPZEZAYtACyzGD5byLerVtN3j34`, assigned to all three production aliases. Cache-busting Production requests returned `/api/health` 200, `/api/ready` 200, and anonymous `/api/kidex/access` 401. The deployment was inspected as READY and the three alias operations each succeeded. No authenticated assignment/assessment was created; no child or survey result record was written or changed.
+
 ## Habi v0.2.2 release and Admin migration · Production · 2026-12-02
 
 Source `5b0bf0791e66d90acaffb94b6d82be1877ae0ebf` passed [GitHub CI 46895369081](https://github.com/moldovancsaba/habi/actions/runs/46895369081) and was released as [v0.2.2](https://github.com/moldovancsaba/habi/releases/tag/v0.2.2). READY deployment `dpl_EMuAF4n6uVdvHWywckrc77dzzi4G` is assigned to all three Production aliases. The release command observed health/readiness 200 and anonymous `/api/kidex/access` 401. The owner was authenticated as Habi Superadmin and KIDEX Conductor in the side browser. Admin's idempotent database update completed; the resulting screen reported migration completion and preservation of existing log entries and tenant policy references. The bootstrap route executes the complete registered migration list, including 026. Assignment expiry/reissue is therefore active. No assignment, attempt, answer or result record was written. Tenant policy review remains blocked on owner/legal approval. No local test suite was run.

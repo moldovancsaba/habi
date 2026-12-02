@@ -145,3 +145,8 @@ Follow the existing issue graph, not title order alone:
 - General Design System quality and structure: [issue #81](https://github.com/sovereignsquad/general-design-system/issues/81).
 - Elephant–Goldfish review method: [Review](https://egm.dev/skills/egm-review/) and [workflow](https://egm.dev/workflow/).
 - Repository status and issue source: `docs/current-status.md`, GitHub Project 14, Habi issues #573–633, KIDEX source repository issue import labels, `docs/contracts/kidex-integration-v1.md` and `.json`.
+
+
+## Delivery update · v0.2.3 · 2026-12-02
+
+The coach assignment-recipient/expiry slice identified in the recommended order is now released. Exact source SHA `ed08d9ee532f0c7f5747919ae252500b57b7a1c7` passed CI 46901289918; Vercel deployment `dpl_2tPZEZAYtACyzGD5byLerVtN3j34` is READY with all three production aliases, health/readiness 200, and anonymous KIDEX access 401. The coach UI confirms athlete, Conductor, survey version and expiry before create and confirms before revoke. GitHub Release v0.2.3 is published. This release does not close the end-to-end athlete-to-family acceptance, owner policy, Atlas recovery, worker operator, or verified legacy identity mapping gates. Project issues #632/#633 remain partial until their remaining acceptance evidence exists. No local test suites or Production user-data mutations were performed.

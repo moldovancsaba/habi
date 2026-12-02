@@ -6,11 +6,11 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Unreleased
 
-The v0.2.3 coach assignment recipient and expiry update is on `main`; release remains pending exact-SHA CI and guarded Production deployment. See the [candidate release record](docs/releases/v0.2.3.md).
+The current Production release is [v0.2.3](docs/releases/v0.2.3.md).
 
 ## v0.2.3 — Clear coach assignment recipients · 2026-12-02
 
-Pre-1.0 patch candidate. See the [versioned release record](docs/releases/v0.2.3.md) for scope, verification, limitations, and deployment receipt.
+Pre-1.0 patch release. Exact source SHA `ed08d9ee532f0c7f5747919ae252500b57b7a1c7`, CI [46901289918](https://github.com/moldovancsaba/habi/actions/runs/46901289918), READY Production deployment [`dpl_2tPZEZAYtACyzGD5byLerVtN3j34`](https://vercel.com/narimato/habi/dpl_2tPZEZAYtACyzGD5byLerVtN3j34). See the [versioned release record](docs/releases/v0.2.3.md).
 
 - Uses current verified SSO names for coach recipient selection and blocks missing/duplicate names until the legacy roster is reconciled.
 - Shows an explicit GDS confirmation naming athlete, Conductor, exact survey version and expiry before create/revoke.

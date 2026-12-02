@@ -1,6 +1,6 @@
 # Habi / KIDEX product requirements
 
-**Current release:** Habi 0.2.2 (pre-1.0 snapshot; see [release record](releases/v0.2.2.md)).
+**Current release:** Habi 0.2.3 (pre-1.0 snapshot; see [release record](releases/v0.2.3.md)).
 **Authority:** owner-confirmed product decisions, [KIDEX integration contract](contracts/kidex-integration-v1.md), current code and [Project 14](https://github.com/users/moldovancsaba/projects/14).  
 **Quality standard:** every UI change uses only [General Design System issue 81](https://github.com/sovereignsquad/general-design-system/issues/81); accessibility is required.
 
