@@ -3,7 +3,11 @@
 import { type FormEvent, useEffect, useState } from "react";
 import styles from "./workspace.module.css";
 import { KidexConductorAccess } from "./kidex-conductors";
-import { ConfirmDialog, StateBlock } from "@sovereignsquad/gds/client";
+import {
+  ConfirmDialog,
+  SemanticButton,
+  StateBlock,
+} from "@sovereignsquad/gds/client";
 import {
   AdminTextInput,
   AdminTextarea,
@@ -559,13 +563,12 @@ export default function AdminConsole() {
                   >
                     Másik DoneIsBetter-fiók használata
                   </a>
-                  <button
-                    className={styles.secondary}
+                  <SemanticButton
+                    action="logout"
+                    label="Kilépés a Habiból"
                     type="button"
-                    onClick={() => void logOutFromHabi()}
-                  >
-                    Kilépés a Habiból
-                  </button>
+                    onAction={logOutFromHabi}
+                  />
                 </>
               )}
             </>
@@ -620,14 +623,15 @@ export default function AdminConsole() {
                     a Habi jelenlegi szerződéseit készíti elő. Meglévő
                     naplóadatot nem töröl.
                   </p>
-                  <button
-                    className={styles.secondary}
+                  <SemanticButton
+                    action="refresh"
+                    label={
+                      busy ? "Frissítés folyamatban…" : "Adatbázis frissítése"
+                    }
                     type="button"
                     disabled={busy}
                     onClick={() => setConfirmSetup(true)}
-                  >
-                    {busy ? "Frissítés folyamatban…" : "Adatbázis frissítése"}
-                  </button>
+                  />
                   {policyReadiness && !policyReadiness.activationReady && (
                     <StateBlock
                       variant="info"
@@ -740,9 +744,17 @@ export default function AdminConsole() {
                         required
                       />
                     )}
-                    <button
-                      className={styles.primary}
+                    <SemanticButton
+                      action="submit"
+                      label={
+                        busy
+                          ? "Meghívó készül…"
+                          : ownRoleAlreadyAssigned
+                            ? "Ez a szerepkör már aktív"
+                            : "Szerepkör kérése a saját fiókomhoz"
+                      }
                       type="submit"
+                      loading={busy}
                       disabled={
                         busy ||
                         !tenantId ||
@@ -750,13 +762,7 @@ export default function AdminConsole() {
                         (ownRole === "parent" && !ownPlayerId) ||
                         (ownRole === "player" && !ownPlayerName.trim())
                       }
-                    >
-                      {busy
-                        ? "Meghívó készül…"
-                        : ownRoleAlreadyAssigned
-                          ? "Ez a szerepkör már aktív"
-                          : "Szerepkör kérése a saját fiókomhoz"}
-                    </button>
+                    />
                     {ownRoleMessage && <p role="status">{ownRoleMessage}</p>}
                     {ownInviteUrl && (
                       <a className={styles.primary} href={ownInviteUrl}>
@@ -819,18 +825,18 @@ export default function AdminConsole() {
                               />
                             </div>
                           )}
-                          <button
-                            className={styles.primary}
+                          <SemanticButton
+                            action="create"
+                            label="Meghívó létrehozása és a kérelmezőhöz kötése"
                             type="button"
+                            loading={busy}
                             disabled={
                               busy ||
                               (item.role === "parent" &&
                                 !requestPlayers[item.id])
                             }
-                            onClick={() => void issueRequestInvitation(item)}
-                          >
-                            Meghívó létrehozása és a kérelmezőhöz kötése
-                          </button>
+                            onAction={() => issueRequestInvitation(item)}
+                          />
                         </article>
                       ))}
                     </div>
@@ -927,8 +933,10 @@ export default function AdminConsole() {
                       </p>
                     </>
                   )}
-                  <button
-                    className={styles.primary}
+                  <SemanticButton
+                    action="create"
+                    label={busy ? "Meghívó készül…" : "Meghívó létrehozása"}
+                    loading={busy}
                     disabled={
                       busy ||
                       !tenantId ||
@@ -936,9 +944,7 @@ export default function AdminConsole() {
                       (role === "parent" && !playerId)
                     }
                     type="submit"
-                  >
-                    {busy ? "Meghívó készül…" : "Meghívó létrehozása"}
-                  </button>
+                  />
                   {message && <p role="status">{message}</p>}
                   {createdUrl && (
                     <div className={styles.created}>
@@ -950,13 +956,12 @@ export default function AdminConsole() {
                         value={createdUrl}
                         rows={3}
                       />
-                      <button
-                        className={styles.secondary}
-                        onClick={copyInvite}
+                      <SemanticButton
+                        action="copy"
+                        label="Link másolása"
+                        onAction={copyInvite}
                         type="button"
-                      >
-                        Link másolása
-                      </button>
+                      />
                     </div>
                   )}
                 </form>
@@ -994,14 +999,13 @@ export default function AdminConsole() {
                               · {membership.playerId}
                             </span>
                           )}
-                          <button
-                            className={styles.secondary}
+                          <SemanticButton
+                            action="delete"
+                            label="Szerepkör visszavonása"
                             type="button"
                             disabled={busy}
                             onClick={() => void revokeMembership(membership)}
-                          >
-                            Szerepkör visszavonása
-                          </button>
+                          />
                         </li>
                       ))}
                     </ul>
@@ -1026,14 +1030,13 @@ export default function AdminConsole() {
                                 : "Edző"}
                           </span>
                           {invite.status === "pending" && (
-                            <button
-                              className={styles.secondary}
+                            <SemanticButton
+                              action="delete"
+                              label="Meghívó visszavonása"
                               type="button"
                               disabled={busy}
                               onClick={() => void revokeInvitation(invite.id)}
-                            >
-                              Meghívó visszavonása
-                            </button>
+                            />
                           )}
                           {invite.playerId && (
                             <span>

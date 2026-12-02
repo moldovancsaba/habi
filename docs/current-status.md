@@ -4,6 +4,8 @@ Checked **2026-12-02**. Habi v0.2.18 is deployed from exact source commit `9882a
 
 ## In-progress production delivery · 2026-12-02
 
+- v0.2.19 is the active #574 slice: remaining Admin Console action buttons now use GDS `SemanticButton`, including busy states, existing confirmations and role/invitation operations. The admin guide and release record are updated. Production remains v0.2.18 until exact-SHA CI and guarded release complete. No local test suites or athlete/KIDEX data changes. See [v0.2.19](releases/v0.2.19.md).
+
 - v0.2.18 delivered the #574 Admin text-field slice: player-name and generated-link controls now use GDS Admin fields, with the admin user guide updated. Exact-SHA CI and Production receipts are recorded in [v0.2.18](releases/v0.2.18.md). No local test suites were run and no athlete/KIDEX data changed.
 
 - Historical v0.2.4 deployment evidence is recorded in its [release record](releases/v0.2.4.md). The migration attempt there was inconclusive after the SSO session expired. After v0.2.5, the owner reran the idempotent Admin update; the UI reported completion and the authenticated capability API returned all 15 registry rows. Exact migration checksum receipt remains unavailable from the UI; KIDEX capability activation remains pending owner authorization. No athlete/survey/attempt/answer/result data was modified.
