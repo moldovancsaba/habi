@@ -3654,14 +3654,13 @@ export default function HabiWorkspace() {
                             />
                           </>
                         )}
-                        <label htmlFor="observation-at">
-                          Mikor történt? (üresen hagyva: most)
-                        </label>
-                        <input
+                        <GdsAdminTextInput
+                          name="observation-at"
+                          label="Mikor történt? (üresen hagyva: most)"
                           id="observation-at"
                           type="datetime-local"
                           value={observationAt}
-                          onChange={(e) => setObservationAt(e.target.value)}
+                          onChange={setObservationAt}
                         />
                         <label htmlFor="observation-setting">Helyzet</label>
                         <WorkspaceChoiceSelect
@@ -3679,19 +3678,21 @@ export default function HabiWorkspace() {
                           value={observationSetting}
                           onChange={setObservationSetting}
                         />
-                        <label className={styles.label} htmlFor="observation">
-                          {active.activeRole === "player"
-                            ? "Mit szeretnél megőrizni a naplódban?"
-                            : "Milyen konkrét helyzetet szeretnél megosztani?"}
-                        </label>
-                        <textarea
+                        <GdsTextarea
+                          name="observation"
                           id="observation"
+                          label={
+                            active.activeRole === "player"
+                              ? "Mit szeretnél megőrizni a naplódban?"
+                              : "Milyen konkrét helyzetet szeretnél megosztani?"
+                          }
                           value={observation}
                           onChange={(event) => {
-                            setObservation(event.target.value);
+                            setObservation(event);
                             setObservationFeedback(null);
                           }}
-                          rows={4}
+                          autosize
+                          minRows={4}
                           maxLength={2000}
                         />
                         <GdsButton
@@ -3732,17 +3733,17 @@ export default function HabiWorkspace() {
                               ? "Mit szeretnél jobban megérteni a forrásokból?"
                               : "Mit szeretnél jobban megérteni?"}
                           </h2>
-                          <label className={styles.label} htmlFor="question">
-                            Kérdés
-                          </label>
-                          <textarea
+                          <GdsTextarea
+                            name="question"
                             id="question"
+                            label="Kérdés"
                             value={question}
-                            onChange={(event) => {
-                              setQuestion(event.target.value);
+                            onChange={(value) => {
+                              setQuestion(value);
                               setQuestionFeedback(null);
                             }}
-                            rows={3}
+                            autosize
+                            minRows={3}
                             maxLength={1000}
                           />
                           <GdsButton
