@@ -116,6 +116,10 @@ Start a new check-in or resume an unfinished one. Each selected rating is saved 
 
 Record an event from before or after it, choose a previous personal record to revisit, and set a return time. The GDS form controls preserve draft recovery and the same save rules. When a return becomes due, select the outcome that fits and add an optional note.
 
+## Observation and questions
+
+Athletes can record a dated observation, and parents or coaches can ask Habi a question using the accessible GDS fields. Existing save behavior, limits, role-based prompts and feedback remain in effect.
+
 ## Shared conversations
 
 Start a conversation about a specific situation, choose an existing thread, page back to older threads or messages, and reply in context. Coaches can close or reopen a thread; each status change still uses the server's current revision check.
