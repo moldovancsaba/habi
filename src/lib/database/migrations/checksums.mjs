@@ -8,7 +8,7 @@ export const migrationChecksums = Object.freeze({
   "026-kidex-assignment-expiration": Object.freeze({
     file: "026-kidex-assignment-expiration.mjs",
     checksum:
-      "2d4d4b6ee34203787dac581470337c9353e38b3bf775093371b35bd56cf506cc",
+      "a4cba05872d012176592ac8965509382c2e9835ed79636c442dc9944eff6b741",
   }),
   "025-kidex-assignments-and-attempts": Object.freeze({
     file: "025-kidex-assignments-and-attempts.mjs",
