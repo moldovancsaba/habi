@@ -62,7 +62,7 @@ if (!successfulRun) fail(`CI / web has not succeeded for exact commit ${sha}`);
 console.log(`CI passed for ${sha}; creating the Production deployment.`);
 const deploymentOutput = run("vercel", ["deploy", "--prod", "--yes"]);
 const deploymentUrl = deploymentOutput.match(
-  /^Production:\s+(https:\/\/[^\s]+)/m,
+  /Production:\s+(https:\/\/[^\s]+)/,
 )?.[1];
 if (!deploymentUrl)
   fail("Vercel completed without returning a recognizable Production URL");
