@@ -1,6 +1,10 @@
 "use client";
 
-import { Select, SemanticButton } from "@sovereignsquad/gds/client";
+import {
+  ConfirmDialog,
+  Select,
+  SemanticButton,
+} from "@sovereignsquad/gds/client";
 
 export type WorkspaceRole = "player" | "parent" | "coach";
 
@@ -35,6 +39,35 @@ export function WorkspaceChoiceSelect({
         if (next !== null) onChange(next);
       }}
     />
+  );
+}
+
+export function WorkspacePlayerSwitchConfirmation({
+  opened,
+  playerName,
+  onClose,
+  onConfirm,
+}: {
+  opened: boolean;
+  playerName: string;
+  onClose: () => void;
+  onConfirm: () => void;
+}) {
+  return (
+    <ConfirmDialog
+      opened={opened}
+      onClose={onClose}
+      onConfirm={onConfirm}
+      title="Elveted a be nem küldött jegyzetet?"
+      confirmAction="delete"
+      cancelAction="cancel"
+      isDanger
+      confirmLabel="Jegyzet elvetése és váltás"
+      cancelLabel="Vissza a jegyzethez"
+    >
+      A be nem küldött megfigyelés törlődik. Ezután a kiválasztott játékos
+      munkaterülete nyílik meg: {playerName}.
+    </ConfirmDialog>
   );
 }
 

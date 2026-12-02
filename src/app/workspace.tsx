@@ -24,6 +24,7 @@ import { KidexNavigation } from "./kidex-navigation";
 import {
   WorkspaceChoiceSelect,
   WorkspaceLogoutButton,
+  WorkspacePlayerSwitchConfirmation,
   WorkspaceRequestedRoleSelect,
   WorkspaceRoleSwitcher,
 } from "./workspace-gds-controls";
@@ -287,6 +288,7 @@ export default function HabiWorkspace() {
   const [timelinePeriod, setTimelinePeriod] = useState(0);
   const [players, setPlayers] = useState<PlayerProfile[]>([]);
   const [selectedPlayerId, setSelectedPlayerId] = useState("");
+  const [pendingPlayerId, setPendingPlayerId] = useState<string | null>(null);
   const [observation, setObservation] = useState("");
   const [observationSource, setObservationSource] = useState("observation");
   const [observationAt, setObservationAt] = useState("");
@@ -1579,6 +1581,23 @@ export default function HabiWorkspace() {
     } finally {
       setLoadingOlder(false);
     }
+  }
+
+  function applyPlayerSwitch(nextPlayerId: string) {
+    setObservation("");
+    setPlanDraft("");
+    setPlanOwnerId("");
+    setMaterialTitle("");
+    setMaterialText("");
+    setMaterialSupersedes(null);
+    setSelectedPlayerId(nextPlayerId);
+    setData([]);
+    setTimeline(null);
+    setNotice("");
+    setQuestionFeedback(null);
+    setQuestionJob(null);
+    setQuestionAnswer(null);
+    setQuestionStatusUnavailable(false);
   }
 
   async function submitObservation() {
@@ -3141,10 +3160,15 @@ export default function HabiWorkspace() {
                   {active.activeRole !== "player" && players.length > 1 && (
                     <>
                       <label htmlFor="active-player">Játékos</label>
-                      <select
+                      <WorkspaceChoiceSelect
                         id="active-player"
+                        label="Játékos"
+                        options={players.map((player) => ({
+                          value: player.id,
+                          label: player.displayName ?? "Kapcsolt játékos",
+                        }))}
                         value={playerId}
-                        onChange={(event) => {
+                        onChange={(nextPlayerId) => {
                           if (
                             !window.dispatchEvent(
                               new Event("habi:before-navigate", {
@@ -3153,35 +3177,13 @@ export default function HabiWorkspace() {
                             )
                           )
                             return;
-                          if (
-                            observation.trim() &&
-                            !window.confirm(
-                              "A be nem küldött jegyzetet elveted a játékosváltással?",
-                            )
-                          )
+                          if (observation.trim()) {
+                            setPendingPlayerId(nextPlayerId);
                             return;
-                          setObservation("");
-                          setPlanDraft("");
-                          setPlanOwnerId("");
-                          setMaterialTitle("");
-                          setMaterialText("");
-                          setMaterialSupersedes(null);
-                          setSelectedPlayerId(event.target.value);
-                          setData([]);
-                          setTimeline(null);
-                          setNotice("");
-                          setQuestionFeedback(null);
-                          setQuestionJob(null);
-                          setQuestionAnswer(null);
-                          setQuestionStatusUnavailable(false);
+                          }
+                          applyPlayerSwitch(nextPlayerId);
                         }}
-                      >
-                        {players.map((player) => (
-                          <option key={player.id} value={player.id}>
-                            {player.displayName ?? "Kapcsolt játékos"}
-                          </option>
-                        ))}
-                      </select>
+                      />
                     </>
                   )}
                   <strong>
@@ -6839,6 +6841,18 @@ export default function HabiWorkspace() {
           )}
         </div>
       </main>
+      <WorkspacePlayerSwitchConfirmation
+        opened={pendingPlayerId !== null}
+        playerName={
+          players.find((player) => player.id === pendingPlayerId)
+            ?.displayName ?? "Kapcsolt játékos"
+        }
+        onClose={() => setPendingPlayerId(null)}
+        onConfirm={() => {
+          if (pendingPlayerId) applyPlayerSwitch(pendingPlayerId);
+          setPendingPlayerId(null);
+        }}
+      />
     </AiCoachProvider>
   );
 }
