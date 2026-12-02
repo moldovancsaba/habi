@@ -22,6 +22,7 @@ import { CoachKidexAssignments } from "./coach-kidex-assignments";
 import { KidexResults } from "./kidex-results";
 import { KidexNavigation } from "./kidex-navigation";
 import {
+  WorkspaceChoiceSelect,
   WorkspaceLogoutButton,
   WorkspaceRequestedRoleSelect,
   WorkspaceRoleSwitcher,
@@ -3631,18 +3632,22 @@ export default function HabiWorkspace() {
                             <label htmlFor="observation-source">
                               Az információ forrása
                             </label>
-                            <select
+                            <WorkspaceChoiceSelect
                               id="observation-source"
+                              label="Az információ forrása"
+                              options={[
+                                {
+                                  value: "observation",
+                                  label: "Saját megfigyelésem",
+                                },
+                                {
+                                  value: "proxy",
+                                  label: "A játékos elmondása",
+                                },
+                              ]}
                               value={observationSource}
-                              onChange={(e) =>
-                                setObservationSource(e.target.value)
-                              }
-                            >
-                              <option value="observation">
-                                Saját megfigyelésem
-                              </option>
-                              <option value="proxy">A játékos elmondása</option>
-                            </select>
+                              onChange={setObservationSource}
+                            />
                           </>
                         )}
                         <label htmlFor="observation-at">
@@ -3655,20 +3660,21 @@ export default function HabiWorkspace() {
                           onChange={(e) => setObservationAt(e.target.value)}
                         />
                         <label htmlFor="observation-setting">Helyzet</label>
-                        <select
+                        <WorkspaceChoiceSelect
                           id="observation-setting"
+                          label="Helyzet"
+                          options={[
+                            { value: "training", label: "Edzés" },
+                            {
+                              value: "competition",
+                              label: "Verseny vagy mérkőzés",
+                            },
+                            { value: "home", label: "Otthon" },
+                            { value: "other", label: "Más helyzet" },
+                          ]}
                           value={observationSetting}
-                          onChange={(e) =>
-                            setObservationSetting(e.target.value)
-                          }
-                        >
-                          <option value="training">Edzés</option>
-                          <option value="competition">
-                            Verseny vagy mérkőzés
-                          </option>
-                          <option value="home">Otthon</option>
-                          <option value="other">Más helyzet</option>
-                        </select>
+                          onChange={setObservationSetting}
+                        />
                         <label className={styles.label} htmlFor="observation">
                           {active.activeRole === "player"
                             ? "Mit szeretnél megőrizni a naplódban?"

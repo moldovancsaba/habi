@@ -10,6 +10,34 @@ export type WorkspaceMembershipOption = {
   playerDisplayName: string | null;
 };
 
+export type WorkspaceChoiceOption = { value: string; label: string };
+
+export function WorkspaceChoiceSelect({
+  id,
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  options: WorkspaceChoiceOption[];
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <Select
+      id={id}
+      aria-label={label}
+      data={options}
+      value={value}
+      onChange={(next) => {
+        if (next !== null) onChange(next);
+      }}
+    />
+  );
+}
+
 export function WorkspaceRoleSwitcher({
   memberships,
   activeMembershipId,
