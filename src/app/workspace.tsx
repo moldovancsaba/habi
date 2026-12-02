@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Select, StateBlock } from "@sovereignsquad/gds/client";
+import { Select, SemanticButton, StateBlock } from "@sovereignsquad/gds/client";
 import styles from "./workspace.module.css";
 import { AiCoachProvider, AiCoachButton } from "./ai-coach";
 import MetroTimeline, { ActorBadge, type TimelinePage } from "./metro-timeline";
@@ -2741,13 +2741,11 @@ export default function HabiWorkspace() {
               </label>
             )}
             {active || app.state === "admin" || app.state === "no-role" ? (
-              <button
-                type="button"
-                className={styles.secondary}
-                onClick={() => void (active ? signOut() : logOutFromHabi())}
-              >
-                Kilépés
-              </button>
+              <SemanticButton
+                action="logout"
+                label="Kilépés"
+                onAction={() => (active ? signOut() : logOutFromHabi())}
+              />
             ) : null}
           </header>
 
