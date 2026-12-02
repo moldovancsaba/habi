@@ -2,6 +2,7 @@
 import { AiCoachButton } from "./ai-coach";
 import RecordCorrection from "./record-correction";
 import { useCallback, useEffect, useState } from "react";
+import { SemanticButton } from "@sovereignsquad/gds/client";
 import { productRequest, commandMessage } from "./product-request";
 import styles from "./workspace.module.css";
 type Record = {
@@ -99,9 +100,14 @@ export default function CoachRecords({
                   {new Date(r.occurredAt).toLocaleString("hu-HU")}
                 </time>
               )}
-              <button
-                className={styles.secondary}
-                type="button"
+              <SemanticButton
+                action={publication ? "delete" : "share"}
+                label={
+                  publication
+                    ? "Megosztás visszavonása"
+                    : "Megosztom a szülőkkel"
+                }
+                loading={busy}
                 disabled={busy || !r.revision}
                 onClick={() => {
                   setBusy(true);
@@ -120,11 +126,7 @@ export default function CoachRecords({
                     .catch((e) => setNotice(commandMessage(e)))
                     .finally(() => setBusy(false));
                 }}
-              >
-                {publication
-                  ? "Megosztás visszavonása"
-                  : "Megosztom a szülőkkel"}
-              </button>
+              />
             </article>
           );
         })}

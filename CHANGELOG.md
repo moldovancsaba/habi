@@ -8,9 +8,14 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 The current Production source release is [v0.2.21](https://github.com/moldovancsaba/habi/releases/tag/v0.2.21) from exact source commit `ba886e18d279c7f9f3aa65c639ec7492e5154460`; see the [versioned release record](docs/releases/v0.2.21.md). Whole-app GDS adoption remains partial.
 
-## v0.2.21 — GDS charts and answer tables · In progress
+## v0.2.22 — GDS routine, knowledge and sharing controls · Candidate
 
-See the [versioned release record](docs/releases/v0.2.21.md). Production remains v0.2.20 until exact-SHA CI and the guarded release complete.
+- Replace native buttons and text fields in routine history, knowledge review/entry and coach record sharing with GDS controls. Preserve existing labels, validation, disabled/busy states and request behavior.
+- No API, persistence or policy behavior changed. Whole-app GDS migration and accessibility acceptance remain open. No local test suites were run; GitHub CI is the release gate.
+
+## v0.2.21 — GDS charts and answer tables · Production · 2026-12-02
+
+See the [versioned release record](docs/releases/v0.2.21.md). Exact-SHA CI and guarded production deployment completed as documented there.
 
 ## v0.2.20 — GDS workspace actions · Production · 2026-12-02
 

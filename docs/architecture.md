@@ -87,3 +87,6 @@ Személyes vagy gyermekadatokkal végzett pilot előtt szükséges a jóváhagyo
 ## Normatív szerződések
 
 A `contracts/api.json`, `contracts/schemas.json`, `contracts/policy.json`, `contracts/domain.js` és `contracts/runtime-manifest.json` írja le az API-t, az adatmodellt, a jogosultsági szabályokat és a rögzített modellkörnyezetet. Verzió- vagy digestváltoztatáskor frissítsd a manifestet és az azt ellenőrző próbákat is. Régi Habigoal- vagy Calvus-fájl nem bizonyítja, hogy bármelyik szolgáltatás ténylegesen konfigurálva vagy telepítve van.
+# Recent interface implementation
+
+Routine history, knowledge review/entry and coach record sharing use GDS controls for their actions and form fields. Existing API calls, authorization, validation and persistence contracts remain unchanged. The migration is incremental: other native controls and all representative accessibility acceptance remain tracked under Project 14 issue #574.

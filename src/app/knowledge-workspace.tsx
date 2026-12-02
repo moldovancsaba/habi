@@ -1,7 +1,12 @@
 "use client";
 import { AiCoachButton } from "./ai-coach";
 import { useCallback, useEffect, useState } from "react";
-import { SemanticButton } from "@sovereignsquad/gds/client";
+import {
+  SemanticButton,
+  Textarea as GdsTextarea,
+  TextInput as GdsTextInput,
+} from "@sovereignsquad/gds/client";
+import { AdminCheckbox as GdsCheckbox } from "@sovereignsquad/gds-admin/client";
 import { productRequest, commandMessage } from "./product-request";
 import styles from "./workspace.module.css";
 type Candidate = {
@@ -61,8 +66,8 @@ export default function KnowledgeWorkspace({
         jóváhagyás forrás-, személytelenségi és jogellenőrzéshez kötött.
       </p>
       {notice && <p role="status">{notice}</p>}
-      <label htmlFor="pattern-search">Keresés a mintákban</label>
-      <input
+      <GdsTextInput
+        label="Keresés a mintákban"
         id="pattern-search"
         type="search"
         value={search}
@@ -100,36 +105,35 @@ export default function KnowledgeWorkspace({
                   ["privacy", "A minta nem azonosít személyt."],
                   ["rights", "A felhasználási jogot ellenőriztem."],
                 ].map(([k, label]) => (
-                  <label key={k}>
-                    <input
-                      type="checkbox"
-                      checked={checks[item.id + k] ?? false}
-                      onChange={(e) =>
-                        setChecks({
-                          ...checks,
-                          [item.id + k]: e.target.checked,
-                        })
-                      }
-                    />
-                    {label}
-                  </label>
+                  <GdsCheckbox
+                    key={k}
+                    label={label}
+                    checked={checks[item.id + k] ?? false}
+                    onChange={(checked) =>
+                      setChecks({
+                        ...checks,
+                        [item.id + k]: checked,
+                      })
+                    }
+                  />
                 ))}
               </fieldset>
             )}
-            <label htmlFor={`pattern-review-${item.id}`}>
-              Felülvizsgálat indoklása
-            </label>
-            <textarea
+            <GdsTextarea
+              label="Felülvizsgálat indoklása"
               id={`pattern-review-${item.id}`}
               maxLength={1500}
               value={rationale[item.id] ?? ""}
               onChange={(e) =>
-                setRationale({ ...rationale, [item.id]: e.target.value })
+                setRationale({ ...rationale, [item.id]: e.currentTarget.value })
               }
             />
-            <button
-              className={styles.secondary}
-              type="button"
+            <SemanticButton
+              action={item.status === "approved" ? "delete" : "save"}
+              label={
+                item.status === "approved" ? "Minta visszavonása" : "Jóváhagyás"
+              }
+              loading={busy}
               disabled={
                 busy ||
                 !rationale[item.id]?.trim() ||
@@ -156,9 +160,7 @@ export default function KnowledgeWorkspace({
                   await load();
                 })
               }
-            >
-              {item.status === "approved" ? "Minta visszavonása" : "Jóváhagyás"}
-            </button>
+            />
             <details>
               <summary>Felülvizsgálati előzmények</summary>
               {item.reviews.map((review) => (
@@ -194,18 +196,20 @@ export default function KnowledgeWorkspace({
             ["exclusions", "Mikor nem alkalmazható?"],
             ["evidence", "Szakmai forrás és indoklás"],
           ].map(([k, label]) => (
-            <label key={k} htmlFor={`pattern-${k}`}>
-              {label}
-              <textarea
+            <div key={k}>
+              <GdsTextarea
+                label={label}
                 id={`pattern-${k}`}
                 required
                 maxLength={
                   k === "response" ? 2000 : k === "evidence" ? 1000 : 500
                 }
                 value={fields[k as keyof typeof fields]}
-                onChange={(e) => setFields({ ...fields, [k]: e.target.value })}
+                onChange={(e) =>
+                  setFields({ ...fields, [k]: e.currentTarget.value })
+                }
               />
-            </label>
+            </div>
           ))}
           <SemanticButton
             action="save"

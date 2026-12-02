@@ -1,6 +1,10 @@
 "use client";
 import { AiCoachButton } from "./ai-coach";
 import { useState } from "react";
+import {
+  SemanticButton,
+  TextInput as GdsTextInput,
+} from "@sovereignsquad/gds/client";
 import styles from "./workspace.module.css";
 type Entry = { id: string; text?: string | null; occurredAt?: string };
 export default function RoutineHistory({
@@ -72,64 +76,57 @@ export default function RoutineHistory({
             <h4>{label}</h4>
             <p>{paused ? "Félretett rutin" : "Saját rutin"}</p>
             <div className={styles.actions}>
-              <button
-                type="button"
-                className={styles.secondary}
+              <SemanticButton
+                action="add"
+                label={done ? "Ma már feljegyezted" : "Ma kipróbáltam"}
+                loading={busy}
                 disabled={busy || done || paused}
                 onClick={() =>
                   void commit(
                     `Rutin kipróbálva · ${routine.id} · ${today}\n${label}`,
                   )
                 }
-              >
-                {done ? "Ma már feljegyezted" : "Ma kipróbáltam"}
-              </button>
-              <button
-                type="button"
-                className={styles.secondary}
+              />
+              <SemanticButton
+                action="edit"
+                label={paused ? "Újra előveszem" : "Most félreteszem"}
+                loading={busy}
                 disabled={busy}
                 onClick={() =>
                   void commit(
                     `Rutin állapot · ${routine.id} · ${paused ? "active" : "paused"}`,
                   )
                 }
-              >
-                {paused ? "Újra előveszem" : "Most félreteszem"}
-              </button>
-              <button
-                type="button"
-                className={styles.secondary}
+              />
+              <SemanticButton
+                action="edit"
+                label="Módosítom"
                 onClick={() => {
                   setEditing(routine.id);
                   setText(label);
                 }}
-              >
-                Módosítom
-              </button>
+              />
             </div>
             {editing === routine.id && (
               <>
-                <label htmlFor={`routine-edit-${routine.id}`}>
-                  A rutin új szövege
-                </label>
-                <input
+                <GdsTextInput
+                  label="A rutin új szövege"
                   id={`routine-edit-${routine.id}`}
                   maxLength={300}
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                 />
-                <button
-                  className={styles.primary}
-                  type="button"
+                <SemanticButton
+                  action="save"
+                  label="Változat mentése"
+                  loading={busy}
                   disabled={busy || !text.trim()}
                   onClick={() =>
                     void commit(
                       `Rutin módosítva · ${routine.id} · ${text.trim()}`,
                     )
                   }
-                >
-                  Változat mentése
-                </button>
+                />
               </>
             )}
             <details>

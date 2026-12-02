@@ -4,6 +4,8 @@ Checked **2026-12-02**. Habi v0.2.21 is deployed from exact source commit `ba886
 
 ## In-progress production delivery · 2026-12-02
 
+- v0.2.22 is the current #574 delivery candidate: routine history, knowledge review/entry and coach record sharing use GDS controls. Source/API behavior is unchanged; changed-file Biome lint is clean, no local test suites were run, and the exact-SHA GitHub CI/deployment gate is pending. See [candidate release notes](releases/v0.2.22.md).
+
 - v0.2.21 delivered the #574 check-in chart slice: custom SVG/CSS is replaced by GDS `GdsChart` line/bar rendering with its accessible table fallback, plus GDS answer tables. The migration is recorded in architecture, user guide, and GDS adoption plan. No local test suites or athlete/KIDEX data changed. See [v0.2.21](releases/v0.2.21.md).
 
 - v0.2.20 delivered the #574 selected-action slice across AI Coach, Home, support loop, knowledge workspace and shared conversations. GDS adoption remains partial; native controls and route acceptance stay open. No local test suites or athlete/KIDEX data changed. See [v0.2.20](releases/v0.2.20.md).
