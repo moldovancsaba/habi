@@ -132,6 +132,10 @@ Review the granted Habi role and organization, then continue through DoneIsBette
 
 Use the GDS conversation, source, review and profile controls to ask questions, open cited records, request coach review, save personal memory, correct outdated profile facts and leave optional recommendation feedback. Existing access and source-review rules remain in force.
 
+## Multi-role workspace actions
+
+Role entry, screen navigation and actions across the player, parent and coach workspace use the shared GDS button component. Existing role visibility and action permissions are unchanged.
+
 ## Routine history and knowledge review
 
 Routine history uses the General Design System (GDS) actions and text field for trying, pausing and editing routines. Knowledge review and submission use GDS text fields, review actions and approval checkboxes. Coach record sharing uses GDS actions; disabled and busy states remain visible while requests are in progress. These controls do not change who may access or publish data.

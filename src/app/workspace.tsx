@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { StateBlock } from "@sovereignsquad/gds/client";
+import { Button as GdsButton, StateBlock } from "@sovereignsquad/gds/client";
 import styles from "./workspace.module.css";
 import { AiCoachProvider, AiCoachButton } from "./ai-coach";
 import MetroTimeline, { ActorBadge, type TimelinePage } from "./metro-timeline";
@@ -2811,13 +2811,13 @@ export default function HabiWorkspace() {
                     >
                       Újrapróbálkozás
                     </a>
-                    <button
+                    <GdsButton
                       className={styles.secondary}
                       type="button"
                       onClick={() => void logOutFromHabi()}
                     >
                       Kilépés a Habiból
-                    </button>
+                    </GdsButton>
                   </div>
                 </>
               ) : signInFailure === "APP_PERMISSION_DENIED" ? (
@@ -2841,13 +2841,13 @@ export default function HabiWorkspace() {
                     >
                       Újrapróbálkozás
                     </a>
-                    <button
+                    <GdsButton
                       className={styles.secondary}
                       type="button"
                       onClick={() => void logOutFromHabi()}
                     >
                       Kilépés a Habiból
-                    </button>
+                    </GdsButton>
                   </div>
                 </>
               ) : signInFailure ? (
@@ -2911,7 +2911,7 @@ export default function HabiWorkspace() {
                               ? `Szülői hozzáférés · ${membership.playerDisplayName}`
                               : "Szülői hozzáférés a kapcsolódó játékoshoz"}
                       </p>
-                      <button
+                      <GdsButton
                         className={styles.primary}
                         type="button"
                         disabled={Boolean(enteringRoleId)}
@@ -2920,7 +2920,7 @@ export default function HabiWorkspace() {
                         {enteringRoleId === membership.id
                           ? "Munkaterület megnyitása…"
                           : "Belépés ebben a szerepben"}
-                      </button>
+                      </GdsButton>
                     </article>
                   ))}
                 </div>
@@ -2996,7 +2996,7 @@ export default function HabiWorkspace() {
                     </p>
                     {roleRequest.status !== "pending" &&
                       roleRequest.status !== "invitation-issued" && (
-                        <button
+                        <GdsButton
                           type="button"
                           className={styles.secondary}
                           onClick={() => {
@@ -3005,10 +3005,10 @@ export default function HabiWorkspace() {
                           }}
                         >
                           Új kérelem indítása
-                        </button>
+                        </GdsButton>
                       )}
                     {roleRequest.status === "pending" && (
-                      <button
+                      <GdsButton
                         type="button"
                         className={styles.secondary}
                         onClick={() =>
@@ -3023,7 +3023,7 @@ export default function HabiWorkspace() {
                         }
                       >
                         Kérelem állapotának frissítése
-                      </button>
+                      </GdsButton>
                     )}
                   </>
                 ) : (
@@ -3068,7 +3068,7 @@ export default function HabiWorkspace() {
                         jogosultságot az adminisztrátor állítja be; ez az űrlap
                         önmagában nem ad hozzáférést.
                       </p>
-                      <button
+                      <GdsButton
                         className={styles.primary}
                         type="submit"
                         disabled={
@@ -3078,7 +3078,7 @@ export default function HabiWorkspace() {
                         {roleRequestBusy
                           ? "Kérelem küldése…"
                           : "Szerepkör kérése"}
-                      </button>
+                      </GdsButton>
                     </form>
                   </>
                 )}
@@ -3094,7 +3094,7 @@ export default function HabiWorkspace() {
             <>
               <nav className={styles.nav} aria-label="Munkaterület nézetei">
                 {workspaceViews.map((view) => (
-                  <button
+                  <GdsButton
                     key={view.id}
                     type="button"
                     aria-current={tab === view.id ? "page" : undefined}
@@ -3105,7 +3105,7 @@ export default function HabiWorkspace() {
                     }}
                   >
                     {view.label}
-                  </button>
+                  </GdsButton>
                 ))}
               </nav>
               <section className={styles.heroCompact}>
@@ -3236,7 +3236,7 @@ export default function HabiWorkspace() {
                       ? `Legutóbbi állapotjelzés: ${new Date(data[0].checkins[0].completedAt ?? "").toLocaleDateString("hu-HU")}. A korábbi válaszaidat az Idővonalon nézheted meg.`
                       : "Még nincs állapotjelzésed. Öt rövid kérdés segít rögzíteni, hogyan vagy ma."}
                   </p>
-                  <button
+                  <GdsButton
                     type="button"
                     className={styles.primary}
                     onClick={() => navigateTab("checkin")}
@@ -3244,14 +3244,14 @@ export default function HabiWorkspace() {
                     {data[0]?.checkins.length
                       ? "Új állapotjelzés"
                       : "Állapotjelzés indítása"}
-                  </button>
-                  <button
+                  </GdsButton>
+                  <GdsButton
                     type="button"
                     className={styles.secondary}
                     onClick={() => navigateTab("timeline")}
                   >
                     Megnyitom az idővonalat
-                  </button>
+                  </GdsButton>
                   {dueOwnGoals.length > 0 && (
                     <aside className={styles.notice} role="status">
                       <p>
@@ -3260,7 +3260,7 @@ export default function HabiWorkspace() {
                           : `${dueOwnGoals.length} saját célodnál elérkezett az újranézés ideje.`}
                       </p>
                       {dueOwnGoals.map((goal) => (
-                        <button
+                        <GdsButton
                           className={styles.secondary}
                           type="button"
                           key={goal.id}
@@ -3270,7 +3270,7 @@ export default function HabiWorkspace() {
                           }}
                         >
                           Megnézem: {ownGoalText(goal)}
-                        </button>
+                        </GdsButton>
                       ))}
                     </aside>
                   )}
@@ -3302,7 +3302,7 @@ export default function HabiWorkspace() {
                         szerkeszthető beszélgetéskezdést. Habi nem értelmezi a
                         válaszaidat.
                       </p>
-                      <button
+                      <GdsButton
                         type="button"
                         className={styles.secondary}
                         onClick={() => {
@@ -3312,7 +3312,7 @@ export default function HabiWorkspace() {
                         }}
                       >
                         Beszélgetek a válaszaimról
-                      </button>
+                      </GdsButton>
                       {latestDailySituationOptions.length > 0 && (
                         <div className={styles.formGroup}>
                           <p className={styles.muted}>
@@ -3327,7 +3327,7 @@ export default function HabiWorkspace() {
                               checkinId: string;
                               metric: string;
                             }) => (
-                              <button
+                              <GdsButton
                                 className={styles.secondary}
                                 type="button"
                                 key={option.metric}
@@ -3341,7 +3341,7 @@ export default function HabiWorkspace() {
                                 }}
                               >
                                 {option.title}
-                              </button>
+                              </GdsButton>
                             ),
                           )}
                         </div>
@@ -3356,7 +3356,7 @@ export default function HabiWorkspace() {
                           : "Ha szeretnéd, most visszatekinthetsz a napodra."}
                       </p>
                       <div className={styles.actions}>
-                        <button
+                        <GdsButton
                           className={styles.primary}
                           type="button"
                           onClick={() =>
@@ -3370,15 +3370,15 @@ export default function HabiWorkspace() {
                           {reminderType === "morning"
                             ? "Állapotjelzés indítása"
                             : "Visszatekintés megnyitása"}
-                        </button>
-                        <button
+                        </GdsButton>
+                        <GdsButton
                           className={styles.secondary}
                           type="button"
                           disabled={busy}
                           onClick={() => void dismissReminder(reminderType)}
                         >
                           Ma inkább kihagyom
-                        </button>
+                        </GdsButton>
                       </div>
                     </aside>
                   )}
@@ -3436,13 +3436,13 @@ export default function HabiWorkspace() {
                           }))
                         }
                       />
-                      <button
+                      <GdsButton
                         className={styles.primary}
                         type="submit"
                         disabled={busy}
                       >
                         Emlékeztetők mentése
-                      </button>
+                      </GdsButton>
                     </form>
                   </details>
                 </section>
@@ -3487,14 +3487,14 @@ export default function HabiWorkspace() {
                     </p>
                   )}
                   <div className={styles.actions}>
-                    <button
+                    <GdsButton
                       type="button"
                       className={styles.secondary}
                       onClick={() => navigateTab("timeline")}
                     >
                       A történet megnyitása
-                    </button>
-                    <button
+                    </GdsButton>
+                    <GdsButton
                       type="button"
                       className={styles.secondary}
                       onClick={() =>
@@ -3508,7 +3508,7 @@ export default function HabiWorkspace() {
                       {active.activeRole === "coach"
                         ? "Riportok és tervek"
                         : "Beszélgetések"}
-                    </button>
+                    </GdsButton>
                   </div>
                 </section>
               )}
@@ -3525,13 +3525,13 @@ export default function HabiWorkspace() {
                     onLoadMore={() => void loadOlderTimeline()}
                     loadingMore={loadingOlder}
                   />
-                  <button
+                  <GdsButton
                     type="button"
                     className={styles.secondary}
                     onClick={() => navigateTab("timeline")}
                   >
                     A teljes idővonal megnyitása
-                  </button>
+                  </GdsButton>
                 </section>
               )}
               {tab === "checkin" &&
@@ -3701,14 +3701,14 @@ export default function HabiWorkspace() {
                           rows={4}
                           maxLength={2000}
                         />
-                        <button
+                        <GdsButton
                           type="button"
                           className={styles.primary}
                           disabled={busy || !observation.trim()}
                           onClick={() => void submitObservation()}
                         >
                           Megfigyelés mentése
-                        </button>
+                        </GdsButton>
                         {observationFeedback && (
                           <p
                             ref={observationFeedbackRef}
@@ -3752,7 +3752,7 @@ export default function HabiWorkspace() {
                             rows={3}
                             maxLength={1000}
                           />
-                          <button
+                          <GdsButton
                             type="button"
                             className={styles.secondary}
                             disabled={
@@ -3763,7 +3763,7 @@ export default function HabiWorkspace() {
                             onClick={() => void askQuestion()}
                           >
                             Kérdés elküldése a helyi AI-nak
-                          </button>
+                          </GdsButton>
                           {active.activeRole === "coach" ? (
                             <p className={styles.actionInfo} role="note">
                               A Habi a játékos legutóbbi, számodra elérhető
@@ -3942,14 +3942,14 @@ export default function HabiWorkspace() {
                       </article>
                     ))}
                   {recordCursor && (
-                    <button
+                    <GdsButton
                       className={styles.secondary}
                       type="button"
                       disabled={loadingOlderRecords}
                       onClick={() => void loadOlderRecords()}
                     >
                       Korábbi naplóbejegyzések betöltése
-                    </button>
+                    </GdsButton>
                   )}
                 </section>
               )}
@@ -4042,14 +4042,14 @@ export default function HabiWorkspace() {
                         maxLength={1000}
                         onChange={(e) => setPlanStop(e.target.value)}
                       />
-                      <button
+                      <GdsButton
                         className={styles.primary}
                         type="button"
                         disabled={busy || !planDraft.trim() || !questionSource}
                         onClick={() => void createSharedPlan()}
                       >
                         Közös terv készítése
-                      </button>
+                      </GdsButton>
                       {!questionSource && (
                         <p className={styles.actionInfo}>
                           Tervet akkor lehet létrehozni, ha van hozzá
@@ -4129,7 +4129,7 @@ export default function HabiWorkspace() {
                                     setFollowupText(event.target.value)
                                   }
                                 />
-                                <button
+                                <GdsButton
                                   className={styles.secondary}
                                   type="button"
                                   disabled={busy || !followupText.trim()}
@@ -4138,7 +4138,7 @@ export default function HabiWorkspace() {
                                   }
                                 >
                                   Utánkövetés rögzítése
-                                </button>
+                                </GdsButton>
                               </div>
                             )}
                           </div>
@@ -4147,22 +4147,22 @@ export default function HabiWorkspace() {
                           (active.activeRole === "player" ||
                             active.activeRole === "parent") && (
                             <div className={styles.actions}>
-                              <button
+                              <GdsButton
                                 className={styles.primary}
                                 type="button"
                                 disabled={busy}
                                 onClick={() => void decidePlan(plan, "accept")}
                               >
                                 Elfogadom
-                              </button>
-                              <button
+                              </GdsButton>
+                              <GdsButton
                                 className={styles.secondary}
                                 type="button"
                                 disabled={busy}
                                 onClick={() => void decidePlan(plan, "decline")}
                               >
                                 Nem ezt javaslom
-                              </button>
+                              </GdsButton>
                             </div>
                           )}
                         {active.activeRole === "coach" &&
@@ -4179,7 +4179,7 @@ export default function HabiWorkspace() {
                                     ["completed", "Terv lezárása"],
                                   ]
                               ).map(([status, label]) => (
-                                <button
+                                <GdsButton
                                   className={styles.secondary}
                                   type="button"
                                   key={status}
@@ -4208,7 +4208,7 @@ export default function HabiWorkspace() {
                                   }}
                                 >
                                   {label}
-                                </button>
+                                </GdsButton>
                               ))}
                             </div>
                           )}
@@ -4251,7 +4251,7 @@ export default function HabiWorkspace() {
                           setMaterialText(event.target.value)
                         }
                       />
-                      <button
+                      <GdsButton
                         className={styles.secondary}
                         type="button"
                         disabled={
@@ -4263,7 +4263,7 @@ export default function HabiWorkspace() {
                         onClick={() => void saveCoachMaterial()}
                       >
                         Piszkozat mentése forrással
-                      </button>
+                      </GdsButton>
                       {!questionSource && (
                         <p className={styles.actionInfo}>
                           Az anyag csak ellenőrizhető, kapcsolt forrással
@@ -4293,7 +4293,7 @@ export default function HabiWorkspace() {
                       <p style={{ whiteSpace: "pre-wrap" }}>{material.text}</p>
                       {active.activeRole === "coach" && (
                         <div className={styles.actions}>
-                          <button
+                          <GdsButton
                             className={styles.secondary}
                             type="button"
                             disabled={busy}
@@ -4307,9 +4307,9 @@ export default function HabiWorkspace() {
                             }}
                           >
                             Új változat készítése
-                          </button>
+                          </GdsButton>
                           {materialPublications[material.id] && (
-                            <button
+                            <GdsButton
                               className={styles.secondary}
                               type="button"
                               disabled={busy}
@@ -4336,20 +4336,20 @@ export default function HabiWorkspace() {
                               }}
                             >
                               Megosztás visszavonása
-                            </button>
+                            </GdsButton>
                           )}
                         </div>
                       )}
                       {active.activeRole === "coach" &&
                         !materialPublications[material.id] && (
-                          <button
+                          <GdsButton
                             className={styles.primary}
                             type="button"
                             disabled={busy}
                             onClick={() => void publishCoachMaterial(material)}
                           >
                             Megosztom a szülőkkel
-                          </button>
+                          </GdsButton>
                         )}
                     </article>
                   ))}
@@ -4500,7 +4500,7 @@ export default function HabiWorkspace() {
               )}
               {checkinCursor &&
                 (tab === "checkin" || tab === "player-tools") && (
-                  <button
+                  <GdsButton
                     className={styles.secondary}
                     type="button"
                     disabled={loadingCheckins}
@@ -4535,7 +4535,7 @@ export default function HabiWorkspace() {
                     }}
                   >
                     Korábbi állapotjelzések betöltése
-                  </button>
+                  </GdsButton>
                 )}
               {tab === "timeline" && (
                 <section className={styles.panel}>
@@ -4643,13 +4643,13 @@ export default function HabiWorkspace() {
                       />
                     </div>
                     {timelineDayFilter ? (
-                      <button
+                      <GdsButton
                         type="button"
                         className={styles.secondary}
                         onClick={() => setTimelineDayFilter("")}
                       >
                         Teljes idővonal
-                      </button>
+                      </GdsButton>
                     ) : null}
                   </div>
                   {timelineDayFilter ? (
@@ -4757,13 +4757,13 @@ export default function HabiWorkspace() {
                       A saját célod, gyakorlatod vagy beszélgetésed piszkozata
                       megmaradt.
                     </p>
-                    <button
+                    <GdsButton
                       className={styles.secondary}
                       type="button"
                       onClick={() => navigateTab("player-tools")}
                     >
                       Folytatom a saját munkámat
-                    </button>
+                    </GdsButton>
                   </aside>
                 )}
               {tab === "overview" &&
@@ -4827,14 +4827,14 @@ export default function HabiWorkspace() {
                               setGuidedTopicSuggestions(null);
                             }}
                           />
-                          <button
+                          <GdsButton
                             type="button"
                             className={styles.secondary}
                             disabled={busy || !guidedTopicInput.trim()}
                             onClick={suggestGuidedTopics}
                           >
                             Témák mutatása
-                          </button>
+                          </GdsButton>
                           {guidedTopicSuggestions && (
                             <p className={styles.muted} role="status">
                               Válaszd ki, melyik téma áll a legközelebb ahhoz,
@@ -4856,7 +4856,7 @@ export default function HabiWorkspace() {
                                   : 0,
                               )
                               .map((category) => (
-                                <button
+                                <GdsButton
                                   className={styles.secondary}
                                   key={category.id}
                                   type="button"
@@ -4866,7 +4866,7 @@ export default function HabiWorkspace() {
                                   }
                                 >
                                   {category.label}
-                                </button>
+                                </GdsButton>
                               ))}
                           </div>
                         </>
@@ -4888,21 +4888,21 @@ export default function HabiWorkspace() {
                             van.
                           </p>
                           <div className={styles.actions}>
-                            <button
+                            <GdsButton
                               className={styles.primary}
                               type="button"
                               onClick={() => setGuidedTreePaused(false)}
                             >
                               Folytatom
-                            </button>
-                            <button
+                            </GdsButton>
+                            <GdsButton
                               className={styles.secondary}
                               type="button"
                               disabled={busy}
                               onClick={() => void discardGuidedTopic()}
                             >
                               Beszélgetés elvetése
-                            </button>
+                            </GdsButton>
                           </div>
                         </article>
                       ) : (
@@ -4944,7 +4944,7 @@ export default function HabiWorkspace() {
                                         id: string;
                                         label: string;
                                       }) => (
-                                        <button
+                                        <GdsButton
                                           className={styles.secondary}
                                           key={option.id}
                                           type="button"
@@ -4954,7 +4954,7 @@ export default function HabiWorkspace() {
                                           }
                                         >
                                           {option.label}
-                                        </button>
+                                        </GdsButton>
                                       ),
                                     )}
                                   </div>
@@ -4965,7 +4965,7 @@ export default function HabiWorkspace() {
                                   <p>{state.outcome.text}</p>
                                   {state.outcome.id !== "immediate-adult" && (
                                     <div className={styles.actions}>
-                                      <button
+                                      <GdsButton
                                         className={styles.secondary}
                                         type="button"
                                         onClick={() => {
@@ -4981,8 +4981,8 @@ export default function HabiWorkspace() {
                                         }}
                                       >
                                         Ezt próbálnám ki saját célként
-                                      </button>
-                                      <button
+                                      </GdsButton>
+                                      <GdsButton
                                         className={styles.secondary}
                                         type="button"
                                         onClick={() => {
@@ -5002,9 +5002,9 @@ export default function HabiWorkspace() {
                                         }}
                                       >
                                         Beszélgetés előkészítése
-                                      </button>
+                                      </GdsButton>
                                       {state.outcome.practice && (
-                                        <button
+                                        <GdsButton
                                           className={styles.secondary}
                                           type="button"
                                           onClick={() => {
@@ -5024,7 +5024,7 @@ export default function HabiWorkspace() {
                                           }}
                                         >
                                           Kapcsolódó gyakorlat megnyitása
-                                        </button>
+                                        </GdsButton>
                                       )}
                                     </div>
                                   )}
@@ -5039,15 +5039,15 @@ export default function HabiWorkspace() {
                                     </pre>
                                   </details>
                                   <div className={styles.actions}>
-                                    <button
+                                    <GdsButton
                                       className={styles.primary}
                                       type="button"
                                       disabled={busy}
                                       onClick={() => void saveGuidedTopic()}
                                     >
                                       Beszélgetés mentése a naplóba
-                                    </button>
-                                    <button
+                                    </GdsButton>
+                                    <GdsButton
                                       className={styles.secondary}
                                       type="button"
                                       onClick={() =>
@@ -5059,27 +5059,27 @@ export default function HabiWorkspace() {
                                       }
                                     >
                                       Beszélgetés letöltése
-                                    </button>
-                                    <button
+                                    </GdsButton>
+                                    <GdsButton
                                       className={styles.secondary}
                                       type="button"
                                       disabled={busy}
                                       onClick={() => void discardGuidedTopic()}
                                     >
                                       Beszélgetés elvetése
-                                    </button>
+                                    </GdsButton>
                                   </div>
                                 </>
                               ) : null}
                               {!state.outcome && (
-                                <button
+                                <GdsButton
                                   className={styles.textButton}
                                   type="button"
                                   disabled={busy}
                                   onClick={() => setGuidedTreePaused(true)}
                                 >
                                   Később folytatom
-                                </button>
+                                </GdsButton>
                               )}
                             </article>
                           );
@@ -5094,7 +5094,7 @@ export default function HabiWorkspace() {
                       {completedGuidedTreeSummary && (
                         <article className={styles.dataCard} role="status">
                           <p>A beszélgetés bekerült a naplódba.</p>
-                          <button
+                          <GdsButton
                             className={styles.secondary}
                             type="button"
                             onClick={() =>
@@ -5104,7 +5104,7 @@ export default function HabiWorkspace() {
                             }
                           >
                             Beszélgetés letöltése
-                          </button>
+                          </GdsButton>
                         </article>
                       )}
                     </div>
@@ -5138,13 +5138,13 @@ export default function HabiWorkspace() {
                         rosszabbodik, kérj tőle segítséget most.
                       </p>
                       {painStep === null ? (
-                        <button
+                        <GdsButton
                           className={styles.secondary}
                           type="button"
                           onClick={startPainSupport}
                         >
                           Segítségkérő mondat összeállítása
-                        </button>
+                        </GdsButton>
                       ) : painStep < 3 ? (
                         <div className={styles.dataCard}>
                           <p className={styles.eyebrow}>
@@ -5177,17 +5177,17 @@ export default function HabiWorkspace() {
                                 "Pihenés közben is, vagy nehéz megmondanom.",
                               ],
                             ][painStep]?.map((choice, index) => (
-                              <button
+                              <GdsButton
                                 className={styles.secondary}
                                 type="button"
                                 key={choice}
                                 onClick={() => answerPainSupport(index)}
                               >
                                 {choice}
-                              </button>
+                              </GdsButton>
                             ))}
                           </div>
-                          <button
+                          <GdsButton
                             className={styles.secondary}
                             type="button"
                             onClick={() =>
@@ -5197,8 +5197,8 @@ export default function HabiWorkspace() {
                             }
                           >
                             Vissza
-                          </button>
-                          <button
+                          </GdsButton>
+                          <GdsButton
                             className={styles.secondary}
                             type="button"
                             onClick={() =>
@@ -5206,7 +5206,7 @@ export default function HabiWorkspace() {
                             }
                           >
                             Kihagyom
-                          </button>
+                          </GdsButton>
                         </div>
                       ) : (
                         <div className={styles.dataCard}>
@@ -5261,20 +5261,20 @@ export default function HabiWorkspace() {
                             Ezt a mondatot itt nem mentjük el, és nem küldjük el
                             senkinek. Te döntöd el, kinek mondod el.
                           </p>
-                          <button
+                          <GdsButton
                             className={styles.secondary}
                             type="button"
                             onClick={startPainSupport}
                           >
                             Újrakezdem
-                          </button>
-                          <button
+                          </GdsButton>
+                          <GdsButton
                             className={styles.secondary}
                             type="button"
                             onClick={() => setPainStep(null)}
                           >
                             Bezárom
-                          </button>
+                          </GdsButton>
                         </div>
                       )}
                     </div>
@@ -5300,17 +5300,17 @@ export default function HabiWorkspace() {
                                 Folytathatod innen, vagy másik helyzetet
                                 választhatsz.
                               </p>
-                              <button
+                              <GdsButton
                                 className={styles.primary}
                                 type="button"
                                 onClick={() => setGuidedPaused(false)}
                               >
                                 Folytatom
-                              </button>
+                              </GdsButton>
                             </article>
                           )}
                           {journeyContent.situations.map((situation) => (
-                            <button
+                            <GdsButton
                               className={styles.secondary}
                               key={situation.id}
                               type="button"
@@ -5318,7 +5318,7 @@ export default function HabiWorkspace() {
                               onClick={() => startGuidedSituation(situation.id)}
                             >
                               {situation.opening}
-                            </button>
+                            </GdsButton>
                           ))}
                         </div>
                       ) : (
@@ -5399,20 +5399,20 @@ export default function HabiWorkspace() {
                                   </p>
                                 );
                               })}
-                              <button
+                              <GdsButton
                                 className={styles.textButton}
                                 type="button"
                                 disabled={busy}
                                 onClick={() => setGuidedPaused(true)}
                               >
                                 Később folytatom
-                              </button>
+                              </GdsButton>
                               {choices && prompt ? (
                                 <>
                                   <h4>{prompt}</h4>
                                   <div className={styles.knowledgeList}>
                                     {choices.map((choice, index) => (
-                                      <button
+                                      <GdsButton
                                         className={styles.secondary}
                                         key={choice}
                                         type="button"
@@ -5422,7 +5422,7 @@ export default function HabiWorkspace() {
                                         }
                                       >
                                         {choice}
-                                      </button>
+                                      </GdsButton>
                                     ))}
                                   </div>
                                 </>
@@ -5437,7 +5437,7 @@ export default function HabiWorkspace() {
                                         : journeyContent.labels.endReflect}
                                   </p>
                                   <div className={styles.actions}>
-                                    <button
+                                    <GdsButton
                                       className={styles.primary}
                                       type="button"
                                       disabled={busy || !experienceDraftsReady}
@@ -5446,8 +5446,8 @@ export default function HabiWorkspace() {
                                       }
                                     >
                                       Beszélgetés mentése a naplóba
-                                    </button>
-                                    <button
+                                    </GdsButton>
+                                    <GdsButton
                                       className={styles.secondary}
                                       type="button"
                                       disabled={busy}
@@ -5456,7 +5456,7 @@ export default function HabiWorkspace() {
                                       }
                                     >
                                       Beszélgetés elvetése
-                                    </button>
+                                    </GdsButton>
                                   </div>
                                 </>
                               )}
@@ -5482,7 +5482,7 @@ export default function HabiWorkspace() {
                           <summary>Segítség az elinduláshoz</summary>
                           <p>Kivel beszélnél?</p>
                           {supportLoopContent.people.map(([key, label]) => (
-                            <button
+                            <GdsButton
                               type="button"
                               className={styles.secondary}
                               key={key}
@@ -5495,11 +5495,11 @@ export default function HabiWorkspace() {
                               }
                             >
                               {label}
-                            </button>
+                            </GdsButton>
                           ))}
                           <p>Mi esne jól tőle?</p>
                           {supportLoopContent.needs.map(([key, label]) => (
-                            <button
+                            <GdsButton
                               type="button"
                               className={styles.secondary}
                               key={key}
@@ -5514,7 +5514,7 @@ export default function HabiWorkspace() {
                               }
                             >
                               {label}
-                            </button>
+                            </GdsButton>
                           ))}
                         </details>
                       )}
@@ -5549,7 +5549,7 @@ export default function HabiWorkspace() {
                               />
                             </div>
                           ))}
-                          <button
+                          <GdsButton
                             className={styles.primary}
                             type="submit"
                             disabled={
@@ -5560,7 +5560,7 @@ export default function HabiWorkspace() {
                             }
                           >
                             Előnézet és átnézés
-                          </button>
+                          </GdsButton>
                         </>
                       ) : (
                         <section
@@ -5577,28 +5577,28 @@ export default function HabiWorkspace() {
                             vagy elmentheted a saját naplódba.
                           </p>
                           <div className={styles.actions}>
-                            <button
+                            <GdsButton
                               className={styles.primary}
                               type="button"
                               disabled={busy}
                               onClick={() => void saveTrustedAdultPrepToDiary()}
                             >
                               Mentés a saját naplómba
-                            </button>
-                            <button
+                            </GdsButton>
+                            <GdsButton
                               className={styles.secondary}
                               type="button"
                               onClick={downloadTrustedAdultPrep}
                             >
                               Letöltöm a szöveget
-                            </button>
-                            <button
+                            </GdsButton>
+                            <GdsButton
                               className={styles.secondary}
                               type="button"
                               onClick={() => setTrustedAdultPreview(false)}
                             >
                               Vissza a szerkesztéshez
-                            </button>
+                            </GdsButton>
                           </div>
                         </section>
                       )}
@@ -5646,13 +5646,13 @@ export default function HabiWorkspace() {
                         <option value="28">Négy hét múlva</option>
                         <option value="none">Ne emlékeztess</option>
                       </select>
-                      <button
+                      <GdsButton
                         className={styles.primary}
                         type="submit"
                         disabled={busy || !playerGoalDraft.trim()}
                       >
                         Cél mentése
-                      </button>
+                      </GdsButton>
                     </form>
                     <div className={styles.taskList}>
                       {ownPlayerData?.records
@@ -5707,7 +5707,7 @@ export default function HabiWorkspace() {
                                     : ""}
                                 </p>
                               ) : null}
-                              <button
+                              <GdsButton
                                 className={styles.secondary}
                                 type="button"
                                 onClick={() => {
@@ -5720,7 +5720,7 @@ export default function HabiWorkspace() {
                                 }}
                               >
                                 Összefoglaló letöltése
-                              </button>
+                              </GdsButton>
                               {exportingGoalId === record.id && (
                                 <div className={styles.formGroup}>
                                   <label className={styles.label}>
@@ -5740,20 +5740,20 @@ export default function HabiWorkspace() {
                                     A fájl csak a saját eszközödre töltődik le.
                                   </p>
                                   <div className={styles.actions}>
-                                    <button
+                                    <GdsButton
                                       className={styles.primary}
                                       type="button"
                                       onClick={() => downloadOwnGoal(record)}
                                     >
                                       Letöltés
-                                    </button>
-                                    <button
+                                    </GdsButton>
+                                    <GdsButton
                                       className={styles.textButton}
                                       type="button"
                                       onClick={() => setExportingGoalId("")}
                                     >
                                       Mégse
-                                    </button>
+                                    </GdsButton>
                                   </div>
                                 </div>
                               )}
@@ -5770,7 +5770,7 @@ export default function HabiWorkspace() {
                                   : "—"}
                               </time>
                               {superseded && activeGoal ? (
-                                <button
+                                <GdsButton
                                   className={styles.secondary}
                                   type="button"
                                   disabled={busy}
@@ -5782,12 +5782,12 @@ export default function HabiWorkspace() {
                                   }
                                 >
                                   Ezt a korábbi célt állítom vissza
-                                </button>
+                                </GdsButton>
                               ) : null}
                               {!closed && (
                                 <>
                                   <div className={styles.actions}>
-                                    <button
+                                    <GdsButton
                                       className={styles.secondary}
                                       type="button"
                                       disabled={busy}
@@ -5801,7 +5801,7 @@ export default function HabiWorkspace() {
                                       }}
                                     >
                                       Cél cseréje
-                                    </button>
+                                    </GdsButton>
                                   </div>
                                   {replacingGoalId === record.id && (
                                     <form
@@ -5827,7 +5827,7 @@ export default function HabiWorkspace() {
                                         required
                                       />
                                       <div className={styles.actions}>
-                                        <button
+                                        <GdsButton
                                           className={styles.primary}
                                           type="submit"
                                           disabled={
@@ -5835,19 +5835,19 @@ export default function HabiWorkspace() {
                                           }
                                         >
                                           Célcsere mentése
-                                        </button>
-                                        <button
+                                        </GdsButton>
+                                        <GdsButton
                                           className={styles.textButton}
                                           type="button"
                                           onClick={() => setReplacingGoalId("")}
                                         >
                                           Mégse
-                                        </button>
+                                        </GdsButton>
                                       </div>
                                     </form>
                                   )}
                                   <div className={styles.actions}>
-                                    <button
+                                    <GdsButton
                                       className={styles.secondary}
                                       type="button"
                                       disabled={busy}
@@ -5857,8 +5857,8 @@ export default function HabiWorkspace() {
                                       }}
                                     >
                                       Cél módosítása
-                                    </button>
-                                    <button
+                                    </GdsButton>
+                                    <GdsButton
                                       className={styles.secondary}
                                       type="button"
                                       disabled={busy}
@@ -5874,8 +5874,8 @@ export default function HabiWorkspace() {
                                       {status === "paused"
                                         ? "Újra előveszem"
                                         : "Most félreteszem"}
-                                    </button>
-                                    <button
+                                    </GdsButton>
+                                    <GdsButton
                                       className={styles.secondary}
                                       type="button"
                                       disabled={busy}
@@ -5889,8 +5889,8 @@ export default function HabiWorkspace() {
                                       }}
                                     >
                                       Visszatekintek
-                                    </button>
-                                    <button
+                                    </GdsButton>
+                                    <GdsButton
                                       className={styles.secondary}
                                       type="button"
                                       disabled={busy}
@@ -5899,8 +5899,8 @@ export default function HabiWorkspace() {
                                       }
                                     >
                                       Szokásként folytatom
-                                    </button>
-                                    <button
+                                    </GdsButton>
+                                    <GdsButton
                                       className={styles.secondary}
                                       type="button"
                                       disabled={busy}
@@ -5912,7 +5912,7 @@ export default function HabiWorkspace() {
                                       }
                                     >
                                       Ezt a célt lezárom
-                                    </button>
+                                    </GdsButton>
                                   </div>
                                   {editingGoalId === record.id && (
                                     <form
@@ -5958,7 +5958,7 @@ export default function HabiWorkspace() {
                                           setEditingGoalText(event.target.value)
                                         }
                                       />
-                                      <button
+                                      <GdsButton
                                         className={styles.primary}
                                         type="submit"
                                         disabled={
@@ -5966,7 +5966,7 @@ export default function HabiWorkspace() {
                                         }
                                       >
                                         Módosítás mentése
-                                      </button>
+                                      </GdsButton>
                                     </form>
                                   )}
                                   {reviewingGoalId === record.id && (
@@ -5987,7 +5987,7 @@ export default function HabiWorkspace() {
                                           setGoalReviewNote(event.target.value)
                                         }
                                       />
-                                      <button
+                                      <GdsButton
                                         className={styles.primary}
                                         type="button"
                                         disabled={
@@ -5998,7 +5998,7 @@ export default function HabiWorkspace() {
                                         }
                                       >
                                         Visszatekintés mentése
-                                      </button>
+                                      </GdsButton>
                                     </div>
                                   )}
                                 </>
@@ -6036,13 +6036,13 @@ export default function HabiWorkspace() {
                           setRoutineDraft(event.target.value)
                         }
                       />
-                      <button
+                      <GdsButton
                         className={styles.primary}
                         type="submit"
                         disabled={busy || !routineDraft.trim()}
                       >
                         Rutin mentése
-                      </button>
+                      </GdsButton>
                       <RoutineHistory
                         records={ownPlayerData?.records ?? []}
                         save={savePlayerDiary}
@@ -6140,7 +6140,7 @@ export default function HabiWorkspace() {
                         </div>
                       ))}
                       <div className={styles.actions}>
-                        <button
+                        <GdsButton
                           className={styles.secondary}
                           type="button"
                           disabled={!experienceDraftsReady}
@@ -6156,8 +6156,8 @@ export default function HabiWorkspace() {
                           }
                         >
                           Piszkozat mentése
-                        </button>
-                        <button
+                        </GdsButton>
+                        <GdsButton
                           className={styles.primary}
                           type="submit"
                           disabled={
@@ -6169,7 +6169,7 @@ export default function HabiWorkspace() {
                           }
                         >
                           Visszatekintés mentése a naplóba
-                        </button>
+                        </GdsButton>
                       </div>
                     </form>
                     <section
@@ -6207,7 +6207,7 @@ export default function HabiWorkspace() {
                           </article>
                         ))}
                       {recordCursor ? (
-                        <button
+                        <GdsButton
                           className={styles.secondary}
                           type="button"
                           disabled={loadingOlderRecords}
@@ -6216,7 +6216,7 @@ export default function HabiWorkspace() {
                           {loadingOlderRecords
                             ? "Régebbi bejegyzések betöltése…"
                             : "Régebbi naplóbejegyzések betöltése"}
-                        </button>
+                        </GdsButton>
                       ) : (
                         <p className={styles.muted}>
                           {ownPlayerData?.records.length
@@ -6261,7 +6261,7 @@ export default function HabiWorkspace() {
                           <div className={styles.knowledgeList}>
                             {monthlyReflectionContent.choices.map(
                               (choice, index) => (
-                                <button
+                                <GdsButton
                                   className={styles.secondary}
                                   type="button"
                                   key={choice}
@@ -6271,10 +6271,10 @@ export default function HabiWorkspace() {
                                   }
                                 >
                                   {choice}
-                                </button>
+                                </GdsButton>
                               ),
                             )}
-                            <button
+                            <GdsButton
                               className={styles.secondary}
                               type="button"
                               disabled={!experienceDraftsReady}
@@ -6283,18 +6283,18 @@ export default function HabiWorkspace() {
                               }
                             >
                               {monthlyReflectionContent.notApplicable}
-                            </button>
-                            <button
+                            </GdsButton>
+                            <GdsButton
                               className={styles.secondary}
                               type="button"
                               disabled={!experienceDraftsReady}
                               onClick={() => answerMonthlyReflection("skip")}
                             >
                               {monthlyReflectionContent.skipped}
-                            </button>
+                            </GdsButton>
                           </div>
                           {monthlyReflectionStep > 0 && (
-                            <button
+                            <GdsButton
                               className={styles.secondary}
                               type="button"
                               disabled={!experienceDraftsReady}
@@ -6303,7 +6303,7 @@ export default function HabiWorkspace() {
                               }
                             >
                               Vissza az előző kérdéshez
-                            </button>
+                            </GdsButton>
                           )}
                         </>
                       ) : (
@@ -6367,7 +6367,7 @@ export default function HabiWorkspace() {
                             }
                           />
                           <div className={styles.actions}>
-                            <button
+                            <GdsButton
                               className={styles.secondary}
                               type="button"
                               disabled={!experienceDraftsReady}
@@ -6378,8 +6378,8 @@ export default function HabiWorkspace() {
                               }
                             >
                               Vissza az utolsó kérdéshez
-                            </button>
-                            <button
+                            </GdsButton>
+                            <GdsButton
                               className={styles.secondary}
                               type="button"
                               disabled={!experienceDraftsReady}
@@ -6393,14 +6393,14 @@ export default function HabiWorkspace() {
                               }
                             >
                               Piszkozat mentése
-                            </button>
-                            <button
+                            </GdsButton>
+                            <GdsButton
                               className={styles.primary}
                               type="submit"
                               disabled={busy}
                             >
                               Havi visszatekintés mentése
-                            </button>
+                            </GdsButton>
                           </div>
                         </>
                       )}
@@ -6447,7 +6447,7 @@ export default function HabiWorkspace() {
                           ["everyday", "A hétköznapokban"],
                           ["neutral", "Egyszerű példa"],
                         ].map(([key, label]) => (
-                          <button
+                          <GdsButton
                             className={styles.secondary}
                             key={key}
                             type="button"
@@ -6455,7 +6455,7 @@ export default function HabiWorkspace() {
                             onClick={() => setExamplePreference(key)}
                           >
                             {label}
-                          </button>
+                          </GdsButton>
                         ))}
                       </fieldset>
                       <label htmlFor="practice-goal">
@@ -6544,7 +6544,7 @@ export default function HabiWorkspace() {
                                   "Nem segített",
                                 ] as const
                               ).map((rating) => (
-                                <button
+                                <GdsButton
                                   className={styles.secondary}
                                   type="button"
                                   key={rating}
@@ -6554,7 +6554,7 @@ export default function HabiWorkspace() {
                                   }
                                 >
                                   {rating}
-                                </button>
+                                </GdsButton>
                               ))}
                             </div>
                           </details>
@@ -6620,7 +6620,7 @@ export default function HabiWorkspace() {
                               "Elmondom egy megbízható felnőttnek, hogyan vagyok.",
                               "Kiválasztok egy rövid gyakorlatot.",
                             ].map((action) => (
-                              <button
+                              <GdsButton
                                 className={styles.secondary}
                                 type="button"
                                 key={action}
@@ -6633,7 +6633,7 @@ export default function HabiWorkspace() {
                                 }
                               >
                                 {action}
-                              </button>
+                              </GdsButton>
                             ))}
                           </div>
                         </>
@@ -6651,7 +6651,7 @@ export default function HabiWorkspace() {
                               : "Akkor jelöld késznek, amikor neked megfelel."}
                           </p>
                           {!latestPlayerTaskDone && (
-                            <button
+                            <GdsButton
                               className={styles.primary}
                               type="button"
                               disabled={busy}
@@ -6662,7 +6662,7 @@ export default function HabiWorkspace() {
                               }
                             >
                               Elvégeztem
-                            </button>
+                            </GdsButton>
                           )}
                         </article>
                       )}
@@ -6731,7 +6731,7 @@ export default function HabiWorkspace() {
                                 (active.activeRole === "player" ||
                                   active.activeRole === "parent") && (
                                   <div className={styles.actions}>
-                                    <button
+                                    <GdsButton
                                       className={styles.primary}
                                       type="button"
                                       disabled={busy}
@@ -6740,8 +6740,8 @@ export default function HabiWorkspace() {
                                       }
                                     >
                                       Elfogadom
-                                    </button>
-                                    <button
+                                    </GdsButton>
+                                    <GdsButton
                                       className={styles.secondary}
                                       type="button"
                                       disabled={busy}
@@ -6750,7 +6750,7 @@ export default function HabiWorkspace() {
                                       }
                                     >
                                       Nem ezt javaslom
-                                    </button>
+                                    </GdsButton>
                                   </div>
                                 )}
                               {plan.status === "active" && (
@@ -6797,7 +6797,7 @@ export default function HabiWorkspace() {
                                       setFollowupText(event.target.value)
                                     }
                                   />
-                                  <button
+                                  <GdsButton
                                     className={styles.primary}
                                     type="button"
                                     disabled={busy || !followupText.trim()}
@@ -6806,7 +6806,7 @@ export default function HabiWorkspace() {
                                     }
                                   >
                                     Visszajelzés mentése
-                                  </button>
+                                  </GdsButton>
                                 </div>
                               )}
                               <div className={styles.feedbackList}>

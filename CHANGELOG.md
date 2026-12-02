@@ -8,6 +8,11 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 The current Production source release is [v0.2.29](https://github.com/moldovancsaba/habi/releases/tag/v0.2.29) from exact source commit `555b4c00f34512eeb76608a209837b50094bae5d`; see the [versioned release record](docs/releases/v0.2.29.md). Whole-app GDS adoption remains partial.
 
+## v0.2.30 — GDS multi-role workspace actions · Candidate
+
+- Replace native buttons throughout the multi-role workspace with the GDS `Button` component, preserving existing content, labels, event handlers, disabled states and form semantics.
+- No API, authorization, persistence or policy behavior changed. The workspace still has native form fields to migrate; whole-app GDS and screen-level accessibility acceptance remain open. No local test suites were run; GitHub CI is the exact-SHA release gate.
+
 ## v0.2.29 — GDS AI Coach controls · Production · 2026-12-02
 
 - Replace AI Coach native actions and question, review, profile-memory, correction and recommendation-feedback textareas with GDS controls.
