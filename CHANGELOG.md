@@ -6,14 +6,14 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Unreleased
 
-The deployed application source is v0.2.4. Its database migration and capability activation are pending, so its annotated tag and GitHub Release are not published yet. See the [v0.2.4 deployment record](docs/releases/v0.2.4.md).
+The deployed application source is v0.2.4. Migration 027 and capability activation remain pending; see the [v0.2.4 source release record](docs/releases/v0.2.4.md).
 
 ## v0.2.4 — Global role/function capability controls · deployed source · 2026-12-02
 
 - Add the global role/function registry and Conductor capability console (#612/#613), with safe defaults that preserve Habi routines and leave KIDEX capabilities disabled.
 - Enforce role capabilities in server APIs and recheck asynchronous AI work before context loading and result completion.
 - Exact-SHA GitHub CI [46913032024](https://github.com/moldovancsaba/habi/actions/runs/46913032024) passed for `2ecb889e3ce984f5b97175cf887551214fdc3046`. Guarded Vercel deployment [`dpl_5aNws6CBA216jjsB5VYZWEMG1TLV`](https://vercel.com/narimato/habi/dpl_5aNws6CBA216jjsB5VYZWEMG1TLV) is READY and assigned to all three production aliases; health/readiness returned 200 and anonymous KIDEX access returned 401.
-- The authenticated Admin migration returned a generic preparation failure after the owner session expired. Migration 027 is not confirmed, KIDEX capability settings remain unapplied/off, and the annotated tag/GitHub Release remain pending.
+- The authenticated Admin migration returned a generic preparation failure after the owner session expired. Migration 027 is not confirmed and KIDEX capability settings remain unapplied/off. The source tag/release records this deployed build and does not claim capability activation.
 - No athlete, survey, attempt, answer or result data was read or changed. No local test suites were run; GitHub Actions supplied CI verification. See the [versioned release/deployment record](docs/releases/v0.2.4.md).
 
 ## v0.2.3 — Clear coach assignment recipients · 2026-12-02
