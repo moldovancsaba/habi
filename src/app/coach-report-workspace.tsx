@@ -1,5 +1,13 @@
 "use client";
 import { AiCoachButton } from "./ai-coach";
+import {
+  SemanticButton,
+  Textarea as GdsTextarea,
+} from "@sovereignsquad/gds/client";
+import {
+  AdminFileUpload as GdsFileUpload,
+  AdminTextInput as GdsTextInput,
+} from "@sovereignsquad/gds-admin/client";
 
 import { useCallback, useEffect, useState } from "react";
 import styles from "./coach-report-workspace.module.css";
@@ -547,22 +555,22 @@ export default function CoachReportWorkspace({
         biztonsági vizsgálat után vidd be az adatokat az eredeti oldalszámokkal,
         majd ellenőrizd és hagyd jóvá a rögzített mezőket.
       </p>
-      <label htmlFor="survey-pdf">Kérdőíveredmény PDF-fájlja</label>
-      <input
+      <GdsFileUpload
+        name="survey-pdf"
+        label="Kérdőíveredmény PDF-fájlja"
         id="survey-pdf"
-        type="file"
         accept="application/pdf,.pdf"
         disabled={busy}
-        onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+        value={file}
+        onChange={setFile}
       />
-      <button
-        type="button"
-        className={styles.primary}
+      <SemanticButton
+        action="upload"
+        label="Kérdőíveredmény feltöltése"
+        loading={busy}
         disabled={busy || !file}
         onClick={() => void uploadReport()}
-      >
-        {busy ? "Feldolgozás…" : "Kérdőíveredmény feltöltése"}
-      </button>
+      />
 
       {message && (
         <p
@@ -605,90 +613,63 @@ export default function CoachReportWorkspace({
                   {rows.map((item, index) => (
                     <fieldset className={styles.fieldRow} key={item.id}>
                       <legend>Adatmező {index + 1}</legend>
-                      <label>
-                        Mező neve
-                        <input
-                          value={item.field}
-                          onChange={(event) =>
-                            updateField(
-                              report.id,
-                              index,
-                              "field",
-                              event.target.value,
-                            )
-                          }
-                          maxLength={200}
-                        />
-                      </label>
-                      <label>
-                        Oldal
-                        <input
-                          type="number"
-                          min="1"
-                          value={item.page}
-                          onChange={(event) =>
-                            updateField(
-                              report.id,
-                              index,
-                              "page",
-                              event.target.value,
-                            )
-                          }
-                        />
-                      </label>
-                      <label>
-                        Rögzített érték
-                        <input
-                          value={item.rawValue}
-                          onChange={(event) =>
-                            updateField(
-                              report.id,
-                              index,
-                              "rawValue",
-                              event.target.value,
-                            )
-                          }
-                          maxLength={500}
-                        />
-                      </label>
-                      <label>
-                        Mértékegység, ha van
-                        <input
-                          value={item.unit}
-                          onChange={(event) =>
-                            updateField(
-                              report.id,
-                              index,
-                              "unit",
-                              event.target.value,
-                            )
-                          }
-                          maxLength={100}
-                        />
-                      </label>
-                      <button
-                        type="button"
-                        className={styles.removeField}
+                      <GdsTextInput
+                        name={`${item.id}-field`}
+                        label="Mező neve"
+                        value={item.field}
+                        onChange={(value) =>
+                          updateField(report.id, index, "field", value)
+                        }
+                        maxLength={200}
+                      />
+                      <GdsTextInput
+                        name={`${item.id}-page`}
+                        label="Oldal"
+                        type="number"
+                        min="1"
+                        value={item.page}
+                        onChange={(value) =>
+                          updateField(report.id, index, "page", value)
+                        }
+                      />
+                      <GdsTextInput
+                        name={`${item.id}-raw-value`}
+                        label="Rögzített érték"
+                        value={item.rawValue}
+                        onChange={(value) =>
+                          updateField(report.id, index, "rawValue", value)
+                        }
+                        maxLength={500}
+                      />
+                      <GdsTextInput
+                        name={`${item.id}-unit`}
+                        label="Mértékegység, ha van"
+                        value={item.unit}
+                        onChange={(value) =>
+                          updateField(report.id, index, "unit", value)
+                        }
+                        maxLength={100}
+                      />
+                      <SemanticButton
+                        action="delete"
+                        label={`Adatmező ${index + 1} eltávolítása`}
+                        loading={busy}
                         disabled={busy}
-                        aria-label={`Adatmező ${index + 1} eltávolítása`}
                         onClick={() => removeField(report.id, index)}
-                      >
-                        Mező eltávolítása
-                      </button>
+                      />
                     </fieldset>
                   ))}
                   <div className={styles.actions}>
-                    <button
-                      type="button"
-                      className={styles.secondary}
+                    <SemanticButton
+                      action="add"
+                      label="Új mező"
                       disabled={busy}
                       onClick={() => addField(report.id)}
-                    >
-                      Új mező
-                    </button>
-                    <button
-                      type="button"
-                      className={styles.primary}
+                    />
+                    <SemanticButton
+                      action="save"
+                      label="Adatbevitel mentése"
+                      loading={busy}
                       disabled={
                         busy ||
                         !rows.some(
@@ -696,9 +677,7 @@ export default function CoachReportWorkspace({
                         )
                       }
                       onClick={() => void saveInputs(report)}
-                    >
-                      Adatbevitel mentése
-                    </button>
+                    />
                   </div>
                 </div>
               )}
@@ -725,14 +704,13 @@ export default function CoachReportWorkspace({
                     ))}
                   </dl>
                   {extraction.status === "awaiting_review" && (
-                    <button
-                      type="button"
-                      className={styles.primary}
+                    <SemanticButton
+                      action="check"
+                      label="Mezők ellenőrzése és jóváhagyása"
+                      loading={busy}
                       disabled={busy}
                       onClick={() => void approveExtraction(report, extraction)}
-                    >
-                      Mezők ellenőrzése és jóváhagyása
-                    </button>
+                    />
                   )}
                 </div>
               )}
@@ -757,18 +735,28 @@ export default function CoachReportWorkspace({
           nem kerülnek a válasz alapjába. Minden állításnál láthatóak a források
           és a bizonytalanság; a válasz nem diagnózis.
         </p>
-        <label htmlFor="interpretation-question">Kérdés</label>
-        <textarea
+        <GdsTextarea
+          label="Kérdés"
           id="interpretation-question"
           rows={3}
           maxLength={2000}
           value={interpretationQuestion}
-          onChange={(event) => setInterpretationQuestion(event.target.value)}
+          onChange={(event) =>
+            setInterpretationQuestion(event.currentTarget.value)
+          }
           placeholder="Például: Mit mondanak az ellenőrzött értékek, és mit nem lehet belőlük megállapítani?"
         />
-        <button
-          type="button"
-          className={styles.primary}
+        <SemanticButton
+          action="send"
+          label={
+            interpretationJob &&
+            ["queued", "processing", "waiting"].includes(
+              interpretationJob.status,
+            )
+              ? "Helyi feldolgozás folyamatban…"
+              : "Forrásolt értelmezés kérése"
+          }
+          loading={busy}
           disabled={
             busy ||
             !interpretationQuestion.trim() ||
@@ -780,12 +768,7 @@ export default function CoachReportWorkspace({
             )
           }
           onClick={() => void requestInterpretation()}
-        >
-          {interpretationJob &&
-          ["queued", "processing", "waiting"].includes(interpretationJob.status)
-            ? "Helyi feldolgozás folyamatban…"
-            : "Forrásolt értelmezés kérése"}
-        </button>
+        />
         {interpretation && (
           <article className={styles.interpretationResult} aria-live="polite">
             <p className={styles.eyebrow}>

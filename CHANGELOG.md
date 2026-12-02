@@ -8,6 +8,12 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 The current Production source release is [v0.2.26](https://github.com/moldovancsaba/habi/releases/tag/v0.2.26) from exact source commit `c5d67308224313bef848261a08a904618f575f66`; see the [versioned release record](docs/releases/v0.2.26.md). Whole-app GDS adoption remains partial.
 
+## v0.2.27 — GDS coach report controls · Candidate
+
+- Replace the coach PDF upload, manual extraction inputs and removal/add/save/approve actions, and sourced-interpretation question/request controls with GDS components.
+- Preserve PDF accept/size/upload flow, page/value fields, extraction review eligibility, interpretation job polling and source gating. No API, persistence or policy behavior changed.
+- Whole-app GDS migration and accessibility acceptance remain open. No local test suites were run; GitHub CI is the exact-SHA release gate.
+
 ## v0.2.26 — GDS shared conversations · Production · 2026-12-02
 
 - Replace shared conversation start/reply, paging and close/reopen actions with GDS controls; use GDS textareas and thread selector.

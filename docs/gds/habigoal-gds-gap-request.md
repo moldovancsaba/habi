@@ -11,6 +11,7 @@
 - v0.2.24 migrates all daily check-in actions and rating choices to GDS controls and removes the custom choice-button styling. The change does not establish screen-level accessibility acceptance.
 - v0.2.25 migrates athlete support-loop entry, return-source/time fields, notes and return-outcome actions to GDS controls. Existing continuity drafts and record contracts are preserved; screen-level accessibility acceptance remains open.
 - v0.2.26 migrates shared-conversation entry/reply, thread selection, paging and coach lifecycle actions to GDS controls. Existing authorization and revision behavior are unchanged; screen-level accessibility acceptance remains open.
+- v0.2.27 migrates coach report PDF upload, manual extraction/review and sourced-interpretation entry/request to GDS controls. Existing PDF, extraction and job contracts remain unchanged; screen-level accessibility acceptance remains open.
 
 - Habigoal uses the single `GdsProvider` and theme stylesheet. The three GDS packages are pinned together at 6.13.0.
 - GDS already ships governed charts for line, area, bar, stacked bar, pie, donut, radar, scatter, bubble, heatmap, funnel, treemap, candlestick and Sankey data. The chart contract includes missing/null values, summaries, renderer adapters, state/retry handling, and an accessible table fallback. Do not request a duplicate general chart library or Sankey component.

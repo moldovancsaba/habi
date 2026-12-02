@@ -120,6 +120,10 @@ Record an event from before or after it, choose a previous personal record to re
 
 Start a conversation about a specific situation, choose an existing thread, page back to older threads or messages, and reply in context. Coaches can close or reopen a thread; each status change still uses the server's current revision check.
 
+## Coach report review
+
+Upload a PDF result, record extracted fields with their original page numbers, and review the exact values before approval. You can ask a source-limited interpretation question after the data is checked; the job status and its sources remain visible while processing completes.
+
 ## Routine history and knowledge review
 
 Routine history uses the General Design System (GDS) actions and text field for trying, pausing and editing routines. Knowledge review and submission use GDS text fields, review actions and approval checkboxes. Coach record sharing uses GDS actions; disabled and busy states remain visible while requests are in progress. These controls do not change who may access or publish data.
