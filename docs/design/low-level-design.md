@@ -1,6 +1,6 @@
 # Habi / KIDEX low-level design (LLD)
 
-**Version:** Production v0.2.43 (`caa2df24795ebb79b1ed784436b0af7a6ca0f068`)
+**Version:** Production v0.2.44 (`d52e5b0fcb287a6833696a770b3a54dc6f5e2f7a`)
 **Reviewed:** 2026-12-02  
 **Implementation:** `src/lib/kidex`, `src/lib/workflows/kidex-*`, `src/app/api/kidex`, `src/app/api/v1/players/[playerId]/kidex-*`, `src/app/kidex-surveys.tsx`, `src/app/coach-kidex-assignments.tsx`, `src/app/kidex-results.tsx`.
 
@@ -65,12 +65,17 @@ Authentication failure is 401; authorization denial is 403; scope-safe unavailab
 
 ## Operational signals and privacy
 
-Audit records include request/actor/resource identifiers, operation, state transition, reason code and time. Exclude free text, answers, tokens, credentials, raw email, culture-pulse respondent identity and child data from telemetry. Investigate by request ID and deployment ID; do not log request bodies. Production migrations are run through the authenticated Habi Admin database update operation after web deployment. Production is on v0.2.43. After a later authenticated Admin update, `GET /api/v1/conductor/capabilities` returned all 15 allowlisted rows at revision 15, confirming registry initialization. The Admin UI does not expose the `_habi_migrations` checksum receipt. All KIDEX settings remain disabled; activating any setting requires owner authorization and the relevant policy/quality gate.
+Audit records include request/actor/resource identifiers, operation, state transition, reason code and time. Exclude free text, answers, tokens, credentials, raw email, culture-pulse respondent identity and child data from telemetry. Investigate by request ID and deployment ID; do not log request bodies. Production migrations are run through the authenticated Habi Admin database update operation after web deployment. Production is on v0.2.44. After a later authenticated Admin update, `GET /api/v1/conductor/capabilities` returned all 15 allowlisted rows at revision 15, confirming registry initialization. The Admin UI does not expose the `_habi_migrations` checksum receipt. All KIDEX settings remain disabled; activating any setting requires owner authorization and the relevant policy/quality gate.
 
 ## Verification boundary
 
 Unit and Mongo replica-set tests establish source workflow invariants. Production verification on 2026-12-01 established survey library/editor access, draft archive and an empty assignment queue; the later 2026-12-02 Admin update returned 15 capability rows. These checks did not create an athlete assignment, attempt, answer or result. The v0.2.40 release also migrates unsent-text confirmations to GDS. A full authenticated Production test is tracked by [#626](https://github.com/moldovancsaba/habi/issues/626). This LLD is not acceptance evidence by itself.
 
-## GDS linked-player panel update (v0.2.43)
+## GDS linked-player panel update (v0.2.44)
 
 Coach and parent linked-player overview and timeline UI now uses GDS 6.13.0 `SectionPanel`, `SemanticButton`, and `GdsInline`. This is a presentation-layer change; routes, API contracts, authorization checks, and timeline loading semantics are unchanged. Other local surfaces and authenticated accessibility acceptance remain open under #549/#574.
+
+
+## KIDEX capability error mapping (v0.2.44)
+
+The KIDEX survey and assignment error mapper now handles `CAPABILITY_DISABLED` explicitly. The response remains a GDS error state and retry control; the copy distinguishes a global function toggle from expired authentication and athlete authorization. No route, contract, setting or persistence behavior changed.

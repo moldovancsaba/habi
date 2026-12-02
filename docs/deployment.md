@@ -1,3 +1,7 @@
+## Habi v0.2.44 · KIDEX disabled-capability explanation · Production · 2026-12-02
+
+Exact-SHA CI [46976677330](https://github.com/moldovancsaba/habi/actions/runs/46976677330) passed for `d52e5b0fcb287a6833696a770b3a54dc6f5e2f7a`. Production deployment [`dpl_EKJqXCVhaGh2FneLy1up7pZF6zpE`](https://vercel.com/narimato/habi/dpl_EKJqXCVhaGh2FneLy1up7pZF6zpE) is READY; aliases assigned; `/api/health` and `/api/ready` returned 200, anonymous KIDEX access returned 401. Signed-in production access was confirmed as active, while the survey API returned `CAPABILITY_DISABLED`; the UI now explains that global switch state. No settings or data changed.
+
 ## Habi v0.2.43 · GDS linked-player panels · Production · 2026-12-02
 
 Source `caa2df24795ebb79b1ed784436b0af7a6ca0f068` passed [exact-SHA CI 46974931335](https://github.com/moldovancsaba/habi/actions/runs/46974931335) and deployed READY as [`dpl_4idpnb9beBtBec8kPxbBxnjq1Fb2`](https://vercel.com/narimato/habi/dpl_4idpnb9beBtBec8kPxbBxnjq1Fb2). Aliases `habigoal.com`, `www.habigoal.com` and `habi.doneisbetter.com` were assigned. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401.

@@ -1,3 +1,8 @@
+## 0.2.44 — 2026-12-02
+
+- Explain the globally disabled KIDEX survey capability separately from authentication failures. Keep GDS state and retry behavior.
+- Exact-SHA CI passed and guarded Production deployment is READY; no setting or data changed. See [release record](docs/releases/v0.2.44.md).
+
 ## 0.2.43 — 2026-12-02
 
 - Migrate coach and parent linked-player overview and timeline panels to GDS 6.13.0 panels and semantic actions.

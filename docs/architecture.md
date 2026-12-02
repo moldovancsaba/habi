@@ -109,3 +109,8 @@ The player overview now uses GDS 6.13.0 `SectionPanel` for the main surface, `Se
 ## GDS coach and parent linked-player panels (v0.2.43)
 
 Coach and parent linked-player overview and timeline panels use GDS 6.13.0 `SectionPanel`; their actions use `SemanticButton` and `GdsInline`. Route targets, timeline request/loading behavior, authorization, and persistence are unchanged. Remaining legacy workspace surfaces and representative accessibility acceptance are still tracked under Project 14 issues #549 and #574. Release evidence is recorded in [v0.2.43](releases/v0.2.43.md).
+
+
+## KIDEX disabled-capability state (v0.2.44)
+
+The survey library maps `CAPABILITY_DISABLED` to explicit Hungarian guidance instead of the generic request-failure copy. The state directs the operator to global capability management and says that enabling survey administration does not grant athlete data. It retains the existing GDS `StateBlock` and retry control. The capability itself remains disabled in Production pending owner action.
