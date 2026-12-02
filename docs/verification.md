@@ -1,3 +1,7 @@
+## Habi v0.2.45 · 2026-12-02
+
+Remote exact-SHA GitHub CI [46978633880](https://github.com/moldovancsaba/habi/actions/runs/46978633880) passed for `749ca4bbf62136a46e089da608e45b8468bb4a2d`. Guarded Production deployment [`dpl_AModyqntvk3q2iz7FsM4QG5W8tDn`](https://vercel.com/narimato/habi/dpl_AModyqntvk3q2iz7FsM4QG5W8tDn) is READY; all three aliases assigned; `/api/health` and `/api/ready` returned 200, anonymous `/api/kidex/access` returned 401. GDS disabled-capability state now links directly to the global settings route. No settings/data changed. No local test suites ran.
+
 ## Habi v0.2.44 · 2026-12-02
 
 Remote exact-SHA GitHub CI [46976677330](https://github.com/moldovancsaba/habi/actions/runs/46976677330) passed for `d52e5b0fcb287a6833696a770b3a54dc6f5e2f7a` (application regression, lint, typecheck, build, API coverage, source-content audit and GDS audit). Guarded Production deployment [`dpl_EKJqXCVhaGh2FneLy1up7pZF6zpE`](https://vercel.com/narimato/habi/dpl_EKJqXCVhaGh2FneLy1up7pZF6zpE) is READY; all three aliases assigned; `/api/health` and `/api/ready` returned 200 and anonymous `/api/kidex/access` returned 401. Signed-in browser confirmed active Superadmin and Conductor. The survey API returned `CAPABILITY_DISABLED`; GDS UI now explains the disabled global capability. No local test suites ran and no settings/data changed.

@@ -1,3 +1,7 @@
+## Habi v0.2.45 · KIDEX capability settings route · Production · 2026-12-02
+
+Exact-SHA CI [46978633880](https://github.com/moldovancsaba/habi/actions/runs/46978633880) passed for `749ca4bbf62136a46e089da608e45b8468bb4a2d`. Production deployment [`dpl_AModyqntvk3q2iz7FsM4QG5W8tDn`](https://vercel.com/narimato/habi/dpl_AModyqntvk3q2iz7FsM4QG5W8tDn) is READY; all aliases assigned; `/api/health` and `/api/ready` returned 200; anonymous KIDEX access returned 401. The survey page now links disabled-capability states to the console. No setting or data changed.
+
 ## Habi v0.2.44 · KIDEX disabled-capability explanation · Production · 2026-12-02
 
 Exact-SHA CI [46976677330](https://github.com/moldovancsaba/habi/actions/runs/46976677330) passed for `d52e5b0fcb287a6833696a770b3a54dc6f5e2f7a`. Production deployment [`dpl_EKJqXCVhaGh2FneLy1up7pZF6zpE`](https://vercel.com/narimato/habi/dpl_EKJqXCVhaGh2FneLy1up7pZF6zpE) is READY; aliases assigned; `/api/health` and `/api/ready` returned 200, anonymous KIDEX access returned 401. Signed-in production access was confirmed as active, while the survey API returned `CAPABILITY_DISABLED`; the UI now explains that global switch state. No settings or data changed.

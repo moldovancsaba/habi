@@ -114,3 +114,8 @@ Coach and parent linked-player overview and timeline panels use GDS 6.13.0 `Sect
 ## KIDEX disabled-capability state (v0.2.44)
 
 The survey library maps `CAPABILITY_DISABLED` to explicit Hungarian guidance instead of the generic request-failure copy. The state directs the operator to global capability management and says that enabling survey administration does not grant athlete data. It retains the existing GDS `StateBlock` and retry control. The capability itself remains disabled in Production pending owner action.
+
+
+## Direct KIDEX capability-settings path (v0.2.45)
+
+When an API returns `CAPABILITY_DISABLED`, the KIDEX library and assigned-assessment error states keep the GDS retry action and add a GDS `SemanticButton` to open `/kidex?view=capabilities`. This removes the navigation hunt while keeping the global toggle and athlete-assignment authorization separate. No capability value is changed by navigation.

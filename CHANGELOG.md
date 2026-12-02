@@ -1,3 +1,8 @@
+## 0.2.45 — 2026-12-02
+
+- Add a direct GDS route from disabled KIDEX capability states to global feature settings; explain the distinction from athlete-data access.
+- Exact-SHA CI passed and guarded Production deployment is READY. No capability or data changes. See [release record](docs/releases/v0.2.45.md).
+
 ## 0.2.44 — 2026-12-02
 
 - Explain the globally disabled KIDEX survey capability separately from authentication failures. Keep GDS state and retry behavior.
