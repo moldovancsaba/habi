@@ -283,7 +283,8 @@ test("coach assignment fences Conductor completion and exposes only completed at
       attemptId: answerState.attempt.id,
       now,
     });
-    assert.equal(completed.score.ski, 4);
+    assert.equal(completed.score.ski, null);
+    assert.equal(completed.score.domainAverages.movement, 4);
     assert.equal(completed.attempt.resultStatus, "pending_review");
     const parentResults = await listPublishedKidexResults({
       db,
