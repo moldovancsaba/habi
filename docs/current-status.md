@@ -187,4 +187,8 @@ No human AI review, live provider operation, production domain-data writes, full
 
 ## Project 14 delivery update · 2026-12-03
 
+The original KIDEX quality source was rechecked at main commit `4f7a88e84db40e1277c41f48d081c0fd539bfe67`. Habi result derivation still lacks confidence/session/evidence/consent capture and an immutable quality snapshot; #619 remains partial and #629 blocked. Exact formula and data gaps are recorded in [product requirements](product-requirements.md), [LLD](design/low-level-design.md), and the GitHub issue.
+
+## Project 14 delivery update · 2026-12-03
+
 Issue #624 Culture Pulse compatibility is implemented and in Production v0.2.48 (`7ad9c07af80f945c4c2bbb068605825d2715dada`). The source passed exact-SHA CI 46994984696; deployment `dpl_4UvNFJkubus3jSoputSMnBGpR4MF` is READY with production aliases. Implementation readiness is distinct from authorization: the global capability stays disabled and governance/instrument approvals remain pending. #625 documentation was updated alongside the release. #626 remains an acceptance gate and cannot be truthfully closed without owner-approved safe fixtures, verified SSO identity mappings, and authorized persona-path evidence. No local test suites were run and no capability or athlete/survey data changed.

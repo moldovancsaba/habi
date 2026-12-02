@@ -16,6 +16,10 @@ Governance record schema: each gate is `unverified` with null evidence fields, o
 
 Existing AI Coach source verification is reused before provider invocation and before output acceptance. Exact ID/revision matching means an unpublished, withdrawn, changed or no-longer-authorized projection cannot satisfy a queued source reference. The worker's separate `ai_coach` capability check remains required. No new public endpoint, frontend interaction, migration or provider retry path is introduced. CI covers capability omission, published projection lineage, exclusion of answer content, and stale publication rejection; Production KIDEX switches remain owner-controlled and disabled. Exact release evidence is in [v0.2.47](../releases/v0.2.47.md).
 
+## KIDEX quality parity and current gap
+
+The source KIDEX readiness formula is pinned to source main commit `4f7a88e84db40e1277c41f48d081c0fd539bfe67` and its `lib/assessment-quality.ts`. Thresholds are `ready >=80`, `review_needed >=60`, coverage `0.85`, low-confidence ratio `0.35`, and domain variance `1.75`; penalties are `45/25/10/10/10` for coverage, confidence, evidence, observer context and high variance. Habi's current `habi_kidex_attempts` stores answer values and timestamps without confidence, observer/session context, evidence, consent snapshot, or an immutable result/quality projection. Its score is currently derived on read. The exact KIDEX formula is therefore a parity target, not a valid quality claim over current Habi inputs. Do not publish from a guessed adaptation. #619 owns the contract/capture/snapshot work, and #629 must wait for its quality snapshot plus a separate approved temporal-shift rule. Capability and instrument policy gates remain disabled/unapproved independently of implementation.
+
 ## Application/API boundary
 
 All browser requests are same-origin. Mutations use the route's authentication/CSRF/origin guard, strict request validation, per-operation timeout, idempotency key and expected revision where the record is mutable. Responses use allowlisted DTOs; Mongo documents and secrets are never returned directly.

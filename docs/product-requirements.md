@@ -15,6 +15,12 @@ Requirements state is explicit:
 - **Not delivered:** no production-capable implementation is claimed.
 - **Target:** approved behavior that is not necessarily implemented.
 
+## KIDEX source quality parity · 2026-12-03
+
+The original [KIDEX quality model](https://github.com/moldovancsaba/kidex/blob/4f7a88e84db40e1277c41f48d081c0fd539bfe67/lib/assessment-quality.ts) is the parity reference: readiness `ready >= 80`, `review_needed 60–79`, `insufficient < 60` or any blocking reason; minimum coverage `0.85`; low-confidence ratio `0.35`; domain variance `1.75`; score penalties are coverage shortfall ×45, low-confidence ratio ×25, missing evidence 10, missing conductor/observer context 10, and large variance 10. Its consistency companion is [`assessment-consistency.ts`](https://github.com/moldovancsaba/kidex/blob/4f7a88e84db40e1277c41f48d081c0fd539bfe67/lib/assessment-consistency.ts).
+
+Habi currently stores KIDEX attempt answers as item/value/timestamp and derives the weighted domain score on read. It does not persist the original KIDEX quality inputs, immutable quality/result snapshot, or participant consent snapshot. Therefore a score is not a quality readiness decision, and the publication implementation remains **partial**. Do not apply the original thresholds to Habi data until confidence, session context/evidence and consent mapping are represented in the contract. Rights/population/consent/scoring approval gates remain separately fail-closed. Reliability issue #629 must not reuse the 1.75 cross-domain variance threshold as a longitudinal-change threshold.
+
 ## Product boundary and personas
 
 Habi is the daily routine, habit, check-in and athlete-feedback product. KIDEX is its professional survey and assessment module. The KIDEX Conductor authors and administers shared instruments; active coaches control narrow athlete-specific assignments; parents/coaches receive results only after review/publication and authorization.
