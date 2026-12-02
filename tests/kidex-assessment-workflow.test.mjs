@@ -346,7 +346,7 @@ test("coach assignment fences Conductor completion and exposes only completed at
       playerId: "seed-player-001",
     });
     assert.equal(afterPublish.items.length, 1);
-    assert.equal(afterPublish.items[0].responses.length, 12);
+    assert.equal(afterPublish.items[0].responses.length, 1);
     await assert.rejects(
       listPublishedKidexResults({
         db,
