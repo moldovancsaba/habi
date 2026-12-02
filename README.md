@@ -2,11 +2,11 @@
 
 A **Habi** repository tartalmazza a production alkalmazás forrását, amely a [habigoal.com](https://habigoal.com) címen fut. A `prototype/habi` könyvtár a különálló Prototype workspace review-prototípusa, nem a production forrás. A könyvtárnév megkülönbözteti a checkoutokat; a GitHub repository neve `habi` marad.
 
-A fejlesztői átadás és a [2026. november 29-i aktuális állapot](docs/current-status.md) tartalmazza a production, forráskód, board és acceptance állapotát. A változások és kiadási állítások rövid összefoglalója: [CHANGELOG.md](CHANGELOG.md); a részletes telepítési bizonyíték továbbra is a [deployment naplóban](docs/deployment.md) található.
+A fejlesztői átadás és a [2026. december 2-i aktuális állapot](docs/current-status.md) tartalmazza a production, forráskód, board és acceptance állapotát. A változások és kiadási állítások összefoglalója a [CHANGELOG.md](CHANGELOG.md), a kiadás szabályai és a verzió a [Release v0.2.0](docs/releases/v0.2.0.md), a részletes telepítési bizonyíték pedig a [deployment naplóban](docs/deployment.md) található.
 
 ## Állapot
 
-Az aktuális production- és board-állapotot a [státuszjelentés](docs/current-status.md) vezeti. A 2026. november 29-i publikus ellenőrzésen a gyökér, `/api/health` és `/api/ready` HTTP 200-at adott; ez nem hitelesített szerepköri ellenőrzés.
+Az aktuális production- és board-állapotot a [státuszjelentés](docs/current-status.md) vezeti. A jelenlegi alkalmazásverzió **0.2.0** (pre-1.0, belső/repository release marker; npm csomagként nem publikált). A 2026. december 1-i ellenőrzés a KIDEX survey könyvtárat, a coach-hozzárendelés üres állapotát és az archiválást igazolta; teljes, valódi sportolóval végigvitt Conductor→coach→szülő eredményútvonalat nem.
 
 A kiválasztott termékcím [habigoal.com](https://habigoal.com); a `www` cím erre irányít át. A gyökéroldal a játékos/szülő/edző Habi-munkaterületre vezet, az adminisztráció címe [habigoal.com/admin](https://habigoal.com/admin). A szerepkör-hozzárendelés DoneIsBetter adminengedélyhez kötött meghívással és a meghívott ellenőrzött SSO-identitásának claimjével működik. A production tenant azonosítója `habi`, adatbázisa `habi`; a régi naplóadatok migrációja nem szükséges. A Habi worker a Macről HTTPS-en hívja a Habi API-t és a megosztott chatbot API-t; a production beszélgetések a `text_chat_hu` magyar nyelvű útvonalat használják. A helyi szintetikus mód Ollamával működik. Lásd a [felhasználói útmutatót](docs/user-guide.md), az [ellenőrzési naplót](docs/verification.md) és a [telepítési állapotot](docs/deployment.md).
 
@@ -21,15 +21,22 @@ A kiválasztott termékcím [habigoal.com](https://habigoal.com); a `www` cím e
 - PDF chunk-feltöltés GridFS karanténba, ClamAV-vizsgálat, kézi extraction és coach-review; ellenőrzött extractionből forrásolt kérés az AI-worker felé, állapotkövetéssel.
 - Verziózott játékosi gyakorlatkönyvtár; a játékos visszajelzése újratölthető, saját diary rekordként mentődik.
 - Feladatok és visszajelzések a natív, szerepkörös munkaterületen: elfogadható/elutasítható edzői feladatok, mentett utánkövetés és feladathoz rendelt visszajelzési előzmény. Edzői kérdőív-PDF feltöltése, mérési adatok kézi rögzítése és jóváhagyása.
+- KIDEX Conductor survey könyvtár: saját piszkozatok, Rapid 12/Full 50 másolatok, kérdésszerkesztés, review-beküldés, immutable verziópublikálás és archiválás.
+- Aktív coach által létrehozott, sportoló + Conductor + publikált survey-verzió szerint kötött és lejáró KIDEX-hozzárendelés; Conductor one-item-at-a-time felmérés-kitöltés és folytatás; külön eredményellenőrzés és publikálás; publikált eredmények szülő/edző számára jogosultság szerint.
+- KIDEX hozzáférési grant a `/admin` oldalon, kizárólag Habi Superadmin által. A Superadmin nem lesz automatikusan Conductor, és egyik grant sem ad önmagában sportolói hozzáférést.
+
+**A KIDEX release korlátai:** a globális role/function kapcsoló felület, instrument rights/provenance jóváhagyás, culture pulse, AI Coach KIDEX context, teljes scoring quality/consent gate és négy eredeti KIDEX workflow még nincs kész. A player saját KIDEX eredmény UI-ja nincs bekötve. A Conductor navigációs felfedezhetősége és a teljes coach→Conductor→family Production elfogadási folyamat még nyitott. Részletek: [követelmények](docs/product-requirements.md), [HLD](docs/design/high-level-design.md), [LLD](docs/design/low-level-design.md), [KIDEX persona review](docs/reviews/2026-12-01-kidex-persona-ui-egm-review.md).
 
 > **MVP:** a játékos napi állapotjelzést küldhet; a szülő és edző megfigyelést rögzíthet; a szülő forrásolt kérdést küldhet az AI-workernek; a riportfeltöltést helyi worker vizsgálja; az edző anyagokat publikálhat és vállalásokat követhet. A személyes AI-magyarázatok edzői ellenőrzésig nem jelennek meg kész válaszként. A `/admin` felület kezeli a meghívásokat és szerepkörök visszavonását.
 
 ## Szükséges eszközök
 
-- Node.js 20.19+, 22.13+ vagy 24+
+- Node.js 22 (CI-alapverzió)
 - MongoDB `mongod`, amely támogatja a helyi replica setet
 - npm
 - A worker ellenőrzéséhez: Python/uv; a helyi modellfolyamatokhoz Ollama, PDF-vizsgálathoz ClamAV. Lásd a [`worker/README.md`](worker/README.md) útmutatót.
+
+Részletes, verzióhoz kötött keretrendszer- és szolgáltatáslista: [technológiai verem](docs/tech-stack.md). A kanonikus követelmények és a képernyőtervek eltérését jelző állapotcímkék a követelményjegyzékben vannak; a kód és a production bizonyíték marad a teljesülés forrása.
 
 ## Helyi, szintetikus tesztkörnyezet
 
@@ -64,6 +71,9 @@ A `habi` repository gyökeréből:
 - `contracts` — API-, adat-, jogosultsági és modellműködési szerződések.
 - `worker` — Macen futó modellpróba és kifelé kapcsolódó service loop; lokális tesztmódban szintetikus tokennel feldolgozza a kérdés- és riportvizsgálati jobokat.
 - `docs` — architektúra, perzisztencia, telepítés és ellenőrzési bizonyítékok.
+- `docs/design` — magas és alacsony szintű rendszertervek (HLD/LLD).
+- `docs/releases` — kiadásonként rögzített hatókör, teszt, telepítés és ismert korlátok.
+- `src/lib/kidex`, `src/lib/workflows/kidex-*`, `src/app/kidex*` — KIDEX szerződések, jogosultság, workflow és felület.
 
 ## Rendszerhatárok
 

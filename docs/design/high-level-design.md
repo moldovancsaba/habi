@@ -1,0 +1,76 @@
+# Habi / KIDEX high-level design (HLD)
+
+**Version:** 0.2.0  
+**Reviewed:** 2026-12-02  
+**Architecture authority:** [system architecture](../architecture.md), [product requirements](../product-requirements.md), [KIDEX contract](../contracts/kidex-integration-v1.md).
+
+## Context
+
+Habi provides everyday routine, habit, feedback and communication workflows. KIDEX adds professional survey authoring and assigned assessment workflows. It is an integrated module in the Habi application, with its own authority and record lifecycle. The legacy Kidex repository remains a source for original feature requirements and content; it is not the runtime or source of Habi's identity authority.
+
+## System context
+
+```mermaid
+flowchart LR
+  Player[Player / athlete]
+  Parent[Parent]
+  Coach[Coach]
+  Conductor[KIDEX Conductor]
+  Superadmin[Habi Superadmin]
+  Browser[Habi web UI]
+  API[Next.js same-origin API]
+  Mongo[(MongoDB Atlas)]
+  Worker[Outbound Habi worker]
+  AI[Shared hosted AI service]
+  GDS[General Design System]
+
+  Player --> Browser
+  Parent --> Browser
+  Coach --> Browser
+  Conductor --> Browser
+  Superadmin --> Browser
+  Browser --> GDS
+  Browser --> API
+  API <--> Mongo
+  Worker --> API
+  Worker --> AI
+```
+
+The browser never receives MongoDB or AI provider credentials. All KIDEX UI uses GDS; all authority is enforced server-side. The worker has no direct Atlas connection and does not participate in KIDEX assessment writes in release 0.2.0.
+
+## Authority model
+
+- Habi membership roles are `player`, `parent`, and `coach`.
+- Habi `superadmin` is an identity-administration capability.
+- KIDEX `kidex_conductor` is a separate identity-bound system grant for survey administration.
+- A Conductor gets no athlete access from the system grant alone.
+- The athlete's active coach creates a narrow assignment binding one tenant, athlete, Conductor, published survey version, expiry and revision.
+- The assigned Conductor alone can fill/resume and review/publish that result while both grants remain active.
+- Parent/coach read only an authorized published result. The player result UI is not wired in this release; see the requirements register.
+
+## Main runtime journeys
+
+```mermaid
+sequenceDiagram
+  participant S as Habi Superadmin
+  participant C as KIDEX Conductor
+  participant H as Habi API
+  participant Coach as Active coach
+  participant Athlete as Athlete scope
+  participant Family as Parent/coach result view
+  S->>H: grant Conductor to verified SSO identity
+  C->>H: create/edit survey draft
+  C->>H: submit, review and publish immutable survey version
+  Coach->>H: assign exact survey version and Conductor to athlete
+  C->>H: start/resume assigned attempt; save one answer per request
+  C->>H: complete attempt → pending review
+  C->>H: review result, then publish exact result revision
+  Family->>H: request result within link/tenant/consent scope
+  H-->>Family: authorized published projection only
+```
+
+The survey lifecycle and result lifecycle are independent. Publishing a survey never publishes an athlete result. Revoking or expiring an assignment blocks the next athlete-scoped read/write/review while preserving historical records.
+
+## Availability boundary for 0.2.0
+
+Survey CRUD/versioning, coach assignment, Conductor attempt fill/resume, review/publication and parent/coach result projections are implemented. The currently verified Production path stops at survey library/editor access and the empty assignment queue. Global role/function toggles, instrument provenance approval, culture pulse, AI Coach KIDEX context, imported weekly plans/timeline/reliability/reassessment and full role-flow production acceptance are outside this release. Refer to [current status](../current-status.md) for precise evidence.

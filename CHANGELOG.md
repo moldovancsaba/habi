@@ -2,7 +2,16 @@
 
 This file is the short, discoverable index of source changes and production releases. A merged commit is not evidence that it reached Production. Deployment IDs, verification detail, and limitations belong in the [deployment log](docs/deployment.md) and [verification log](docs/verification.md); the live status snapshot is [here](docs/current-status.md).
 
-As checked on 2026-12-01, this repository has no published GitHub Releases or version tags. Entries below distinguish repository state from confirmed deployment state.
+The root `package.json` is private; its SemVer value is an application/repository marker, not a package published to npm. Git tags and GitHub Releases version the application source. A source tag is not proof of Production deployment; deployment evidence is recorded separately below and in [docs/deployment.md](docs/deployment.md). Release process and SemVer policy: [docs/tech-stack.md](docs/tech-stack.md) and [docs/releases/v0.2.0.md](docs/releases/v0.2.0.md).
+
+## v0.2.0 — KIDEX survey and assigned assessment foundation · 2026-12-02
+
+Pre-1.0 feature release. See the [versioned release record](docs/releases/v0.2.0.md) for scope, verification, limitations, and deployment caveat.
+
+- Integrates KIDEX survey authoring, immutable published versions, active-coach athlete assignments, resumable Conductor assessment, separate result review/publication, and authorized parent/coach result projections.
+- Keeps Habi Superadmin, KIDEX Conductor, and athlete assignment as three distinct authority checks.
+- Adds/reconciles user guidance, architecture, product requirements, HLD/LLD, technical stack and release/version documentation.
+- Does not include global role/function toggles, instrument rights approval, culture pulse, AI Coach KIDEX context, player result UI, or the remaining original KIDEX workflows. Full signed-in Production acceptance remains open.
 
 ## 2026-12-01 — KIDEX persona and documentation reconciliation
 
@@ -58,6 +67,6 @@ Repository and board reconciliation; not an application release.
 
 ## Latest exact Production deployment evidence found
 
-The 2026-11-30 verification records Vercel deployment `dpl_HZ1iiG8Jdw7sBi2rXs6pASMXhUrF` as READY after main commit `3c2ca2a`, with `habigoal.com` and `www.habigoal.com` aliases. The Vercel inspection response did not expose its source SHA, so the exact deployed commit is not confirmed. The 2026-10-30 entry below remains the latest record with an explicitly verified source commit.
+The 2026-12-01 verification records Vercel deployment `dpl_CeE2UjTRLirXN1Lj5eeoZrNtb2od` as READY with the production aliases after KIDEX commits ending at `ffc139f`; Vercel inspection did not expose its source SHA. The v0.2.0 release record therefore distinguishes the Production deployment evidence from the exact version tag and does not claim that Vercel is serving the release tag until a commit/deployment link is confirmed.
 
 See the complete dated history in [docs/deployment.md](docs/deployment.md) and [docs/verification.md](docs/verification.md).

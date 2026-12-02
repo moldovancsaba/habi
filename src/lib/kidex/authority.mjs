@@ -12,7 +12,7 @@ export async function hasActiveKidexConductorGrant(grants, identityHash) {
   return Boolean(grant);
 }
 
-/** Prevent an administrator from accidentally removing their own KIDEX role. */
+/** Deny revocation when the target is the authenticated superadmin's own identity. */
 export function isKidexConductorSelfRevocation(
   actorIdentityHash,
   targetIdentityHash,

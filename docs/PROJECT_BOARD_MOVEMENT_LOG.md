@@ -457,6 +457,16 @@ Executed on Project 14:
 
 Issue evidence: [#573](https://github.com/moldovancsaba/habi/issues/573#issuecomment-7229058103), [#574](https://github.com/moldovancsaba/habi/issues/574#issuecomment-7229058356), [#575](https://github.com/moldovancsaba/habi/issues/575#issuecomment-7229058617), [#576](https://github.com/moldovancsaba/habi/issues/576#issuecomment-7229058916), [#577](https://github.com/moldovancsaba/habi/issues/577#issuecomment-7229059136), [#578](https://github.com/moldovancsaba/habi/issues/578#issuecomment-7229059410), [#579](https://github.com/moldovancsaba/habi/issues/579#issuecomment-7229059721), [#580](https://github.com/moldovancsaba/habi/issues/580#issuecomment-7229060030), [#606](https://github.com/moldovancsaba/habi/issues/606#issuecomment-7229060283). The 2026-11-15 snapshot is preserved above; the current view is Project 14 and [docs/current-status.md](current-status.md).
 
-Publication gate: current documentation and path changes are being pushed to PR #608. `main` requires the configured `CI / web` check and one approving review; this update does not bypass branch protection. The PR must pass its newly triggered checks and receive a review before merge.
+Publication gate at the time of this historical entry: documentation and path changes were pushed to PR #608 and merged as `a7719e5`. The owner's later explicit instruction requires direct-to-main delivery and prohibits PRs; see the append-only Dec 2 note below for the current release workflow.
 
 Read current issue acceptance and board dependencies before future moves. Preserve previous observations when a decision changes. Documentation rollback does not require product rollback.
+
+## 2026-12-02 — KIDEX release documentation and issue-status reconciliation
+
+Current action: the owner directed all project documents to be reconciled, committed, versioned and released, and reiterated the direct-main/no-PR delivery rule. The current task updates KIDEX/product documentation and corrects status labels only; it does not close issues or claim acceptance.
+
+- Issues #615–#622, #625, #631–#633 now carry `status:partial`: implementation exists but issue acceptance remains open. This also removes the stale `status:not-delivered` label from #616/#618/#620/#621/#622/#625/#631.
+- Issues #627–#630 were missing a delivery-state label and are now marked `status:not-delivered`, matching their open original KIDEX workflows.
+- Existing incomplete release gate #626, original source/provenance #614, global capabilities #612/#613, AI Coach #623 and culture pulse #624 remain `status:not-delivered`.
+- No issue was closed or moved to Done. The source issue and board lanes remain open until their embedded acceptance is verified.
+- Current documentation paths: README, user guide, HLD, LLD, product requirements, tech stack, architecture, access contract, release notes, deployment procedure and current status. Direct-main release is not accepted until the exact SHA's CI passes and Production evidence is reconciled.

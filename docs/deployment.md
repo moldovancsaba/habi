@@ -2,6 +2,19 @@
 
 For a short source/release summary, see [CHANGELOG.md](../CHANGELOG.md). This file remains the dated deployment and operations record; a source commit or public health response alone is not a release confirmation.
 
+## Versioned application release procedure (v0.2.0+)
+
+The root package is private. Its SemVer value is an application marker, not an npm publication. For a release, update `package.json` and the root package entry in `package-lock.json`; add a versioned note under `docs/releases/` and an entry in `CHANGELOG.md`; update the current requirements/design/status records. Database migration numbers remain independent.
+
+1. Reconcile delivered behavior and explicit not-delivered scope against the code, current Project 14 issues and production evidence.
+2. Run the required GitHub CI on the exact candidate commit. The `CI / web` aggregate must pass; a previous commit's CI is not evidence for the candidate.
+3. Push the direct-to-main release candidate under the owner-authorized workflow. Confirm the Vercel Production deployment is READY and aliases the production host; check `/`, `/api/health`, `/api/ready`, and protected route denial without treating HTTP 200 as authenticated acceptance.
+4. Confirm and record the deployment's source commit if Vercel exposes it. If not, record the deployment as READY with the source SHA unconfirmed; do not claim exact tag-to-deployment identity.
+5. After CI and deployment evidence are recorded, create the `vX.Y.Z` Git tag on the exact release commit and publish the GitHub Release from the matching release notes. The tag is source provenance; it does not deploy the site by itself.
+6. For database changes, confirm the authenticated admin migration operation applied the exact numbered/checksummed migrations before claiming the feature active. Verify a rollback preserves data and previous app compatibility.
+
+The product remains pre-1.0 until the critical role journeys and acceptance gaps in [requirements](current-status.md) are closed. Do not mark 1.0 solely because CI/build succeeded.
+
 ## KIDEX authoring and assigned assessments · 2026-12-01
 
 Direct `main` commits `52e0a7abf8402fc819829283b274afaa9bebe12c` (survey, assignment and assessment workflows), `ff99d226ff5881c895a2f0069900f5a2ec7fdf0b` (migration guard fix), and `ffc139fd135b93a86d88342dded890783d489230` (survey archive UI) passed CI [46700266435](https://github.com/moldovancsaba/habi/actions/runs/46700266435), [46701195424](https://github.com/moldovancsaba/habi/actions/runs/46701195424), and [46702005240](https://github.com/moldovancsaba/habi/actions/runs/46702005240). Vercel Production deployment [`dpl_CeE2UjTRLirXN1Lj5eeoZrNtb2od`](https://habi-oaia8mn6h-narimato.vercel.app) is READY and aliases the production domains. After deployment, the signed-in Habi Superadmin ran the idempotent database update. The admin screen reported success; survey authoring loaded Rapid 12, Full 50 and custom draft controls. The assignment queue first returned 503 because a code lookup used a nonexistent migration `id` property; after the follow-up fix, the live Conductor screen showed the empty assignment state. The empty custom draft made during UI verification was archived via the GDS delete-confirmation action. No athlete assignment, attempt, answer or result was created or changed. Local unit suite (234 pass, 24 skip), dedicated Mongo replica-set KIDEX workflow test, lint, typecheck, production build, API coverage (135 operations; 119 implemented, 6 pending, 3 replacement, 7 deprecated) and targeted GDS audit (zero findings in audited new surfaces) passed. This release does not claim complete instrument provenance/rights review, full KIDEX scoring-quality/consent gates, global function toggles, culture pulse, AI Coach KIDEX context, or whole-app GDS adoption. The Superadmin permission is separate from the KIDEX Conductor grant; the exact athlete assignment remains mandatory.

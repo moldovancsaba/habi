@@ -1,6 +1,6 @@
 # Habi — developer handover
 
-Originally prepared **2 November 2026**; current operational and board snapshot updated **30 November 2026** in [docs/current-status.md](docs/current-status.md). This is a working, partially delivered production application; it is not a declaration of complete prototype parity.
+Originally prepared **2 November 2026**; rolling snapshot reconciled **2 December 2026**. [docs/current-status.md](docs/current-status.md) is the authority for current Production, CI and board state. This is a working, partially delivered production application; Habi v0.2.0 is a pre-1.0 KIDEX foundation, not complete KIDEX parity.
 
 ## 1. Read this first
 
@@ -9,26 +9,28 @@ Originally prepared **2 November 2026**; current operational and board snapshot 
 | Product | Habi is the application/repository name for the production site at habigoal.com. The separate `prototype/habi` workspace is a review prototype, not the production source. |
 | Production | https://habigoal.com — canonical host; administration at `/admin` |
 | Repository / branch | https://github.com/moldovancsaba/habi — `main` |
-| Last verified functional release | `ca298659225d774d0f70b8c39b1369b97c7d3fc6` — invited-user first-login fix |
-| Latest inspected deployment (2026-11-30) | `dpl_HZ1iiG8Jdw7sBi2rXs6pASMXhUrF`, Vercel project `narimato/habi`, READY and aliased to the production hosts; source SHA not exposed by inspection |
-| Last functional-release CI (2026-11-02) | [Run 41431000014](https://github.com/moldovancsaba/habi/actions/runs/41431000014): 285 application tests, zero failed/skipped; integrity, lint, types and build passed |
-| Latest successful `main` CI (2026-11-30) | [Run 46422162670](https://github.com/moldovancsaba/habi/actions/runs/46422162670) on `3c2ca2a`: API coverage, application regression, lint, typecheck, build, and required `CI / web` aggregate passed |
+| Application version | `0.2.0` — private repository SemVer marker, pre-1.0; see [release record](docs/releases/v0.2.0.md) |
+| Latest KIDEX code release | `ffc139f` — survey authoring, assignments and Conductor assessment; see [current status](docs/current-status.md) |
+| Latest inspected Production deployment (2026-12-01) | `dpl_CeE2UjTRLirXN1Lj5eeoZrNtb2od`, Vercel project `narimato/habi`, READY with Production aliases; source SHA not exposed by inspection |
+| Latest code CI | [Run 46702005240](https://github.com/moldovancsaba/habi/actions/runs/46702005240) passed for `ffc139f`; release-tag CI/deployment relationship is recorded in the v0.2.0 release record when confirmed |
 | Worker unit suite (2026-11-02) | 119 tests passed during preparation of this handover |
 | Delivery board | https://github.com/users/moldovancsaba/projects/14 — current Habi audit columns and evidence are recorded in [the status snapshot](docs/current-status.md) |
 | Engineering issue standard | https://github.com/sovereignsquad/general-design-system/issues/81 |
 | Design system | https://github.com/sovereignsquad/general-design-system — mandatory for all new UI/frontend work; accessibility is mandatory |
 
-On 2026-11-30, anonymous GETs to `/`, `/api/health`, and `/api/ready` returned 200. Vercel deployment `dpl_HZ1iiG8Jdw7sBi2rXs6pASMXhUrF` is READY with the production aliases; Vercel inspection did not expose its source SHA. Signed-in role views loaded. A narrow keyboard/reflow smoke found a scrollable tab strip without document-level horizontal overflow. One player overview briefly showed an empty check-in summary despite timeline history, then recovered after reload. The selector changes active session scope, which was restored after review. These observations do **not** certify full user journeys, accessibility, or AI answer quality.
+On 2026-12-01, the authenticated Superadmin ran the idempotent migrations 024/025 update; `/kidex` loaded survey clones/editor and the empty assignment queue; a temporary empty draft was archived. No real survey publication, athlete assignment, attempt, answer or result was created. Vercel marked deployment `dpl_CeE2UjTRLirXN1Lj5eeoZrNtb2od` READY with Production aliases but did not expose its source SHA. This does **not** certify the full role journey, full accessibility or AI quality.
 
-## Current status — 2026-11-30
+## Current status — 2026-12-02
 
-The [current status snapshot](docs/current-status.md) is the rolling authority for product identity, production checks, GitHub main/CI, audit-board columns, issue evidence, and known verification gaps. In brief: the production source is this Habi repository deployed at habigoal.com; the separate `prototype/habi` workspace is not production. Public routes returned 200 and the authenticated coach, parent, and player workspaces loaded. The narrow responsive check found no page-level horizontal overflow. R0 issues #573–#575 are Todo (NEXT); partially implemented R1 issues #576–#580 are Backlog (SOONER); keep all open until their acceptance evidence is complete.
+The [current status snapshot](docs/current-status.md) is the rolling authority for product identity, Production, GitHub main/CI, Project 14 and evidence limits. Habi v0.2.0 includes KIDEX survey authoring and assigned assessment foundation. Source issues #611, #615–#622, and #625/#631–#633 now carry `status:partial`; original KIDEX features #612–#614, #623–#624 and #627–#630 remain not delivered; #626 is the full Production release gate. The complete requirements matrix is [docs/product-requirements.md](docs/product-requirements.md).
 
 Read [AGENTS.md](AGENTS.md), this document, the relevant feature handover, then the actual implementation and issue acceptance criteria. The installed Next.js documentation under `node_modules/next/dist/docs/` is required reading for framework changes. Several older documents are historical snapshots: for example, older architecture/verification text predates durable assessments, per-answer check-ins and the hosted Hungarian dialogue route. Use current code, manifests and linked release evidence to resolve discrepancies.
 
 ## 2. Product requirements that must survive the transfer
 
 - There are three product roles: `player`, `parent`, `coach`. Administration is a separate, verified SSO app permission, not a fourth product role.
+- KIDEX adds an identity-bound system `kidex_conductor` grant, separate from Habi membership and Habi Superadmin. The grant unlocks survey administration only. Athlete operations require an exact active coach-created assignment for the selected athlete and published survey version.
+- Survey publication and athlete-result publication are separate lifecycles. Current code supports Conductor authoring, one-item-at-a-time assigned assessment, review and result publication; the player result screen, global capability toggles and several legacy KIDEX modules are not included in v0.2.0.
 - Coaches need an attributed history of recorded player/parent/coach activity, including AI questions, updates, feedback and outcomes. Observing another participant's conversation does not give permission to edit it, cancel their job, approve it or adopt their personal preferences.
 - AI assistance must address the selected content and its exact source revision. Older events must not fall back silently to unrelated recent data or general page context.
 - The owner specifically rejects repetitive, synthetic responses. Repeating a question, correcting a fact, changing a preference and answering a follow-up must affect the conversation meaningfully. Random template rotation is not acceptance.
@@ -61,6 +63,7 @@ The browser receives authorised DTOs, never Atlas credentials or provider keys. 
 | AI chat / history / profile | [src/app/ai-coach.tsx](src/app/ai-coach.tsx), [src/lib/workflows/ai-coach.mjs](src/lib/workflows/ai-coach.mjs), `coach-memory.mjs`, `coach-messages.mjs`, `coach-conversation.mjs` |
 | Metro timeline | [src/lib/workflows/timeline.mjs](src/lib/workflows/timeline.mjs), `timeline-sources.mjs`, `timeline-projection.mjs`, [src/app/metro-timeline.tsx](src/app/metro-timeline.tsx) |
 | Assessment attempts / corrections / cancellation | [src/lib/workflows/assessment-attempts.mjs](src/lib/workflows/assessment-attempts.mjs), `record-corrections.mjs`, `job-cancellation.mjs`; corresponding components under `src/app` |
+| KIDEX survey, assignment, attempt and result | [docs/design/high-level-design.md](docs/design/high-level-design.md), [docs/design/low-level-design.md](docs/design/low-level-design.md), `src/lib/kidex`, `src/lib/workflows/kidex-*`, `/api/kidex`, and [KIDEX persona review](docs/reviews/2026-12-01-kidex-persona-ui-egm-review.md) |
 | Reports / plans / publications | `reports.mjs`, `uploads.mjs`, `extractions.mjs`, `plans.mjs`, `publications.mjs` under [src/lib/workflows](src/lib/workflows) |
 | Worker | [worker/habi_worker/service_runtime.py](worker/habi_worker/service_runtime.py), `coach_router.py`, `shared_ai.py`, `config.py`; [worker/README.md](worker/README.md) |
 | Contracts and acceptance | [contracts](contracts), [tests](tests), [worker/tests](worker/tests), [worker/evaluations](worker/evaluations) |
@@ -93,7 +96,7 @@ The code requires `HG_EXTERNAL_ENABLED=false`. This disables the separately gate
 
 Use Node **22** to match CI, npm and a `mongod` binary available on PATH. Mongo must support a replica set because the app uses transactions. For worker development, use Python/uv and its lockfile; the package declares Python >=3.9. ClamAV/Ollama are needed only for the corresponding scanner/local-model flows, not ordinary unit tests.
 
-**GDS is pinned to 6.8.0 and installs from npmjs.** `.npmrc` explicitly selects `https://registry.npmjs.org` for `@sovereignsquad`. No GitHub Packages token is required. Older GDS installation guidance naming GitHub Packages does not supersede this project decision.
+**GDS is 6.11.0+ and installs from npmjs.** `.npmrc` explicitly selects `https://registry.npmjs.org` for `@sovereignsquad`. No GitHub Packages token is required. See [tech stack](docs/tech-stack.md), [GDS adoption manifest](gds-adoption.json) and [GDS gap/request](docs/gds/habigoal-gds-gap-request.md). New surfaces pass the targeted scanner; whole-app adoption remains partial.
 
 From a fresh shell with no production Atlas/SSO/provider credentials exported:
 
@@ -203,14 +206,15 @@ AI quality remains unfinished. The held-out gate has 19 synthetic turns and dige
 | Durable assessments | Backend/UI shipped in the audit batch, but #576–577 remain open for remaining acceptance. Per-answer save/skip, four-hour expiry, interruption, one completion record, eligible coach history. Latest-100 history lacks pagination; interrupted/unfinished attempts do not resume. |
 | Immutable corrections | Backend/UI shipped, #578–579 remain open. Original remains, successor/reason is recorded, current AI facts retire superseded records. Downstream answer/plan invalidation is separate #582. Finish outstanding race and full-state acceptance. |
 | User job cancellation | Backend/UI shipped, #580 remains open. Own pending job only; fence/lease invalidation; retain original question. Finish its broader race/recovery acceptance. |
-| GDS adoption | 6.8.0 from npmjs, one provider; new audited controls use GDS. The workspace still has legacy screens. `test:gds-audit` certifies only its explicit protected scope; it is not whole-product compliance. #574 remains open. |
+| GDS adoption | 6.11.0+ from npmjs, one provider; new audited controls use GDS. The workspace still has legacy screens. `test:gds-audit` covers only its explicit protected scope; it is not whole-product compliance. #574 remains open. |
+| KIDEX foundation | v0.2.0 adds Conductor grants, survey drafts/versioning, coach assignment, Conductor attempt/review and parent/coach published results; see [requirements](docs/product-requirements.md) and [release record](docs/releases/v0.2.0.md). |
 | Source manifest | 16 entries / 88 currently enumerated product sections, 12 original sources unavailable, complete=false. Source integrity passes, full source parity does not. #573 remains open. |
 
 The current source gate intentionally fails `node scripts/verify-source-content.mjs --require-complete`. The missing originals include the TTM mental coach guide, CogLeague reports, CogMap attribute/detailed/position/terminology guides, data-to-soccer guidance and masterclass material (`HBG-C001`, `C004`, `C006`–`C015`). Obtain the actual files and review/rights evidence from the owner. Do not fabricate missing sections, norms, scoring or approval receipts.
 
 ## 10. Remaining work and execution order
 
-As of **2026-11-29** (last board-field update 27 November), the source-function audit pack has **35 issues: #572 and #581 closed/Done; 33 open**. #607 is a separate closed production fix. Current board statuses are #573–#575 Todo (NEXT), #576–#580 Backlog (SOONER), #582–#603 Backlog (SOONER), #604–#605 Roadmap (LATER), and #606 Backlog (SOONER, blocked). #573–#580 now carry `status:partial`; none is accepted as complete. The board's native dependencies and each issue's embedded acceptance criteria remain authoritative; do not infer completion from commits or partial implementation.
+The preceding audit-board paragraph was a dated 2026-11-29 snapshot and is historical. The current [status report](docs/current-status.md) and live [Project 14](https://github.com/users/moldovancsaba/projects/14) are authoritative. The KIDEX issue labels were reconciled on 2026-12-02: implemented but incompletely accepted work is `status:partial`; not-started capabilities are `status:not-delivered`. A partial label is not a Done/accepted state.
 
 | Track | Open issues / expected outcome |
 | --- | --- |
@@ -231,10 +235,10 @@ Privacy/retention/controller documents under [docs/policies](docs/policies) are 
 
 ## 11. Release, migration and recovery procedure
 
-1. Inspect current `main`, working tree, CI and issue acceptance. Use a reviewable PR/release path. Recent owner-authorised direct pushes reported bypassed PR/`CI / web` rules; the actual active checks now live in `Contract integrity`. Reconcile branch protection/check names with the repository owner rather than treating a successful push as acceptance.
+1. Inspect current `main`, working tree, CI and issue acceptance. The owner requires direct delivery to `main` and has explicitly prohibited PRs. After the push, require the GitHub Actions run for that exact SHA to pass `CI / web`; if the push does not start CI, dispatch the workflow for that SHA and do not release until it passes. A branch-protection bypass or successful push alone is not acceptance.
 2. Run the relevant regression/role/browser tests and required lint/types/build. UI changes need GDS and accessibility evidence; API-only changes need an explicit consumer/error contract.
 3. Update domain/API schemas and their digest manifests when their bytes/contracts change. Applied migration files are immutable: add a forward migration and its checksum rather than editing an applied one.
-4. Registered migrations are currently **001–022**. Latest: 020 durable attempts, 021 correction lineage, 022 timeline indexes. Some routes ensure selected prerequisites lazily; full registration does not prove every production migration was applied. Inspect receipts through authorised operations.
+4. Registered migrations are currently **001–025**. Latest: 023 Conductor grants, 024 survey templates, 025 assignments/attempts. Some routes ensure selected prerequisites lazily; full registration does not prove every production migration was applied. Inspect receipts through authorized operations.
 5. Local migrate/seed/reset scripts are test-only. The existing authorised `/admin` bootstrap can run registered production migrations, but also verifies/updates the `habi` tenant with its configured policy references. Review that code/state before using it as a migration shortcut; a distinct reviewed production migration/backup path remains an operational concern.
 6. After deployment, confirm Vercel READY for the **exact commit**, `habigoal.com` alias target, health/readiness and appropriate anonymous denials. Add authenticated acceptance separately; do not describe anonymous health probes as role-workflow verification.
 7. Coordinate worker changes with the live operator. For API/worker contract changes, preserve deployment ordering and backward readability; no worker restart is needed for documentation-only changes or the latest invitation fix.

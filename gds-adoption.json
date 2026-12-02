@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "gdsVersion": "6.8.0",
+  "gdsVersion": "6.11.0",
   "productArchetype": "hybrid",
   "requiredContracts": ["GdsProvider", "SectionPanel", "GdsStack", "SemanticButton", "StateBlock", "Textarea", "Select"],
   "localAdapters": [{"contract":"GdsProvider","path":"src/app/gds-provider.tsx","status":"active"}],
   "approvedExceptions": [],
-  "migrationStatus": "partial — new assessment/correction flows and AI entry/cancellation use GDS; existing workspace screens retain legacy controls and are not claimed compliant",
+  "migrationStatus": "partial — new assessment/correction/KIDEX flows and AI entry/cancellation use GDS; existing workspace screens retain legacy controls and are not claimed compliant",
   "owner": "habi-maintainers",
-  "lastReviewedAt": "2026-11-01",
+  "lastReviewedAt": "2026-12-02",
   "compliance": {
     "strictMode": true,
-    "protectedSurfacePaths": ["src/app/coach-assessments.tsx", "src/app/record-correction.tsx", "src/app/gds-provider.tsx"],
+    "protectedSurfacePaths": ["src/app/coach-assessments.tsx", "src/app/record-correction.tsx", "src/app/gds-provider.tsx", "src/app/admin/kidex-conductors.tsx", "src/app/kidex-surveys.tsx", "src/app/coach-kidex-assignments.tsx", "src/app/kidex-results.tsx", "src/app/kidex/page.tsx"],
     "documentationPaths": [],
     "bannedImports": ["@mantine/core", "lucide-react", "@mui/material", "@chakra-ui/react"]
   }

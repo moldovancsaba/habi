@@ -1,6 +1,6 @@
 # Habigoal production status
 
-Checked **2026-12-01**. The source and Production evidence below is current through the KIDEX survey authoring and assigned-assessment rollout. Project 14 and issues #611–#633 remain active for remaining acceptance gates; this is a partial KIDEX integration, not the complete Kidex product. Older dated records in `docs/verification.md` and audit reports remain historical evidence.
+Checked **2026-12-02**. Habi application version **0.2.0** is the pre-1.0 release marker; package/release semantics are documented in [tech stack](tech-stack.md) and [the v0.2.0 release record](releases/v0.2.0.md). The latest verified Production application evidence remains the 2026-12-01 KIDEX rollout below; Vercel inspection did not expose a source SHA. Project 14 KIDEX work is partial, not complete KIDEX parity. Older dated entries in deployment/verification records remain historical evidence.
 
 ## Latest source and production release
 
@@ -17,6 +17,10 @@ Checked **2026-12-01**. The source and Production evidence below is current thro
 ## KIDEX Conductor implementation checkpoint · 2026-12-01
 
 Commits `6a150ff`/`0a1d020` delivered the original grant panel and self-revocation guard. The live owner grant remains active. Commit `52e0a7a` then added survey CRUD/editor, Rapid 12/Full 50 clones, coach-created expiring assignments, conductor answer/resume, deterministic score calculation, pending-review state, separate review and publication, and parent/coach published-result projections. Commit `ff99d22` fixed the exact 025 migration ledger lookup after the first live queue read returned `DEPENDENCY_UNAVAILABLE`; commit `ffc139f` added GDS-confirmed survey archive action. Production migrations completed and the signed-in survey editor/empty assignment queue were verified. Mongo replica-set flow verified assignment fencing and the parent visibility barrier before and after result publication. Issues #615, #617, #619, #632, and #633 have source/deployment comments and are in the Project 14 In Progress lane pending full signed-in acceptance of authored/published surveys and actual coach-assignment/fill/result flows. #619 also remains open for source-standard quality/consent gates and richer result provenance. Global capability toggle UI, culture pulse, AI Coach KIDEX context, instrument wording provenance approval, and whole-app GDS adoption are not claimed complete.
+
+## KIDEX remaining delivery and board reconciliation · 2026-12-02
+
+Implemented KIDEX authoring/assignment/result-flow issues are marked `status:partial` until their end-to-end acceptance criteria close: #611, #615–#622, #625, and #631–#633. #626 remains the not-delivered Production conductor-to-family release gate. Not delivered: global role/function registry and console (#612/#613), instrument rights/provenance registry (#614), AI Coach KIDEX context (#623), anonymous culture pulse (#624), and original KIDEX weekly plans, longitudinal timeline, reliability alerts, and guided reassessment (#627–#630). The 2026-12-01 persona review also found incomplete Conductor route discoverability, confusing survey/result lifecycle wording, coach assignment scope confirmation, and no player KIDEX results UI. See the [requirements register](product-requirements.md) and [HLD/LLD](design/high-level-design.md).
 
 ## Product and source of truth
 
@@ -46,7 +50,7 @@ Project 14 was re-read on 2026-11-30. The 35-issue source-function audit pack ha
 | Board status | Issues | Current evidence / remaining gate |
 | --- | --- | --- |
 | Done | #572, #581 | Closed with their existing acceptance evidence. Removed the stale `status:not-delivered` label. |
-| Todo (NEXT) | #573–#575 | All have `Habi Audit Readiness: Ready` and `status:partial`. #573's manifest records 16 entries and 88 sections, but 12 originals remain unavailable and `complete=false`. #574 has GDS 6.8.0 and a protected audit scope; a narrow keyboard/reflow smoke passed, but full accessibility acceptance remains. #575 has a synthetic gate, but no human-approved usefulness/naturalness pass. |
+| Todo (NEXT) | #573–#575 | All have `Habi Audit Readiness: Ready` and `status:partial`. #573's manifest records 16 entries and 88 sections, but 12 originals remain unavailable and `complete=false`. #574 uses current GDS 6.11.0+ for the protected scope; a narrow keyboard/reflow smoke passed, but full accessibility acceptance remains. #575 has a synthetic gate, but no human-approved usefulness/naturalness pass. |
 | Backlog (SOONER) | #576–#580 | Partial implementation, with `status:partial`. #576 and #578 are marked Ready; #577, #579, and #580 are Blocked. Remaining attempt/history, correction-race/full-state, and cancellation-race/recovery acceptance is recorded on the issue threads. |
 | Backlog (SOONER) | #582–#603 | Planned/blocked follow-up work; no new delivery evidence was found in this review. |
 | Roadmap (LATER) | #604–#605 | Conditional programme work; keep deferred until commissioned and reviewed source material exists. |

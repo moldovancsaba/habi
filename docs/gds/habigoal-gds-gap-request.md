@@ -35,7 +35,7 @@ If the maintainers do not want a reusable event-timeline component in GDS core, 
 
 - General charts, null/gap behavior, chart summaries, retry/error state and data-table fallback are already represented in 6.11.0. Habigoal should migrate `src/app/checkin-graphics.tsx` to the GDS chart API and use its table fallback rather than asking maintainers for another chart primitive.
 - Admin pages, accessible confirmation, data tables, form controls, loading/empty/error states and async action buttons are already represented by GDS templates/components. Habigoal should migrate `src/app/admin/workspace.tsx` and other live surfaces to those shipped contracts. Existing custom Habi styling is migration work, not a GDS feature gap.
-- Survey-authoring-specific semantics (one-item-at-a-time form, autosave, draft/publish lifecycle and KIDEX validation) belong to Habigoal domain composition over GDS forms and states; request GDS changes only if an actual generic primitive gap is found during issue #616/#618 implementation.
+- Survey-authoring-specific semantics (one-item-at-a-time form, save/resume, draft/publish lifecycle and KIDEX validation) are composed from GDS forms and states in the delivered Habi module. The 2026-12-01 persona review found workflow wording/discoverability gaps, not a missing general GDS primitive. Keep those fixes in Habi under issue #81; request a GDS change only when a repeatable generic primitive gap is demonstrated.
 
 ## Habigoal migration order
 

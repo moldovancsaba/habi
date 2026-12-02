@@ -1,0 +1,55 @@
+# Habi / KIDEX low-level design (LLD)
+
+**Version:** 0.2.0  
+**Reviewed:** 2026-12-02  
+**Implementation:** `src/lib/kidex`, `src/lib/workflows/kidex-*`, `src/app/api/kidex`, `src/app/api/v1/players/[playerId]/kidex-*`, `src/app/kidex-surveys.tsx`, `src/app/coach-kidex-assignments.tsx`, `src/app/kidex-results.tsx`.
+
+## Application/API boundary
+
+All browser requests are same-origin. Mutations use the route's authentication/CSRF/origin guard, strict request validation, per-operation timeout, idempotency key and expected revision where the record is mutable. Responses use allowlisted DTOs; Mongo documents and secrets are never returned directly.
+
+| Operation | Route | Authority and effect |
+| --- | --- | --- |
+| List/create survey library | `GET/POST /api/kidex/surveys` | Active Conductor grant; returns instrument catalog and own survey summaries; creates a validated draft. |
+| Read/update/retire survey | `GET/PATCH/DELETE /api/kidex/surveys/{id}` | Active Conductor grant; draft revision CAS; retirement preserves published history. |
+| Submit/publish survey | `POST /api/kidex/surveys/{id}/submit`, `POST /api/kidex/surveys/{id}/publish` | Active Conductor; review transition and immutable published version/digest. |
+| List Conductor assignments | `GET /api/kidex/assignments` | Active Conductor grant and current SSO identity; returns only exact assignments bound to that identity. |
+| Start/resume attempt | `POST /api/kidex/assignments/{id}/attempts` | Conductor grant + exact active unexpired assignment; pins published survey version. |
+| Save answer/complete | `POST /api/kidex/attempts/{id}/answers`, `POST /api/kidex/attempts/{id}/complete` | Exact assigned Conductor and active assignment; item validation; durable answer state; completion enters review state. |
+| Read/review/publish result | `GET /api/kidex/attempts/{id}`, `POST /api/kidex/attempts/{id}/review`, `POST /api/kidex/attempts/{id}/publish` | Exact assigned Conductor; review and publication are distinct revisioned transitions. |
+| Coach assignment choices/create/revoke | `GET/POST /api/v1/players/{playerId}/kidex-assignments`, `DELETE .../{id}` | Active coach for the selected athlete; binds one Conductor and published template version; default expiry is 90 days. |
+| Parent/coach results | `GET /api/v1/players/{playerId}/kidex-results` | Parent link or coach tenant/athlete scope plus publication/consent policy; published result projection only. Player UI is not wired. |
+| Conductor grant admin | `GET/POST /api/admin/kidex-conductors`, `DELETE /api/admin/kidex-conductors/{identityHash}` | Session-bound Habi Superadmin only; active verified SSO account target; self-revocation denied and audited. |
+
+Canonical API JSON schemas and operation dispositions remain in `contracts/api.json`, `contracts/schemas.json`, `contracts/api-operation-dispositions.json` and `contracts/runtime-manifest.json`. Update manifests and coverage if a route or method changes.
+
+## Persistence and version rules
+
+| Migration | Store | Purpose |
+| --- | --- | --- |
+| `023-kidex-conductor-grants` | `habi_kidex_conductor_grants` | Identity-bound system grants, status/revision and audit-safe authority. |
+| `024-kidex-survey-templates` | `habi_kidex_survey_templates` | Drafts and immutable published survey versions. |
+| `025-kidex-assignments-and-attempts` | `habi_kidex_conductor_assignments`, `habi_kidex_attempts` | Narrow coach assignments, answer snapshots, review and published result state. |
+
+All migrations are additive and checksum-recorded in `_habi_migrations`. Do not reverse by dropping collections. Survey published content is pinned by version and digest. Attempt snapshots pin assignment, survey version and scoring reference. Mutable commands require current revision; a conflict returns a stable conflict response and does not overwrite the concurrent record.
+
+## State and invariants
+
+- Survey: `draft → in_review → published → retired`; published versions are immutable. Changes to a published survey produce a new draft/version.
+- Attempt: `started → completed`; answers are saved incrementally and completion creates a private result awaiting review. Existing stored `interrupted`/`abandoned` compatibility states do not imply a screen action unless provided in the UI.
+- Result review: `pending_review → approved | rejected | needs_revision`; publication is a separate `unpublished → published` transition after approval. Rejection/revision requests do not publish.
+- Assignment: active until expiry or coach revocation. Both the system grant and assignment are checked for every athlete-specific operation. Revocation does not erase attempts/results.
+- Access: Superadmin ≠ Conductor; Conductor ≠ athlete assignment; email is not identity proof; opaque IDs do not authorize access.
+- Result readers: parent/coach receive only current authorized publication revisions. No pending result or answer enters telemetry. Player-facing KIDEX result UI is not implemented in 0.2.0.
+
+## Failure, retry and recovery
+
+Authentication failure is 401; authorization denial is 403; scope-safe unavailable resource is 404; stale revision/idempotency conflict is 409; missing migration or dependency is 503. UI reads use bounded timeouts and explicit retry controls. Do not automatically retry ambiguous writes with a fresh idempotency key: refetch canonical state or retry with the same key/body. Expiry/revocation is checked again server-side at read/write/review. Rollback disables the KIDEX path/capability while preserving migration ledgers, audit history, answer snapshots and Habi daily functionality.
+
+## Operational signals and privacy
+
+Audit records include request/actor/resource identifiers, operation, state transition, reason code and time. Exclude free text, answers, tokens, credentials, raw email, culture-pulse respondent identity and child data from telemetry. Investigate by request ID and deployment ID; do not log request bodies. Production migrations are run through the authenticated Habi admin database update operation after the web deployment.
+
+## Verification boundary
+
+Unit and Mongo replica-set tests establish source workflow invariants. Production verification on 2026-12-01 established survey library/editor access, migration application, draft archive and empty assignment queue; it did not create an athlete assignment, attempt, answer or result. A full authenticated Production test is tracked by [#626](https://github.com/moldovancsaba/habi/issues/626). This LLD is not acceptance evidence by itself.
