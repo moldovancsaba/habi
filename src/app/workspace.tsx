@@ -10,6 +10,9 @@ import {
 import {
   Button as GdsButton,
   ConfirmDialog as GdsConfirmDialog,
+  GdsInline,
+  SectionPanel,
+  SemanticButton,
   TextInput as GdsTextInput,
   StateBlock,
 } from "@sovereignsquad/gds/client";
@@ -3231,55 +3234,57 @@ export default function HabiWorkspace() {
                 </p>
               )}
               {tab === "overview" && active.activeRole === "player" && (
-                <section className={`${styles.panel} workspace-section`}>
-                  <p className={styles.eyebrow}>A TE NAPLÓD</p>
-                  <h2>Egy rövid megálló magadra.</h2>
+                <SectionPanel
+                  eyebrow="A TE NAPLÓD"
+                  title="Egy rövid megálló magadra."
+                  titleOrder={2}
+                >
                   <AiCoachButton />
-                  <p className={styles.muted}>
+                  <p>
                     {data[0]?.checkins.length
                       ? `Legutóbbi állapotjelzés: ${new Date(data[0].checkins[0].completedAt ?? "").toLocaleDateString("hu-HU")}. A korábbi válaszaidat az Idővonalon nézheted meg.`
                       : "Még nincs állapotjelzésed. Öt rövid kérdés segít rögzíteni, hogyan vagy ma."}
                   </p>
-                  <GdsButton
-                    type="button"
-                    className={styles.primary}
-                    onClick={() => navigateTab("checkin")}
-                  >
-                    {data[0]?.checkins.length
-                      ? "Új állapotjelzés"
-                      : "Állapotjelzés indítása"}
-                  </GdsButton>
-                  <GdsButton
-                    type="button"
-                    className={styles.secondary}
-                    onClick={() => navigateTab("timeline")}
-                  >
-                    Megnyitom az idővonalat
-                  </GdsButton>
+                  <GdsInline gap="sm">
+                    <SemanticButton
+                      action="start"
+                      label={
+                        data[0]?.checkins.length
+                          ? "Új állapotjelzés"
+                          : "Állapotjelzés indítása"
+                      }
+                      onClick={() => navigateTab("checkin")}
+                    />
+                    <SemanticButton
+                      action="history"
+                      label="Megnyitom az idővonalat"
+                      onClick={() => navigateTab("timeline")}
+                    />
+                  </GdsInline>
                   {dueOwnGoals.length > 0 && (
-                    <aside className={styles.notice} role="status">
+                    <aside role="status">
                       <p>
                         {dueOwnGoals.length === 1
                           ? "Elérkezett az idő, hogy újra ránézz a saját célodra."
                           : `${dueOwnGoals.length} saját célodnál elérkezett az újranézés ideje.`}
                       </p>
-                      {dueOwnGoals.map((goal) => (
-                        <GdsButton
-                          className={styles.secondary}
-                          type="button"
-                          key={goal.id}
-                          onClick={() => {
-                            navigateTab("player-tools");
-                            setReviewingGoalId(goal.id);
-                          }}
-                        >
-                          Megnézem: {ownGoalText(goal)}
-                        </GdsButton>
-                      ))}
+                      <GdsInline gap="sm">
+                        {dueOwnGoals.map((goal) => (
+                          <SemanticButton
+                            action="goal"
+                            key={goal.id}
+                            label={`Megnézem: ${ownGoalText(goal)}`}
+                            onClick={() => {
+                              navigateTab("player-tools");
+                              setReviewingGoalId(goal.id);
+                            }}
+                          />
+                        ))}
+                      </GdsInline>
                     </aside>
                   )}
                   {latestCheckinConversationOpening ? (
-                    <details className={styles.formGroup}>
+                    <details>
                       <summary>A legutóbbi válaszaim</summary>
                       <dl className={styles.summaryMetrics}>
                         {latestPlayerCheckin.answerCodes?.map(
@@ -3291,7 +3296,7 @@ export default function HabiWorkspace() {
                               <div key={metric}>
                                 <dt>
                                   <MetricGraphic metric={metric} code={code} />
-                                  <span className={styles.metricQuestion}>
+                                  <span>
                                     {definition[1]}
                                   </span>
                                 </dt>
@@ -3301,25 +3306,23 @@ export default function HabiWorkspace() {
                           },
                         ) ?? null}
                       </dl>
-                      <p className={styles.muted}>
+                      <p>
                         Ha szeretnéd, ezekből készíthetsz egy általad
                         szerkeszthető beszélgetéskezdést. Habi nem értelmezi a
                         válaszaidat.
                       </p>
-                      <GdsButton
-                        type="button"
-                        className={styles.secondary}
+                      <SemanticButton
+                        action="message"
+                        label="Beszélgetek a válaszaimról"
                         onClick={() => {
                           setGuidedTopicInput(latestCheckinConversationOpening);
                           setGuidedTopicSuggestions(null);
                           navigateTab("player-tools");
                         }}
-                      >
-                        Beszélgetek a válaszaimról
-                      </GdsButton>
+                      />
                       {latestDailySituationOptions.length > 0 && (
-                        <div className={styles.formGroup}>
-                          <p className={styles.muted}>
+                        <div>
+                          <p>
                             Választhatsz egy előre megírt beszélgetést a
                             kapcsolódó válaszhoz. Habi nem von le
                             következtetést.
@@ -3331,10 +3334,10 @@ export default function HabiWorkspace() {
                               checkinId: string;
                               metric: string;
                             }) => (
-                              <GdsButton
-                                className={styles.secondary}
-                                type="button"
+                              <SemanticButton
+                                action="message"
                                 key={option.metric}
+                                label={option.title}
                                 disabled={busy || !experienceDraftsReady}
                                 onClick={() => {
                                   navigateTab("player-tools");
@@ -3343,9 +3346,7 @@ export default function HabiWorkspace() {
                                     option.checkinId,
                                   );
                                 }}
-                              >
-                                {option.title}
-                              </GdsButton>
+                              />
                             ),
                           )}
                         </div>
@@ -3353,16 +3354,22 @@ export default function HabiWorkspace() {
                     </details>
                   ) : null}
                   {reminderType && (
-                    <aside className={styles.notice} role="status">
+                    <aside role="status">
                       <p>
                         {reminderType === "morning"
                           ? "A napi állapotjelzésed még vár rád."
                           : "Ha szeretnéd, most visszatekinthetsz a napodra."}
                       </p>
-                      <div className={styles.actions}>
-                        <GdsButton
-                          className={styles.primary}
-                          type="button"
+                      <GdsInline gap="sm">
+                        <SemanticButton
+                          action={
+                            reminderType === "morning" ? "start" : "history"
+                          }
+                          label={
+                            reminderType === "morning"
+                              ? "Állapotjelzés indítása"
+                              : "Visszatekintés megnyitása"
+                          }
                           onClick={() =>
                             navigateTab(
                               reminderType === "morning"
@@ -3370,26 +3377,20 @@ export default function HabiWorkspace() {
                                 : "player-tools",
                             )
                           }
-                        >
-                          {reminderType === "morning"
-                            ? "Állapotjelzés indítása"
-                            : "Visszatekintés megnyitása"}
-                        </GdsButton>
-                        <GdsButton
-                          className={styles.secondary}
-                          type="button"
+                        />
+                        <SemanticButton
+                          action="cancel"
+                          label="Ma inkább kihagyom"
                           disabled={busy}
                           onClick={() => void dismissReminder(reminderType)}
-                        >
-                          Ma inkább kihagyom
-                        </GdsButton>
-                      </div>
+                        />
+                      </GdsInline>
                     </aside>
                   )}
-                  <details className={styles.formGroup}>
+                  <details>
                     <summary>Emlékeztetők beállítása</summary>
                     <form onSubmit={saveReminderSettings}>
-                      <p className={styles.muted}>
+                      <p>
                         A Habi csak az alkalmazás megnyitásakor mutat
                         emlékeztetőt. Nem küld értesítést az eszközödre.
                       </p>
@@ -3428,16 +3429,15 @@ export default function HabiWorkspace() {
                           }))
                         }
                       />
-                      <GdsButton
-                        className={styles.primary}
+                      <SemanticButton
+                        action="save"
+                        label="Emlékeztetők mentése"
                         type="submit"
                         disabled={busy}
-                      >
-                        Emlékeztetők mentése
-                      </GdsButton>
+                      />
                     </form>
                   </details>
-                </section>
+                </SectionPanel>
               )}
               {tab === "overview" && active.activeRole !== "player" && (
                 <section className={`${styles.panel} workspace-section`}>
