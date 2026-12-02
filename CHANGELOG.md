@@ -6,13 +6,13 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.24](https://github.com/moldovancsaba/habi/releases/tag/v0.2.24) from exact source commit `6e1b7cafec8df669a58c64c85662666d95c7f341`; see the [versioned release record](docs/releases/v0.2.24.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.25](https://github.com/moldovancsaba/habi/releases/tag/v0.2.25) from exact source commit `dfdcfad29c167373dcfdd7cb50874c89d68c89ef`; see the [versioned release record](docs/releases/v0.2.25.md). Whole-app GDS adoption remains partial.
 
-## v0.2.25 — GDS athlete support loop · Candidate
+## v0.2.25 — GDS athlete support loop · Production · 2026-12-02
 
 - Replace the athlete support-loop's event/date/phase fields, return source/time fields, note fields, submit/save actions and return-outcome actions with GDS controls.
 - Preserve the continuity draft, event text contract, source eligibility, future timestamp validation, and existing save callbacks. No API, persistence or policy behavior changed.
-- Whole-app GDS migration and accessibility acceptance remain open. No local test suites were run; GitHub CI is the exact-SHA release gate.
+- Exact-SHA CI [46953948193](https://github.com/moldovancsaba/habi/actions/runs/46953948193) passed. Guarded Vercel Production deployment [`dpl_4ahXhrCt2AWeB2z5UsHRHZuu58GA`](https://vercel.com/narimato/habi/dpl_4ahXhrCt2AWeB2z5UsHRHZuu58GA) is READY with all aliases assigned. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Whole-app GDS migration and accessibility acceptance remain open. No local test suites were run; no athlete/KIDEX data changed.
 
 ## v0.2.24 — GDS daily check-in controls · Production · 2026-12-02
 
