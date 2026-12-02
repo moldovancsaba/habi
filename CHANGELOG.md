@@ -6,13 +6,13 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.25](https://github.com/moldovancsaba/habi/releases/tag/v0.2.25) from exact source commit `dfdcfad29c167373dcfdd7cb50874c89d68c89ef`; see the [versioned release record](docs/releases/v0.2.25.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.26](https://github.com/moldovancsaba/habi/releases/tag/v0.2.26) from exact source commit `c5d67308224313bef848261a08a904618f575f66`; see the [versioned release record](docs/releases/v0.2.26.md). Whole-app GDS adoption remains partial.
 
-## v0.2.26 — GDS shared conversations · Candidate
+## v0.2.26 — GDS shared conversations · Production · 2026-12-02
 
 - Replace shared conversation start/reply, paging and close/reopen actions with GDS controls; use GDS textareas and thread selector.
 - Preserve thread/message contracts, selected-thread behavior, coach-only close/reopen eligibility and revision-checked status changes. No API, persistence or policy behavior changed.
-- Whole-app GDS migration and accessibility acceptance remain open. No local test suites were run; GitHub CI is the exact-SHA release gate.
+- Exact-SHA CI [46954901129](https://github.com/moldovancsaba/habi/actions/runs/46954901129) passed. Guarded Vercel Production deployment [`dpl_FSHYxDpZSiGCdHUvvnsEQxH3cW1D`](https://vercel.com/narimato/habi/dpl_FSHYxDpZSiGCdHUvvnsEQxH3cW1D) is READY with all aliases assigned. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Whole-app GDS migration and accessibility acceptance remain open. No local test suites were run; no athlete/KIDEX data changed.
 
 ## v0.2.25 — GDS athlete support loop · Production · 2026-12-02
 

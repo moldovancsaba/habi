@@ -1,4 +1,8 @@
 # Habi deployment and operations
+## Habi v0.2.26 · GDS shared conversations · Production · 2026-12-02
+
+Source `c5d67308224313bef848261a08a904618f575f66` passed exact-SHA [GitHub CI 46954901129](https://github.com/moldovancsaba/habi/actions/runs/46954901129). Guarded Vercel deployment [`dpl_FSHYxDpZSiGCdHUvvnsEQxH3cW1D`](https://vercel.com/narimato/habi/dpl_FSHYxDpZSiGCdHUvvnsEQxH3cW1D) reached READY at `https://habi-grvarmqvx-narimato.vercel.app` and was assigned to `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Shared-conversation entry/reply, selection, paging and lifecycle actions now use GDS controls. No local test suites were run, and no athlete/KIDEX data changed. See [v0.2.26 release notes](releases/v0.2.26.md).
+
 ## Habi v0.2.25 · GDS athlete support loop · Production · 2026-12-02
 
 Source `dfdcfad29c167373dcfdd7cb50874c89d68c89ef` passed exact-SHA [GitHub CI 46953948193](https://github.com/moldovancsaba/habi/actions/runs/46953948193). Guarded Vercel deployment [`dpl_4ahXhrCt2AWeB2z5UsHRHZuu58GA`](https://vercel.com/narimato/habi/dpl_4ahXhrCt2AWeB2z5UsHRHZuu58GA) reached READY at `https://habi-r1qslsjmn-narimato.vercel.app` and was assigned to `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Athlete support-loop fields and actions now use GDS controls. No local test suites were run, and no athlete/KIDEX data changed. See [v0.2.25 release notes](releases/v0.2.25.md).
