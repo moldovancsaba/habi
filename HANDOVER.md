@@ -182,7 +182,7 @@ Worker lifecycle is claim → lease/heartbeat → authorised source context → 
 
 AI quality remains unfinished. The held-out gate has 19 synthetic turns and digest-bound human review; no human-approved usefulness/naturalness pass is recorded. Offline replay and HTTP transport success cannot pass language acceptance. Start with [worker/evaluations/heldout](worker/evaluations/heldout), [AI copy review](docs/ai-coach-copy-review-2026-10-31.md) and issue #575. Do not mark a machine-generated review as a human review.
 
-Whole-app GDS adoption remains partial. Production v0.2.11 migrates observation source/context selectors; v0.2.10 migrates the workspace role-request selector, in addition to the membership switcher and sign-out controls; legacy workspace controls/custom CSS and representative-shell accessibility acceptance remain open in #574. See the [v0.2.10 release record](docs/releases/v0.2.10.md).
+Whole-app GDS adoption remains partial. Production v0.2.12 migrates player selection and unsaved-observation confirmation; v0.2.11 migrates observation source/context selectors and v0.2.10 migrates the workspace role-request selector, in addition to the membership switcher and sign-out controls; legacy workspace controls/custom CSS and representative-shell accessibility acceptance remain open in #574. See the [v0.2.10 release record](docs/releases/v0.2.10.md).
 
 ### AI coach operations (added 2026-11-03)
 

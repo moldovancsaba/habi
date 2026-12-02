@@ -6,7 +6,16 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.11](https://github.com/moldovancsaba/habi/releases/tag/v0.2.11) from exact source commit `34cd94cfc776ceaa0229cbe384c61f7bb24f5ace`; see the [versioned release record](docs/releases/v0.2.11.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.12](https://github.com/moldovancsaba/habi/releases/tag/v0.2.12) from exact source commit `b3600ed9ddabe7fc4f41322f0c6bd88c6b0187cd`; see the [versioned release record](docs/releases/v0.2.12.md). Whole-app GDS adoption remains partial.
+
+## v0.2.12 — GDS player-switch confirmation · Production · 2026-12-02
+
+Published from exact source commit `b3600ed9ddabe7fc4f41322f0c6bd88c6b0187cd`; exact-SHA CI [46933772476](https://github.com/moldovancsaba/habi/actions/runs/46933772476) passed. Guarded Vercel deployment [`dpl_XZhvV7X2wD68FRVa4953yCQL9wH7`](https://vercel.com/narimato/habi/dpl_XZhvV7X2wD68FRVa4953yCQL9wH7) is READY at `https://habi-2wrt4loww-narimato.vercel.app` and assigned to all three production aliases. Health/readiness returned 200; anonymous KIDEX access returned 401.
+
+- Replace the player selector with GDS `Select` and the browser confirmation with GDS `ConfirmDialog` when an unsent observation would be discarded.
+- The dialog names the discarded draft and target player; cancel preserves the prior selection/draft. Existing before-navigation guard remains active.
+- This scope currently checks unsent observation text; other draft types retain their existing handling. Whole-app GDS and accessibility acceptance remain open in #574.
+- No local test suites were run. No KIDEX or athlete data changed. See the [versioned release/deployment record](docs/releases/v0.2.12.md).
 
 ## v0.2.11 — GDS observation selectors · Production · 2026-12-02
 
