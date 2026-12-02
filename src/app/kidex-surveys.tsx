@@ -138,7 +138,9 @@ function message(error: unknown) {
   return "A művelet nem sikerült. Frissítsd az állapotot, majd próbáld újra.";
 }
 function capabilityDisabled(error: string) {
-  return error.includes("szükséges funkció jelenleg globálisan ki van kapcsolva");
+  return error.includes(
+    "szükséges funkció jelenleg globálisan ki van kapcsolva",
+  );
 }
 const fresh = () => crypto.randomUUID();
 const blankItem = (id: string): Item => ({
