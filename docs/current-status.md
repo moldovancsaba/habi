@@ -4,6 +4,8 @@ Checked **2026-12-02**. Habi v0.2.27 is deployed from exact source commit `7d048
 
 ## Recent production delivery · 2026-12-02
 
+- v0.2.28 is the next #574 delivery candidate: the invitation claim's SSO action now uses GDS. Claim/identity binding behavior is unchanged; changed-file lint and the exact-SHA CI/Production gate are pending. See [candidate release notes](releases/v0.2.28.md).
+
 - v0.2.27 delivered GDS controls for coach PDF report upload, manual extraction/review and sourced interpretation. Exact-SHA CI [46955969348](https://github.com/moldovancsaba/habi/actions/runs/46955969348) passed; Vercel Production [`dpl_EhYRQhFHLFhZYXgpkK7AugET18og`](https://vercel.com/narimato/habi/dpl_EhYRQhFHLFhZYXgpkK7AugET18og) is READY, all aliases were assigned, health/readiness returned 200 and anonymous KIDEX access returned 401. No API or data behavior changed. See [v0.2.27](releases/v0.2.27.md).
 
 - v0.2.26 delivered shared-conversation forms, thread selection, paging and lifecycle actions with GDS controls. Exact-SHA CI [46954901129](https://github.com/moldovancsaba/habi/actions/runs/46954901129) passed; Vercel Production [`dpl_FSHYxDpZSiGCdHUvvnsEQxH3cW1D`](https://vercel.com/narimato/habi/dpl_FSHYxDpZSiGCdHUvvnsEQxH3cW1D) is READY, all aliases were assigned, health/readiness returned 200 and anonymous KIDEX access returned 401. No API or data behavior changed. See [v0.2.26](releases/v0.2.26.md).

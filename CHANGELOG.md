@@ -8,6 +8,11 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 The current Production source release is [v0.2.27](https://github.com/moldovancsaba/habi/releases/tag/v0.2.27) from exact source commit `7d04896a616921b9a63d0281048aafa0bbc377a3`; see the [versioned release record](docs/releases/v0.2.27.md). Whole-app GDS adoption remains partial.
 
+## v0.2.28 — GDS invitation claim action · Candidate
+
+- Replace the invitation-claim primary action with GDS `SemanticButton`, preserving the existing loading/disabled state and SSO claim operation.
+- No API, role-binding or policy behavior changed. Whole-app GDS migration and accessibility acceptance remain open. No local test suites were run; GitHub CI is the exact-SHA release gate.
+
 ## v0.2.27 — GDS coach report controls · Production · 2026-12-02
 
 - Replace the coach PDF upload, manual extraction inputs and removal/add/save/approve actions, and sourced-interpretation question/request controls with GDS components.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SemanticButton } from "@sovereignsquad/gds/client";
 import styles from "../../admin/workspace.module.css";
 
 type InviteRole = "player" | "parent" | "coach";
@@ -148,16 +149,13 @@ export default function InviteClaim() {
                 </p>
               )}
               {message && <p role="alert">{message}</p>}
-              <button
-                className={styles.primary}
-                type="button"
+              <SemanticButton
+                action="login"
+                label="Folytatás DoneIsBetter SSO-val"
+                loading={busy}
                 onClick={claim}
                 disabled={busy}
-              >
-                {busy
-                  ? "Hozzáférés aktiválása…"
-                  : "Folytatás DoneIsBetter SSO-val"}
-              </button>
+              />
               <p>
                 Ha még nem vagy bejelentkezve, a folytatás után a DoneIsBetter
                 SSO-hoz irányítunk.
