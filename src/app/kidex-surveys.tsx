@@ -264,7 +264,6 @@ export default function KidexSurveys() {
   const [reliabilityNote, setReliabilityNote] = useState("");
   const activeAttemptId = activeAttempt?.id ?? null;
   const activeAttemptStatus = activeAttempt?.status ?? null;
-  const activeAttemptRevision = activeAttempt?.revision ?? null;
 
   useEffect(() => {
     let active = true;
@@ -299,7 +298,7 @@ export default function KidexSurveys() {
       window.clearTimeout(timeout);
       controller.abort();
     };
-  }, [activeAttemptId, activeAttemptRevision, activeAttemptStatus]);
+  }, [activeAttemptId, activeAttemptStatus]);
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
