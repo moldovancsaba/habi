@@ -4,11 +4,12 @@
 
 No unreleased changes.
 
+
 ## 0.2.52 — 2026-12-03
 
 - Fix the KIDEX capability console so a failed global setting update remains visible after server-state reconciliation.
 - Add redacted MongoDB schema-path and workflow-stage diagnostics for capability-write validation failures; logs exclude document values.
-- Production release evidence will be added after the exact-SHA deployment completes.
+- Exact-SHA CI [47082371056](https://github.com/moldovancsaba/habi/actions/runs/47082371056) passed for `79be2a1409bc66428afedc370314df14d7d78445`; READY Production deployment [`dpl_zx9mqec2Ygras89bCqWdqx9H2EdW`](https://vercel.com/narimato/habi/dpl_zx9mqec2Ygras89bCqWdqx9H2EdW) now serves the three production aliases. Health/readiness returned 200; anonymous KIDEX access returned 401. No capability was retried or changed after deploy.
 
 ## 0.2.51 — 2026-12-03
 

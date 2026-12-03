@@ -1,12 +1,12 @@
-## Current Production deployment · v0.2.51 · 2026-12-03
+## Current Production deployment · v0.2.52 · 2026-12-03
 
-Production source is `cd394041f49c36d7771e4ba67427606f6d9c7d01`, passed [exact-SHA GitHub CI 47011045171](https://github.com/moldovancsaba/habi/actions/runs/47011045171), and is live in READY Vercel deployment [`dpl_Cwsrw9wVzMch9RCXb6n5xaQsCyHw`](https://vercel.com/narimato/habi/dpl_Cwsrw9wVzMch9RCXb6n5xaQsCyHw) at `https://habi-pqgiubfc6-narimato.vercel.app`. `https://habigoal.com/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Exact source, remote CI and deployment evidence are recorded in [v0.2.51](releases/v0.2.51.md).
+Production source is `79be2a1409bc66428afedc370314df14d7d78445`, passed [exact-SHA GitHub CI 47082371056](https://github.com/moldovancsaba/habi/actions/runs/47082371056), and is live in READY Vercel deployment [`dpl_zx9mqec2Ygras89bCqWdqx9H2EdW`](https://vercel.com/narimato/habi/dpl_zx9mqec2Ygras89bCqWdqx9H2EdW) at `https://habi-g76k74u55-narimato.vercel.app`. Production aliases are assigned; `/api/health` and `/api/ready` returned 200 and anonymous `/api/kidex/access` returned 401. See [v0.2.52](releases/v0.2.52.md).
 
-On 2026-12-03, the authenticated Habi Superadmin ran the idempotent Admin database update. Admin reported completion and preserved existing tenant policy references; the page does not expose exact `_habi_migrations` checksum receipts, so the 029–031 receipts are not independently visible. The capability list loaded all 15 allowlisted role/function rows. An attempted global enable of `conductor.kidex_surveys` returned HTTP 500 (`MongoServerError` validation code 121) and the setting remained disabled. Vercel logs identify operation `kidex.capabilities` and request `15341a9fee5a8a56b198d2de381b5c75`; no capability state or survey/athlete/attempt data changed. The console clears its displayed error during the subsequent state refresh; issue #613 tracks the correction. All KIDEX data capabilities remain disabled. No policy references were changed and no legal approval, instrument approval, roster mapping, safe fixture or recovery target was inferred.
+On 2026-12-03, the authenticated Habi Superadmin ran the idempotent Admin database update. Admin reported completion and preserved existing tenant policy references; the page does not expose exact `_habi_migrations` checksum receipts, so the 029–031 receipts are not independently visible. The capability list loaded all 15 allowlisted role/function rows. A v0.2.51 attempt to enable `conductor.kidex_surveys` returned HTTP 500 (MongoDB validation code 121) and the setting remained disabled. v0.2.52 now preserves that error through state reconciliation and emits redacted validator paths plus the fixed transaction stage. The capability has not been retried since deployment and remains disabled pending action-time confirmation. No capability state or survey/athlete/attempt data changed. All KIDEX data capabilities remain disabled. No policy references were changed and no legal approval, instrument approval, roster mapping, safe fixture or recovery target was inferred.
 
 ## Project 14 delivery focus · #613, #620, #621, #629
 
-Issue #613 remains partial after a production capability-write failure; the specific Mongo validator field is not exposed by current logs, so the failure is recorded without guessing its cause. #620, #621 and #629 remain partial: v0.2.51 source and release are live and Admin preparation reported completion, but exact migration receipts are not displayed, and result publication remains fail-closed pending approved consent/controller/retention and instrument evidence. Reliability temporal-shift detection remains disabled pending an approved versioned rule. No real-athlete acceptance journey is claimed. The Superadmin and Conductor grants are active and distinct; the global function settings are independent from athlete assignment authority.
+Issue #613 remains partial. v0.2.51 recorded a MongoDB validator code 121 write failure; v0.2.52 now preserves the UI error and emits redacted validator paths and workflow stage. The survey-authoring setting has not been retried since deployment and remains disabled pending action-time confirmation. #620, #621 and #629 remain partial: v0.2.52 source and release are live and Admin preparation reported completion, but exact migration receipts are not displayed, and result publication remains fail-closed pending approved consent/controller/retention and instrument evidence. Reliability temporal-shift detection remains disabled pending an approved versioned rule. No real-athlete acceptance journey is claimed. The Superadmin and Conductor grants are active and distinct; the global function settings are independent from athlete assignment authority.
 
 ## Previous Production release · v0.2.46 · 2026-12-02
 
@@ -124,15 +124,15 @@ Implemented KIDEX authoring/assignment/result-flow issues are marked `status:par
 
 ## Project 14 KIDEX sequence snapshot · 2026-12-03
 
-Snapshot read from Project 14 and issue records on 2026-12-03, after the v0.2.48 Production source release. Sequence and Dependencies fields are authoritative; status labels alone do not satisfy acceptance.
+Snapshot read from Project 14 and issue records on 2026-12-03, after the v0.2.52 Production source release. Sequence and Dependencies fields are authoritative; status labels alone do not satisfy acceptance.
 
 | Sequence / issue | Project status | Readiness / next condition |
 | --- | --- | --- |
 | 1 · #610 module contract | Done / closed | Integrated role, revision and lifecycle contract is the baseline. |
-| 2 · #611 Conductor authority | In Progress (NOW), `status:partial` | Grant exists; identity and write-path acceptance remains open. |
-| 3 · #614 instrument registry | Backlog (SOONER), `status:partial` | Rights, population, consent, scoring parity and source evidence remain owner-gated. |
-| 4 · #612 global capability registry | In Progress (NOW), `status:partial` | Registry list loads 15 allowlisted rows after Admin update; exact checksum is not displayed; all KIDEX settings remain off. |
-| 5 · #613 GDS capability console | In Progress (NOW), `status:partial` | Production change attempt returned Mongo validation code 121; state remained off and the UI cleared the save error while refreshing. Fix the mutation failure and preserve actionable error state. |
+| 2 · #611 Conductor authority | Review (ALMOST), `status:partial` | Grant exists; identity and write-path acceptance remains open. |
+| 3 · #614 instrument registry | Review (ALMOST), `status:partial` | Rights, population, consent, scoring parity and source evidence remain owner-gated. |
+| 4 · #612 global capability registry | Review (ALMOST), `status:partial` | Registry list loads 15 allowlisted rows after Admin update; exact checksum is not displayed; all KIDEX settings remain off. |
+| 5 · #613 GDS capability console | In Progress (NOW), `status:partial` | v0.2.52 retains the save error and logs redacted validator paths/stage. The survey-authoring setting remains off pending action-time confirmation; confirm the saved revision before accepting. |
 | 6 · #624 Culture Pulse | Review (ALMOST), `status:partial` | v0.2.48 implementation live; global flag off and controller/retention/instrument approvals missing. |
 | 7 · #615 survey template API | Review (ALMOST), `status:partial` | Core CRUD/versioning delivered; full production lifecycle acceptance remains open. |
 | 8 · #616 survey library | Review (ALMOST), `status:partial` | GDS authoring UI delivered; capability and persona acceptance remain open. |
@@ -141,7 +141,7 @@ Snapshot read from Project 14 and issue records on 2026-12-03, after the v0.2.48
 | 11 · #619 immutable result derivation | Review (ALMOST), `status:partial` | Immutable score/quality snapshot is delivered; observer/evidence/consent capture and source parity evidence remain open. |
 | 12 · #620 result publication API | Review (ALMOST), `status:partial` | Revisioned lifecycle is deployed; Admin update reports completion but does not show exact 029/030 receipts; approved consent/policy gates remain. |
 | 13 · #629 reliability alerts | In Progress, `status:partial` | Exact-snapshot reason projection, acknowledgement API/UI and migration 031 are deployed. Admin update reported completion; exact ledger receipt is not visible. Temporal-shift policy remains unapproved and disabled. |
-| 14 · #621 review desk | In Progress (NOW), `status:partial` | GDS review desk is deployed with #629 alerts; KIDEX capability write still fails and #620 consent/migration/persona acceptance remains. |
+| 14 · #621 review desk | In Progress (NOW), `status:partial` | GDS review desk is deployed with #629 alerts; capability activation, #620 consent/migration evidence and persona acceptance remain open. |
 | 15 · #622 parent/coach results | Review (ALMOST), `status:partial` | Projection exists; consent/capability and production persona acceptance remain. |
 | 16 · #623 AI Coach context | Review (ALMOST), `status:partial` | Adapter live in v0.2.47; role capability remains disabled, so no signed-in KIDEX use. |
 | 17 · #627 weekly parent plans | Backlog (SOONER), `status:not-delivered` | Blocked by #619/#620 and approved policy/consent; no inferred action ranking. |
@@ -150,7 +150,7 @@ Snapshot read from Project 14 and issue records on 2026-12-03, after the v0.2.48
 | 20 · #625 KIDEX documentation | Review (ALMOST), `status:partial` | Integrated docs reconciled; original workflow docs follow #627–#630 delivery. |
 | 21 · #626 production release gate | Backlog (SOONER), `status:not-delivered` | Final gate; requires approved safe fixtures, verified SSO mappings and authorized persona acceptance. |
 
-The Project 14 items for #612/#613 are In Progress (NOW), while their `KIDEX Readiness` field remains Blocked pending migration/console evidence. #614 remains sequence 5 and not ready for rights-sensitive publication. The readiness fields for completed #631, #638, #640, #641 and #642 were reconciled to `Ready`; they had been left incorrectly `Blocked` despite Done status. No policy, recovery target, operator assignment, legacy SSO mapping, or synthetic/real athlete fixture was inferred from repository state.
+Project 14 currently has #612 in Review (ALMOST) and #613 In Progress (NOW); both retain `KIDEX Readiness: Blocked` pending exact migration receipts and authenticated acceptance. #614 is sequence 3; rights/population/consent/scoring evidence remains owner-gated. #614 remains sequence 3 and not ready for rights-sensitive publication. The readiness fields for completed #631, #638, #640, #641 and #642 were reconciled to `Ready`; they had been left incorrectly `Blocked` despite Done status. No policy, recovery target, operator assignment, legacy SSO mapping, or synthetic/real athlete fixture was inferred from repository state.
 
 ## Capability control delivery · 2026-12-02
 

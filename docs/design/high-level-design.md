@@ -4,7 +4,7 @@
 
 The immutable source manifest and approval registry are separate artifacts. Catalog reads join their status for display; survey creation still snapshots the source manifest digest. Draft authoring is available while publication is blocked. Both review submission and publication call the same server-side validation, which returns `INSTRUMENT_APPROVAL_REQUIRED` (409) unless every governance gate has complete approval metadata. Capability settings remain an independent authorization gate. This prevents either missing owner approvals or a disabled function from being mistaken for the other.
 
-**Version:** Production v0.2.51 (`cd394041f49c36d7771e4ba67427606f6d9c7d01`); exact-SHA CI passed, deployment READY.
+**Version:** Production v0.2.52 (`79be2a1409bc66428afedc370314df14d7d78445`); exact-SHA CI passed, deployment READY.
 **Reviewed:** 2026-12-03
 **Architecture authority:** [system architecture](../architecture.md), [product requirements](../product-requirements.md), [KIDEX contract](../contracts/kidex-integration-v1.md).
 
