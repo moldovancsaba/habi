@@ -154,15 +154,16 @@ test("Atlas persistence integration on an isolated Mongo replica set", {
           "029-kidex-result-quality-snapshots",
           "030-kidex-result-lifecycle-events",
           "031-kidex-reliability-alerts",
+          "032-idempotency-patch-method",
         ],
-        current: "031-kidex-reliability-alerts",
+        current: "032-idempotency-patch-method",
       },
     );
     assert.deepEqual(
       await runMigrations(db, new Date("2026-10-25T00:00:01.000Z")),
       {
         applied: [],
-        current: "031-kidex-reliability-alerts",
+        current: "032-idempotency-patch-method",
       },
     );
     const draftIndexes = (

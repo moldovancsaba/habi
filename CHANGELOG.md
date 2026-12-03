@@ -8,7 +8,7 @@ No unreleased changes.
 
 - Fix Production KIDEX capability writes: the current API contract already allowed `PATCH`, but the deployed strict MongoDB idempotency validator still allowed only `POST`, `PUT` and `DELETE`, causing MongoDB validation error 121 and rolling back the capability update.
 - Add checksummed additive migration 032 to apply the current idempotency validator with `PATCH` support, preserving all prior receipts and indexes.
-- Align the published contract snapshot and API operation contract version 2.14.0. No local test suites were run; exact-SHA remote CI and guarded Production release are pending.
+- Align the published contract snapshot and API contract version 2.14.0. No local test suites were run; exact-SHA remote CI and guarded Production release are pending.
 
 
 ## 0.2.52 — 2026-12-03
