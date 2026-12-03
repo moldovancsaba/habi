@@ -1,6 +1,6 @@
 # Policy registry and activation gate
 
-**Status:** implementation is source-only and not yet released to Production. The two registered documents are drafts; no tenant can be newly activated through the current registry.
+**Status (Production v0.2.52):** the policy registry and activation gate are deployed. Both registered controller/retention references remain drafts with `approval: null`, so new tenant activation fails closed. Existing tenant policy references are read and preserved; the current tenant was not rebound by the Admin update.
 
 ## Runtime contract
 
