@@ -262,12 +262,15 @@ export default function KidexSurveys() {
   const [reliabilityLoading, setReliabilityLoading] = useState(false);
   const [reliabilityError, setReliabilityError] = useState("");
   const [reliabilityNote, setReliabilityNote] = useState("");
+  const activeAttemptId = activeAttempt?.id ?? null;
+  const activeAttemptStatus = activeAttempt?.status ?? null;
+  const activeAttemptRevision = activeAttempt?.revision ?? null;
 
   useEffect(() => {
     let active = true;
     setReliabilityView(null);
     setReliabilityError("");
-    if (!activeAttempt || activeAttempt.status !== "completed") {
+    if (!activeAttemptId || activeAttemptStatus !== "completed") {
       setReliabilityLoading(false);
       return () => {
         active = false;
@@ -276,7 +279,7 @@ export default function KidexSurveys() {
     setReliabilityLoading(true);
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 10000);
-    void fetch(`/api/kidex/attempts/${activeAttempt.id}/reliability`, {
+    void fetch(`/api/kidex/attempts/${activeAttemptId}/reliability`, {
       credentials: "same-origin",
       cache: "no-store",
       signal: controller.signal,
@@ -296,7 +299,7 @@ export default function KidexSurveys() {
       window.clearTimeout(timeout);
       controller.abort();
     };
-  }, [activeAttempt?.id, activeAttempt?.revision, activeAttempt?.status]);
+  }, [activeAttemptId, activeAttemptRevision, activeAttemptStatus]);
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
