@@ -4,6 +4,13 @@
 
 No unreleased changes.
 
+## 0.2.56 — 2026-12-03
+
+- Add worker service heartbeat reporting with sequence replay and 120-second clock-skew rejection; expose sanitized freshness and oldest queued-job age to Superadmin only.
+- Add checksummed additive migration 033 for heartbeat storage and queue-age indexing. Alerts remain disabled and freshness stays unclassified until an owner-configured threshold is supplied.
+- Update the API contract to 2.15.0. No local test suites were run; direct-main CI and Production deployment evidence are pending.
+
+
 ## 0.2.55 — 2026-12-03
 
 - Fail closed across KIDEX athlete-specific access when the tenant's controller or retention policy is missing, draft, or lacks approval metadata. Apply the check to coach assignment creation, Conductor assigned-assessment reads/writes, and family/coach/player result reads.

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Habi cloud API contract",
-    "version": "2.14.0",
+    "version": "2.15.0",
     "description": "Habi product API contract, maintained in the Habi repository. Relative same-origin servers; no deployment is implied."
   },
   "servers": [
@@ -15633,6 +15633,122 @@
           }
         },
         "x-domain-action": "manage"
+      }
+    },
+    "/v1/worker/heartbeat": {
+      "post": {
+        "operationId": "post_v1_worker_heartbeat",
+        "description": "Authenticated worker service heartbeat. Monotonic sequence and bounded clock skew prevent replay; data contains no job or athlete content.",
+        "security": [
+          {
+            "workerBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schemas.json#/$defs/WorkerServiceHeartbeatInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Heartbeat accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepted": {
+                      "const": true
+                    },
+                    "receivedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "accepted",
+                    "receivedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or stale heartbeat timestamp",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas.json#/$defs/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Worker authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas.json#/$defs/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Heartbeat sequence replay or conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas.json#/$defs/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Heartbeat store unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas.json#/$defs/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/worker-health": {
+      "get": {
+        "operationId": "get_admin_worker_health",
+        "description": "Superadmin-only sanitized worker freshness and oldest queue age. Does not expose job payloads or athlete data. Alerts remain disabled until an operator and thresholds are configured.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Worker heartbeat freshness and queue age without job content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas.json#/$defs/WorkerServiceHealthReadDTO"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "SSO owner session required"
+          },
+          "403": {
+            "description": "Superadmin permission required"
+          }
+        }
       }
     }
   },

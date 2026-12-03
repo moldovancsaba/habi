@@ -9,6 +9,7 @@ import { migration as kidexResultQualitySnapshots } from "./029-kidex-result-qua
 import { migration as kidexResultLifecycleEvents } from "./030-kidex-result-lifecycle-events.mjs";
 import { migration as kidexReliabilityAlerts } from "./031-kidex-reliability-alerts.mjs";
 import { migration as idempotencyPatchMethod } from "./032-idempotency-patch-method.mjs";
+import { migration as workerServiceHeartbeats } from "./033-worker-service-heartbeats.mjs";
 import { migration as recordCorrectionLineage } from "./021-record-correction-lineage.mjs";
 import { migration as durableAssessmentAttempts } from "./020-durable-assessment-attempts.mjs";
 import { migrationChecksums } from "./checksums.mjs";
@@ -67,6 +68,7 @@ const MIGRATIONS = [
   kidexResultLifecycleEvents,
   kidexReliabilityAlerts,
   idempotencyPatchMethod,
+  workerServiceHeartbeats,
 ];
 
 /** @param {string[] | null} migrationIds */

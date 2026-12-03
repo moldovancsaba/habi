@@ -62,6 +62,7 @@ export const INTERNAL_RUNTIME_COLLECTIONS = Object.freeze([
   "habi_kidex_reliability_alerts",
   "habi_kidex_culture_pulses",
   "habi_kidex_culture_pulse_tokens",
+  "habi_worker_heartbeats",
 ]);
 
 export const COLLECTION_SCHEMA = Object.freeze({

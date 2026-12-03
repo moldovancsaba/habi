@@ -2,7 +2,7 @@
   "artifact": "api.json",
   "sourceRepository": "https://github.com/moldovancsaba/habi",
   "sourcePath": "contracts/api.json",
-  "apiVersion": "2.14.0",
-  "sha256": "a8cd51d71c0b6b0cc470748db13dd05cc80c6508c3b94d0c27aaf0fa37ee6e55",
+  "apiVersion": "2.15.0",
+  "sha256": "b4c9d477f6577482afc9e389f8c5536639d50bd2a3df05044a03ef7ac7a3a019",
   "purpose": "Habi-owned product API contract; digest records the local artifact version and does not assert deployment."
 }

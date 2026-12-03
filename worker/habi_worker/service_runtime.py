@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import random
 import shutil
 import socket
 import subprocess
@@ -11,7 +12,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from habi_worker.coach_summary import source_summary
@@ -27,6 +28,7 @@ API_HEAVY_TIMEOUT_SECONDS = 25
 API_FILE_TIMEOUT_SECONDS = 30
 POLL_SECONDS = 5
 MAX_BACKOFF_SECONDS = 60
+SERVICE_HEARTBEAT_SECONDS = 30
 MAX_CLAMAV_DATABASE_AGE = timedelta(hours=48)
 
 
@@ -307,10 +309,18 @@ def _defer(config, job, reason):
     }, {"Idempotency-Key": str(uuid.uuid4())})
 
 
-def _process_one(config, claim_key):
+def _process_one(config, claim_key, service_state=None):
     status, job = _api_call(config, "/api/v1/worker/jobs/claim", {"kinds": ["personalInterpretation", "reportScan", "coachConversation"], "maxJobs": 1}, {"Idempotency-Key": claim_key})
+    if service_state is not None:
+        with service_state["lock"]:
+            service_state["lastSuccessfulPollAt"] = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+            service_state["health"] = "polling"
     if status == 204 or job is None:
         return False, str(uuid.uuid4())
+    if service_state is not None:
+        with service_state["lock"]:
+            service_state["activeLeaseCount"] = 1
+            service_state["health"] = "processing"
     _log("habi.worker.job.claimed", jobId=job["jobId"], kind=job["kind"], fence=job["fence"])
     job_path = "/api/v1/worker/jobs/" + urllib.parse.quote(job["jobId"], safe="")
     headers = {"X-Lease-Token": job["leaseToken"], "X-Job-Fence": str(job["fence"])}
@@ -421,12 +431,24 @@ def _process_one(config, claim_key):
     finally:
         stop.set()
         heartbeat.join(timeout=1)
+        if service_state is not None:
+            with service_state["lock"]:
+                service_state["activeLeaseCount"] = 0
+                service_state["health"] = "polling"
     return True, str(uuid.uuid4())
 
 
 def run_service(config):
     backoff = 1
     claim_key = str(uuid.uuid4())
+    service_state = {
+        "lock": threading.Lock(),
+        "sequence": 0,
+        "lastSuccessfulPollAt": None,
+        "health": "polling",
+        "activeLeaseCount": 0,
+    }
+    heartbeat_stop = threading.Event()
     if config.mode == "hosted":
         try:
             capabilities = validate_shared_ai_service(config)
@@ -435,13 +457,55 @@ def run_service(config):
             raise
         _log("habi.worker.shared_ai.ready", task=capabilities["task"], model=capabilities["model"], dialogueTask=getattr(config, "shared_ai_dialogue_task", "text_chat"), dialogueModel=getattr(config, "shared_ai_dialogue_model", "auto"))
     _log("habi.worker.service.started", mode=config.mode, serviceId=config.service_id, model=config.shared_ai_model if config.mode == "hosted" else config.model, promptHash=config.prompt_hash)
+
+    def report_service_heartbeat():
+        delay = SERVICE_HEARTBEAT_SECONDS
+        while not heartbeat_stop.is_set():
+            now = datetime.now(timezone.utc)
+            with service_state["lock"]:
+                service_state["sequence"] = max(
+                    int(now.timestamp() * 1000), service_state["sequence"] + 1
+                )
+                sequence = service_state["sequence"]
+                last_poll = service_state["lastSuccessfulPollAt"]
+                health = service_state["health"]
+                lease_count = service_state["activeLeaseCount"]
+            payload = {
+                "version": 1,
+                "sequence": sequence,
+                "sentAt": now.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+                "build": (os.environ.get("HG_WORKER_BUILD", "").strip() or "unversioned")[:100],
+                "lastSuccessfulPollAt": last_poll,
+                "health": health,
+                "activeLeaseCount": lease_count,
+            }
+            try:
+                _api_call(config, "/api/v1/worker/heartbeat", payload, timeout=API_TIMEOUT_SECONDS)
+                _log("habi.worker.service.heartbeat_sent", sequence=sequence, health=health, activeLeaseCount=lease_count)
+                delay = SERVICE_HEARTBEAT_SECONDS
+            except WorkerApiError as error:
+                retry_delay = min(MAX_BACKOFF_SECONDS, max(1, round(delay * random.uniform(0.8, 1.2))))
+                _log("habi.worker.service.heartbeat_failed", reason=error.code, retryInSeconds=retry_delay)
+                delay = min(delay * 2, MAX_BACKOFF_SECONDS)
+            else:
+                retry_delay = delay
+            if heartbeat_stop.wait(retry_delay):
+                return
+
+    heartbeat_thread = threading.Thread(target=report_service_heartbeat, daemon=True)
+    heartbeat_thread.start()
     while True:
         try:
-            processed, claim_key = _process_one(config, claim_key)
+            processed, claim_key = _process_one(config, claim_key, service_state)
             backoff = 1
+            with service_state["lock"]:
+                service_state["lastSuccessfulPollAt"] = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+                service_state["health"] = "processing" if service_state["activeLeaseCount"] else "polling"
             if not processed:
                 time.sleep(POLL_SECONDS)
         except WorkerApiError as error:
+            with service_state["lock"]:
+                service_state["health"] = "degraded"
             if error.status in (401, 403):
                 _log("habi.worker.authentication_failed", status=error.status, reason=error.code)
                 raise

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "apiVersion": "2.14.0",
+  "apiVersion": "2.15.0",
   "baseline": "673d6c7",
   "operations": [
     {
@@ -1157,6 +1157,22 @@
       "state": "implemented",
       "reason": "Idempotent exact-snapshot acknowledgement with bounded resolution note and audit receipt; remains migration-gated.",
       "ownerIssue": "https://github.com/moldovancsaba/habi/issues/629"
+    },
+    {
+      "operationId": "post_v1_worker_heartbeat",
+      "method": "POST",
+      "path": "/v1/worker/heartbeat",
+      "state": "implemented",
+      "reason": "Worker-authenticated, sequenced service heartbeat rejects stale/replayed input and persists sanitized liveness only. Alerting is intentionally disabled pending owner configuration.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/636"
+    },
+    {
+      "operationId": "get_admin_worker_health",
+      "method": "GET",
+      "path": "/api/admin/worker-health",
+      "state": "implemented",
+      "reason": "Superadmin-only sanitized worker freshness and oldest queued-job age; response excludes job content.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/636"
     }
   ]
 }

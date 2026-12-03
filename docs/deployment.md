@@ -295,6 +295,14 @@ Commit `cc87390d62a99fc626b04308bf3d893158d99278` is READY in Vercel Production 
 - The local Mac worker LaunchAgent `com.doneisbetter.habi-worker` is installed and running. It polls `https://habigoal.com/api/v1/worker/jobs/claim`; hosted interpretation generation uses the shared Hetzner `text_chat` async API with model `auto`. Local `qwen2.5:7b` remains the synthetic/test model. The Hetzner service key is stored only in the ignored mode-0600 worker env file; it is never configured in Vercel.
 - Apex is the configured SSO callback origin. The callback no longer crosses hosts, avoiding loss of the `__Host-` transaction cookie. A real browser SSO callback/session still requires the owner to complete sign-in. See [verification](verification.md).
 
+## Worker heartbeat telemetry · v0.2.56
+
+Migration `033-worker-service-heartbeats` creates the strict internal heartbeat collection and the queue-age index. The existing idempotent Admin bootstrap applies it and records its checksum in `_habi_migrations`; the Admin summary should report the migration as current before relying on worker health telemetry. Rollback of the application does not require dropping this collection or index.
+
+The worker sends a sanitized, sequenced heartbeat every 30 seconds to `POST /api/v1/worker/heartbeat`. The API authenticates the configured service identity, rejects sequence replay and timestamps outside the two-minute clock-skew window, and persists only liveness metadata. `GET /api/admin/worker-health` requires an active Superadmin SSO session and returns only heartbeat freshness and oldest queued-job age. It never includes job identifiers or contents. `HG_WORKER_HEARTBEAT_STALE_SECONDS` is optional; when unset, freshness is explicitly `threshold_unconfigured`. Notifications are disabled pending an accountable operator, approved threshold and configured delivery route. The contract is version 2.15.0; request schemas are 2.4.15.
+
+Heartbeat transport failures retry with bounded exponential delay and jitter while the existing claim/lease loop continues under its existing fencing rules. Disable service heartbeat reporting or roll the worker back if telemetry interferes with job processing; keep the additive collection in place. Do not remove its data until a separate retention decision exists.
+
 ## Release procedure
 
 1. The repository's current owner instruction is to avoid local test suites. GitHub Actions still runs its configured checks on direct pushes; release is gated on successful CI for the exact `main` SHA by `npm run release:production`.

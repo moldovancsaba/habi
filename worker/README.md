@@ -77,6 +77,14 @@ launchctl kickstart -k gui/$(id -u)/com.doneisbetter.habi-worker
 
 Ezután ellenőrizd az új PID-et, az új `habi.worker.service.started` sort, az ismétlődő claim válaszokat és az esetleges lease/retry eseményeket. A 2026-12-03-i állapotfelvételkor a szolgáltatást újraindítottuk: a LaunchAgent új PID-del futott, a claim endpoint ismét 204-et adott (üres queue), `/api/health` és `/api/ready` 200-at adott. Ez pillanatfelvétel, nem folyamatos monitorozás vagy riasztás. Nincs második worker-host, megnevezett ügyeletes, jóváhagyott riasztási küszöb vagy automatikus értesítési út; ezeket a #636 Production elfogadási feltételei továbbra is nyitva tartják.
 
+### Szolgáltatásszintű heartbeat
+
+A v0.2.56 hozzáadja a `POST /api/v1/worker/heartbeat` worker-bearerrel védett végpontot. A worker 30 másodpercenként verziózott heartbeatet küld: monoton növekvő sequence, küldési idő, build-azonosító, utolsó sikeres polling, korlátozott egészségi állapot (`polling`, `processing`, `degraded`) és legfeljebb egy aktív lease száma. Jobazonosító, játékosadat, prompt, forrásszöveg és credential nem része az üzenetnek. Az API 120 másodpercnél nagyobb óraeltérést és ismételt sequence-t elutasít.
+
+A Superadmin csak olvasási célra használhatja a `GET /api/admin/worker-health` végpontot; a válasz a heartbeat korát/frissességét és a legrégebben sorban álló job életkorát adja vissza jobtartalom nélkül. A `HG_WORKER_HEARTBEAT_STALE_SECONDS` opcionális Production változó; beállítása nélkül a frissesség `threshold_unconfigured`. Értesítés nincs bekapcsolva, és küszöb/ügyeletes nincs kitalálva. Migration `033-worker-service-heartbeats` az Admin bootstrapen keresztül kerül a `_habi_migrations` ledgerbe.
+
+Helyreállítás: heartbeat-küldési hibánál a worker 30 másodpercről induló, jitteres exponenciális újrapróbálkozást végez, legfeljebb 60 másodperces alap-backoffal; a job claim/poll folyamat ettől függetlenül a meglévő lease/fence szabályok szerint működik. Rollback: a worker heartbeat küldésének kikapcsolása és az előző worker release visszaállítása. A heartbeat kollekció és index az alkalmazás korábbi verziójával együtt maradhat; a migrációt nem kell visszafordítani vagy adatot törölni.
+
 Worker JSON log nem ír promptot, személyes forrásszöveget, PDF-t vagy nyers credentialt. A Hetzner job API aszinkron sorának elérhetősége korlátozott; a job eredménye körülbelül 15 percig érhető el, ezért nem ez a Habi kanonikus tárolója. Habi ellenőrzi a source revisionöket és claim-citációkat mentés előtt. A transport teszt nem igazolja a magyar modellminőséget: eddigi szintetikus magyar válasz nem volt használható, ezért a hasznos válaszminőség külön értékelést igényel. Camera-képek Habi-ban nincsenek; a riport PDF ClamAV vizsgálata változatlan és nem AI moderáció.
 
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://habi.invalid/contracts/schemas-v2.4.14.json",
-  "title": "Habi API request and response schemas v2.4.14; contracts do not assert deployment",
+  "$id": "https://habi.invalid/contracts/schemas-v2.4.15.json",
+  "title": "Habi API request and response schemas v2.4.15; contracts do not assert deployment",
   "$defs": {
     "Ref": {
       "type": "object",
@@ -8527,18 +8527,73 @@
         "kidexResult": {
           "type": "object",
           "properties": {
-            "resultId": { "type": "string", "maxLength": 128 },
-            "resultRevision": { "type": "integer", "minimum": 1 },
-            "templateId": { "type": "string", "maxLength": 128 },
-            "templateVersion": { "type": "integer", "minimum": 1 },
-            "instrumentId": { "anyOf": [{ "type": "string", "maxLength": 128 }, { "type": "null" }] },
-            "instrumentVersion": { "anyOf": [{ "type": "string", "maxLength": 40 }, { "type": "null" }] },
-            "publicationRevision": { "type": "integer", "minimum": 1 },
-            "projectionDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-            "completedAt": { "type": "string", "format": "date-time" },
-            "publishedAt": { "type": "string", "format": "date-time" }
+            "resultId": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "resultRevision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "templateId": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "templateVersion": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "instrumentId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "instrumentVersion": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "publicationRevision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "projectionDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "completedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "publishedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
           },
-          "required": ["resultId", "resultRevision", "templateId", "templateVersion", "instrumentId", "instrumentVersion", "publicationRevision", "projectionDigest", "completedAt", "publishedAt"],
+          "required": [
+            "resultId",
+            "resultRevision",
+            "templateId",
+            "templateVersion",
+            "instrumentId",
+            "instrumentVersion",
+            "publicationRevision",
+            "projectionDigest",
+            "completedAt",
+            "publishedAt"
+          ],
           "additionalProperties": false
         }
       },
@@ -9949,6 +10004,203 @@
         "status",
         "reasonCode",
         "turnId"
+      ],
+      "additionalProperties": false
+    },
+    "WorkerServiceHeartbeatInput": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sentAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "build": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "lastSuccessfulPollAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "health": {
+          "type": "string",
+          "enum": [
+            "polling",
+            "processing",
+            "degraded"
+          ]
+        },
+        "activeLeaseCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "version",
+        "sequence",
+        "sentAt",
+        "build",
+        "lastSuccessfulPollAt",
+        "health",
+        "activeLeaseCount"
+      ],
+      "additionalProperties": false
+    },
+    "WorkerServiceHealthReadDTO": {
+      "type": "object",
+      "properties": {
+        "serviceId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "heartbeat": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "freshness": {
+                  "const": "not_reported"
+                }
+              },
+              "required": [
+                "freshness"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": 1
+                },
+                "sequence": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "build": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "receivedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "lastSuccessfulPollAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "reportedHealth": {
+                  "type": "string",
+                  "enum": [
+                    "polling",
+                    "processing",
+                    "degraded"
+                  ]
+                },
+                "activeLeaseCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "ageSeconds": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "freshness": {
+                  "type": "string",
+                  "enum": [
+                    "threshold_unconfigured",
+                    "fresh",
+                    "stale"
+                  ]
+                }
+              },
+              "required": [
+                "version",
+                "sequence",
+                "build",
+                "receivedAt",
+                "lastSuccessfulPollAt",
+                "reportedHealth",
+                "activeLeaseCount",
+                "ageSeconds",
+                "freshness"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "staleAfterSeconds": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "queue": {
+          "type": "object",
+          "properties": {
+            "oldestQueuedAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "oldestAgeSeconds": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [
+            "oldestQueuedAt",
+            "oldestAgeSeconds"
+          ],
+          "additionalProperties": false
+        },
+        "alerts": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "const": false
+            },
+            "reason": {
+              "const": "operator_and_threshold_configuration_required"
+            }
+          },
+          "required": [
+            "enabled",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "serviceId",
+        "heartbeat",
+        "staleAfterSeconds",
+        "queue",
+        "alerts"
       ],
       "additionalProperties": false
     }
