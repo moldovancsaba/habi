@@ -9,10 +9,12 @@ export async function requireApprovedKidexPolicies(db, tenantId, session) {
   // carry real athlete data. Production startup rejects this flag.
   if (process.env.HG_SYNTHETIC_DATA_ONLY === "true")
     return Object.freeze({ activationReady: true, synthetic: true });
-  const tenant = await db.collection("tenants").findOne(
-    { id: tenantId, tenantId, status: "active" },
-    session ? { session } : undefined,
-  );
+  const tenant = await db
+    .collection("tenants")
+    .findOne(
+      { id: tenantId, tenantId, status: "active" },
+      session ? { session } : undefined,
+    );
   if (!tenant) throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
   const readiness = evaluatePolicyReferences({
     controllerPolicyId: tenant.controllerPolicyId,
