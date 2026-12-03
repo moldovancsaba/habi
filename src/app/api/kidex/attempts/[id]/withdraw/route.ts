@@ -14,7 +14,7 @@ export async function POST(
   return runApiRoute(
     request,
     "kidex.assignments",
-    async (_request, { requestId }) => {
+    async (_request: Request, { requestId }: { requestId: string }) => {
       requireKidexSameOriginJson(request);
       const [{ db, session }, client] = await Promise.all([
         authorizeKidexConductorRequest(request, "kidex_review_publish"),
