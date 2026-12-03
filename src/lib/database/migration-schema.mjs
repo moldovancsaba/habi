@@ -84,6 +84,7 @@ export const COLLECTION_SCHEMA = Object.freeze({
   habi_kidex_reliability_alerts: null,
   habi_kidex_culture_pulses: null,
   habi_kidex_culture_pulse_tokens: null,
+  habi_worker_heartbeats: null,
   habi_experience_drafts: "ExperienceDraft",
   monthly_reflections: "MonthlyReflection",
   habi_coach_threads: "CoachThread",
