@@ -4,6 +4,12 @@
 
 No unreleased changes.
 
+## 0.2.54 — 2026-12-03
+
+- Correct KIDEX weighted-score precision to match the pinned source implementation: keep domain averages at full precision and round only the final weighted score to four decimal places. Existing immutable result snapshots remain unchanged.
+- Update the scoring and requirements documentation; frozen golden-vector parity and instrument usage approvals remain open.
+- No database migration or API contract change. No local test suites were run.
+
 ## 0.2.53 — 2026-12-03
 
 - Fix Production KIDEX capability writes: the current API contract already allowed `PATCH`, but the deployed strict MongoDB idempotency validator still allowed only `POST`, `PUT` and `DELETE`, causing MongoDB validation error 121 and rolling back the capability update.

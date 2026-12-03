@@ -1,4 +1,8 @@
-/** Derive the exact versioned KIDEX score from a pinned content snapshot. */
+/**
+ * Derive a versioned KIDEX score from a pinned content snapshot.
+ * Match the source implementation: keep domain means at full precision and
+ * round only the final weighted score to four decimal places.
+ */
 export function scoreKidexResult(content, answers) {
   const valueById = new Map(
     answers.map((answer) => [answer.itemId, answer.value]),
@@ -23,11 +27,7 @@ export function scoreKidexResult(content, answers) {
     Object.entries(domains).map(([domain, values]) => [
       domain,
       values.length
-        ? Number(
-            (
-              values.reduce((sum, value) => sum + value, 0) / values.length
-            ).toFixed(4),
-          )
+        ? values.reduce((sum, value) => sum + value, 0) / values.length
         : null,
     ]),
   );
