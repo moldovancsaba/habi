@@ -7,7 +7,8 @@
 export const migrationChecksums = Object.freeze({
   "031-kidex-reliability-alerts": Object.freeze({
     file: "031-kidex-reliability-alerts.mjs",
-    checksum: "c555c4b1aee4b92242838bceef9e4e1240dde3641d3e23f6df7ee8e62e9d1ba4",
+    checksum:
+      "c555c4b1aee4b92242838bceef9e4e1240dde3641d3e23f6df7ee8e62e9d1ba4",
   }),
   "030-kidex-result-lifecycle-events": Object.freeze({
     file: "030-kidex-result-lifecycle-events.mjs",

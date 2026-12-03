@@ -82,6 +82,7 @@ const qualityReasonLabels: Record<string, string> = {
   missing_observer_context: "A megfigyelési helyzet nincs rögzítve.",
   missing_evidence: "Nincs csatolt bizonyíték.",
   large_domain_variance: "A területek pontszámai jelentősen eltérnek.",
+  quality_derivation_failed: "A minőség nem volt biztonságosan kiszámítható.",
 };
 const lifecycleActionLabels: Record<string, string> = {
   completed: "beküldve ellenőrzésre",
@@ -124,6 +125,8 @@ type Attempt = {
   reviewedAt: string | null;
   publishedAt: string | null;
   resultSnapshot?: {
+    sourceAttemptRevision: number;
+    digest: string;
     consentSnapshot: null;
     quality: {
       score: number;
@@ -143,6 +146,21 @@ type ResultLifecycleEvent = {
   rationale: string | null;
   occurredAt: string;
   visibility: "private" | "parents_and_coaches";
+};
+type ReliabilityAlert = {
+  code: string;
+  severity: "warning" | "blocking";
+  messageKey: string;
+  acknowledged: boolean;
+  acknowledgedAt: string | null;
+  resolutionNote: string | null;
+};
+type ReliabilityView = {
+  attemptId: string;
+  source: { revision: number; digest: string };
+  detectorVersion: string;
+  alerts: ReliabilityAlert[];
+  temporalShift: { state: "policy_unavailable"; enabled: false };
 };
 type Score = {
   domainAverages: Record<string, number | null>;
@@ -239,6 +257,46 @@ export default function KidexSurveys() {
   const [activeLifecycleEvents, setActiveLifecycleEvents] = useState<
     ResultLifecycleEvent[]
   >([]);
+  const [reliabilityView, setReliabilityView] =
+    useState<ReliabilityView | null>(null);
+  const [reliabilityLoading, setReliabilityLoading] = useState(false);
+  const [reliabilityError, setReliabilityError] = useState("");
+  const [reliabilityNote, setReliabilityNote] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    setReliabilityView(null);
+    setReliabilityError("");
+    if (!activeAttempt || activeAttempt.status !== "completed") {
+      setReliabilityLoading(false);
+      return () => {
+        active = false;
+      };
+    }
+    setReliabilityLoading(true);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 10000);
+    void fetch(`/api/kidex/attempts/${activeAttempt.id}/reliability`, {
+      credentials: "same-origin",
+      cache: "no-store",
+      signal: controller.signal,
+    })
+      .then((response) => json<ReliabilityView>(response))
+      .then((view) => {
+        if (active) setReliabilityView(view);
+      })
+      .catch((reason) => {
+        if (active) setReliabilityError(message(reason));
+      })
+      .finally(() => {
+        if (active) setReliabilityLoading(false);
+      });
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [activeAttempt?.id, activeAttempt?.revision, activeAttempt?.status]);
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -667,6 +725,30 @@ export default function KidexSurveys() {
       setBusy(false);
     }
   }
+  async function acknowledgeReliability(alert: ReliabilityAlert) {
+    if (!activeAttempt?.resultSnapshot || !reliabilityView) return;
+    setBusy(true);
+    setError("");
+    setReliabilityError("");
+    try {
+      const result = await attemptCommand<ReliabilityView>(
+        `/api/kidex/attempts/${activeAttempt.id}/reliability`,
+        "POST",
+        {
+          snapshotDigest: activeAttempt.resultSnapshot.digest,
+          sourceRevision: activeAttempt.resultSnapshot.sourceAttemptRevision,
+          code: alert.code,
+          resolutionNote: reliabilityNote.trim() || null,
+        },
+      );
+      setReliabilityView(result);
+      setReliabilityNote("");
+    } catch (reason) {
+      setReliabilityError(message(reason));
+    } finally {
+      setBusy(false);
+    }
+  }
   async function save() {
     if (!current || !content) return;
     const item = await command(
@@ -925,6 +1007,113 @@ export default function KidexSurveys() {
                       : "Az eredmény csak közzététel után jelenik meg a szülőknek és edzőknek."
                   }
                 />
+                <SectionPanel title="Megbízhatósági jelzések">
+                  {reliabilityLoading ? (
+                    <StateBlock
+                      variant="info"
+                      title="Jelzések betöltése"
+                      description="A rögzített minőségi pillanatkép ellenőrzése folyamatban van."
+                    />
+                  ) : reliabilityError ? (
+                    <GdsStack gap="sm">
+                      <StateBlock
+                        variant="error"
+                        title="A jelzések nem érhetők el"
+                        description={reliabilityError}
+                      />
+                      <SemanticButton
+                        action="refresh"
+                        label="Jelzések újrapróbálása"
+                        onAction={async () => {
+                          setReliabilityError("");
+                          if (!activeAttempt) return;
+                          try {
+                            const response = await fetch(
+                              `/api/kidex/attempts/${activeAttempt.id}/reliability`,
+                              {
+                                credentials: "same-origin",
+                                cache: "no-store",
+                                signal: AbortSignal.timeout(10000),
+                              },
+                            );
+                            setReliabilityView(
+                              await json<ReliabilityView>(response),
+                            );
+                          } catch (reason) {
+                            setReliabilityError(message(reason));
+                          }
+                        }}
+                      />
+                    </GdsStack>
+                  ) : reliabilityView?.alerts.length ? (
+                    <GdsStack gap="sm">
+                      <BodyText>
+                        Forrás: {reliabilityView.detectorVersion} ·
+                        eredményváltozat {reliabilityView.source.revision}
+                      </BodyText>
+                      {reliabilityView.alerts.map((alert) => (
+                        <SectionPanel
+                          key={alert.code}
+                          title={
+                            qualityReasonLabels[alert.code] ?? alert.messageKey
+                          }
+                        >
+                          <GdsStack gap="xs">
+                            <BodyText>
+                              {alert.severity === "blocking"
+                                ? "Blokkoló jelzés"
+                                : "Figyelmeztetés"}
+                            </BodyText>
+                            {alert.acknowledged ? (
+                              <BodyText>
+                                Rögzítve:{" "}
+                                {alert.acknowledgedAt
+                                  ? new Date(
+                                      alert.acknowledgedAt,
+                                    ).toLocaleString("hu-HU")
+                                  : "igen"}
+                                {alert.resolutionNote
+                                  ? ` · ${alert.resolutionNote}`
+                                  : ""}
+                              </BodyText>
+                            ) : (
+                              <SemanticButton
+                                action="edit"
+                                label={`Jelzés ellenőrzésének rögzítése: ${qualityReasonLabels[alert.code] ?? alert.messageKey}`}
+                                disabled={
+                                  busy || Boolean(pendingAttemptCommand)
+                                }
+                                onAction={() => acknowledgeReliability(alert)}
+                              />
+                            )}
+                          </GdsStack>
+                        </SectionPanel>
+                      ))}
+                      {reliabilityView.alerts.some(
+                        (alert) => !alert.acknowledged,
+                      ) && (
+                        <GdsTextarea
+                          label="Megjegyzés a jelzés ellenőrzéséhez (nem kötelező)"
+                          maxLength={1000}
+                          value={reliabilityNote}
+                          onChange={(event) =>
+                            setReliabilityNote(event.currentTarget.value)
+                          }
+                        />
+                      )}
+                      <BodyText>
+                        Az időbeli változásjelzés jelenleg ki van kapcsolva,
+                        mert nincs jóváhagyott küszöbérték-szabály.
+                      </BodyText>
+                    </GdsStack>
+                  ) : (
+                    <StateBlock
+                      variant="success"
+                      title="Nincs rögzített megbízhatósági jelzés"
+                      description="Az időbeli változásjelzés nincs bekapcsolva."
+                    />
+                  )}
+                </SectionPanel>
                 {activeScore && (
                   <BodyText>
                     {activeScore.ski === null

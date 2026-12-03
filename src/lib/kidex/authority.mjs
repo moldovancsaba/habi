@@ -161,10 +161,12 @@ export async function requireKidexReliabilityStore(db) {
       _id: "031-kidex-reliability-alerts",
       checksum: migration?.checksum,
     }),
-    db.listCollections(
-      { name: "habi_kidex_reliability_alerts" },
-      { nameOnly: true },
-    ).hasNext(),
+    db
+      .listCollections(
+        { name: "habi_kidex_reliability_alerts" },
+        { nameOnly: true },
+      )
+      .hasNext(),
   ]);
   if (!migration || !applied || !collection)
     throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
