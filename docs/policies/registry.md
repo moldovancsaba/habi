@@ -1,6 +1,6 @@
 # Policy registry and activation gate
 
-**Status (Production v0.2.54):** the policy registry and activation gate are deployed. Both registered controller/retention references remain drafts with `approval: null`, so new tenant activation fails closed. Existing tenant policy references are read and preserved; the v0.2.53 Admin update did not rebind the current tenant. Conductor survey authoring and coach assignment are enabled separately and do not approve or alter these policies.
+**Status (Production v0.2.54; next release v0.2.55):** both registered controller/retention references remain drafts with `approval: null`, so new tenant activation fails closed. The v0.2.55 source change extends that guard to KIDEX child-specific assignment creation, Conductor assigned-athlete reads/writes, and parent/coach/player result reads. Existing tenant policy references remain unchanged. The global coach-assignment capability can remain enabled for administration and revocation, but creating or using athlete-specific KIDEX assignments returns `POLICY_CONFIGURATION_REQUIRED` until both policies are approved. Conductor survey authoring remains separately enabled and does not approve or alter these policies.
 
 ## Runtime contract
 
@@ -21,4 +21,4 @@ An owner/legal decision must first identify the responsible controller model and
 
 After the owner supplies the approved artifacts and decisions, update the registry and bootstrap configuration in one source change, release through the exact-SHA process, then have the authorized Superadmin run the idempotent bootstrap. For an existing tenant, policy-reference activation requires an explicit revision-checked operation and audit receipt; bootstrap itself never changes those references. If the registry is missing or malformed, keep activation blocked and restore the last known source revision. Do not retry around a 409 policy blocker; retry only transient dependency failures.
 
-The current deployment remains governed by its existing stored policy references. This source gate does not retroactively assert approval or compliance and does not change existing records.
+The current Production deployment remains governed by its existing stored policy references until v0.2.55 is deployed. The v0.2.55 source gate does not retroactively assert approval or compliance, does not alter existing policy references, and does not change existing records. Coach assignment revocation remains available while KIDEX athlete access is blocked.

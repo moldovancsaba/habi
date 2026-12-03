@@ -1,6 +1,23 @@
 import { randomUUID } from "node:crypto";
 import { HabiApiError } from "../api/error-response.mjs";
 import { migrationChecksums } from "../database/migrations/checksums.mjs";
+import { evaluatePolicyReferences } from "../policies/registry.mjs";
+
+/** Fail closed before KIDEX touches athlete-specific assessment data. */
+export async function requireApprovedKidexPolicies(db, tenantId, session) {
+  const tenant = await db.collection("tenants").findOne(
+    { id: tenantId, tenantId, status: "active" },
+    session ? { session } : undefined,
+  );
+  if (!tenant) throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
+  const readiness = evaluatePolicyReferences({
+    controllerPolicyId: tenant.controllerPolicyId,
+    retentionPolicyId: tenant.retentionPolicyId,
+  });
+  if (!readiness.activationReady)
+    throw new HabiApiError("POLICY_CONFIGURATION_REQUIRED");
+  return readiness;
+}
 
 /** System-wide conductor role check. It never authorizes athlete data by itself. */
 export async function hasActiveKidexConductorGrant(grants, identityHash) {

@@ -48,5 +48,7 @@ export function commandMessage(error: unknown) {
     return "Ez az adat közben megváltozott. Töltsd újra a nézetet, majd ellenőrizd a legutóbbi változatot.";
   if (error.message === "CAPABILITY_DISABLED")
     return "Ez a funkció jelenleg a szerepköröd számára globálisan ki van kapcsolva. Kérj segítséget a KIDEX Conductortól.";
+  if (error.message === "POLICY_CONFIGURATION_REQUIRED")
+    return "KIDEX sportolói felmérés még nem indítható: az adatkezelési és megőrzési szabályok jóváhagyása szükséges.";
   return "A művelet most nem sikerült. A beírt szöveg megmaradt; próbáld újra.";
 }

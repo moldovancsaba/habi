@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { HabiApiError } from "../api/error-response.mjs";
 import { runIdempotentCommand } from "../database/idempotent-command.mjs";
 import { validateContractDocument } from "../database/contract-validation.mjs";
+import { requireApprovedKidexPolicies } from "../kidex/authority.mjs";
 
 const invalid = () => {
   throw new HabiApiError("INVALID_INPUT");
@@ -242,6 +243,7 @@ export async function createCoachKidexAssignment({
     now: () => now,
     async execute({ db: tx, session }) {
       await coachMayAssign(tx, principal, playerId, session);
+      await requireApprovedKidexPolicies(tx, principal.tenantId, session);
       const [grant, targetSession, template] = await Promise.all([
         tx
           .collection("habi_kidex_conductor_grants")

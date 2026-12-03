@@ -48,6 +48,8 @@ The browser never receives MongoDB or AI provider credentials. All KIDEX UI uses
 
 Tenant policy activation is gated by an immutable, version/hash-bound registry. A new tenant requires approved controller and retention policies; the current entries are drafts, so activation fails closed. Existing references are not rewritten. Owner/legal approval is an external prerequisite and is documented in [the policy registry](../policies/registry.md).
 
+Source change for v0.2.55 (not Production until released): the same readiness gate applies to KIDEX child-specific assignment creation, assigned assessment reads/writes, and family/coach/player result reads. A draft, missing or incomplete controller/retention approval returns the existing `POLICY_CONFIGURATION_REQUIRED` response; coach revocation remains available.
+
 ## Authority model
 
 - Habi membership roles are `player`, `parent`, and `coach`.

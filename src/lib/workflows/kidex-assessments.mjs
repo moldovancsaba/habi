@@ -5,7 +5,10 @@ import { createKidexResultSnapshot } from "../kidex/quality.mjs";
 import { digestKidexSurveyContent } from "../kidex/survey-content.mjs";
 import { runIdempotentCommand } from "../database/idempotent-command.mjs";
 import { validateContractDocument } from "../database/contract-validation.mjs";
-import { hasAssignedKidexConductorAccess } from "../kidex/authority.mjs";
+import {
+  hasAssignedKidexConductorAccess,
+  requireApprovedKidexPolicies,
+} from "../kidex/authority.mjs";
 
 const invalid = () => {
   throw new HabiApiError("INVALID_INPUT");
@@ -64,6 +67,7 @@ async function activeAssignment(
     }))
   )
     throw new HabiApiError("NOT_FOUND");
+  await requireApprovedKidexPolicies(db, assignment.tenantId, session);
   return assignment;
 }
 async function publishedContent(db, assignment, session) {
@@ -186,6 +190,7 @@ export async function listAssignedKidexAssessments({
       }))
     )
       continue;
+    await requireApprovedKidexPolicies(db, assignment.tenantId);
     const [player, content, attempts] = await Promise.all([
       db
         .collection("players")
@@ -647,6 +652,7 @@ export async function listPublishedKidexResults({ db, principal, playerId }) {
     });
     if (!coach) throw new HabiApiError("NOT_FOUND");
   }
+  await requireApprovedKidexPolicies(db, principal.tenantId);
   const attempts = await db
     .collection("habi_kidex_attempts")
     .find({

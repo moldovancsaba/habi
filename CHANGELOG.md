@@ -2,7 +2,15 @@
 
 ## Unreleased
 
-No unreleased changes.
+- Fail KIDEX child-specific assignment creation, Conductor access to assigned athlete assessments, and parent/coach/player result reads closed unless both registered controller and retention policies are approved. Return the existing stable `POLICY_CONFIGURATION_REQUIRED` response and provide actionable Hungarian UI guidance. Revocation and ordinary Habi workflows remain available.
+- No schema or migration change. No local test suites were run; GitHub CI is the release verification source.
+
+## 0.2.55 — 2026-12-03
+
+- Fail closed across KIDEX athlete-specific access when the tenant's controller or retention policy is missing, draft, or lacks approval metadata. Apply the check to coach assignment creation, Conductor assigned-assessment reads/writes, and family/coach/player result reads.
+- Keep coach revocation available so existing access can be removed while policy approval is pending. The capability toggle remains enabled, but affected KIDEX data operations return `POLICY_CONFIGURATION_REQUIRED` until approved policies are registered.
+- Show a clear Hungarian policy-approval message in the coach assignment error state.
+- No database migration or API schema change. No local test suites were run; configured remote CI is recorded below after the exact-SHA run.
 
 ## 0.2.54 — 2026-12-03
 
