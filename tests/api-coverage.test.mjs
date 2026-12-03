@@ -41,7 +41,7 @@ test("runtime coverage validates the real advertised API without claiming pendin
     ),
   });
   assert.deepEqual(report.errors, []);
-  assert.equal(report.documentedOperations, 142);
+  assert.equal(report.documentedOperations, 144);
   assert.equal(report.fullyImplemented, false);
   assert.ok(report.counts.pending > 0);
 });
