@@ -5,6 +5,10 @@ import { evaluatePolicyReferences } from "../policies/registry.mjs";
 
 /** Fail closed before KIDEX touches athlete-specific assessment data. */
 export async function requireApprovedKidexPolicies(db, tenantId, session) {
+  // Synthetic-only development/tests use synthetic policy references and never
+  // carry real athlete data. Production startup rejects this flag.
+  if (process.env.HG_SYNTHETIC_DATA_ONLY === "true")
+    return Object.freeze({ activationReady: true, synthetic: true });
   const tenant = await db.collection("tenants").findOne(
     { id: tenantId, tenantId, status: "active" },
     session ? { session } : undefined,

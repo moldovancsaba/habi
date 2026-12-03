@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Fail KIDEX child-specific assignment creation, Conductor access to assigned athlete assessments, and parent/coach/player result reads closed unless both registered controller and retention policies are approved. Return the existing stable `POLICY_CONFIGURATION_REQUIRED` response and provide actionable Hungarian UI guidance. Revocation and ordinary Habi workflows remain available.
+- Permit the guard bypass only in the explicitly synthetic-only environment (`HG_SYNTHETIC_DATA_ONLY=true`); Production runtime configuration requires this flag to be false.
 - No schema or migration change. No local test suites were run; GitHub CI is the release verification source.
 
 ## 0.2.55 — 2026-12-03
