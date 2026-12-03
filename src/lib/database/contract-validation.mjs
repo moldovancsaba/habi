@@ -1036,6 +1036,21 @@ export function validateContractDocument(collection, document) {
       throw new Error("DOCUMENT_CONTRACT_INVALID:culture_pulse");
     return true;
   }
+  if (collection === "habi_kidex_reliability_alerts") {
+    const codes = ["low_domain_coverage", "low_scorer_confidence", "missing_observer_context", "missing_evidence", "large_domain_variance", "quality_derivation_failed"];
+    const valid = document && Object.keys(document).sort().join(",") === "_id,acknowledgedAt,acknowledgedByIdentityHash,attemptId,code,detectorVersion,messageKey,resolutionNote,retentionPolicyId,severity,snapshotDigest,tenantId,updatedAt" &&
+      /^[a-f0-9]{48}$/.test(document._id ?? "") && /^[a-f0-9]{48}$/.test(document.attemptId ?? "") &&
+      /^[a-f0-9]{64}$/.test(document.snapshotDigest ?? "") && /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(document.tenantId ?? "") &&
+      codes.includes(document.code) && ["warning", "blocking"].includes(document.severity) &&
+      typeof document.detectorVersion === "string" && document.detectorVersion.length <= 100 &&
+      typeof document.messageKey === "string" && document.messageKey.length <= 100 &&
+      (document.acknowledgedAt === null || typeof document.acknowledgedAt === "string") &&
+      (document.acknowledgedByIdentityHash === null || /^[a-f0-9]{64}$/.test(document.acknowledgedByIdentityHash)) &&
+      (document.resolutionNote === null || (typeof document.resolutionNote === "string" && document.resolutionNote.length <= 1000)) &&
+      typeof document.updatedAt === "string" && typeof document.retentionPolicyId === "string" && document.retentionPolicyId.length <= 128;
+    if (!valid) throw new Error("DOCUMENT_CONTRACT_INVALID:kidex_reliability_alert");
+    return true;
+  }
   if (collection === "session_sso_credentials") {
     if (!validateSessionSsoCredential(document)) {
       throw new Error("DOCUMENT_CONTRACT_INVALID:session_sso_credential");
@@ -1307,6 +1322,8 @@ export function mongoValidatorForCollection(collection) {
     return { $jsonSchema: culturePulseSchema };
   if (collection === "habi_kidex_culture_pulse_tokens")
     return { $jsonSchema: culturePulseTokenSchema };
+  if (collection === "habi_kidex_reliability_alerts")
+    throw new Error("MIGRATION_OWNS_COLLECTION_VALIDATOR");
   const definition = COLLECTION_SCHEMA[collection];
   if (!definition) throw new Error("COLLECTION_SCHEMA_UNKNOWN");
   return {

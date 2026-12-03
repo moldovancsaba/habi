@@ -153,6 +153,23 @@ export async function requireKidexAssignmentStore(db) {
     throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
 }
 
+export async function requireKidexReliabilityStore(db) {
+  await requireKidexAssignmentStore(db);
+  const migration = migrationChecksums["031-kidex-reliability-alerts"];
+  const [applied, collection] = await Promise.all([
+    db.collection("_habi_migrations").findOne({
+      _id: "031-kidex-reliability-alerts",
+      checksum: migration?.checksum,
+    }),
+    db.listCollections(
+      { name: "habi_kidex_reliability_alerts" },
+      { nameOnly: true },
+    ).hasNext(),
+  ]);
+  if (!migration || !applied || !collection)
+    throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
+}
+
 export async function requireKidexCapabilityStore(db) {
   const migration = migrationChecksums["027-kidex-capabilities"];
   const [applied, collection] = await Promise.all([

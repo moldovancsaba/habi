@@ -15178,7 +15178,9 @@
                   },
                   "visibility": {
                     "type": "string",
-                    "enum": ["parents_and_coaches"]
+                    "enum": [
+                      "parents_and_coaches"
+                    ]
                   }
                 }
               }
@@ -15493,6 +15495,140 @@
           },
           "503": {
             "description": "Required schema or database unavailable"
+          }
+        }
+      }
+    },
+    "/api/kidex/attempts/{id}/reliability": {
+      "get": {
+        "operationId": "get_kidex_attempts_id_reliability",
+        "description": "Returns exact quality-snapshot alerts to the assigned Conductor only. Temporal shift alerts are disabled until an approved policy is configured.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current reliability alerts and acknowledgement state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated user session required"
+          },
+          "403": {
+            "description": "Role or assignment boundary denied"
+          },
+          "404": {
+            "description": "No matching authorized resource"
+          },
+          "503": {
+            "description": "Required schema migration or service unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_kidex_attempts_id_reliability",
+        "description": "Idempotently acknowledges a reason from the exact immutable quality snapshot with an optional bounded resolution note.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "snapshotDigest",
+                  "sourceRevision",
+                  "code",
+                  "resolutionNote"
+                ],
+                "properties": {
+                  "snapshotDigest": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "sourceRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "code": {
+                    "type": "string",
+                    "enum": [
+                      "low_domain_coverage",
+                      "low_scorer_confidence",
+                      "missing_observer_context",
+                      "missing_evidence",
+                      "large_domain_variance",
+                      "quality_derivation_failed"
+                    ]
+                  },
+                  "resolutionNote": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 1000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledgement receipt and current alert projection"
+          },
+          "400": {
+            "description": "Invalid acknowledgement"
+          },
+          "401": {
+            "description": "Authenticated user session required"
+          },
+          "403": {
+            "description": "Role or assignment boundary denied"
+          },
+          "404": {
+            "description": "No matching authorized resource or snapshot"
+          },
+          "409": {
+            "description": "Idempotency key conflict"
+          },
+          "503": {
+            "description": "Required schema migration or service unavailable"
           }
         }
       }
