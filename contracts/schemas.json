@@ -3228,7 +3228,8 @@
           "enum": [
             "POST",
             "PUT",
-            "DELETE"
+            "DELETE",
+            "PATCH"
           ]
         },
         "path": {

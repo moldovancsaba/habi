@@ -5,6 +5,11 @@
  * source path at runtime, where Next's traced deployment assets are renamed.
  */
 export const migrationChecksums = Object.freeze({
+  "032-idempotency-patch-method": Object.freeze({
+    file: "032-idempotency-patch-method.mjs",
+    checksum:
+      "b5067dff208854766df284a03f7d7524ebe51b31722f57d2b04fc95cd78a6fcb",
+  }),
   "031-kidex-reliability-alerts": Object.freeze({
     file: "031-kidex-reliability-alerts.mjs",
     checksum:

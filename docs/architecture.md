@@ -125,7 +125,7 @@ Coach and parent linked-player overview and timeline panels use GDS 6.13.0 `Sect
 
 ## KIDEX disabled-capability state (v0.2.44)
 
-The survey library maps `CAPABILITY_DISABLED` to explicit Hungarian guidance instead of generic request-failure copy. The state directs the operator to global capability management and says that enabling survey administration does not grant athlete data. It retains the existing GDS `StateBlock` and retry control. The v0.2.51 attempt to enable `conductor.kidex_surveys` returned MongoDB validation error 121 and the capability remained disabled. v0.2.52 preserves the error after refresh and logs redacted validator paths plus the fixed workflow stage. The setting has not been retried since deployment and remains disabled pending action-time confirmation; #613 remains partial.
+The survey library maps `CAPABILITY_DISABLED` to explicit Hungarian guidance instead of generic request-failure copy. The state directs the operator to global capability management and says that enabling survey administration does not grant athlete data. It retains the existing GDS `StateBlock` and retry control. The 2026-12-03 Production toggle confirmed the v0.2.52 diagnostic: MongoDB validation error 121 rejected `method: PATCH` in the idempotency receipt, so the transaction rolled back and the capability remained disabled. v0.2.53 adds migration 032 to apply the current idempotency contract to the existing strict validator; the toggle must be retried only after that migration is applied and verified. #613 remains partial until the saved capability revision is read back.
 
 
 ## Direct KIDEX capability-settings path (v0.2.45)
