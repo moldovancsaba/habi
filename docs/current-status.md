@@ -120,20 +120,29 @@ Implemented KIDEX authoring/assignment/result-flow issues are marked `status:par
 
 Snapshot read from Project 14 and issue records on 2026-12-03, after the v0.2.48 Production source release. Sequence and Dependencies fields are authoritative; status labels alone do not satisfy acceptance.
 
-| Sequence / issue                                             | Project status                                    | Readiness / next condition                                                                                                                                           |
-| ------------------------------------------------------------ | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 · #611 Conductor authority foundation                      | In Progress (NOW), `status:partial`               | Blocked readiness; grant write/identity acceptance remains open.                                                                                                     |
-| 2 · #631 role-status clarity                                 | Done                                              | Delivered.                                                                                                                                                           |
-| 3 · #612 capability registry                                 | In Progress (NOW), `status:partial`               | Registry initialization is confirmed by the authenticated 15-row API response; exact checksum and full enforcement/console acceptance remain open. KIDEX activation remains owner-gated.                                                                |
-| 4 · #613 GDS capability console                              | In Progress (NOW), `status:partial`               | Registry initialization is confirmed; authenticated console action acceptance and owner authorization to enable a specific KIDEX capability remain open.                                                                                          |
-| 5 · #614 instrument registry                                 | Backlog (SOONER), `status:partial`                | Blocked by usage-rights/intended-population/consent approvals and frozen scoring-parity evidence. The exact item/wording source comparison is recorded on the issue. |
-| 6–15 · #615–#622 survey, assessment, review and result views | In Progress or Backlog (SOONER), `status:partial` | Keep sequence/dependencies; full acceptance and policy/consent gates remain.                                                                                         |
-| 16 · #623 AI Coach KIDEX context                             | Review, `status:partial`                          | Source adapter is live in v0.2.47 with exact source/CI/deploy evidence. Readiness stays Blocked while capabilities are disabled and authenticated acceptance is unavailable. |
-| 17 · #624 anonymous culture pulse                            | Review, `status:partial`                           | Compatibility flow shipped in v0.2.48; capability and governance remain owner-blocked.                                                                            |
-| 20 · #625 KIDEX operating/user docs                          | Review (ALMOST), `status:partial`                 | Integrated docs updated; sequence follows original KIDEX workflows because issue dependencies include #627–#630.                                                   |
-| 21 · #626 production conductor-to-family release gate       | Backlog (SOONER), `status:not-delivered`          | Final gate after #627–#630; requires owner-authorized safe fixture and authenticated role acceptance. Public health checks are not equivalent.                       |
-| 130 · #629 reliability alerts; 170 · #627 weekly plans; 180 · #628 timeline; 190 · #630 reassessment | Backlog (SOONER), `status:not-delivered` | Execution order follows dependencies: quality/reliability, weekly plan, timeline, reassessment; each remains explicitly blocked. |
-| #631, #637, #638, #640–#642                                  | Done                                              | Closed/delivered slices; do not reopen without new evidence.                                                                                                         |
+| Sequence / issue | Project status | Readiness / next condition |
+| --- | --- | --- |
+| 1 · #610 module contract | Done / closed | Integrated role, revision and lifecycle contract is the baseline. |
+| 2 · #611 Conductor authority | In Progress (NOW), `status:partial` | Grant exists; identity and write-path acceptance remains open. |
+| 3 · #614 instrument registry | Backlog (SOONER), `status:partial` | Rights, population, consent, scoring parity and source evidence remain owner-gated. |
+| 4 · #612 global capability registry | In Progress (NOW), `status:partial` | Registry initialized; exact migration checksum unavailable; KIDEX activation remains owner-gated. |
+| 5 · #613 GDS capability console | In Progress (NOW), `status:partial` | Console exists; authorized settings-change acceptance remains open. |
+| 6 · #624 Culture Pulse | Review (ALMOST), `status:partial` | v0.2.48 implementation live; global flag off and controller/retention/instrument approvals missing. |
+| 7 · #615 survey template API | Review (ALMOST), `status:partial` | Core CRUD/versioning delivered; full production lifecycle acceptance remains open. |
+| 8 · #616 survey library | Review (ALMOST), `status:partial` | GDS authoring UI delivered; capability and persona acceptance remain open. |
+| 9 · #617 assessment attempt API | Review (ALMOST), `status:partial` | Assigned fill/recovery paths delivered; consent and quality snapshot gaps remain. |
+| 10 · #618 guided Conductor assessment UI | Review (ALMOST), `status:partial` | One-item flow delivered; input/quality provenance and signed-in acceptance remain. |
+| 11 · #619 immutable result derivation | Review (ALMOST), `status:partial` | Habi lacks KIDEX confidence/context/evidence/consent inputs and immutable quality snapshot; exact source gap is on the issue. |
+| 12 · #620 result publication API | Review (ALMOST), `status:partial` | Revisioned review/publish exists; quality and consent gates remain incomplete. |
+| 13 · #629 reliability alerts | Backlog (SOONER), `status:not-delivered` | Blocked by #619 and an owner-approved temporal-shift policy. |
+| 14 · #621 review desk | Review (ALMOST), `status:partial` | Depends on #620 and #629 quality/reliability output. |
+| 15 · #622 parent/coach results | Review (ALMOST), `status:partial` | Projection exists; consent/capability and production persona acceptance remain. |
+| 16 · #623 AI Coach context | Review (ALMOST), `status:partial` | Adapter live in v0.2.47; role capability remains disabled, so no signed-in KIDEX use. |
+| 17 · #627 weekly parent plans | Backlog (SOONER), `status:not-delivered` | Blocked by #619/#620 and approved policy/consent; no inferred action ranking. |
+| 18 · #628 longitudinal timeline | Backlog (SOONER), `status:not-delivered` | Blocked by #619/#620/#622/#627 and exact published result semantics. |
+| 19 · #630 guided reassessment | Backlog (SOONER), `status:not-delivered` | Blocked by #618/#619/#627–#629. |
+| 20 · #625 KIDEX documentation | Review (ALMOST), `status:partial` | Integrated docs reconciled; original workflow docs follow #627–#630 delivery. |
+| 21 · #626 production release gate | Backlog (SOONER), `status:not-delivered` | Final gate; requires approved safe fixtures, verified SSO mappings and authorized persona acceptance. |
 
 The Project 14 items for #612/#613 are In Progress (NOW), while their `KIDEX Readiness` field remains Blocked pending migration/console evidence. #614 remains sequence 5 and not ready for rights-sensitive publication. The readiness fields for completed #631, #638, #640, #641 and #642 were reconciled to `Ready`; they had been left incorrectly `Blocked` despite Done status. No policy, recovery target, operator assignment, legacy SSO mapping, or synthetic/real athlete fixture was inferred from repository state.
 
