@@ -1,15 +1,16 @@
 # Habi change and release notes
 
-## Unreleased — KIDEX review and withdrawal lifecycle
+## Unreleased
 
-- Record completion, review, publication and withdrawal as append-only result lifecycle events keyed by exact revision; retain bounded conductor rationale and explicit parent/coach audience.
-- Require a rationale for review and withdrawal, add revision-fenced withdrawal that removes a published result immediately from parent/coach projections, and document the new API contract (2.12.0).
-- Add additive migration 030 and require both result snapshot and lifecycle migrations before KIDEX attempt APIs run. Publication remains blocked until an approved consent snapshot exists; KIDEX capabilities remain disabled.
-- No local test suites were run. Exact-SHA remote CI and Production deployment are pending.
+No unreleased changes.
 
-## 0.2.50 — pending
+## 0.2.50 — 2026-12-03
 
-- Pending exact-SHA CI and guarded Production deployment for KIDEX result lifecycle events and withdrawal.
+- Deliver issue #620: append-only completion, review, publication and withdrawal events keyed to exact result revisions; bounded rationale capture; explicit parent/coach audience; and immediate withdrawal from family projections.
+- Update the existing Conductor result screen using installed GDS controls, including lifecycle history and a withdrawal action.
+- Add strict, checksummed migration 030; require checksummed migrations 029 and 030 before KIDEX attempt APIs run. Publication remains blocked without approved consent and eligible quality; all KIDEX capabilities remain disabled.
+- Update API contract to 2.12.0 and role/operator, architecture, product, release and recovery documentation.
+- Exact-SHA GitHub CI [47007129620](https://github.com/moldovancsaba/habi/actions/runs/47007129620) passed for `607bfc2c163a69cbb28ab5e072c5c4323439b278`; Production deployment [`dpl_29isjMqoCUbfuEmQVb2BeGsJUdYk`](https://vercel.com/narimato/habi/dpl_29isjMqoCUbfuEmQVb2BeGsJUdYk) is READY. Health/readiness returned 200; anonymous KIDEX access returned 401. Migration receipts 029/030 remain unconfirmed in Habi Admin, so KIDEX attempt APIs fail closed. No local test suites were run and no PR was opened.
 
 ## 0.2.49 — 2026-12-03
 

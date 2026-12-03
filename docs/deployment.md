@@ -1,6 +1,10 @@
+## Habi v0.2.50 · KIDEX result lifecycle · Production · 2026-12-03
+
+Exact-SHA CI [47007129620](https://github.com/moldovancsaba/habi/actions/runs/47007129620) passed for `607bfc2c163a69cbb28ab5e072c5c4323439b278`. Production deployment [`dpl_29isjMqoCUbfuEmQVb2BeGsJUdYk`](https://vercel.com/narimato/habi/dpl_29isjMqoCUbfuEmQVb2BeGsJUdYk) is READY at `https://habi-iltly5x48-narimato.vercel.app`. `https://habigoal.com/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Migrations 029/030 remain unconfirmed in Habi Admin. The new attempt routes fail closed until the exact ledger receipts and collections are present. KIDEX capabilities remain disabled. No local test suites were run and no PR was opened. See [v0.2.50 release record](releases/v0.2.50.md).
+
 ## Habi v0.2.49 · KIDEX quality snapshots · Production · 2026-12-03
 
-Source `1179064e19690dba73964b51b3ae5b70ab1b1847` passed [exact-SHA GitHub CI 47003583463](https://github.com/moldovancsaba/habi/actions/runs/47003583463) and deployed READY as [`dpl_Fqks9isfVxxMExTsZjYgJP5WuXnp`](https://vercel.com/narimato/habi/dpl_Fqks9isfVxxMExTsZjYgJP5WuXnp). `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Migration 029 was not confirmed in the Admin ledger; no KIDEX capabilities were enabled. The latest tagged GitHub Release remains v0.2.48.
+Source `1179064e19690dba73964b51b3ae5b70ab1b1847` passed [exact-SHA GitHub CI 47003583463](https://github.com/moldovancsaba/habi/actions/runs/47003583463) and deployed READY as [`dpl_Fqks9isfVxxMExTsZjYgJP5WuXnp`](https://vercel.com/narimato/habi/dpl_Fqks9isfVxxMExTsZjYgJP5WuXnp). `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Migration 029 was not confirmed in the Admin ledger; no KIDEX capabilities were enabled. At the time of this v0.2.49 deployment record, the latest tagged GitHub Release was v0.2.48.
 
 ## Habi v0.2.48 · KIDEX Culture Pulse · Production · 2026-12-03
 

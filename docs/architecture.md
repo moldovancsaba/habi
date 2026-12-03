@@ -143,6 +143,6 @@ KIDEX attempts pin a published survey version. Completion produces a determinist
 
 The current snapshot records `consentSnapshot: null` and explicit missing observer/evidence reasons because Habi has no approved capture/policy mapping for those inputs. The result publication API blocks on missing consent or insufficient quality. KIDEX capabilities remain independently disabled until owner authorization and policy evidence exist.
 
-## KIDEX result lifecycle events · source work for v0.2.50
+## KIDEX result lifecycle events · Production v0.2.50
 
 Completion, Conductor review, publication, and withdrawal append immutable records to `habi_kidex_result_events` in the same Mongo transaction as the attempt revision and audit record. Each event binds the result ID, resulting revision, actor identity hash, action, occurrence time, retention-policy reference, bounded rationale where supplied, and visibility. The attempt document remains the current-state projection; parent/coach reads query only `resultStatus: published`, so withdrawal removes the result from subsequent reads immediately. Migration 030 provisions the strict event collection and unique result/revision indexes. KIDEX attempt APIs fail closed until checksummed migrations 029 and 030 are present. This does not resolve consent, controller, retention approval, or legacy SSO identity evidence.

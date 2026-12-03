@@ -1,3 +1,7 @@
+## Habi v0.2.50 · KIDEX result lifecycle · Production · 2026-12-03
+
+Exact-SHA CI [47007129620](https://github.com/moldovancsaba/habi/actions/runs/47007129620) passed for `607bfc2c163a69cbb28ab5e072c5c4323439b278`. Production deployment [`dpl_29isjMqoCUbfuEmQVb2BeGsJUdYk`](https://vercel.com/narimato/habi/dpl_29isjMqoCUbfuEmQVb2BeGsJUdYk) is READY at `https://habi-iltly5x48-narimato.vercel.app`. `https://habigoal.com/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Migrations 029/030 remain unconfirmed in Habi Admin. The new attempt routes fail closed until the exact ledger receipts and collections are present. KIDEX capabilities remain disabled. No local test suites were run and no PR was opened. See [v0.2.50 release record](releases/v0.2.50.md).
+
 ## Habi v0.2.49 · KIDEX quality snapshots · Production · 2026-12-03
 
 Exact-SHA CI [47003583463](https://github.com/moldovancsaba/habi/actions/runs/47003583463) passed for `1179064e19690dba73964b51b3ae5b70ab1b1847`. Production deployment [`dpl_Fqks9isfVxxMExTsZjYgJP5WuXnp`](https://vercel.com/narimato/habi/dpl_Fqks9isfVxxMExTsZjYgJP5WuXnp) is READY. Direct production requests returned health 200, readiness 200, and anonymous KIDEX access 401. These checks do not verify migration 029's ledger receipt or an authenticated KIDEX result journey. No KIDEX capability was enabled; no local test suite was run.

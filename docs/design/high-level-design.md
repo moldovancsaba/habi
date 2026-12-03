@@ -91,11 +91,11 @@ Assessment history uses bounded cursor pages ordered by creation time and stable
 
 A system-wide Conductor launch targets one respondent role. It issues opaque one-use invitation links; the browser reads the token from the URL fragment and posts it in JSON. A successful response consumes the token and increments only one launch aggregate in a majority-write MongoDB transaction. An HMAC digest plus idempotency-key hash permits same-request retry without storing raw answers. The Conductor summary suppresses the response count, index and every dimension until the configured minimum is reached. The global capability, controller/retention policy approvals and culture instrument approval all fail closed. No per-athlete result, family projection or AI context is produced.
 
-## KIDEX result lifecycle · source work for v0.2.50
+## KIDEX result lifecycle · Production v0.2.50
 
 The attempt is the current-state projection; immutable `habi_kidex_result_events` records hold completion, review, publication and withdrawal transitions. Every transition uses an expected revision, an idempotency key and a Mongo transaction that updates the attempt, appends the lifecycle event and writes the general audit event atomically. Conductor review and withdrawal rationale are bounded to 1,000 characters. Publication names the parent-and-coach audience and remains blocked unless the result has a valid approved consent snapshot and eligible quality. Withdrawal clears the public projection immediately while preserving the original event history. Migration 030 must be confirmed before these routes are enabled.
 
-## KIDEX result-quality snapshot · source work for v0.2.49
+## KIDEX result-quality snapshot · Production v0.2.49
 
 Completion now constructs the result projection synchronously from the attempt's pinned published survey and answer set. It stores source attempt revision, immutable instrument digest, scoring-model reference, answer digest, score and quality projection with a canonical SHA-256 digest. The write shares the completion transaction; transaction failure leaves the started attempt retryable with the same idempotency key. Existing snapshots are returned on reads instead of recalculating from mutable current code.
 
