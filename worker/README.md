@@ -57,6 +57,26 @@ A `launchd/com.doneisbetter.habi-worker.plist` fájlt a `~/Library/LaunchAgents`
 - Malware verdict: az upload nem lesz olvasható, a blob törlése szükséges; a job okkódja `MALWARE_DETECTED`.
 - Árva vagy beragadt job: diagnosztizáld a job státuszát, attempts/fence/leaseUntil mezőit és a redaktált worker logot. Ugyanazt a workflow/API recovery utat használd; kézi counter reset vagy bulk requeue tilos.
 
+## Production állapot és újraindítás
+
+A `launchctl` `running` állapota önmagában csak azt bizonyítja, hogy a szolgáltatás folyamata él; az API-kapcsolatot külön ellenőrizd. Állapot és utolsó indulások:
+
+```sh
+launchctl print gui/$(id -u)/com.doneisbetter.habi-worker
+tail -n 50 ~/Library/Logs/habi-worker.log
+tail -n 50 ~/Library/Logs/habi-worker-error.log
+```
+
+A `habi.worker.waiting` `WORKER_API_TIMEOUT` vagy `WORKER_API_UNAVAILABLE` eseménye átmeneti kapcsolat- vagy API-hibát jelez. Ellenőrizd az API-naplóban a `POST /api/v1/worker/jobs/claim` válaszát és az `/api/ready` állapotát; a nyilvános health válasz nem bizonyít worker-hitelesítést. Az üres queue normál esetben 204-es claim választ ad. Sikeres claim után a job lease- és fence-szabályai érvényesek; kézi adatbázis-módosítást ne végezz.
+
+Ha a folyamat él, de a claim polling nem folytatódik, és az API ismét elérhető, a LaunchAgent biztonságosan újraindítható. A worker futó lease-ének elvesztésekor a szerver fencing szabálya megakadályozza, hogy a régi worker eredményt mentsen; a lease lejárata után a job újra claimelhető.
+
+```sh
+launchctl kickstart -k gui/$(id -u)/com.doneisbetter.habi-worker
+```
+
+Ezután ellenőrizd az új PID-et, az új `habi.worker.service.started` sort, az ismétlődő claim válaszokat és az esetleges lease/retry eseményeket. A 2026-12-03-i állapotfelvételkor a szolgáltatást újraindítottuk: a LaunchAgent új PID-del futott, a claim endpoint ismét 204-et adott (üres queue), `/api/health` és `/api/ready` 200-at adott. Ez pillanatfelvétel, nem folyamatos monitorozás vagy riasztás. Nincs második worker-host, megnevezett ügyeletes, jóváhagyott riasztási küszöb vagy automatikus értesítési út; ezeket a #636 Production elfogadási feltételei továbbra is nyitva tartják.
+
 Worker JSON log nem ír promptot, személyes forrásszöveget, PDF-t vagy nyers credentialt. A Hetzner job API aszinkron sorának elérhetősége korlátozott; a job eredménye körülbelül 15 percig érhető el, ezért nem ez a Habi kanonikus tárolója. Habi ellenőrzi a source revisionöket és claim-citációkat mentés előtt. A transport teszt nem igazolja a magyar modellminőséget: eddigi szintetikus magyar válasz nem volt használható, ezért a hasznos válaszminőség külön értékelést igényel. Camera-képek Habi-ban nincsenek; a riport PDF ClamAV vizsgálata változatlan és nem AI moderáció.
 
 
