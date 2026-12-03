@@ -1,6 +1,6 @@
 # Habigoal GDS implementation and component requests
 
-**Reviewed against:** `@sovereignsquad/gds`, `@sovereignsquad/gds-a11y` and `@sovereignsquad/gds-compliance` 6.13.0, the official GDS 6.13.0 AI Agent Guide, and installed package exports/declarations and Habigoal's production-facing source (2026-12-02). The 6.13 client declaration still contains no timeline or metro component. Re-check whenever GDS is upgraded.
+**Reviewed against:** `@sovereignsquad/gds`, `@sovereignsquad/gds-a11y` and `@sovereignsquad/gds-compliance` 6.13.0; the official GDS 6.13.0 AI Agent Guide; installed exports/declarations; and Habigoal Production source v0.2.52 (2026-12-03). `npm view` reports 6.13.0 for all three packages. The 6.13 client declarations contain no timeline or metro component. Re-check whenever GDS is upgraded.
 
 **Governing standard:** [General Design System issue 81](https://github.com/sovereignsquad/general-design-system/issues/81). Habigoal UI must compose GDS components, templates, tokens and provider contracts; accessibility, responsive behavior, localization, async states and recovery are release requirements.
 
@@ -20,11 +20,13 @@
 - Habigoal uses the single `GdsProvider` and theme stylesheet. The three GDS packages are pinned together at 6.13.0.
 - GDS already ships governed charts for line, area, bar, stacked bar, pie, donut, radar, scatter, bubble, heatmap, funnel, treemap, candlestick and Sankey data. The chart contract includes missing/null values, summaries, renderer adapters, state/retry handling, and an accessible table fallback. Do not request a duplicate general chart library or Sankey component.
 - GDS ships analytics, admin dashboard, resource manager, settings and CRUD editor templates, plus standard admin fields, buttons, dialogs, tables and state surfaces. Prefer those contracts over custom app widgets.
-- The 6.13.0 client exports do not include a timeline or metro-map/event-journey component. Habigoal currently implements its own actor-lane timeline in `src/app/metro-timeline.tsx` and geometry in `src/lib/client/metro-geometry.mjs`, with custom CSS and SVG. This remains a verified component gap. The dependency upgrade alone does not make the legacy visualization GDS-compliant.
+- The 6.13.0 client exports do not include a timeline or metro-map/event-journey component. Habigoal currently implements its own actor-lane timeline in `src/app/metro-timeline.tsx` and geometry in `src/lib/client/metro-geometry.mjs`, with custom CSS and SVG. This is an existing legacy surface, not a pattern to copy into new work; whole-app migration remains tracked by #574. It is a verified GDS gap. The KIDEX timeline (#628) must wait for a GDS component or published GDS composition recipe rather than add another custom renderer. The dependency upgrade alone does not make the legacy visualization GDS-compliant.
 
 ## Requests for GDS maintainers
 
 ### GDS-REQUEST-1: Accessible event timeline / metro-map component
+
+**KIDEX addition:** the same generic contract must support immutable assessment events, plan/reassessment links, published result revisions, and private Conductor-only reliability markers without leaking those markers to family personas. Habi continues to filter and authorize records before rendering; GDS owns chronology, lanes/branches, focus, selection and accessible visual/list representations. No source answer, private reliability note or unpublished result enters the component DTO.
 
 **Habigoal use:** player, parent and coach need one readable chronology of routines, check-ins, coach feedback, assessments, sharing and follow-up. Related events form branches; the current UI draws actor lanes and metro-style stations, and paginates old/new events. It must not expose records the current viewer is not authorized to see.
 
@@ -54,7 +56,7 @@ If the maintainers do not want a reusable event-timeline component in GDS core, 
 2. Complete conductor authority and capability contracts before conductor screens; use GDS admin templates for #613 and #616.
 3. Use GDS form and async recovery primitives for guided attempt flow #618.
 4. **Complete in v0.2.21:** migrate check-in trends to GDS line/bar charts with the shipped accessible table fallback.
-5. Keep the event timeline migration scoped to GDS-REQUEST-1 (or the documented recipe); Habi continues to own authorization, event projection, and paged accessible event data.
+5. Keep both Habi and KIDEX event timeline work scoped to GDS-REQUEST-1 (or the documented recipe); Habi continues to own authorization, event projection, and paged accessible event data.
 6. Migrate the remaining live application surfaces screen-by-screen, tracking scanner findings and keyboard/screen-reader evidence. Do not claim whole-app GDS compliance while legacy findings remain.
 
 ## Maintainer response checklist
