@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Habi cloud API contract",
-    "version": "2.10.0",
+    "version": "2.11.0",
     "description": "Habi product API contract, maintained in the Habi repository. Relative same-origin servers; no deployment is implied."
   },
   "servers": [
@@ -14848,6 +14848,15 @@
                         "maxItems": 20
                       }
                     ]
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ],
+                    "description": "Optional for rating items; omitted for other item types."
                   }
                 }
               }
@@ -14895,7 +14904,8 @@
                   "type": "object",
                   "required": [
                     "attempt",
-                    "score"
+                    "score",
+                    "resultSnapshot"
                   ],
                   "properties": {
                     "attempt": {
@@ -14903,6 +14913,9 @@
                     },
                     "score": {
                       "type": "object"
+                    },
+                    "resultSnapshot": {
+                      "$ref": "#/components/schemas/KidexAttempt/properties/resultSnapshot"
                     }
                   }
                 }
@@ -15551,7 +15564,31 @@
           "answers": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "itemId",
+                "value",
+                "answeredAt"
+              ],
+              "properties": {
+                "itemId": {
+                  "type": "string"
+                },
+                "value": {},
+                "answeredAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                }
+              }
             }
           },
           "completedAt": {
@@ -15588,6 +15625,226 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "resultSnapshot": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "schemaVersion",
+              "sourceAttemptRevision",
+              "instrumentRef",
+              "scoringModelRef",
+              "answerDigest",
+              "score",
+              "quality",
+              "consentSnapshot",
+              "computedAt",
+              "digest"
+            ],
+            "properties": {
+              "schemaVersion": {
+                "type": "integer",
+                "const": 1
+              },
+              "sourceAttemptRevision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "instrumentRef": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "templateId",
+                  "version",
+                  "digest"
+                ],
+                "properties": {
+                  "templateId": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "integer"
+                  },
+                  "digest": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              },
+              "scoringModelRef": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "answerDigest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "score": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "domainAverages",
+                  "ski",
+                  "answered",
+                  "total"
+                ],
+                "properties": {
+                  "domainAverages": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "movement",
+                      "social",
+                      "mental"
+                    ],
+                    "properties": {
+                      "movement": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "social": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "mental": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  },
+                  "ski": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "answered": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "total": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "quality": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": false,
+                "required": [
+                  "modelVersion",
+                  "score",
+                  "state",
+                  "coverage",
+                  "lowConfidenceRatio",
+                  "domainVariance",
+                  "reasons",
+                  "computedAt"
+                ],
+                "properties": {
+                  "modelVersion": {
+                    "type": "string",
+                    "const": "kidex-assessment-quality-v1"
+                  },
+                  "score": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "ready",
+                      "review_needed",
+                      "insufficient"
+                    ]
+                  },
+                  "coverage": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "lowConfidenceRatio": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "domainVariance": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "reasons": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "code",
+                        "severity",
+                        "messageKey",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "low_domain_coverage",
+                            "low_scorer_confidence",
+                            "missing_observer_context",
+                            "missing_evidence",
+                            "large_domain_variance",
+                            "quality_derivation_failed"
+                          ]
+                        },
+                        "severity": {
+                          "type": "string",
+                          "enum": [
+                            "warning",
+                            "blocking"
+                          ]
+                        },
+                        "messageKey": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string",
+                          "maxLength": 300
+                        }
+                      }
+                    }
+                  },
+                  "computedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              },
+              "consentSnapshot": {
+                "type": "null"
+              },
+              "computedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
           }
         }
       },

@@ -6,6 +6,7 @@ import {
   sessionSsoCredentialMongoSchema,
   validateSessionSsoCredential,
 } from "./session-sso-credential-schema.mjs";
+import { digestKidexSnapshot, digestKidexValue } from "../kidex/quality.mjs";
 
 const require = createRequire(import.meta.url);
 const contract = require("../../../contracts/domain-schemas.source.json");
@@ -558,6 +559,115 @@ const kidexAnswerSchema = {
       bsonType: "string",
       pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
     },
+    confidence: { enum: ["low", "medium", "high"] },
+  },
+};
+const kidexQualitySchema = {
+  bsonType: ["object", "null"],
+  required: [
+    "modelVersion",
+    "score",
+    "state",
+    "coverage",
+    "lowConfidenceRatio",
+    "domainVariance",
+    "reasons",
+    "computedAt",
+  ],
+  additionalProperties: false,
+  properties: {
+    modelVersion: { enum: ["kidex-assessment-quality-v1"] },
+    score: { bsonType: "int", minimum: 0, maximum: 100 },
+    state: { enum: ["ready", "review_needed", "insufficient"] },
+    coverage: { bsonType: "double", minimum: 0, maximum: 1 },
+    lowConfidenceRatio: { bsonType: "double", minimum: 0, maximum: 1 },
+    domainVariance: { bsonType: "double", minimum: 0 },
+    reasons: {
+      bsonType: "array",
+      items: {
+        bsonType: "object",
+        required: ["code", "severity", "messageKey", "message"],
+        additionalProperties: false,
+        properties: {
+          code: {
+            enum: [
+              "low_domain_coverage",
+              "low_scorer_confidence",
+              "missing_observer_context",
+              "missing_evidence",
+              "large_domain_variance",
+              "quality_derivation_failed",
+            ],
+          },
+          severity: { enum: ["warning", "blocking"] },
+          messageKey: { bsonType: "string", maxLength: 100 },
+          message: { bsonType: "string", maxLength: 300 },
+        },
+      },
+    },
+    computedAt: {
+      bsonType: "string",
+      pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+    },
+  },
+};
+const kidexResultSnapshotSchema = {
+  bsonType: "object",
+  required: [
+    "schemaVersion",
+    "sourceAttemptRevision",
+    "instrumentRef",
+    "scoringModelRef",
+    "answerDigest",
+    "score",
+    "quality",
+    "consentSnapshot",
+    "computedAt",
+    "digest",
+  ],
+  additionalProperties: false,
+  properties: {
+    schemaVersion: { bsonType: "int", enum: [1] },
+    sourceAttemptRevision: { bsonType: "int", minimum: 1 },
+    instrumentRef: {
+      bsonType: "object",
+      required: ["templateId", "version", "digest"],
+      additionalProperties: false,
+      properties: {
+        templateId: { bsonType: "string", pattern: "^[a-f0-9]{48}$" },
+        version: { bsonType: "int", minimum: 1 },
+        digest: { bsonType: "string", pattern: "^[a-f0-9]{64}$" },
+      },
+    },
+    scoringModelRef: { bsonType: ["string", "null"], maxLength: 100 },
+    answerDigest: { bsonType: "string", pattern: "^[a-f0-9]{64}$" },
+    score: {
+      bsonType: "object",
+      required: ["domainAverages", "ski", "answered", "total"],
+      additionalProperties: false,
+      properties: {
+        domainAverages: {
+          bsonType: "object",
+          required: ["movement", "social", "mental"],
+          additionalProperties: false,
+          properties: {
+            movement: { bsonType: ["double", "null"] },
+            social: { bsonType: ["double", "null"] },
+            mental: { bsonType: ["double", "null"] },
+          },
+        },
+        ski: { bsonType: ["double", "null"] },
+        answered: { bsonType: "int", minimum: 0, maximum: 100 },
+        total: { bsonType: "int", minimum: 0, maximum: 100 },
+      },
+    },
+    quality: kidexQualitySchema,
+    consentSnapshot: { bsonType: "null" },
+    computedAt: {
+      bsonType: "string",
+      pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+    },
+    digest: { bsonType: "string", pattern: "^[a-f0-9]{64}$" },
   },
 };
 const kidexAttemptSchema = {
@@ -642,6 +752,7 @@ const kidexAttemptSchema = {
       bsonType: ["string", "null"],
       pattern: "^[a-f0-9]{64}$",
     },
+    resultSnapshot: kidexResultSnapshotSchema,
     retentionPolicyId: {
       bsonType: "string",
       pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$",
@@ -1475,7 +1586,7 @@ function validateKidexAssignment(document) {
 
 function validateKidexAttempt(document) {
   if (
-    !exactObject(document, Object.keys(kidexAttemptSchema.properties)) ||
+    !exactObject(document, kidexAttemptSchema.required, ["resultSnapshot"]) ||
     document._id !== document.id ||
     !/^[a-f0-9]{48}$/.test(document.id) ||
     !/^[a-f0-9]{48}$/.test(document.assignmentId) ||
@@ -1526,28 +1637,129 @@ function validateKidexAttempt(document) {
   )
     return false;
   const ids = new Set();
-  return document.answers.every((answer) => {
-    if (
-      !exactObject(answer, ["itemId", "value", "answeredAt"]) ||
-      typeof answer.itemId !== "string" ||
-      !/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(answer.itemId) ||
-      ids.has(answer.itemId) ||
-      !isIsoTimestamp(answer.answeredAt)
-    )
-      return false;
-    ids.add(answer.itemId);
-    return (
-      (Number.isSafeInteger(answer.value) &&
-        answer.value >= 1 &&
-        answer.value <= 10) ||
-      (typeof answer.value === "string" && answer.value.length <= 2000) ||
-      (Array.isArray(answer.value) &&
-        answer.value.length <= 20 &&
-        answer.value.every(
-          (entry) => typeof entry === "string" && entry.length <= 2000,
-        ))
-    );
-  });
+  return (
+    document.answers.every((answer) => {
+      if (
+        !exactObject(
+          answer,
+          ["itemId", "value", "answeredAt"],
+          ["confidence"],
+        ) ||
+        typeof answer.itemId !== "string" ||
+        !/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(answer.itemId) ||
+        ids.has(answer.itemId) ||
+        !isIsoTimestamp(answer.answeredAt) ||
+        (answer.confidence !== undefined &&
+          !["low", "medium", "high"].includes(answer.confidence))
+      )
+        return false;
+      ids.add(answer.itemId);
+      return (
+        (Number.isSafeInteger(answer.value) &&
+          answer.value >= 1 &&
+          answer.value <= 10) ||
+        (typeof answer.value === "string" && answer.value.length <= 2000) ||
+        (Array.isArray(answer.value) &&
+          answer.value.length <= 20 &&
+          answer.value.every(
+            (entry) => typeof entry === "string" && entry.length <= 2000,
+          ))
+      );
+    }) &&
+    (document.resultSnapshot === undefined ||
+      validateKidexResultSnapshot(document, document.resultSnapshot))
+  );
+}
+
+function validateKidexResultSnapshot(attempt, snapshot) {
+  return (
+    attempt.status === "completed" &&
+    exactObject(snapshot, Object.keys(kidexResultSnapshotSchema.properties)) &&
+    snapshot.schemaVersion === 1 &&
+    Number.isSafeInteger(snapshot.sourceAttemptRevision) &&
+    snapshot.sourceAttemptRevision >= 1 &&
+    snapshot.sourceAttemptRevision <= attempt.revision &&
+    snapshot.instrumentRef?.templateId === attempt.templateId &&
+    snapshot.instrumentRef?.version === attempt.templateVersion &&
+    /^[a-f0-9]{64}$/.test(snapshot.instrumentRef?.digest ?? "") &&
+    (snapshot.scoringModelRef === null ||
+      typeof snapshot.scoringModelRef === "string") &&
+    /^[a-f0-9]{64}$/.test(snapshot.answerDigest ?? "") &&
+    isIsoTimestamp(snapshot.computedAt) &&
+    /^[a-f0-9]{64}$/.test(snapshot.digest ?? "") &&
+    snapshot.digest === digestKidexSnapshot(snapshot) &&
+    snapshot.answerDigest === digestKidexValue(attempt.answers) &&
+    snapshot.consentSnapshot === null &&
+    snapshot.score !== null &&
+    exactObject(snapshot.score, [
+      "domainAverages",
+      "ski",
+      "answered",
+      "total",
+    ]) &&
+    exactObject(snapshot.score.domainAverages, [
+      "movement",
+      "social",
+      "mental",
+    ]) &&
+    ["movement", "social", "mental"].every(
+      (domain) =>
+        snapshot.score.domainAverages[domain] === null ||
+        (typeof snapshot.score.domainAverages[domain] === "number" &&
+          Number.isFinite(snapshot.score.domainAverages[domain])),
+    ) &&
+    (snapshot.score.ski === null ||
+      (typeof snapshot.score.ski === "number" &&
+        Number.isFinite(snapshot.score.ski))) &&
+    Number.isSafeInteger(snapshot.score.answered) &&
+    Number.isSafeInteger(snapshot.score.total) &&
+    snapshot.score.answered >= 0 &&
+    snapshot.score.total >= snapshot.score.answered &&
+    (snapshot.quality === null ||
+      (exactObject(snapshot.quality, [
+        "modelVersion",
+        "score",
+        "state",
+        "coverage",
+        "lowConfidenceRatio",
+        "domainVariance",
+        "reasons",
+        "computedAt",
+      ]) &&
+        snapshot.quality.modelVersion === "kidex-assessment-quality-v1" &&
+        Number.isSafeInteger(snapshot.quality.score) &&
+        snapshot.quality.score >= 0 &&
+        snapshot.quality.score <= 100 &&
+        ["ready", "review_needed", "insufficient"].includes(
+          snapshot.quality.state,
+        ) &&
+        typeof snapshot.quality.coverage === "number" &&
+        snapshot.quality.coverage >= 0 &&
+        snapshot.quality.coverage <= 1 &&
+        typeof snapshot.quality.lowConfidenceRatio === "number" &&
+        snapshot.quality.lowConfidenceRatio >= 0 &&
+        snapshot.quality.lowConfidenceRatio <= 1 &&
+        typeof snapshot.quality.domainVariance === "number" &&
+        snapshot.quality.domainVariance >= 0 &&
+        Array.isArray(snapshot.quality.reasons) &&
+        snapshot.quality.reasons.every(
+          (item) =>
+            exactObject(item, ["code", "severity", "messageKey", "message"]) &&
+            [
+              "low_domain_coverage",
+              "low_scorer_confidence",
+              "missing_observer_context",
+              "missing_evidence",
+              "large_domain_variance",
+              "quality_derivation_failed",
+            ].includes(item.code) &&
+            ["warning", "blocking"].includes(item.severity) &&
+            typeof item.messageKey === "string" &&
+            typeof item.message === "string",
+        ) &&
+        isIsoTimestamp(snapshot.quality.computedAt) &&
+        snapshot.quality.computedAt === snapshot.computedAt))
+  );
 }
 
 function validateInternalAuthTransaction(document) {

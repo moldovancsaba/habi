@@ -5,6 +5,7 @@ import { migration as kidexAssignmentsAndAttempts } from "./025-kidex-assignment
 import { migration as kidexAssignmentExpiration } from "./026-kidex-assignment-expiration.mjs";
 import { migration as kidexCapabilities } from "./027-kidex-capabilities.mjs";
 import { migration as kidexCulturePulse } from "./028-kidex-culture-pulse.mjs";
+import { migration as kidexResultQualitySnapshots } from "./029-kidex-result-quality-snapshots.mjs";
 import { migration as recordCorrectionLineage } from "./021-record-correction-lineage.mjs";
 import { migration as durableAssessmentAttempts } from "./020-durable-assessment-attempts.mjs";
 import { migrationChecksums } from "./checksums.mjs";
@@ -59,6 +60,7 @@ const MIGRATIONS = [
   kidexAssignmentExpiration,
   kidexCapabilities,
   kidexCulturePulse,
+  kidexResultQualitySnapshots,
 ];
 
 /** @param {string[] | null} migrationIds */

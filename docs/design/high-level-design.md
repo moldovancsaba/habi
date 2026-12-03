@@ -90,3 +90,9 @@ Assessment history uses bounded cursor pages ordered by creation time and stable
 ## Anonymous Culture Pulse (issue #624)
 
 A system-wide Conductor launch targets one respondent role. It issues opaque one-use invitation links; the browser reads the token from the URL fragment and posts it in JSON. A successful response consumes the token and increments only one launch aggregate in a majority-write MongoDB transaction. An HMAC digest plus idempotency-key hash permits same-request retry without storing raw answers. The Conductor summary suppresses the response count, index and every dimension until the configured minimum is reached. The global capability, controller/retention policy approvals and culture instrument approval all fail closed. No per-athlete result, family projection or AI context is produced.
+
+## KIDEX result-quality snapshot · source work for v0.2.49
+
+Completion now constructs the result projection synchronously from the attempt's pinned published survey and answer set. It stores source attempt revision, immutable instrument digest, scoring-model reference, answer digest, score and quality projection with a canonical SHA-256 digest. The write shares the completion transaction; transaction failure leaves the started attempt retryable with the same idempotency key. Existing snapshots are returned on reads instead of recalculating from mutable current code.
+
+The rating flow captures explicit confidence through the installed GDS Select and requires it before save. Missing confidence produces no quality projection instead of an inferred value. Observer/session context and evidence remain unavailable, and consent remains null pending approved policy and UX. Publication returns `CONSENT_REQUIRED` or `QUALITY_REVIEW_REQUIRED` as applicable, so no client can publish an incomplete result. This code is not accepted or deployed until its exact-SHA CI and guarded production release evidence is recorded.

@@ -76,6 +76,13 @@ const approvalLabels: Record<string, string> = {
   governance_record_missing: "jóváhagyási nyilvántartás",
   instrument_missing: "forráskérdőív",
 };
+const qualityReasonLabels: Record<string, string> = {
+  low_domain_coverage: "Túl kevés válasz a megbízható kiértékeléshez.",
+  low_scorer_confidence: "A kitöltő több válaszban kevésbé biztos.",
+  missing_observer_context: "A megfigyelési helyzet nincs rögzítve.",
+  missing_evidence: "Nincs csatolt bizonyíték.",
+  large_domain_variance: "A területek pontszámai jelentősen eltérnek.",
+};
 type AssignedAssessment = {
   assignment: {
     id: string;
@@ -101,12 +108,25 @@ type Attempt = {
     itemId: string;
     value: string | number | string[];
     answeredAt: string;
+    confidence?: "low" | "medium" | "high";
   }>;
   completedAt: string | null;
   updatedAt: string;
   resultStatus: string | null;
   reviewedAt: string | null;
   publishedAt: string | null;
+  resultSnapshot?: {
+    quality: {
+      score: number;
+      state: "ready" | "review_needed" | "insufficient";
+      reasons: Array<{
+        code: string;
+        severity: string;
+        messageKey: string;
+        message: string;
+      }>;
+    } | null;
+  } | null;
 };
 type Score = {
   domainAverages: Record<string, number | null>;
@@ -143,6 +163,10 @@ function message(error: unknown) {
     return "A KIDEX-hez szükséges funkció jelenleg globálisan ki van kapcsolva. A Habi superadmin vagy Conductor a KIDEX funkciókezelésben tudja bekapcsolni; ez önmagában nem ad hozzáférést sportolói adatokhoz.";
   if (code === "INSTRUMENT_APPROVAL_REQUIRED")
     return "Ez az eredeti KIDEX kérdőív még nem publikálható. A publikálás előtt igazolni kell a felhasználási jogokat, a célcsoportot, a hozzájárulás alapját és a pontozási egyezőséget.";
+  if (code === "CONSENT_REQUIRED")
+    return "Az eredmény nem tehető közzé, amíg nincs jóváhagyott és rögzített hozzájárulási alap.";
+  if (code === "QUALITY_REVIEW_REQUIRED")
+    return "Az eredmény minősége nem éri el a közzétételi küszöböt. Ellenőrizd a válaszokat és a hiányzó adatokat.";
   if (code === "DEPENDENCY_UNAVAILABLE")
     return "Az adatbázis-frissítés hiányzik, vagy a kapcsolat nem érhető el.";
   if (code === "REVISION_CONFLICT")
@@ -189,6 +213,9 @@ export default function KidexSurveys() {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [responseValue, setResponseValue] = useState<
     string | number | string[] | null
+  >(null);
+  const [confidenceValue, setConfidenceValue] = useState<
+    "low" | "medium" | "high" | null
   >(null);
   const [newSectionLabel, setNewSectionLabel] = useState("");
   const [activeScore, setActiveScore] = useState<Score | null>(null);
@@ -479,6 +506,7 @@ export default function KidexSurveys() {
           answer.itemId === body.content.items[Math.max(0, startIndex)]?.id,
       );
       setResponseValue(prior?.value ?? null);
+      setConfidenceValue(prior?.confidence ?? null);
       await loadAssigned();
     } catch (reason) {
       setError(message(reason));
@@ -500,6 +528,9 @@ export default function KidexSurveys() {
           expectedRevision: activeAttempt.revision,
           itemId: item.id,
           value: responseValue,
+          ...(item.type === "rating" && confidenceValue
+            ? { confidence: confidenceValue }
+            : {}),
         },
       );
       setActiveAttempt(body.attempt);
@@ -524,6 +555,7 @@ export default function KidexSurveys() {
           answer.itemId === activeAssessment.survey.items[nextIndex]?.id,
       );
       setResponseValue(prior?.value ?? null);
+      setConfidenceValue(prior?.confidence ?? null);
     } catch (reason) {
       setError(message(reason));
     } finally {
@@ -841,6 +873,30 @@ export default function KidexSurveys() {
                       : `KIDEX összpontszám: ${activeScore.ski.toFixed(2)} / 6 · ${activeScore.answered}/${activeScore.total} válasz`}
                   </BodyText>
                 )}
+                {activeAttempt.resultSnapshot?.quality && (
+                  <GdsStack gap="xs">
+                    <BodyText>
+                      Minőségi állapot:{" "}
+                      {
+                        (
+                          {
+                            ready: "Megfelelő",
+                            review_needed: "Conductor-ellenőrzés szükséges",
+                            insufficient: "Nem elegendő",
+                          } as const
+                        )[activeAttempt.resultSnapshot.quality.state]
+                      }{" "}
+                      · {activeAttempt.resultSnapshot.quality.score}/100
+                    </BodyText>
+                    {activeAttempt.resultSnapshot.quality.reasons.map(
+                      (item) => (
+                        <BodyText key={item.code}>
+                          {qualityReasonLabels[item.code] ?? item.message}
+                        </BodyText>
+                      ),
+                    )}
+                  </GdsStack>
+                )}
                 <GdsStack gap="xs">
                   {activeAssessment.survey.items.map((item) => {
                     const value = activeAttempt.answers.find(
@@ -861,7 +917,11 @@ export default function KidexSurveys() {
                     <SemanticButton
                       action="send"
                       label="Eredmény jóváhagyása"
-                      disabled={busy}
+                      disabled={
+                        busy ||
+                        activeAttempt.resultSnapshot?.quality?.state ===
+                          "insufficient"
+                      }
                       onClick={() => void reviewResult("approved")}
                     />
                     <SemanticButton
@@ -879,12 +939,26 @@ export default function KidexSurveys() {
                   </GdsInline>
                 )}
                 {activeAttempt.resultStatus === "approved" && (
-                  <SemanticButton
-                    action="send"
-                    label="Eredmény közzététele a szülőknek és edzőknek"
-                    disabled={busy}
-                    onClick={() => void publishResult()}
-                  />
+                  <GdsStack gap="sm">
+                    {!activeAttempt.resultSnapshot?.consentSnapshot && (
+                      <StateBlock
+                        variant="info"
+                        title="Közzététel jelenleg blokkolva"
+                        description="Nincs rögzített, jóváhagyott hozzájárulási alap. A szülők és edzők nem látják ezt az eredményt."
+                      />
+                    )}
+                    <SemanticButton
+                      action="send"
+                      label="Eredmény közzététele a szülőknek és edzőknek"
+                      disabled={
+                        busy ||
+                        !activeAttempt.resultSnapshot?.consentSnapshot ||
+                        activeAttempt.resultSnapshot.quality?.state ===
+                          "insufficient"
+                      }
+                      onClick={() => void publishResult()}
+                    />
+                  </GdsStack>
                 )}
               </GdsStack>
             ) : (
@@ -905,7 +979,12 @@ export default function KidexSurveys() {
                     (answer) => answer.itemId === item.id,
                   )?.value ?? null;
                 const hasUnsavedValue =
-                  JSON.stringify(savedValue) !== JSON.stringify(responseValue);
+                  JSON.stringify(savedValue) !==
+                    JSON.stringify(responseValue) ||
+                  (item.type === "rating" &&
+                    (activeAttempt.answers.find(
+                      (answer) => answer.itemId === item.id,
+                    )?.confidence ?? null) !== confidenceValue);
                 return (
                   <GdsStack gap="md">
                     <BodyText>
@@ -916,24 +995,43 @@ export default function KidexSurveys() {
                       <GdsStack gap="md">
                         <BodyText>{item.prompt}</BodyText>
                         {item.type === "rating" && (
-                          <GdsSelect
-                            label="Válasz"
-                            value={
-                              responseValue === null
-                                ? null
-                                : String(responseValue)
-                            }
-                            onChange={(value) =>
-                              setResponseValue(value ? Number(value) : null)
-                            }
-                            data={Array.from(
-                              { length: (item.max ?? 6) - (item.min ?? 1) + 1 },
-                              (_, i) => ({
-                                value: String((item.min ?? 1) + i),
-                                label: String((item.min ?? 1) + i),
-                              }),
-                            )}
-                          />
+                          <GdsStack gap="sm">
+                            <GdsSelect
+                              label="Válasz"
+                              value={
+                                responseValue === null
+                                  ? null
+                                  : String(responseValue)
+                              }
+                              onChange={(value) =>
+                                setResponseValue(value ? Number(value) : null)
+                              }
+                              data={Array.from(
+                                {
+                                  length: (item.max ?? 6) - (item.min ?? 1) + 1,
+                                },
+                                (_, i) => ({
+                                  value: String((item.min ?? 1) + i),
+                                  label: String((item.min ?? 1) + i),
+                                }),
+                              )}
+                            />
+                            <GdsSelect
+                              label="Mennyire vagy biztos ebben a válaszban?"
+                              description="Opcionális. Ha üresen hagyod, a KIDEX minőségi modellje hiányzó bizonyosságként számolja."
+                              value={confidenceValue}
+                              onChange={(value) =>
+                                setConfidenceValue(
+                                  value as "low" | "medium" | "high" | null,
+                                )
+                              }
+                              data={[
+                                { value: "low", label: "Kevésbé biztos" },
+                                { value: "medium", label: "Közepesen biztos" },
+                                { value: "high", label: "Biztos" },
+                              ]}
+                            />
+                          </GdsStack>
                         )}
                         {item.type === "single_choice" && (
                           <GdsSelect
@@ -1018,6 +1116,7 @@ export default function KidexSurveys() {
                             );
                             setQuestionIndex(priorIndex);
                             setResponseValue(prior?.value ?? null);
+                            setConfidenceValue(prior?.confidence ?? null);
                           }}
                         />
                       )}

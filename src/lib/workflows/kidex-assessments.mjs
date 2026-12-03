@@ -1,6 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { HabiApiError } from "../api/error-response.mjs";
 import { scoreKidexResult as score } from "../kidex/scoring.mjs";
+import { createKidexResultSnapshot } from "../kidex/quality.mjs";
+import { digestKidexSurveyContent } from "../kidex/survey-content.mjs";
 import { runIdempotentCommand } from "../database/idempotent-command.mjs";
 import { validateContractDocument } from "../database/contract-validation.mjs";
 import { hasAssignedKidexConductorAccess } from "../kidex/authority.mjs";
@@ -90,6 +92,7 @@ function attemptDto(attempt) {
     resultStatus: attempt.resultStatus,
     reviewedAt: attempt.reviewedAt,
     publishedAt: attempt.publishedAt,
+    resultSnapshot: attempt.resultSnapshot ?? null,
   };
 }
 async function audit(
@@ -339,10 +342,15 @@ export async function answerAssignedKidexItem({
     !input ||
     typeof input !== "object" ||
     Array.isArray(input) ||
-    Object.keys(input).sort().join(",") !== "expectedRevision,itemId,value" ||
+    ![
+      "expectedRevision,itemId,value",
+      "confidence,expectedRevision,itemId,value",
+    ].includes(Object.keys(input).sort().join(",")) ||
     !Number.isSafeInteger(input.expectedRevision) ||
     input.expectedRevision < 1 ||
-    typeof input.itemId !== "string"
+    typeof input.itemId !== "string" ||
+    (input.confidence !== undefined &&
+      !["low", "medium", "high"].includes(input.confidence))
   )
     invalid();
   const key = request.headers.get("idempotency-key");
@@ -387,12 +395,22 @@ export async function answerAssignedKidexItem({
       const item = content.items.find(
         (candidate) => candidate.id === input.itemId,
       );
-      if (!item || !itemValueValid(item, input.value)) invalid();
+      if (
+        !item ||
+        !itemValueValid(item, input.value) ||
+        (item.type !== "rating" && input.confidence !== undefined)
+      )
+        invalid();
       const at = now.toISOString();
       const answers = prior.answers.filter(
         (answer) => answer.itemId !== item.id,
       );
-      answers.push({ itemId: item.id, value: input.value, answeredAt: at });
+      answers.push({
+        itemId: item.id,
+        value: input.value,
+        answeredAt: at,
+        ...(input.confidence ? { confidence: input.confidence } : {}),
+      });
       answers.sort(
         (a, b) =>
           content.items.findIndex((entry) => entry.id === a.itemId) -
@@ -508,6 +526,14 @@ export async function completeAssignedKidexAttempt({
         throw new HabiApiError("INVALID_INPUT");
       const at = now.toISOString();
       const revision = prior.revision + 1;
+      const resultSnapshot = createKidexResultSnapshot({
+        attempt: prior,
+        content,
+        contentDigest: digestKidexSurveyContent(content),
+        computedAt: at,
+      });
+      if (resultSnapshot.sourceAttemptRevision !== revision)
+        throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
       const updated = await attempts.updateOne(
         { id: attemptId, revision: prior.revision, status: "started" },
         {
@@ -515,6 +541,7 @@ export async function completeAssignedKidexAttempt({
             status: "completed",
             completedAt: at,
             resultStatus: "pending_review",
+            resultSnapshot,
             updatedAt: at,
             revision,
           },
@@ -550,7 +577,8 @@ export async function completeAssignedKidexAttempt({
   return {
     status: receipt.status,
     attempt: attemptDto(attempt),
-    score: score(content, attempt.answers),
+    score: attempt.resultSnapshot?.score ?? score(content, attempt.answers),
+    resultSnapshot: attempt.resultSnapshot ?? null,
     replayed: receipt.replayed,
   };
 }
@@ -637,7 +665,10 @@ export async function readAssignedKidexAttempt({
     attempt: attemptDto(attempt),
     content,
     score:
-      attempt.status === "completed" ? score(content, attempt.answers) : null,
+      attempt.status === "completed"
+        ? (attempt.resultSnapshot?.score ?? score(content, attempt.answers))
+        : null,
+    resultSnapshot: attempt.resultSnapshot ?? null,
   };
 }
 
@@ -696,6 +727,11 @@ export async function reviewAssignedKidexResult({
       );
       if (!prior || prior.revision !== input.expectedRevision)
         throw new HabiApiError(prior ? "REVISION_CONFLICT" : "NOT_FOUND");
+      if (
+        input.decision === "approved" &&
+        prior.resultSnapshot?.quality?.state === "insufficient"
+      )
+        throw new HabiApiError("QUALITY_REVIEW_REQUIRED");
       const assignment = await activeAssignment(
         tx,
         identityHash,
@@ -803,6 +839,10 @@ export async function publishAssignedKidexResult({
       );
       if (!prior || prior.revision !== input.expectedRevision)
         throw new HabiApiError(prior ? "REVISION_CONFLICT" : "NOT_FOUND");
+      if (!prior.resultSnapshot?.consentSnapshot)
+        throw new HabiApiError("CONSENT_REQUIRED");
+      if (prior.resultSnapshot.quality?.state === "insufficient")
+        throw new HabiApiError("QUALITY_REVIEW_REQUIRED");
       const assignment = await activeAssignment(
         tx,
         identityHash,

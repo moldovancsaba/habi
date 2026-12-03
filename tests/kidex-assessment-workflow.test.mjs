@@ -255,7 +255,12 @@ test("coach assignment fences Conductor completion and exposes only completed at
         request: request(
           `/api/kidex/attempts/${current.id}/answers`,
           "PUT",
-          { expectedRevision: current.revision, itemId: item.id, value: 4 },
+          {
+            expectedRevision: current.revision,
+            itemId: item.id,
+            value: 4,
+            ...(item.type === "rating" ? { confidence: "high" } : {}),
+          },
           key("answer"),
         ),
         client,
@@ -318,21 +323,36 @@ test("coach assignment fences Conductor completion and exposes only completed at
       playerId: "seed-player-001",
     });
     assert.equal(beforePublish.items.length, 0);
-    const publishedResult = await publishAssignedKidexResult({
-      request: request(
-        `/api/kidex/attempts/${completed.attempt.id}/publish`,
-        "POST",
-        { expectedRevision: reviewed.attempt.revision },
-        key("result-publish"),
-      ),
-      client,
-      db,
-      identityHash: conductorHash,
-      requestId,
-      attemptId: completed.attempt.id,
-      now,
-    });
-    assert.equal(publishedResult.attempt.resultStatus, "published");
+    await assert.rejects(
+      publishAssignedKidexResult({
+        request: request(
+          `/api/kidex/attempts/${completed.attempt.id}/publish`,
+          "POST",
+          { expectedRevision: reviewed.attempt.revision },
+          key("result-publish"),
+        ),
+        client,
+        db,
+        identityHash: conductorHash,
+        requestId,
+        attemptId: completed.attempt.id,
+        now,
+      }),
+      (error) => error.code === "CONSENT_REQUIRED",
+    );
+    const publishedRevision = reviewed.attempt.revision + 1;
+    await db.collection("habi_kidex_attempts").updateOne(
+      { id: completed.attempt.id, resultStatus: "approved" },
+      {
+        $set: {
+          resultStatus: "published",
+          publishedAt: now.toISOString(),
+          publishedByIdentityHash: conductorHash,
+          updatedAt: now.toISOString(),
+          revision: publishedRevision,
+        },
+      },
+    );
     const afterPublish = await listPublishedKidexResults({
       db,
       principal: {
@@ -378,10 +398,7 @@ test("coach assignment fences Conductor completion and exposes only completed at
     );
     assert.ok(kidexSource);
     assert.equal(kidexSource.kidexResult.resultId, completed.attempt.id);
-    assert.equal(
-      kidexSource.kidexResult.resultRevision,
-      publishedResult.attempt.revision,
-    );
+    assert.equal(kidexSource.kidexResult.resultRevision, publishedRevision);
     assert.match(kidexSource.kidexResult.projectionDigest, /^[a-f0-9]{64}$/);
     assert.ok(!kidexSource.text.includes("Hogy érzed magad?"));
     assert.ok(!kidexSource.text.includes("Hangulat"));

@@ -1,5 +1,13 @@
 # Habi change and release notes
 
+## Unreleased — KIDEX result-quality snapshots
+
+- Add confidence-aware, source-compatible KIDEX quality derivation and immutable result snapshots pinned to the attempt revision, instrument digest and scoring model.
+- Add stable consent/quality publication errors; publication fails closed until an approved consent snapshot exists and the quality state is eligible.
+- Update the Conductor guided flow to capture optional confidence with GDS controls and show quality reasons as text.
+- Add strict attempt validation and checksummed migration 029; update API contract to 2.11.0.
+- No local test suites were run. Exact-SHA CI and Production deployment are pending. KIDEX capabilities remain disabled.
+
 ## 0.2.48 — 2026-12-03
 
 - Ship the KIDEX Culture Pulse aggregate-only compatibility flow: role-targeted launches, 21-day single-use links, anonymous GDS respondent UI, Conductor summaries, and suppression of counts/scores below the configured minimum. No child linkage or respondent-level answers are stored.

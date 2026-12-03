@@ -136,3 +136,9 @@ A KIDEX Conductor Production üzemeltetési sorrendjét, role boundary-ket, kika
 ## Culture Pulse integration status
 
 Production v0.2.48 implements an aggregate-only Culture Pulse module with its own launch and token collections, token-body API, public anonymous respondent flow and Conductor summary screen. A respondent token travels in a URL fragment and is posted in JSON; its raw value is not persisted or sent in a request path/query. Only aggregate count and eight dimension sums are stored. No athlete ID, parent/coach membership, raw answer document or response-level endpoint is introduced. Every score and exact count is suppressed until the launch threshold is met. The experience uses GDS 6.13.0. Both the global capability and approved controller, retention and culture instrument references are required; the capability is disabled and approval references remain unapproved. See the [Culture Pulse governance draft](policies/kidex-culture-pulse-governance.md).
+
+## KIDEX immutable result and publication boundary
+
+KIDEX attempts pin a published survey version. Completion produces a deterministic score and quality snapshot containing the attempt revision, template/version/content digest, scoring-model reference, answer digest, quality state/reasons, computation time and snapshot digest. The snapshot is immutable after completion; an edit or correction must create a new revision. Legacy attempts without a snapshot remain readable. The additive 029 migration expands the attempt validator without backfilling existing child data.
+
+The current snapshot records `consentSnapshot: null` and explicit missing observer/evidence reasons because Habi has no approved capture/policy mapping for those inputs. The result publication API blocks on missing consent or insufficient quality. KIDEX capabilities remain independently disabled until owner authorization and policy evidence exist.
