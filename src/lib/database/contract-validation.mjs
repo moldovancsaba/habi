@@ -579,9 +579,20 @@ const kidexQualitySchema = {
     modelVersion: { enum: ["kidex-assessment-quality-v1"] },
     score: { bsonType: "int", minimum: 0, maximum: 100 },
     state: { enum: ["ready", "review_needed", "insufficient"] },
-    coverage: { bsonType: "double", minimum: 0, maximum: 1 },
-    lowConfidenceRatio: { bsonType: "double", minimum: 0, maximum: 1 },
-    domainVariance: { bsonType: "double", minimum: 0 },
+    coverage: {
+      bsonType: ["double", "int", "long", "decimal"],
+      minimum: 0,
+      maximum: 1,
+    },
+    lowConfidenceRatio: {
+      bsonType: ["double", "int", "long", "decimal"],
+      minimum: 0,
+      maximum: 1,
+    },
+    domainVariance: {
+      bsonType: ["double", "int", "long", "decimal"],
+      minimum: 0,
+    },
     reasons: {
       bsonType: "array",
       items: {
@@ -651,12 +662,14 @@ const kidexResultSnapshotSchema = {
           required: ["movement", "social", "mental"],
           additionalProperties: false,
           properties: {
-            movement: { bsonType: ["double", "null"] },
-            social: { bsonType: ["double", "null"] },
-            mental: { bsonType: ["double", "null"] },
+            movement: {
+              bsonType: ["double", "int", "long", "decimal", "null"],
+            },
+            social: { bsonType: ["double", "int", "long", "decimal", "null"] },
+            mental: { bsonType: ["double", "int", "long", "decimal", "null"] },
           },
         },
-        ski: { bsonType: ["double", "null"] },
+        ski: { bsonType: ["double", "int", "long", "decimal", "null"] },
         answered: { bsonType: "int", minimum: 0, maximum: 100 },
         total: { bsonType: "int", minimum: 0, maximum: 100 },
       },
