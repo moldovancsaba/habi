@@ -24,7 +24,12 @@
     ]
   },
   "roles": {
-    "product": ["player", "parent", "coach", "kidex_conductor"],
+    "product": [
+      "player",
+      "parent",
+      "coach",
+      "kidex_conductor"
+    ],
     "legacyKidexMapping": {
       "admin": "platform administrator; never implicitly kidex_conductor or Habi superadmin",
       "conductor": "owner-approved initial cohort for system-wide survey/function administration only; bind each verified Habi SSO issuer+subject explicitly; grants no athlete data access",
@@ -33,7 +38,10 @@
     "doneIsBetterAdminIsProductRole": false
   },
   "scopeRules": {
-    "recordKey": ["tenantId", "athleteId"],
+    "recordKey": [
+      "tenantId",
+      "athleteId"
+    ],
     "conductorAuthority": "system-wide survey and global role/function administration only; the role grants no athlete data access and never authorizes an athlete-specific attempt, review or result read",
     "conductorAssignment": "an active coach for the athlete creates a revocable, expiring assignment bound to one conductor identity, tenant, athlete and survey template; both the system grant and assignment are required for an attempt and result review; no other athlete data is exposed",
     "default": "deny",
@@ -104,7 +112,10 @@
         "initial": "disabled"
       }
     ],
-    "states": ["enabled", "disabled"],
+    "states": [
+      "enabled",
+      "disabled"
+    ],
     "updateConcurrency": "compare-and-set expected revision; conflicts return stable conflict reason"
   },
   "entities": {
@@ -218,7 +229,12 @@
     ]
   },
   "states": {
-    "template": ["draft", "in_review", "published", "retired"],
+    "template": [
+      "draft",
+      "in_review",
+      "published",
+      "retired"
+    ],
     "templateVersion": [
       "draft",
       "in_review",
@@ -226,15 +242,28 @@
       "superseded",
       "retired"
     ],
-    "attempt": ["started", "interrupted", "submitted", "derived", "abandoned"],
+    "attempt": [
+      "started",
+      "interrupted",
+      "submitted",
+      "derived",
+      "abandoned"
+    ],
     "resultReview": [
       "pending_review",
       "approved",
       "rejected",
       "needs_revision"
     ],
-    "resultPublication": ["unpublished", "published", "withdrawn"],
-    "capability": ["enabled", "disabled"]
+    "resultPublication": [
+      "unpublished",
+      "published",
+      "withdrawn"
+    ],
+    "capability": [
+      "enabled",
+      "disabled"
+    ]
   },
   "transitions": {
     "template": [
@@ -275,7 +304,11 @@
         "from": "interrupted",
         "to": "started",
         "actor": "same_authorized_actor",
-        "requires": ["same_tenant", "same_athlete", "same_template_version"]
+        "requires": [
+          "same_tenant",
+          "same_athlete",
+          "same_template_version"
+        ]
       },
       {
         "from": "started",
@@ -286,7 +319,10 @@
         "from": "submitted",
         "to": "derived",
         "actor": "system",
-        "requires": ["scoring_definition_ref", "immutable_answer_snapshot"]
+        "requires": [
+          "scoring_definition_ref",
+          "immutable_answer_snapshot"
+        ]
       },
       {
         "from": "started",
@@ -358,7 +394,11 @@
     "sourceCommit": "4f7a88e84db40e1277c41f48d081c0fd539bfe67",
     "rapid": {
       "itemCount": 12,
-      "sections": ["rapid_movement", "rapid_mental", "rapid_social"],
+      "sections": [
+        "rapid_movement",
+        "rapid_mental",
+        "rapid_social"
+      ],
       "itemIds": [
         "labboltozat",
         "egyensuly_rapid",
@@ -376,7 +416,11 @@
     },
     "full": {
       "itemCount": 50,
-      "sections": ["movement", "social", "mental"],
+      "sections": [
+        "movement",
+        "social",
+        "mental"
+      ],
       "itemIds": [
         "futotechnika",
         "iranyvaltas",
@@ -446,7 +490,11 @@
         "communication",
         "pressure"
       ],
-      "audiences": ["athlete", "caregiver", "staff"],
+      "audiences": [
+        "athlete",
+        "caregiver",
+        "staff"
+      ],
       "aggregateOnly": true,
       "minimumResponses": {
         "minimum": 3,
@@ -491,11 +539,13 @@
   "api": {
     "introduced": true,
     "contract": "contracts/api.json",
-    "version": "2.12.0",
+    "version": "2.13.0",
     "operations": [
       "POST /api/kidex/attempts/{id}/review",
       "POST /api/kidex/attempts/{id}/publish",
-      "POST /api/kidex/attempts/{id}/withdraw"
+      "POST /api/kidex/attempts/{id}/withdraw",
+      "GET /api/kidex/attempts/{id}/reliability",
+      "POST /api/kidex/attempts/{id}/reliability"
     ],
     "rule": "all mutations require same-origin authorization, idempotency key and exact expected revision"
   },
@@ -533,7 +583,10 @@
   "lifecycleEvents": {
     "collection": "habi_kidex_result_events",
     "appendOnly": true,
-    "uniqueKey": ["resultId", "revision"],
+    "uniqueKey": [
+      "resultId",
+      "revision"
+    ],
     "actions": [
       "completed",
       "approved",

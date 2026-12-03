@@ -1,5 +1,7 @@
 ## Current Production deployment · v0.2.50 · 2026-12-03
 
+Source work for v0.2.51 is on `main` at `f7ff784a4b80009f3c62d3d85dac65d2e2a9501f`; its first exact-SHA CI run failed on API disposition/digest and migration-list expectations. Corrected artifacts are queued for the next exact-SHA run. Reliability API changes are not in Production yet.
+
 Source `607bfc2c163a69cbb28ab5e072c5c4323439b278` passed [GitHub CI 47007129620](https://github.com/moldovancsaba/habi/actions/runs/47007129620) and is live in READY Vercel deployment [`dpl_29isjMqoCUbfuEmQVb2BeGsJUdYk`](https://vercel.com/narimato/habi/dpl_29isjMqoCUbfuEmQVb2BeGsJUdYk). `https://habigoal.com/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. The in-app and Safari Admin sessions were observed signed out; migrations 029 and 030 have no confirmed Admin ledger evidence. KIDEX attempt routes therefore fail closed pending both checksummed migrations. KIDEX capabilities remain disabled. GitHub Release [v0.2.50](https://github.com/moldovancsaba/habi/releases/tag/v0.2.50) records this source deployment.
 
 ## Project 14 delivery focus · #620

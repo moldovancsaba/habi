@@ -99,7 +99,7 @@ The attempt is the current-state projection; immutable `habi_kidex_result_events
 
 Completion now constructs the result projection synchronously from the attempt's pinned published survey and answer set. It stores source attempt revision, immutable instrument digest, scoring-model reference, answer digest, score and quality projection with a canonical SHA-256 digest. The write shares the completion transaction; transaction failure leaves the started attempt retryable with the same idempotency key. Existing snapshots are returned on reads instead of recalculating from mutable current code.
 
-## KIDEX reliability review · source v0.2.51
+## KIDEX reliability review · source v0.2.51 (Production pending)
 
 Reliability alerts project the snapshot's existing deterministic reason codes to the assigned Conductor. An acknowledgement is bound to the exact snapshot digest, source revision, detector version and code; idempotency and unique indexes prevent duplicate receipts. The alert path cannot change answers or scores. Temporal shift detection remains explicitly unavailable until its policy is approved and versioned.
 

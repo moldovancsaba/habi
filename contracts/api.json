@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Habi cloud API contract",
-    "version": "2.12.0",
+    "version": "2.13.0",
     "description": "Habi product API contract, maintained in the Habi repository. Relative same-origin servers; no deployment is implied."
   },
   "servers": [
@@ -15542,7 +15542,8 @@
               "pattern": "^[a-f0-9]{48}$"
             }
           }
-        ]
+        ],
+        "x-domain-action": "manage"
       },
       "post": {
         "operationId": "post_kidex_attempts_id_reliability",
@@ -15630,7 +15631,8 @@
           "503": {
             "description": "Required schema migration or service unavailable"
           }
-        }
+        },
+        "x-domain-action": "manage"
       }
     }
   },

@@ -9,7 +9,7 @@ No unreleased changes.
 - Deliver issue #620: append-only completion, review, publication and withdrawal events keyed to exact result revisions; bounded rationale capture; explicit parent/coach audience; and immediate withdrawal from family projections.
 - Update the existing Conductor result screen using installed GDS controls, including lifecycle history and a withdrawal action.
 - Add strict, checksummed migration 030; require checksummed migrations 029 and 030 before KIDEX attempt APIs run. Publication remains blocked without approved consent and eligible quality; all KIDEX capabilities remain disabled.
-- Update API contract to 2.12.0 and role/operator, architecture, product, release and recovery documentation.
+- Update API contract to 2.12.0 for lifecycle endpoints and role/operator, architecture, product, release and recovery documentation.
 - Exact-SHA GitHub CI [47007129620](https://github.com/moldovancsaba/habi/actions/runs/47007129620) passed for `607bfc2c163a69cbb28ab5e072c5c4323439b278`; Production deployment [`dpl_29isjMqoCUbfuEmQVb2BeGsJUdYk`](https://vercel.com/narimato/habi/dpl_29isjMqoCUbfuEmQVb2BeGsJUdYk) is READY. Health/readiness returned 200; anonymous KIDEX access returned 401. Migration receipts 029/030 remain unconfirmed in Habi Admin, so KIDEX attempt APIs fail closed. No local test suites were run and no PR was opened.
 
 ## 0.2.49 — 2026-12-03

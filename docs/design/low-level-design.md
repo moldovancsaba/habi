@@ -1,6 +1,6 @@
 # Habi / KIDEX low-level design (LLD)
 
-## Reliability alert projection · source v0.2.51
+## Reliability alert projection · source v0.2.51 (Production pending)
 
 `GET /api/kidex/attempts/{id}/reliability` reuses the active Conductor grant and exact active athlete assignment check, then projects the immutable result snapshot's reason codes. `POST` to the same route requires `Idempotency-Key`, `snapshotDigest`, `sourceRevision`, `code` and a nullable resolution note (maximum 1,000 characters). The transaction rechecks the completed attempt and assignment, upserts one acknowledgement per attempt/snapshot/detector/code identity and writes one audit receipt. A changed result digest produces a new alert identity; old acknowledgements never transfer. No answers, score mutation or temporal comparison is performed. Migration 031 creates the strict acknowledgement collection and unique indexes; the endpoint returns `DEPENDENCY_UNAVAILABLE` until the exact checksum receipt and collection exist. Temporal `large_shift` remains disabled until its owner-approved versioned policy is supplied.
 

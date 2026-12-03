@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "apiVersion": "2.12.0",
+  "apiVersion": "2.13.0",
   "baseline": "673d6c7",
   "operations": [
     {
@@ -1141,6 +1141,22 @@
       "state": "implemented",
       "reason": "An authorized Conductor withdraws the exact active published revision; public projections stop returning it immediately and the action is retained in immutable lifecycle history.",
       "ownerIssue": "https://github.com/moldovancsaba/habi/issues/620"
+    },
+    {
+      "operationId": "get_kidex_attempts_id_reliability",
+      "method": "GET",
+      "path": "/api/kidex/attempts/{id}/reliability",
+      "state": "implemented",
+      "reason": "Assigned-Conductor-only view of immutable snapshot reason codes and acknowledgement state; remains migration-gated.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/629"
+    },
+    {
+      "operationId": "post_kidex_attempts_id_reliability",
+      "method": "POST",
+      "path": "/api/kidex/attempts/{id}/reliability",
+      "state": "implemented",
+      "reason": "Idempotent exact-snapshot acknowledgement with bounded resolution note and audit receipt; remains migration-gated.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/629"
     }
   ]
 }
