@@ -116,6 +116,7 @@ type Attempt = {
   reviewedAt: string | null;
   publishedAt: string | null;
   resultSnapshot?: {
+    consentSnapshot: null;
     quality: {
       score: number;
       state: "ready" | "review_needed" | "insufficient";
