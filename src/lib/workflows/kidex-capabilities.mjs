@@ -156,6 +156,7 @@ export async function updateKidexCapability({
   };
   const receivedAt = new Date();
   const session = client.startSession();
+  let failureStage = "capability.transaction";
   try {
     let updated;
     try {
@@ -178,6 +179,7 @@ export async function updateKidexCapability({
             await receipts.deleteOne({ _id: existing._id }, { session });
           }
           const settings = db.collection(COLLECTION);
+          failureStage = "capability.read";
           const prior = await settings.findOne(
             { _id: capability.key },
             { session },
@@ -186,6 +188,7 @@ export async function updateKidexCapability({
           if (prior.revision !== body.expectedRevision)
             throw new HabiApiError("REVISION_CONFLICT");
           const at = new Date().toISOString();
+          failureStage = "capability.update";
           const result = await settings.findOneAndUpdate(
             { _id: capability.key, revision: body.expectedRevision },
             {
@@ -202,6 +205,7 @@ export async function updateKidexCapability({
           if (!updated || updated.revision !== body.expectedRevision + 1)
             throw new HabiApiError("REVISION_CONFLICT");
 
+          failureStage = "capability.audit";
           await recordCapabilityAudit(db, {
             session,
             identityHash,
@@ -211,6 +215,7 @@ export async function updateKidexCapability({
             requestId,
             at,
           });
+          failureStage = "capability.idempotency";
           const retention = await retentionPolicyId(db, session);
           const receipt = {
             id: randomUUID(),
@@ -254,6 +259,11 @@ export async function updateKidexCapability({
       updated,
       await updatedByLabel(db, updated.updatedByIdentityHash),
     );
+  } catch (error) {
+    // Keep diagnostics useful while ensuring logs never include document data.
+    if (error && typeof error === "object" && error.code === 121)
+      error.failureStage = failureStage;
+    throw error;
   } finally {
     await session.endSession();
   }

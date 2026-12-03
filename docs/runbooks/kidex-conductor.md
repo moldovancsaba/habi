@@ -2,7 +2,7 @@
 
 **Reviewed:** 2026-12-03
 
-**Production source:** Habi v0.2.50, `607bfc2c163a69cbb28ab5e072c5c4323439b278` (migrations 029/030 ledger receipts unconfirmed)
+**Production source:** Habi v0.2.51, `cd394041f49c36d7771e4ba67427606f6d9c7d01` (Admin update reported complete; exact receipts 029–031 are not shown in the UI)
 **Runtime:** [habigoal.com](https://habigoal.com)  
 **UI standard:** [General Design System issue 81](https://github.com/sovereignsquad/general-design-system/issues/81)  
 **Source of truth:** [current Production status](../current-status.md), [KIDEX integration contract](../contracts/kidex-integration-v1.md), and the code/contracts linked from the [LLD](../design/low-level-design.md).
@@ -25,7 +25,7 @@ There are no group/team capability overrides. Role/function settings apply globa
 
 ## Production state and safe activation sequence
 
-All KIDEX capabilities are disabled in Production. Survey authoring, assignments, attempt capture, and result snapshot code have shipped, but capability and policy gates intentionally prevent operational activation. Migrations 029/030 have no confirmed Admin ledger receipts; KIDEX attempt API routes fail closed until both exact checksummed entries and collections are present. An operator must not change capability state while the approved owner instruction is absent.
+All KIDEX capabilities are disabled in Production. Survey authoring, assignments, attempt capture, result lifecycle and reliability review code have shipped, but capability and policy gates prevent operational activation. Admin reported the v0.2.51 idempotent update complete and preserved existing policy references; its UI does not display exact `_habi_migrations` checksum receipts for 029–031. The capability list loaded 15 rows, but a production attempt to enable `conductor.kidex_surveys` returned MongoDB validation error 121 and the flag remained off. The capability console currently clears its error during refresh; track and resolve this under #613. Do not retry an uncertain toggle until the server state has been reloaded; do not activate athlete/parent/coach data functions until their owner and legal gates are approved.
 
 The original Rapid 12 and Full 50 content is immutable and digest-pinned. Their governance registry currently records all four gates as `unverified` for each source: usage rights, intended population, consent basis, and frozen scoring parity. Draft copies can be edited. The API rejects review submission and publication with `INSTRUMENT_APPROVAL_REQUIRED` (409) until every gate has evidence reference, approver, timestamp and scope. No rights, legal, clinical, consent or scoring approval is implied by content matching or successful CI.
 

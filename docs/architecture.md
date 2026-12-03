@@ -125,7 +125,7 @@ Coach and parent linked-player overview and timeline panels use GDS 6.13.0 `Sect
 
 ## KIDEX disabled-capability state (v0.2.44)
 
-The survey library maps `CAPABILITY_DISABLED` to explicit Hungarian guidance instead of the generic request-failure copy. The state directs the operator to global capability management and says that enabling survey administration does not grant athlete data. It retains the existing GDS `StateBlock` and retry control. The capability itself remains disabled in Production pending owner action.
+The survey library maps `CAPABILITY_DISABLED` to explicit Hungarian guidance instead of generic request-failure copy. The state directs the operator to global capability management and says that enabling survey administration does not grant athlete data. It retains the existing GDS `StateBlock` and retry control. In the 2026-12-03 Production session, an attempt to enable `conductor.kidex_surveys` returned MongoDB validation error 121 and the capability remained disabled. The console clears its error during refresh; #613 tracks this mutation/error-state defect.
 
 
 ## Direct KIDEX capability-settings path (v0.2.45)
@@ -149,4 +149,4 @@ Completion, Conductor review, publication, and withdrawal append immutable recor
 
 ## KIDEX reliability review · source v0.2.51
 
-Reliability alert source code for v0.2.51 (not yet in Production) uses deterministic projections of the pinned quality snapshot reason codes, never a second scoring model. The assigned Conductor endpoint returns textual severity and stable message keys; acknowledgement rows in `habi_kidex_reliability_alerts` bind to attempt, exact snapshot digest, source revision and detector version. The idempotent write and audit record do not modify answer/result data. Migration 031 is additive and independently gated by its checksum receipt. Temporal shift detection remains disabled until an approved policy supplies the metric, comparison window, threshold, effective version and missing-history behavior.
+The v0.2.51 Production source uses deterministic projections of the pinned quality snapshot reason codes, never a second scoring model. The assigned Conductor endpoint returns textual severity and stable message keys; acknowledgement rows in `habi_kidex_reliability_alerts` bind to attempt, exact snapshot digest, source revision and detector version. The idempotent write and audit record do not modify answer/result data. Migration 031 is additive; Admin reported the current migration update complete, but its exact ledger checksum is not visible in the UI. All KIDEX capabilities remain disabled. Temporal shift detection remains disabled until an approved policy supplies the metric, comparison window, threshold, effective version and missing-history behavior.

@@ -4,6 +4,20 @@
 
 No unreleased changes.
 
+## 0.2.52 — 2026-12-03
+
+- Fix the KIDEX capability console so a failed global setting update remains visible after server-state reconciliation.
+- Add redacted MongoDB schema-path and workflow-stage diagnostics for capability-write validation failures; logs exclude document values.
+- Production release evidence will be added after the exact-SHA deployment completes.
+
+## 0.2.51 — 2026-12-03
+
+- Deliver issue #629 reliability review: project deterministic warnings from immutable quality snapshots, bind acknowledgements to exact attempt/snapshot/detector identity, and keep temporal-shift detection disabled until an approved versioned rule exists.
+- Add the GDS 6.13.0 Conductor reliability panel, strict migration 031, and API contract 2.13.0.
+- Exact-SHA CI [47011045171](https://github.com/moldovancsaba/habi/actions/runs/47011045171) passed for `cd394041f49c36d7771e4ba67427606f6d9c7d01`; Production deployment [`dpl_Cwsrw9wVzMch9RCXb6n5xaQsCyHw`](https://vercel.com/narimato/habi/dpl_Cwsrw9wVzMch9RCXb6n5xaQsCyHw) is READY. Health/readiness returned 200 and anonymous KIDEX access returned 401.
+- The authenticated Admin idempotent database update reported completion and preserved existing policy references; the UI does not expose exact `_habi_migrations` checksum receipts. The Conductor survey-management capability write was attempted but returned MongoDB validation error 121 and did not persist; all KIDEX capabilities remain disabled. No survey, athlete, attempt, answer or result data was changed.
+- No local test suites were run and no PR was opened. Remote CI ran the repository's configured checks. Owner/legal approvals, safe actor fixture, operational recovery settings and full authenticated persona acceptance remain open.
+
 ## 0.2.50 — 2026-12-03
 
 - Deliver issue #620: append-only completion, review, publication and withdrawal events keyed to exact result revisions; bounded rationale capture; explicit parent/coach audience; and immediate withdrawal from family projections.

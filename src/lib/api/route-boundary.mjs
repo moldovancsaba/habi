@@ -63,6 +63,40 @@ export function describeFailure(error) {
   const frame = stack
     .map((line) => FRAME_PATTERN.exec(line))
     .find((match) => match !== null);
+  const validationDetails = [];
+  const visitValidationRules = (details, depth = 0) => {
+    if (!details || typeof details !== "object" || depth > 3) return;
+    const schemaPath = details.schemaPath;
+    const propertyName = details.propertyName;
+    const operatorName = details.operatorName;
+    if (
+      [schemaPath, propertyName, operatorName].some(
+        (value) => typeof value === "string" && value.length <= 160,
+      )
+    ) {
+      validationDetails.push({
+        ...(typeof schemaPath === "string" && schemaPath.length <= 160
+          ? { schemaPath }
+          : {}),
+        ...(typeof propertyName === "string" && propertyName.length <= 160
+          ? { propertyName }
+          : {}),
+        ...(typeof operatorName === "string" && operatorName.length <= 160
+          ? { operatorName }
+          : {}),
+      });
+    }
+    if (Array.isArray(details.schemaRulesNotSatisfied))
+      for (const rule of details.schemaRulesNotSatisfied.slice(0, 12))
+        visitValidationRules(rule, depth + 1);
+    if (Array.isArray(details.propertiesNotSatisfied))
+      for (const property of details.propertiesNotSatisfied.slice(0, 12))
+        visitValidationRules(property, depth + 1);
+    if (Array.isArray(details.details))
+      for (const child of details.details.slice(0, 12))
+        visitValidationRules(child, depth + 1);
+  };
+  visitValidationRules(error?.errInfo?.details);
   return {
     name: matches(NAME_PATTERN, name) ? name : "Unknown",
     code:
@@ -74,6 +108,10 @@ export function describeFailure(error) {
       : null,
     labels: labels.filter((label) => matches(NAME_PATTERN, label)).slice(0, 4),
     site: frame ? `${frame[1]} ${frame[2]}`.trim().slice(0, 240) : null,
+    ...(validationDetails.length ? { validationDetails } : {}),
+    ...(matches(NAME_PATTERN, error?.failureStage)
+      ? { failureStage: error.failureStage }
+      : {}),
   };
 }
 

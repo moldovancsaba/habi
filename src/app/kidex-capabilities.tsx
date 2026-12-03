@@ -65,9 +65,9 @@ export default function KidexCapabilities() {
   const [notice, setNotice] = useState("");
   const [pending, setPending] = useState<Capability | null>(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (options?: { preserveError?: boolean }) => {
     setLoading(true);
-    setError("");
+    if (!options?.preserveError) setError("");
     try {
       const current = await responseJson<Registry>(
         await fetch("/api/v1/conductor/capabilities", {
@@ -140,7 +140,9 @@ export default function KidexCapabilities() {
           : "A módosítás eredménye nem biztos. Frissítsd az állapotot az újrapróbálkozás előtt.",
       );
       setPending(null);
-      await load();
+      // Reconcile the displayed value with the server, but keep the mutation
+      // failure visible after the refresh finishes.
+      await load({ preserveError: true });
     } finally {
       setBusy(false);
     }
