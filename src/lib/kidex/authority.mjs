@@ -104,7 +104,18 @@ export async function requireKidexAssignmentStore(db) {
     requireKidexSurveyTemplateStore(db),
   ]);
   const migration = migrationChecksums["026-kidex-assignment-expiration"];
-  const [applied, assignments, attempts] = await Promise.all([
+  const lifecycleMigration =
+    migrationChecksums["030-kidex-result-lifecycle-events"];
+  const qualityMigration =
+    migrationChecksums["029-kidex-result-quality-snapshots"];
+  const [
+    applied,
+    assignments,
+    attempts,
+    qualityApplied,
+    lifecycleApplied,
+    events,
+  ] = await Promise.all([
     db.collection("_habi_migrations").findOne({
       _id: "026-kidex-assignment-expiration",
       checksum: migration?.checksum,
@@ -118,8 +129,27 @@ export async function requireKidexAssignmentStore(db) {
     db
       .listCollections({ name: "habi_kidex_attempts" }, { nameOnly: true })
       .hasNext(),
+    db.collection("_habi_migrations").findOne({
+      _id: "029-kidex-result-quality-snapshots",
+      checksum: qualityMigration?.checksum,
+    }),
+    db.collection("_habi_migrations").findOne({
+      _id: "030-kidex-result-lifecycle-events",
+      checksum: lifecycleMigration?.checksum,
+    }),
+    db
+      .listCollections({ name: "habi_kidex_result_events" }, { nameOnly: true })
+      .hasNext(),
   ]);
-  if (!migration || !applied || !assignments || !attempts)
+  if (
+    !migration ||
+    !applied ||
+    !qualityApplied ||
+    !lifecycleApplied ||
+    !assignments ||
+    !attempts ||
+    !events
+  )
     throw new HabiApiError("DEPENDENCY_UNAVAILABLE");
 }
 

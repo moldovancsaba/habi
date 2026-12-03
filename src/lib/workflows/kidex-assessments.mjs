@@ -124,6 +124,38 @@ async function audit(
   await db.collection("audit").insertOne(doc, { session });
 }
 
+async function recordResultLifecycleEvent(
+  db,
+  attempt,
+  {
+    actorIdentityHash,
+    action,
+    revision,
+    occurredAt,
+    rationale = null,
+    visibility = "private",
+  },
+  session,
+) {
+  const id = randomBytes(24).toString("hex");
+  await db.collection("habi_kidex_result_events").insertOne(
+    {
+      _id: id,
+      id,
+      tenantId: attempt.tenantId,
+      resultId: attempt.id,
+      revision,
+      actorIdentityHash,
+      action,
+      rationale,
+      occurredAt,
+      visibility,
+      retentionPolicyId: attempt.retentionPolicyId,
+    },
+    { session },
+  );
+}
+
 export async function listAssignedKidexAssessments({
   db,
   identityHash,
@@ -550,6 +582,17 @@ export async function completeAssignedKidexAttempt({
       );
       if (updated.modifiedCount !== 1)
         throw new HabiApiError("REVISION_CONFLICT");
+      await recordResultLifecycleEvent(
+        tx,
+        prior,
+        {
+          actorIdentityHash: identityHash,
+          action: "completed",
+          revision,
+          occurredAt: at,
+        },
+        session,
+      );
       await audit(
         tx,
         {
@@ -661,6 +704,12 @@ export async function readAssignedKidexAttempt({
     now,
   );
   const content = await publishedContent(db, assignment);
+  const lifecycleEvents = await db
+    .collection("habi_kidex_result_events")
+    .find({ resultId: attemptId })
+    .sort({ revision: 1 })
+    .limit(200)
+    .toArray();
   return {
     attempt: attemptDto(attempt),
     content,
@@ -669,6 +718,23 @@ export async function readAssignedKidexAttempt({
         ? (attempt.resultSnapshot?.score ?? score(content, attempt.answers))
         : null,
     resultSnapshot: attempt.resultSnapshot ?? null,
+    lifecycleEvents: lifecycleEvents.map(
+      ({
+        revision,
+        actorIdentityHash,
+        action,
+        rationale,
+        occurredAt,
+        visibility,
+      }) => ({
+        revision,
+        actorIdentityHash,
+        action,
+        rationale,
+        occurredAt,
+        visibility,
+      }),
+    ),
   };
 }
 
@@ -691,10 +757,14 @@ export async function reviewAssignedKidexResult({
     !input ||
     typeof input !== "object" ||
     Array.isArray(input) ||
-    Object.keys(input).sort().join(",") !== "decision,expectedRevision" ||
+    Object.keys(input).sort().join(",") !==
+      "decision,expectedRevision,rationale" ||
     !Number.isSafeInteger(input.expectedRevision) ||
     input.expectedRevision < 1 ||
-    !["approved", "rejected", "needs_revision"].includes(input.decision)
+    !["approved", "rejected", "needs_revision"].includes(input.decision) ||
+    typeof input.rationale !== "string" ||
+    input.rationale.trim().length < 1 ||
+    input.rationale.length > 1000
   )
     invalid();
   const key = request.headers.get("idempotency-key");
@@ -761,6 +831,18 @@ export async function reviewAssignedKidexResult({
       );
       if (updated.modifiedCount !== 1)
         throw new HabiApiError("REVISION_CONFLICT");
+      await recordResultLifecycleEvent(
+        tx,
+        prior,
+        {
+          actorIdentityHash: identityHash,
+          action: input.decision,
+          rationale: input.rationale.trim(),
+          revision,
+          occurredAt: at,
+        },
+        session,
+      );
       await audit(
         tx,
         {
@@ -804,9 +886,10 @@ export async function publishAssignedKidexResult({
     !input ||
     typeof input !== "object" ||
     Array.isArray(input) ||
-    Object.keys(input).join(",") !== "expectedRevision" ||
+    Object.keys(input).sort().join(",") !== "expectedRevision,visibility" ||
     !Number.isSafeInteger(input.expectedRevision) ||
-    input.expectedRevision < 1
+    input.expectedRevision < 1 ||
+    input.visibility !== "parents_and_coaches"
   )
     invalid();
   const key = request.headers.get("idempotency-key");
@@ -868,6 +951,18 @@ export async function publishAssignedKidexResult({
       );
       if (updated.modifiedCount !== 1)
         throw new HabiApiError("REVISION_CONFLICT");
+      await recordResultLifecycleEvent(
+        tx,
+        prior,
+        {
+          actorIdentityHash: identityHash,
+          action: "published",
+          revision,
+          occurredAt: at,
+          visibility: input.visibility,
+        },
+        session,
+      );
       await audit(
         tx,
         {
@@ -888,6 +983,154 @@ export async function publishAssignedKidexResult({
   return {
     status: receipt.status,
     ...(await readAssignedKidexAttempt({ db, identityHash, attemptId, now })),
+    replayed: receipt.replayed,
+  };
+}
+
+export async function withdrawAssignedKidexResult({
+  request,
+  client,
+  db,
+  identityHash,
+  requestId,
+  attemptId,
+  now = new Date(),
+}) {
+  let input;
+  try {
+    input = await request.json();
+  } catch {
+    invalid();
+  }
+  if (
+    !input ||
+    typeof input !== "object" ||
+    Array.isArray(input) ||
+    Object.keys(input).sort().join(",") !== "expectedRevision,reason" ||
+    !Number.isSafeInteger(input.expectedRevision) ||
+    input.expectedRevision < 1 ||
+    typeof input.reason !== "string" ||
+    input.reason.trim().length < 1 ||
+    input.reason.length > 1000
+  )
+    invalid();
+  const key = request.headers.get("idempotency-key");
+  if (!key || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(key)) invalid();
+  const current = await db
+    .collection("habi_kidex_attempts")
+    .findOne({ id: attemptId, conductorIdentityHash: identityHash });
+  if (!current) throw new HabiApiError("NOT_FOUND");
+  const receipt = await runIdempotentCommand({
+    client,
+    db,
+    tenantId: current.tenantId,
+    retentionPolicyId: current.retentionPolicyId,
+    actorOrClientId: identityHash,
+    actorRole: "kidex_conductor",
+    method: request.method,
+    path: new URL(request.url).pathname,
+    key,
+    body: input,
+    now: () => now,
+    async execute({ db: tx, session }) {
+      const prior = await tx.collection("habi_kidex_attempts").findOne(
+        {
+          id: attemptId,
+          conductorIdentityHash: identityHash,
+          status: "completed",
+          resultStatus: "published",
+        },
+        { session },
+      );
+      if (!prior || prior.revision !== input.expectedRevision)
+        throw new HabiApiError(prior ? "REVISION_CONFLICT" : "NOT_FOUND");
+      // A revoked/expired assignment must not prevent the original Conductor
+      // from removing an already published result from family projections.
+      const at = now.toISOString();
+      const revision = prior.revision + 1;
+      const updated = await tx.collection("habi_kidex_attempts").updateOne(
+        {
+          id: attemptId,
+          revision: prior.revision,
+          resultStatus: "published",
+        },
+        {
+          $set: {
+            resultStatus: "withdrawn",
+            publishedAt: null,
+            publishedByIdentityHash: null,
+            reviewedAt: at,
+            reviewedByIdentityHash: identityHash,
+            updatedAt: at,
+            revision,
+          },
+        },
+        { session },
+      );
+      if (updated.modifiedCount !== 1)
+        throw new HabiApiError("REVISION_CONFLICT");
+      await recordResultLifecycleEvent(
+        tx,
+        prior,
+        {
+          actorIdentityHash: identityHash,
+          action: "withdrawn",
+          rationale: input.reason.trim(),
+          revision,
+          occurredAt: at,
+        },
+        session,
+      );
+      await audit(
+        tx,
+        {
+          identityHash,
+          tenantId: prior.tenantId,
+          retentionPolicyId: prior.retentionPolicyId,
+        },
+        attemptId,
+        revision,
+        requestId,
+        "kidex.result.withdraw",
+        at,
+        session,
+      );
+      return { status: 200, resultRef: { id: attemptId, revision } };
+    },
+  });
+  const attempt = await db.collection("habi_kidex_attempts").findOne({
+    id: attemptId,
+    conductorIdentityHash: identityHash,
+  });
+  if (!attempt) throw new HabiApiError("NOT_FOUND");
+  const lifecycleEvents = await db
+    .collection("habi_kidex_result_events")
+    .find({ resultId: attemptId })
+    .sort({ revision: 1 })
+    .limit(200)
+    .toArray();
+  return {
+    status: receipt.status,
+    attempt: attemptDto(attempt),
+    content: null,
+    score: attempt.resultSnapshot?.score ?? null,
+    lifecycleEvents: lifecycleEvents.map(
+      ({
+        revision,
+        actorIdentityHash,
+        action,
+        rationale,
+        occurredAt,
+        visibility,
+      }) => ({
+        revision,
+        actorIdentityHash,
+        action,
+        rationale,
+        occurredAt,
+        visibility,
+      }),
+    ),
     replayed: receipt.replayed,
   };
 }

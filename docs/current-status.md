@@ -1,10 +1,14 @@
-## In-progress source work · KIDEX result snapshots · 2026-12-03
+## In-progress source work · KIDEX result lifecycle · 2026-12-03
 
-The working tree adds the #619 immutable result/quality snapshot path, optional GDS confidence capture for rating responses, API contract 2.11.0, and additive migration 029. It is not committed, deployed, or accepted. No local test suites were run. The snapshot explicitly records missing observer/evidence inputs and null consent; this does not establish source parity or family publication eligibility. Owner/legal artifacts, migration receipt visibility, and KIDEX capability authorization remain unresolved.
+The working tree adds append-only completion/review/publication/withdrawal events, rationale capture, exact-revision withdrawal, API contract 2.12.0 and migration 030 for issue #620. It is not committed, deployed or accepted. No local test suites were run. The review/publish/withdraw handlers now require migrations 029 and 030 and return dependency-unavailable until both checksummed ledger records and collections are present. Publication still fails closed without an approved consent snapshot. No KIDEX capability was enabled.
 
-## Current Production release · v0.2.48 · 2026-12-03
+## Current Production deployment · source v0.2.49 · 2026-12-03
 
-Source `7ad9c07af80f945c4c2bbb068605825d2715dada` passed [GitHub CI 46994984696](https://github.com/moldovancsaba/habi/actions/runs/46994984696) and is live in READY Vercel deployment [`dpl_4UvNFJkubus3jSoputSMnBGpR4MF`](https://vercel.com/narimato/habi/dpl_4UvNFJkubus3jSoputSMnBGpR4MF) at https://habi-dqudsw0e8-narimato.vercel.app. All production aliases are assigned; `/api/health` and `/api/ready` returned 200 and anonymous `/api/kidex/access` returned 401. Culture Pulse compatibility now has aggregate-only persistence, one-use links, threshold suppression and GDS Conductor/respondent surfaces. Authenticated Admin reported the database update completed and existing policy references were preserved; the Admin screen does not expose migration ledger checksums. The global culture capability remains disabled, and controller/retention/instrument approvals remain unapproved, so no Production launch can be created or answered. No capability settings or athlete/survey data changed. See [v0.2.48 release record](releases/v0.2.48.md).
+Source `1179064e19690dba73964b51b3ae5b70ab1b1847` passed [GitHub CI 47003583463](https://github.com/moldovancsaba/habi/actions/runs/47003583463) and is live in READY Vercel deployment [`dpl_Fqks9isfVxxMExTsZjYgJP5WuXnp`](https://vercel.com/narimato/habi/dpl_Fqks9isfVxxMExTsZjYgJP5WuXnp). `https://habigoal.com/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. The in-app Admin is currently showing the SSO login form, so migration 029 has no confirmed Admin completion evidence. KIDEX capabilities remain disabled. GitHub Release [v0.2.49](https://github.com/moldovancsaba/habi/releases/tag/v0.2.49) now tags the deployed source commit; the previous tagged release was v0.2.48.
+
+## Project 14 delivery focus · #620
+
+Issue #620 remains `status:partial`. The current source supports revision-fenced review and publication and private family/coach projections; this working change adds lifecycle history, review/withdrawal rationale and withdrawal. Acceptance still requires remote CI, migrations 029/030 applied, and documented lifecycle/operational evidence. Parent/coach publication remains blocked until approved consent and controller/retention policies exist. No actor, policy, instrument or SSO mapping will be inferred.
 
 ## Previous Production release · v0.2.46 · 2026-12-02
 

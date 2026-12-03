@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "apiVersion": "2.11.0",
+  "apiVersion": "2.12.0",
   "baseline": "673d6c7",
   "operations": [
     {
@@ -1084,7 +1084,7 @@
       "path": "/api/kidex/attempts/{id}/review",
       "state": "implemented",
       "reason": "Completed result review is separate from publication and requires the exact active assignment and revision.",
-      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/619"
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/620"
     },
     {
       "operationId": "post_kidex_attempts_id_publish",
@@ -1092,7 +1092,7 @@
       "path": "/api/kidex/attempts/{id}/publish",
       "state": "implemented",
       "reason": "Only approved result revisions can be published; family and coach reads filter to published results.",
-      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/619"
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/620"
     },
     {
       "operationId": "get_v1_conductor_capabilities",
@@ -1133,6 +1133,14 @@
       "state": "implemented",
       "reason": "Anonymous respondent flow sends one-time tokens in request bodies and persists aggregate values only.",
       "ownerIssue": "https://github.com/moldovancsaba/habi/issues/624"
+    },
+    {
+      "operationId": "post_kidex_attempts_id_withdraw",
+      "method": "POST",
+      "path": "/api/kidex/attempts/{id}/withdraw",
+      "state": "implemented",
+      "reason": "An authorized Conductor withdraws the exact active published revision; public projections stop returning it immediately and the action is retained in immutable lifecycle history.",
+      "ownerIssue": "https://github.com/moldovancsaba/habi/issues/620"
     }
   ]
 }

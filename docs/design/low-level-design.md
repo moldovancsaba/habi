@@ -1,12 +1,16 @@
 # Habi / KIDEX low-level design (LLD)
 
+## KIDEX result lifecycle events · source work for v0.2.50
+
+Collection `habi_kidex_result_events` uses schema migration `030-kidex-result-lifecycle-events`. Each immutable row has a random 48-hex ID, tenant/result references, resulting integer revision, actor identity hash, action, bounded rationale or null, ISO timestamp, visibility, and the attempt's retention-policy reference. Unique indexes enforce event ID and result/revision uniqueness. Review, publish and withdraw commands require `Idempotency-Key` and `expectedRevision`; the command transaction updates the attempt projection, appends the event, and adds a general audit record. Review requires `decision` and a 1–1,000 character rationale. Publish accepts only `parents_and_coaches` visibility and still requires approved consent and eligible quality. Withdraw accepts a reason, changes the projection to `withdrawn`, clears published actor/time fields, and is allowed to the original assigned Conductor with the current system review capability even if the athlete assignment has since expired or been revoked, to support prompt removal. Parent/coach list queries filter `resultStatus: published`; cache headers remain private/no-store. API routes require exact checksummed migrations 029 and 030 and event collection presence or return `DEPENDENCY_UNAVAILABLE`. Rollback disables the KIDEX capability and preserves event history; it does not drop the collection or restore a withdrawn projection.
+
 ## Original KIDEX instrument publication guard
 
 `src/lib/kidex/instruments.mjs` validates source manifests independently from `src/lib/content/kidex-instrument-governance-v1.json`. The catalog DTO adds `publicationStatus` and stable `publicationBlockers` while digest calculation remains over the immutable source object only. `normalizeKidexSurveyContent(input, {publish:true})` checks both an explicit source reference and source item identity when provenance was removed; unapproved sources raise `INSTRUMENT_APPROVAL_REQUIRED` (HTTP 409). Draft normalization uses `publish:false` and remains available. On update, `src/lib/workflows/kidex-surveys.mjs` preserves a source reference from the persisted draft and rejects replacing it; callers cannot clear that lineage through an update payload. The UI displays blocker codes in a GDS `StateBlock` and maps the error to actionable Hungarian text.
 
 Governance record schema: each gate is `unverified` with null evidence fields, or `approved` with non-empty `evidenceRef`, `approvedBy`, `scope`, and parseable `approvedAt`. A malformed/missing registry causes dependency failure at startup. Approval changes are reviewed source changes with linked evidence; they must never be guessed from imported KIDEX content. Existing instrument digest and version remain stable when governance metadata changes.
 
-**Version:** Production v0.2.48 (`7ad9c07af80f945c4c2bbb068605825d2715dada`)
+**Version:** Production source v0.2.49 (`1179064e19690dba73964b51b3ae5b70ab1b1847`). Migration 029 has no confirmed Admin ledger evidence; KIDEX capabilities remain disabled.
 **Reviewed:** 2026-12-02  
 **Implementation:** `src/lib/kidex`, `src/lib/workflows/kidex-*`, `src/app/api/kidex`, `src/app/api/v1/players/[playerId]/kidex-*`, `src/app/kidex-surveys.tsx`, `src/app/coach-kidex-assignments.tsx`, `src/app/kidex-results.tsx`.
 

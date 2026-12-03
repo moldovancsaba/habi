@@ -102,7 +102,7 @@
         "role": "kidex_conductor",
         "function": "conductor.culture_pulse",
         "initial": "disabled"
-  }
+      }
     ],
     "states": ["enabled", "disabled"],
     "updateConcurrency": "compare-and-set expected revision; conflicts return stable conflict reason"
@@ -299,19 +299,32 @@
         "from": "pending_review",
         "to": "approved",
         "actor": "assigned_assessor",
-        "requires": ["active_kidex_conductor_grant", "coach_created_active_assignment", "quality_gates_passed", "exact_result_revision"]
+        "requires": [
+          "active_kidex_conductor_grant",
+          "coach_created_active_assignment",
+          "quality_gates_passed",
+          "exact_result_revision"
+        ]
       },
       {
         "from": "pending_review",
         "to": "rejected",
         "actor": "assigned_assessor",
-        "requires": ["active_kidex_conductor_grant", "coach_created_active_assignment", "reason_code"]
+        "requires": [
+          "active_kidex_conductor_grant",
+          "coach_created_active_assignment",
+          "reason_code"
+        ]
       },
       {
         "from": "pending_review",
         "to": "needs_revision",
         "actor": "assigned_assessor",
-        "requires": ["active_kidex_conductor_grant", "coach_created_active_assignment", "reason_code"]
+        "requires": [
+          "active_kidex_conductor_grant",
+          "coach_created_active_assignment",
+          "reason_code"
+        ]
       }
     ],
     "resultPublication": [
@@ -331,7 +344,11 @@
         "from": "published",
         "to": "withdrawn",
         "actor": "assigned_assessor",
-        "requires": ["active_kidex_conductor_grant", "coach_created_active_assignment", "reason_code"],
+        "requires": [
+          "active_kidex_conductor_grant",
+          "original_attempt_conductor",
+          "reason_code"
+        ],
         "history": "retained"
       }
     ]
@@ -472,8 +489,15 @@
     ]
   },
   "api": {
-    "introduced": false,
-    "rule": "later API issues define routes and schemas; no competing endpoints are created by this contract"
+    "introduced": true,
+    "contract": "contracts/api.json",
+    "version": "2.12.0",
+    "operations": [
+      "POST /api/kidex/attempts/{id}/review",
+      "POST /api/kidex/attempts/{id}/publish",
+      "POST /api/kidex/attempts/{id}/withdraw"
+    ],
+    "rule": "all mutations require same-origin authorization, idempotency key and exact expected revision"
   },
   "operational": {
     "errorStates": [
@@ -505,5 +529,31 @@
       "respondent identity for culture pulse"
     ]
   },
-  "rollback": "disable KIDEX capabilities globally, preserve Habigoal daily functions, answer/result history and audit events; migrations are additive and forward-compatible; no destructive rollback"
+  "rollback": "disable KIDEX capabilities globally, preserve Habigoal daily functions, answer/result history and audit events; migrations are additive and forward-compatible; no destructive rollback",
+  "lifecycleEvents": {
+    "collection": "habi_kidex_result_events",
+    "appendOnly": true,
+    "uniqueKey": ["resultId", "revision"],
+    "actions": [
+      "completed",
+      "approved",
+      "rejected",
+      "needs_revision",
+      "published",
+      "withdrawn"
+    ],
+    "requiredFields": [
+      "tenantId",
+      "resultId",
+      "revision",
+      "actorIdentityHash",
+      "action",
+      "occurredAt",
+      "visibility",
+      "retentionPolicyId"
+    ],
+    "rationale": "review and withdrawal rationale are required, trimmed, and limited to 1000 characters",
+    "transaction": "update current attempt projection, append lifecycle event and write general audit event atomically",
+    "withdrawal": "the original assigned Conductor with active system review capability may withdraw an already-published attempt after assignment expiration or revocation; public reads immediately exclude it"
+  }
 }

@@ -5,6 +5,11 @@
  * source path at runtime, where Next's traced deployment assets are renamed.
  */
 export const migrationChecksums = Object.freeze({
+  "030-kidex-result-lifecycle-events": Object.freeze({
+    file: "030-kidex-result-lifecycle-events.mjs",
+    checksum:
+      "54c06e4c60541892e431f6623f5f63aa7b1a7d5c9f90fa3166c4ec870e961663",
+  }),
   "029-kidex-result-quality-snapshots": Object.freeze({
     file: "029-kidex-result-quality-snapshots.mjs",
     checksum:

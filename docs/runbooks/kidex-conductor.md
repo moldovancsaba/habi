@@ -1,7 +1,8 @@
 # KIDEX Conductor operations
 
-**Reviewed:** 2026-12-02  
-**Production source:** Habi v0.2.46, `86809321be4fc36f60d20e9c24fe8ce4988d6e65`  
+**Reviewed:** 2026-12-03
+
+**Production source:** Habi v0.2.49, `1179064e19690dba73964b51b3ae5b70ab1b1847` (migration 029 ledger receipt unconfirmed)
 **Runtime:** [habigoal.com](https://habigoal.com)  
 **UI standard:** [General Design System issue 81](https://github.com/sovereignsquad/general-design-system/issues/81)  
 **Source of truth:** [current Production status](../current-status.md), [KIDEX integration contract](../contracts/kidex-integration-v1.md), and the code/contracts linked from the [LLD](../design/low-level-design.md).
@@ -24,7 +25,7 @@ There are no group/team capability overrides. Role/function settings apply globa
 
 ## Production state and safe activation sequence
 
-All KIDEX capabilities are disabled in Production. The v0.2.46 survey catalogue, API error states and rights guard are shipped, but the disabled capability intentionally prevents survey operations. An operator must not change capability state while the approved owner instruction is absent.
+All KIDEX capabilities are disabled in Production. Survey authoring, assignments, attempt capture, and result snapshot code have shipped, but capability and policy gates intentionally prevent operational activation. Migration 029 has no confirmed Admin ledger receipt. An operator must not change capability state while the approved owner instruction is absent.
 
 The original Rapid 12 and Full 50 content is immutable and digest-pinned. Their governance registry currently records all four gates as `unverified` for each source: usage rights, intended population, consent basis, and frozen scoring parity. Draft copies can be edited. The API rejects review submission and publication with `INSTRUMENT_APPROVAL_REQUIRED` (409) until every gate has evidence reference, approver, timestamp and scope. No rights, legal, clinical, consent or scoring approval is implied by content matching or successful CI.
 
@@ -47,7 +48,7 @@ Do not invent or infer these values. No existing athlete data is needed to exerc
 3. An original sourced instrument remains blocked from review submission and publication until all four instrument governance gates are approved with evidence. Editing the draft does not grant approval.
 4. A published survey version is immutable. The active coach selects the athlete, published survey version, authorized Conductor and expiry when assigning an assessment. The assignment can be revoked; existing attempts/history are retained.
 5. The assigned Conductor completes one item at a time. Progress and answers are server-saved and revision-fenced. Resume the exact attempt after reload. A completed attempt enters pending review.
-6. The Conductor reviews an eligible completed result. Result publication is a separate action and only then creates a family/coach result projection within their existing linked-player scope.
+6. The Conductor reviews an eligible completed result and records a bounded rationale. Publication is a separate action; it requires an approved consent snapshot and eligible quality. Published results can be withdrawn with a recorded reason. Withdrawal removes them immediately from parent/coach projections.
 
 The above runtime workflow is present in Habi source. Production feature switches remain off, so the complete signed-in workflow is not yet available for operational use.
 
@@ -59,6 +60,8 @@ The above runtime workflow is present in Habi source. Production feature switche
 | `ACCESS_DENIED` | Check the active Conductor grant. Athlete-specific actions also require a current coach-authorized assignment. |
 | `CAPABILITY_DISABLED` | Stop the operation. Ask the accountable owner to authorize the global role/function switch; navigation does not activate it. |
 | `INSTRUMENT_APPROVAL_REQUIRED` | Keep the survey as a draft. Obtain and record all required evidence; do not bypass by clearing source metadata. |
+| `CONSENT_REQUIRED` | Do not publish the athlete result. Obtain approved consent basis and capture it through the authorized product flow. |
+| `QUALITY_REVIEW_REQUIRED` | Do not publish. Resolve the visible quality blockers and review the exact result revision. |
 | `REVISION_CONFLICT` | Reload the latest survey/attempt and inspect the server state before repeating an action. |
 | Network timeout or unknown save result | Reconcile the current server revision/attempt first. Retry only with the same idempotency key while the prior outcome is unresolved. Never create a second attempt to work around an uncertain response. |
 | `DEPENDENCY_UNAVAILABLE` | Preserve the draft/attempt, record request ID and deployment ID, and retry after the dependency recovers. Do not copy child answers into support logs. |
@@ -78,3 +81,7 @@ The Culture Pulse compatibility source for #624 adds anonymous one-use links and
 ## Documentation freshness checklist
 
 Before a release, update the release version, exact source SHA, CI run, deployment ID, alias/health results and changed limitations in the README, current-status, deployment, verification, release notes, requirements, architecture, HLD, LLD and this runbook. Confirm each claimed workflow exists in the tagged source and is actually enabled in Production. Check that the GDS package baseline and canonical issue 81 link are current. Keep source implementation, Production configuration and owner approvals as three separate facts.
+
+## Result lifecycle history and withdrawal · source work for v0.2.50
+
+Migration 030 provisions the immutable `habi_kidex_result_events` collection with a unique result/revision key. Completion, review decision, publication and withdrawal are appended in the same transaction as the attempt projection and general audit record. Conductors can inspect the event timeline for their assigned attempt. Review and withdrawal rationale are limited to 1,000 characters and remain visible only through the private Conductor attempt API. Publish identifies the `parents_and_coaches` audience and remains blocked until consent and quality gates pass. Withdrawal remains available to the original Conductor with the active system review capability even after assignment expiry/revocation, so an already-published result can be removed; the mutation response does not require the assignment to remain active. Runtime KIDEX attempt routes require exact checksummed migrations 029 and 030 and fail closed until both collections/ledger records are present. No local test suite has been run for this source change; exact-SHA remote CI is pending.

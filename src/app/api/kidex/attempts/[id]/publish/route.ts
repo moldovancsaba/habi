@@ -34,6 +34,7 @@ export async function POST(
           attempt: result.attempt,
           content: result.content,
           score: result.score,
+          lifecycleEvents: result.lifecycleEvents,
         },
         {
           status: result.status,

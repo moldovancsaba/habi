@@ -1,3 +1,7 @@
+## Habi v0.2.49 · KIDEX quality snapshots · Production · 2026-12-03
+
+Exact-SHA CI [47003583463](https://github.com/moldovancsaba/habi/actions/runs/47003583463) passed for `1179064e19690dba73964b51b3ae5b70ab1b1847`. Production deployment [`dpl_Fqks9isfVxxMExTsZjYgJP5WuXnp`](https://vercel.com/narimato/habi/dpl_Fqks9isfVxxMExTsZjYgJP5WuXnp) is READY. Direct production requests returned health 200, readiness 200, and anonymous KIDEX access 401. These checks do not verify migration 029's ledger receipt or an authenticated KIDEX result journey. No KIDEX capability was enabled; no local test suite was run.
+
 ## Habi v0.2.48 · KIDEX Culture Pulse · Production · 2026-12-03
 
 Source `7ad9c07af80f945c4c2bbb068605825d2715dada` passed exact-SHA CI [46994984696](https://github.com/moldovancsaba/habi/actions/runs/46994984696). Guarded deployment [`dpl_4UvNFJkubus3jSoputSMnBGpR4MF`](https://vercel.com/narimato/habi/dpl_4UvNFJkubus3jSoputSMnBGpR4MF) is READY at `https://habi-dqudsw0e8-narimato.vercel.app`; `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com` are assigned. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. Authenticated Admin reported database update complete and existing policy references preserved, but does not show the exact migration ledger checksum. Culture Pulse remains unavailable because the global capability is off and its policy/instrument approvals are not approved. No capability settings or athlete/survey data changed.

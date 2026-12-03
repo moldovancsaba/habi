@@ -58,6 +58,7 @@ export const INTERNAL_RUNTIME_COLLECTIONS = Object.freeze([
   "habi_kidex_survey_templates",
   "habi_kidex_conductor_assignments",
   "habi_kidex_attempts",
+  "habi_kidex_result_events",
   "habi_kidex_culture_pulses",
   "habi_kidex_culture_pulse_tokens",
 ]);
@@ -77,6 +78,7 @@ export const COLLECTION_SCHEMA = Object.freeze({
   habi_kidex_survey_templates: null,
   habi_kidex_conductor_assignments: null,
   habi_kidex_attempts: null,
+  habi_kidex_result_events: null,
   habi_kidex_culture_pulses: null,
   habi_kidex_culture_pulse_tokens: null,
   habi_experience_drafts: "ExperienceDraft",

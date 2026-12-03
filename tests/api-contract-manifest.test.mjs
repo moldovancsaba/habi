@@ -56,6 +56,7 @@ test("API contract and response schemas are pinned to their canonical versions",
   assert.ok(api.paths["/api/kidex/attempts/{id}"].get);
   assert.ok(api.paths["/api/kidex/attempts/{id}/review"].post);
   assert.ok(api.paths["/api/kidex/attempts/{id}/publish"].post);
+  assert.ok(api.paths["/api/kidex/attempts/{id}/withdraw"].post);
   assert.ok(api.paths["/api/v1/players/{playerId}/kidex-results"].get);
   assert.ok(api.paths["/api/auth/legacy-handoff"].get);
   assert.ok(api.paths["/api/auth/legacy-handoff/accept"].post);

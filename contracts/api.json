@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Habi cloud API contract",
-    "version": "2.11.0",
+    "version": "2.12.0",
     "description": "Habi product API contract, maintained in the Habi repository. Relative same-origin servers; no deployment is implied."
   },
   "servers": [
@@ -15075,7 +15075,8 @@
                 "additionalProperties": false,
                 "required": [
                   "expectedRevision",
-                  "decision"
+                  "decision",
+                  "rationale"
                 ],
                 "properties": {
                   "expectedRevision": {
@@ -15089,6 +15090,11 @@
                       "rejected",
                       "needs_revision"
                     ]
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
                   }
                 }
               }
@@ -15162,12 +15168,102 @@
                 "type": "object",
                 "additionalProperties": false,
                 "required": [
-                  "expectedRevision"
+                  "expectedRevision",
+                  "visibility"
                 ],
                 "properties": {
                   "expectedRevision": {
                     "type": "integer",
                     "minimum": 1
+                  },
+                  "visibility": {
+                    "type": "string",
+                    "enum": ["parents_and_coaches"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{48}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ]
+      }
+    },
+    "/api/kidex/attempts/{id}/withdraw": {
+      "post": {
+        "operationId": "post_kidex_attempts_id_withdraw",
+        "description": "Withdraws an active published revision immediately from parent and coach projections while retaining immutable lifecycle history.",
+        "security": [
+          {
+            "ssoOwnerSessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated attempt lifecycle state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authenticated user session required"
+          },
+          "403": {
+            "description": "Role or assignment boundary denied"
+          },
+          "404": {
+            "description": "No matching authorized resource"
+          },
+          "409": {
+            "description": "Revision conflict or invalid lifecycle transition"
+          },
+          "503": {
+            "description": "Required schema migration or service unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expectedRevision",
+                  "reason"
+                ],
+                "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
                   }
                 }
               }

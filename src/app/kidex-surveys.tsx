@@ -83,6 +83,14 @@ const qualityReasonLabels: Record<string, string> = {
   missing_evidence: "Nincs csatolt bizonyíték.",
   large_domain_variance: "A területek pontszámai jelentősen eltérnek.",
 };
+const lifecycleActionLabels: Record<string, string> = {
+  completed: "beküldve ellenőrzésre",
+  approved: "jóváhagyva",
+  rejected: "elutasítva",
+  needs_revision: "javítás kérve",
+  published: "közzétéve",
+  withdrawn: "visszavonva",
+};
 type AssignedAssessment = {
   assignment: {
     id: string;
@@ -128,6 +136,13 @@ type Attempt = {
       }>;
     } | null;
   } | null;
+};
+type ResultLifecycleEvent = {
+  revision: number;
+  action: string;
+  rationale: string | null;
+  occurredAt: string;
+  visibility: "private" | "parents_and_coaches";
 };
 type Score = {
   domainAverages: Record<string, number | null>;
@@ -220,6 +235,10 @@ export default function KidexSurveys() {
   >(null);
   const [newSectionLabel, setNewSectionLabel] = useState("");
   const [activeScore, setActiveScore] = useState<Score | null>(null);
+  const [resultRationale, setResultRationale] = useState("");
+  const [activeLifecycleEvents, setActiveLifecycleEvents] = useState<
+    ResultLifecycleEvent[]
+  >([]);
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -404,6 +423,8 @@ export default function KidexSurveys() {
       await loadAssigned();
       setActiveAssessment(null);
       setActiveAttempt(null);
+      setResultRationale("");
+      setActiveLifecycleEvents([]);
       setActiveScore(null);
       setNotice(
         "A korábbi művelet rendezve. Nyisd meg újra a hozzárendelést a friss állapot folytatásához.",
@@ -457,6 +478,7 @@ export default function KidexSurveys() {
           attempt: Attempt;
           content: Content;
           score: Score;
+          lifecycleEvents: ResultLifecycleEvent[];
         }>(
           await fetch(`/api/kidex/attempts/${item.latestAttempt.id}`, {
             credentials: "same-origin",
@@ -473,6 +495,8 @@ export default function KidexSurveys() {
           },
         });
         setActiveAttempt(review.attempt);
+        setResultRationale("");
+        setActiveLifecycleEvents(review.lifecycleEvents ?? []);
         setActiveScore(review.score);
         await loadAssigned();
         return;
@@ -492,6 +516,8 @@ export default function KidexSurveys() {
       };
       setActiveAssessment(selected);
       setActiveAttempt(body.attempt);
+      setResultRationale("");
+      setActiveLifecycleEvents([]);
       setActiveScore(null);
       const firstUnanswered = body.content.items.findIndex(
         (surveyItem) =>
@@ -566,20 +592,22 @@ export default function KidexSurveys() {
   async function reviewResult(
     decision: "approved" | "rejected" | "needs_revision",
   ) {
-    if (!activeAttempt) return;
+    if (!activeAttempt || !resultRationale.trim()) return;
     setBusy(true);
     setError("");
     try {
-      const result = await attemptCommand<{ attempt: Attempt; score: Score }>(
-        `/api/kidex/attempts/${activeAttempt.id}/review`,
-        "POST",
-        {
-          expectedRevision: activeAttempt.revision,
-          decision,
-        },
-      );
+      const result = await attemptCommand<{
+        attempt: Attempt;
+        score: Score;
+        lifecycleEvents: ResultLifecycleEvent[];
+      }>(`/api/kidex/attempts/${activeAttempt.id}/review`, "POST", {
+        expectedRevision: activeAttempt.revision,
+        decision,
+        rationale: resultRationale.trim(),
+      });
       setActiveAttempt(result.attempt);
       setActiveScore(result.score);
+      setActiveLifecycleEvents(result.lifecycleEvents ?? []);
       await loadAssigned();
     } catch (reason) {
       setError(message(reason));
@@ -592,15 +620,45 @@ export default function KidexSurveys() {
     setBusy(true);
     setError("");
     try {
-      const result = await attemptCommand<{ attempt: Attempt; score: Score }>(
-        `/api/kidex/attempts/${activeAttempt.id}/publish`,
-        "POST",
-        { expectedRevision: activeAttempt.revision },
-      );
+      const result = await attemptCommand<{
+        attempt: Attempt;
+        score: Score;
+        lifecycleEvents: ResultLifecycleEvent[];
+      }>(`/api/kidex/attempts/${activeAttempt.id}/publish`, "POST", {
+        expectedRevision: activeAttempt.revision,
+        visibility: "parents_and_coaches",
+      });
       setActiveAttempt(result.attempt);
       setActiveScore(result.score);
+      setActiveLifecycleEvents(result.lifecycleEvents ?? []);
       setNotice(
         "Az eredmény közzétéve. Az arra jogosult szülők és edzők mostantól látják.",
+      );
+      await loadAssigned();
+    } catch (reason) {
+      setError(message(reason));
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function withdrawResult() {
+    if (!activeAttempt || !resultRationale.trim()) return;
+    setBusy(true);
+    setError("");
+    try {
+      const result = await attemptCommand<{
+        attempt: Attempt;
+        score: Score;
+        lifecycleEvents: ResultLifecycleEvent[];
+      }>(`/api/kidex/attempts/${activeAttempt.id}/withdraw`, "POST", {
+        expectedRevision: activeAttempt.revision,
+        reason: resultRationale.trim(),
+      });
+      setActiveAttempt(result.attempt);
+      setActiveScore(result.score);
+      setActiveLifecycleEvents(result.lifecycleEvents ?? []);
+      setNotice(
+        "Az eredmény hozzáférését visszavontuk a szülők és edzők elől.",
       );
       await loadAssigned();
     } catch (reason) {
@@ -914,30 +972,45 @@ export default function KidexSurveys() {
                   })}
                 </GdsStack>
                 {activeAttempt.resultStatus === "pending_review" && (
-                  <GdsInline gap="sm">
-                    <SemanticButton
-                      action="send"
-                      label="Eredmény jóváhagyása"
-                      disabled={
-                        busy ||
-                        activeAttempt.resultSnapshot?.quality?.state ===
-                          "insufficient"
+                  <GdsStack gap="sm">
+                    <GdsTextarea
+                      label="Ellenőrzési indoklás"
+                      maxLength={1000}
+                      value={resultRationale}
+                      onChange={(event) =>
+                        setResultRationale(event.currentTarget.value)
                       }
-                      onClick={() => void reviewResult("approved")}
                     />
-                    <SemanticButton
-                      action="edit"
-                      label="Javítás szükséges"
-                      disabled={busy}
-                      onClick={() => void reviewResult("needs_revision")}
-                    />
-                    <SemanticButton
-                      action="delete"
-                      label="Eredmény elutasítása"
-                      disabled={busy}
-                      onClick={() => void reviewResult("rejected")}
-                    />
-                  </GdsInline>
+                    <BodyText>
+                      Röviden rögzítsd, mi alapján döntöttél. Az indoklás a
+                      felülvizsgálati előzmény része.
+                    </BodyText>
+                    <GdsInline gap="sm">
+                      <SemanticButton
+                        action="send"
+                        label="Eredmény jóváhagyása"
+                        disabled={
+                          busy ||
+                          !resultRationale.trim() ||
+                          activeAttempt.resultSnapshot?.quality?.state ===
+                            "insufficient"
+                        }
+                        onClick={() => void reviewResult("approved")}
+                      />
+                      <SemanticButton
+                        action="edit"
+                        label="Javítás szükséges"
+                        disabled={busy || !resultRationale.trim()}
+                        onClick={() => void reviewResult("needs_revision")}
+                      />
+                      <SemanticButton
+                        action="delete"
+                        label="Eredmény elutasítása"
+                        disabled={busy || !resultRationale.trim()}
+                        onClick={() => void reviewResult("rejected")}
+                      />
+                    </GdsInline>
+                  </GdsStack>
                 )}
                 {activeAttempt.resultStatus === "approved" && (
                   <GdsStack gap="sm">
@@ -960,6 +1033,42 @@ export default function KidexSurveys() {
                       onClick={() => void publishResult()}
                     />
                   </GdsStack>
+                )}
+                {activeAttempt.resultStatus === "published" && (
+                  <GdsStack gap="sm">
+                    <GdsTextarea
+                      label="Visszavonás indoka"
+                      maxLength={1000}
+                      value={resultRationale}
+                      onChange={(event) =>
+                        setResultRationale(event.currentTarget.value)
+                      }
+                    />
+                    <BodyText>
+                      Visszavonás után az arra jogosult szülők és edzők többé
+                      nem látják ezt a változatot.
+                    </BodyText>
+                    <SemanticButton
+                      action="delete"
+                      label="Közzétett eredmény visszavonása"
+                      disabled={busy || !resultRationale.trim()}
+                      onClick={() => void withdrawResult()}
+                    />
+                  </GdsStack>
+                )}
+                {activeLifecycleEvents.length > 0 && (
+                  <SectionPanel title="Eredmény-előzmények">
+                    <GdsStack gap="xs">
+                      {activeLifecycleEvents.map((event) => (
+                        <BodyText key={`${event.revision}-${event.action}`}>
+                          {event.revision}. változat ·{" "}
+                          {lifecycleActionLabels[event.action] ?? event.action}{" "}
+                          · {new Date(event.occurredAt).toLocaleString("hu-HU")}
+                          {event.rationale ? ` · ${event.rationale}` : ""}
+                        </BodyText>
+                      ))}
+                    </GdsStack>
+                  </SectionPanel>
                 )}
               </GdsStack>
             ) : (
@@ -1146,6 +1255,8 @@ export default function KidexSurveys() {
                         onClick={() => {
                           setActiveAssessment(null);
                           setActiveAttempt(null);
+                          setResultRationale("");
+                          setActiveLifecycleEvents([]);
                         }}
                       />
                     </GdsInline>

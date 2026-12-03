@@ -23,6 +23,7 @@ import {
   listPublishedKidexResults,
   reviewAssignedKidexResult,
   publishAssignedKidexResult,
+  withdrawAssignedKidexResult,
 } from "../src/lib/workflows/kidex-assessments.mjs";
 import { collectCoachSources } from "../src/lib/workflows/coach-memory.mjs";
 import { verifyCoachSources } from "../src/lib/workflows/ai-coach.mjs";
@@ -302,7 +303,11 @@ test("coach assignment fences Conductor completion and exposes only completed at
       request: request(
         `/api/kidex/attempts/${completed.attempt.id}/review`,
         "POST",
-        { expectedRevision: completed.attempt.revision, decision: "approved" },
+        {
+          expectedRevision: completed.attempt.revision,
+          decision: "approved",
+          rationale: "Reviewed the completed assessment.",
+        },
         key("review"),
       ),
       client,
@@ -328,7 +333,10 @@ test("coach assignment fences Conductor completion and exposes only completed at
         request: request(
           `/api/kidex/attempts/${completed.attempt.id}/publish`,
           "POST",
-          { expectedRevision: reviewed.attempt.revision },
+          {
+            expectedRevision: reviewed.attempt.revision,
+            visibility: "parents_and_coaches",
+          },
           key("result-publish"),
         ),
         client,
@@ -423,6 +431,38 @@ test("coach assignment fences Conductor completion and exposes only completed at
         { id: completed.attempt.id, resultStatus: "approved" },
         { $set: { resultStatus: "published" } },
       );
+    const withdrawn = await withdrawAssignedKidexResult({
+      request: request(
+        `/api/kidex/attempts/${completed.attempt.id}/withdraw`,
+        "POST",
+        {
+          expectedRevision: publishedRevision,
+          reason: "The result was shared in error.",
+        },
+        key("result-withdraw"),
+      ),
+      client,
+      db,
+      identityHash: conductorHash,
+      requestId,
+      attemptId: completed.attempt.id,
+      now,
+    });
+    assert.equal(withdrawn.attempt.resultStatus, "withdrawn");
+    assert.equal(
+      (
+        await listPublishedKidexResults({
+          db,
+          principal: {
+            role: "parent",
+            playerId: "seed-player-001",
+            tenantId: "seed-tenant-a",
+          },
+          playerId: "seed-player-001",
+        })
+      ).items.length,
+      0,
+    );
     await coachCapability.updateOne(
       { _id: "coach.kidex_results" },
       { $set: { enabled: false } },

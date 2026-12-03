@@ -1,12 +1,23 @@
 # Habi change and release notes
 
-## Unreleased — KIDEX result-quality snapshots
+## Unreleased — KIDEX review and withdrawal lifecycle
+
+- Record completion, review, publication and withdrawal as append-only result lifecycle events keyed by exact revision; retain bounded conductor rationale and explicit parent/coach audience.
+- Require a rationale for review and withdrawal, add revision-fenced withdrawal that removes a published result immediately from parent/coach projections, and document the new API contract (2.12.0).
+- Add additive migration 030 and require both result snapshot and lifecycle migrations before KIDEX attempt APIs run. Publication remains blocked until an approved consent snapshot exists; KIDEX capabilities remain disabled.
+- No local test suites were run. Exact-SHA remote CI and Production deployment are pending.
+
+## 0.2.50 — pending
+
+- Pending exact-SHA CI and guarded Production deployment for KIDEX result lifecycle events and withdrawal.
+
+## 0.2.49 — 2026-12-03
 
 - Add confidence-aware, source-compatible KIDEX quality derivation and immutable result snapshots pinned to the attempt revision, instrument digest and scoring model.
 - Add stable consent/quality publication errors; publication fails closed until an approved consent snapshot exists and the quality state is eligible.
 - Update the Conductor guided flow to capture optional confidence with GDS controls and show quality reasons as text.
 - Add strict attempt validation and checksummed migration 029; update API contract to 2.11.0.
-- No local test suites were run. Exact-SHA CI and Production deployment are pending. KIDEX capabilities remain disabled.
+- Exact-SHA CI [47003583463](https://github.com/moldovancsaba/habi/actions/runs/47003583463) passed for `1179064e19690dba73964b51b3ae5b70ab1b1847`; Production deployment [`dpl_Fqks9isfVxxMExTsZjYgJP5WuXnp`](https://vercel.com/narimato/habi/dpl_Fqks9isfVxxMExTsZjYgJP5WuXnp) is READY. Migration 029 was not confirmed in the Admin ledger at the time of this update. KIDEX capabilities remain disabled.
 
 ## 0.2.48 — 2026-12-03
 
