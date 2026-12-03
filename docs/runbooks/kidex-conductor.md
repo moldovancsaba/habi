@@ -2,7 +2,7 @@
 
 **Reviewed:** 2026-12-03
 
-**Production source:** Habi v0.2.54, `a7512c87c1dde2bd1498b700081f5af977e3580f` (migration 032 applied; exact receipts 029–032 are not shown in the UI)
+**Production source:** Habi v0.2.55, `d1e145ba2b97a4b0b17bd7544385bdd3e54130a4` (migration 032 applied; exact receipts 029–032 are not shown in the UI)
 **Runtime:** [habigoal.com](https://habigoal.com)  
 **UI standard:** [General Design System issue 81](https://github.com/sovereignsquad/general-design-system/issues/81)  
 **Source of truth:** [current Production status](../current-status.md), [KIDEX integration contract](../contracts/kidex-integration-v1.md), and the code/contracts linked from the [LLD](../design/low-level-design.md).

@@ -2,16 +2,15 @@
 
 ## Unreleased
 
-- Fail KIDEX child-specific assignment creation, Conductor access to assigned athlete assessments, and parent/coach/player result reads closed unless both registered controller and retention policies are approved. Return the existing stable `POLICY_CONFIGURATION_REQUIRED` response and provide actionable Hungarian UI guidance. Revocation and ordinary Habi workflows remain available.
-- Permit the guard bypass only in the explicitly synthetic-only environment (`HG_SYNTHETIC_DATA_ONLY=true`); Production runtime configuration requires this flag to be false.
-- No schema or migration change. No local test suites were run; GitHub CI is the release verification source.
+No unreleased changes.
 
 ## 0.2.55 — 2026-12-03
 
 - Fail closed across KIDEX athlete-specific access when the tenant's controller or retention policy is missing, draft, or lacks approval metadata. Apply the check to coach assignment creation, Conductor assigned-assessment reads/writes, and family/coach/player result reads.
 - Keep coach revocation available so existing access can be removed while policy approval is pending. The capability toggle remains enabled, but affected KIDEX data operations return `POLICY_CONFIGURATION_REQUIRED` until approved policies are registered.
 - Show a clear Hungarian policy-approval message in the coach assignment error state.
-- No database migration or API schema change. No local test suites were run; configured remote CI is recorded below after the exact-SHA run.
+- Permit the guard bypass only in the explicitly synthetic-only environment (`HG_SYNTHETIC_DATA_ONLY=true`); Production runtime configuration requires this flag to be false.
+- No database migration or API schema change. Exact-SHA GitHub CI [47100430895](https://github.com/moldovancsaba/habi/actions/runs/47100430895) passed for `d1e145ba2b97a4b0b17bd7544385bdd3e54130a4`. Guarded Production deployment [`dpl_HHCbzzutMN3jRB5Xu7rnH9iCBfdi`](https://vercel.com/narimato/habi/dpl_HHCbzzutMN3jRB5Xu7rnH9iCBfdi) is READY at `https://habi-ptvdgeb7t-narimato.vercel.app` with all three aliases; health/readiness returned 200 and anonymous KIDEX access returned 401. No local test suites were run; configured remote CI passed.
 
 ## 0.2.54 — 2026-12-03
 
@@ -97,7 +96,7 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.54](https://github.com/moldovancsaba/habi/releases/tag/v0.2.54) from exact source commit `a7512c87c1dde2bd1498b700081f5af977e3580f`; see the [versioned release record](docs/releases/v0.2.54.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.55](https://github.com/moldovancsaba/habi/releases/tag/v0.2.55) from exact source commit `d1e145ba2b97a4b0b17bd7544385bdd3e54130a4`; see the [versioned release record](docs/releases/v0.2.55.md). Whole-app GDS adoption remains partial.
 
 
 
