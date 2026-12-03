@@ -8,7 +8,7 @@ No unreleased changes.
 
 - Add worker service heartbeat reporting with sequence replay and 120-second clock-skew rejection; expose sanitized freshness and oldest queued-job age to Superadmin only.
 - Add checksummed additive migration 033 for heartbeat storage and queue-age indexing. Alerts remain disabled and freshness stays unclassified until an owner-configured threshold is supplied.
-- Update the API contract to 2.15.0. No local test suites were run; direct-main CI and Production deployment evidence are pending.
+- Update the API contract to 2.15.0. Exact-SHA CI [47146479109](https://github.com/moldovancsaba/habi/actions/runs/47146479109) passed for `595da3a0fa7c91b9ba1b245e48bf1d8e1c34eada`; READY Production deployment [`dpl_5dhF1uUwGyFJasumuiRHZihsajYT`](https://vercel.com/narimato/habi/dpl_5dhF1uUwGyFJasumuiRHZihsajYT) serves all three aliases. Admin bootstrap applied migration 033; a worker heartbeat and Superadmin health response confirmed liveness and queue age. No alert threshold or named operator is configured. No local test suites were run; remote CI ran configured checks.
 
 
 ## 0.2.55 — 2026-12-03
