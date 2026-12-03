@@ -1,6 +1,6 @@
 # Habigoal GDS implementation and component requests
 
-**Reviewed against:** `@sovereignsquad/gds`, `@sovereignsquad/gds-a11y` and `@sovereignsquad/gds-compliance` 6.13.0; the official GDS 6.13.0 AI Agent Guide; installed exports/declarations; and Habigoal Production source v0.2.52 (2026-12-03). `npm view` reports 6.13.0 for all three packages. The 6.13 client declarations contain no timeline or metro component. Re-check whenever GDS is upgraded.
+**Reviewed against:** `@sovereignsquad/gds`, `@sovereignsquad/gds-a11y` and `@sovereignsquad/gds-compliance` 6.13.0; the official GDS 6.13.0 AI Agent Guide; installed exports/declarations; and Habigoal Production source v0.2.53 (2026-12-03). `npm view` reports 6.13.0 for all three packages. The 6.13 client declarations contain no timeline or metro component. Re-check whenever GDS is upgraded.
 
 **Governing standard:** [General Design System issue 81](https://github.com/sovereignsquad/general-design-system/issues/81). Habigoal UI must compose GDS components, templates, tokens and provider contracts; accessibility, responsive behavior, localization, async states and recovery are release requirements.
 

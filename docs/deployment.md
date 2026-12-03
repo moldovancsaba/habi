@@ -1,4 +1,10 @@
-## Habi v0.2.52 · KIDEX capability diagnostics · Production · 2026-12-03
+## Habi v0.2.53 · KIDEX capability validator repair · Production · 2026-12-03
+
+Exact-SHA CI [47088338056](https://github.com/moldovancsaba/habi/actions/runs/47088338056) passed for `7e4e5c4f5a14e10b6bd0447bcb727b820a72d34d`. Guarded Vercel Production deployment [`dpl_9GnRQt4sfWXkmhGbBYTptk7Py7dm`](https://vercel.com/narimato/habi/dpl_9GnRQt4sfWXkmhGbBYTptk7Py7dm) is READY at `https://habi-cctrmfynt-narimato.vercel.app`; all three production aliases are assigned. The release guard verified `/api/health` 200, `/api/ready` 200 and anonymous `/api/kidex/access` 401.
+
+The signed-in Habi Superadmin ran the Admin database update. It completed and preserved existing policy references; the UI does not expose exact checksums for migration receipts 029–032. The user-confirmed `conductor.kidex_surveys` toggle then succeeded at revision 2 and the Conductor survey library loaded with draft creation. No survey or athlete assessment data changed. Other KIDEX capabilities remain disabled. See [v0.2.53 release record](releases/v0.2.53.md).
+
+## Habi v0.2.52 · KIDEX capability diagnostics · Production · 2026-12-03 (historical)
 
 Exact-SHA CI [47082371056](https://github.com/moldovancsaba/habi/actions/runs/47082371056) passed for `79be2a1409bc66428afedc370314df14d7d78445`. Guarded Vercel Production deployment [`dpl_zx9mqec2Ygras89bCqWdqx9H2EdW`](https://vercel.com/narimato/habi/dpl_zx9mqec2Ygras89bCqWdqx9H2EdW) is READY at `https://habi-g76k74u55-narimato.vercel.app`; production aliases are assigned, health/readiness returned 200 and anonymous KIDEX access returned 401. The authenticated Admin idempotent database update reported completion and preserved existing policy references; the UI does not expose exact checksummed ledger rows for migrations 029–031. v0.2.51 capability activation failed with MongoDB validator 121; v0.2.52 retains its console error and adds redacted validator-stage diagnostics. No retry or capability/data change has occurred since v0.2.52 deployed. See [v0.2.52 release record](releases/v0.2.52.md).
 

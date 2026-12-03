@@ -1,6 +1,6 @@
 # Policy registry and activation gate
 
-**Status (Production v0.2.52):** the policy registry and activation gate are deployed. Both registered controller/retention references remain drafts with `approval: null`, so new tenant activation fails closed. Existing tenant policy references are read and preserved; the current tenant was not rebound by the Admin update.
+**Status (Production v0.2.53):** the policy registry and activation gate are deployed. Both registered controller/retention references remain drafts with `approval: null`, so new tenant activation fails closed. Existing tenant policy references are read and preserved; the v0.2.53 Admin update did not rebind the current tenant. The Conductor survey-authoring capability is enabled separately and does not approve or alter these policies.
 
 ## Runtime contract
 

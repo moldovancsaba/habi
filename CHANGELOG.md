@@ -8,7 +8,9 @@ No unreleased changes.
 
 - Fix Production KIDEX capability writes: the current API contract already allowed `PATCH`, but the deployed strict MongoDB idempotency validator still allowed only `POST`, `PUT` and `DELETE`, causing MongoDB validation error 121 and rolling back the capability update.
 - Add checksummed additive migration 032 to apply the current idempotency validator with `PATCH` support, preserving all prior receipts and indexes.
-- Align the published contract snapshot and API contract version 2.14.0. No local test suites were run; exact-SHA remote CI and guarded Production release are pending.
+- Align the published contract snapshot and API contract version 2.14.0.
+- Exact-SHA CI [47088338056](https://github.com/moldovancsaba/habi/actions/runs/47088338056) passed for `7e4e5c4f5a14e10b6bd0447bcb727b820a72d34d`; READY Production deployment [`dpl_9GnRQt4sfWXkmhGbBYTptk7Py7dm`](https://vercel.com/narimato/habi/dpl_9GnRQt4sfWXkmhGbBYTptk7Py7dm) serves the three Habi aliases. `/api/health` and `/api/ready` returned 200; anonymous KIDEX access returned 401.
+- The authenticated Admin update applied migration 032 and preserved tenant policy references. The confirmed `conductor.kidex_surveys` capability now reads enabled at revision 2; the Conductor survey library and draft-creation entry point load. Other KIDEX capabilities remain disabled, and no survey, attempt, answer or result data changed. The Admin UI does not display exact ledger checksums 029–032. No local test suites were run; remote CI ran configured checks. No PR was opened.
 
 
 ## 0.2.52 — 2026-12-03
