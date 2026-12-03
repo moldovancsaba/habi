@@ -2,7 +2,7 @@
 
 **Reviewed:** 2026-12-03
 
-**Production source:** Habi v0.2.53, `7e4e5c4f5a14e10b6bd0447bcb727b820a72d34d` (migration 032 applied; exact receipts 029–032 are not shown in the UI)
+**Production source:** Habi v0.2.54, `a7512c87c1dde2bd1498b700081f5af977e3580f` (migration 032 applied; exact receipts 029–032 are not shown in the UI)
 **Runtime:** [habigoal.com](https://habigoal.com)  
 **UI standard:** [General Design System issue 81](https://github.com/sovereignsquad/general-design-system/issues/81)  
 **Source of truth:** [current Production status](../current-status.md), [KIDEX integration contract](../contracts/kidex-integration-v1.md), and the code/contracts linked from the [LLD](../design/low-level-design.md).
@@ -25,7 +25,7 @@ There are no group/team capability overrides. Role/function settings apply globa
 
 ## Production state and safe activation sequence
 
-Only `conductor.kidex_surveys` is enabled in Production, at revision 2. Survey authoring is available in the global Conductor catalog. Coach assignment, Conductor assessment fill/review, parent/coach results and Culture Pulse remain disabled behind their separate capability and policy gates. Admin reported the v0.2.53 idempotent update complete and preserved existing policy references; its UI does not display exact `_habi_migrations` checksum receipts for 029–032. The user confirmed the global survey-authoring change. Do not activate athlete/parent/coach data functions until their owner and legal gates are approved.
+In Production, `conductor.kidex_surveys` and `coach.kidex_assignments` are enabled at revision 2. Survey authoring is available. Active coaches can grant a specific active Conductor access to one athlete and one published survey, with an expiry up to 180 days and coach-controlled revocation. No assignment is currently recorded. Conductor assessment fill/review, parent/coach results and Culture Pulse remain disabled behind separate capability and policy gates. Admin reported the v0.2.53 idempotent update complete and preserved existing policy references; its UI does not display exact `_habi_migrations` checksum receipts for 029–032. The owner confirmed both survey authoring and coach assignment capability activation. Do not enable assessment fill, result publication/access, or Culture Pulse until their separate policy and instrument gates are approved.
 
 The original Rapid 12 and Full 50 content is immutable and digest-pinned. Their governance registry currently records all four gates as `unverified` for each source: usage rights, intended population, consent basis, and frozen scoring parity. Draft copies can be edited. The API rejects review submission and publication with `INSTRUMENT_APPROVAL_REQUIRED` (409) until every gate has evidence reference, approver, timestamp and scope. No rights, legal, clinical, consent or scoring approval is implied by content matching or successful CI.
 

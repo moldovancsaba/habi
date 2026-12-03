@@ -6,9 +6,10 @@ No unreleased changes.
 
 ## 0.2.54 — 2026-12-03
 
-- Correct KIDEX weighted-score precision to match the pinned source implementation: keep domain averages at full precision and round only the final weighted score to four decimal places. Existing immutable result snapshots remain unchanged.
-- Update the scoring and requirements documentation; frozen golden-vector parity and instrument usage approvals remain open.
-- No database migration or API contract change. No local test suites were run.
+- Correct KIDEX weighted-score precision to match pinned source commit `4f7a88e84db40e1277c41f48d081c0fd539bfe67`: preserve full-precision domain averages and round only the final weighted score to four decimal places. Existing result snapshots remain unchanged.
+- Enable `coach.kidex_assignments` globally at revision 2 after explicit owner confirmation; assignments remain limited to the active coach's athlete and one active Conductor/survey, with expiry and revocation. No assignment or assessment data was created.
+- Exact-SHA CI [47094518414](https://github.com/moldovancsaba/habi/actions/runs/47094518414) passed for `a7512c87c1dde2bd1498b700081f5af977e3580f`; READY Production deployment [`dpl_cb9rDVWfr6jjmDRXxHZdfoQn8Y95`](https://vercel.com/narimato/habi/dpl_cb9rDVWfr6jjmDRXxHZdfoQn8Y95) serves all aliases. Health/readiness returned 200; anonymous KIDEX access returned 401.
+- No migration or API contract change. No local test suites were run; remote CI ran configured checks. Frozen scoring vectors, publication approvals and full persona acceptance remain open.
 
 ## 0.2.53 — 2026-12-03
 
@@ -87,7 +88,7 @@ The root `package.json` is private; its SemVer value is an application/repositor
 
 ## Current Production release
 
-The current Production source release is [v0.2.47](https://github.com/moldovancsaba/habi/releases/tag/v0.2.47) from exact source commit `94e40f759ba6a3aedcd7b8e4a25346ab635cb2ff`; see the [versioned release record](docs/releases/v0.2.47.md). Whole-app GDS adoption remains partial.
+The current Production source release is [v0.2.54](https://github.com/moldovancsaba/habi/releases/tag/v0.2.54) from exact source commit `a7512c87c1dde2bd1498b700081f5af977e3580f`; see the [versioned release record](docs/releases/v0.2.54.md). Whole-app GDS adoption remains partial.
 
 
 

@@ -1,4 +1,8 @@
-## Habi v0.2.53 · KIDEX capability validator repair · Production · 2026-12-03
+## Habi v0.2.54 · KIDEX score precision and coach assignments · Production · 2026-12-03
+
+Exact-SHA CI [47094518414](https://github.com/moldovancsaba/habi/actions/runs/47094518414) passed for `a7512c87c1dde2bd1498b700081f5af977e3580f`. Guarded Vercel Production deployment [`dpl_cb9rDVWfr6jjmDRXxHZdfoQn8Y95`](https://vercel.com/narimato/habi/dpl_cb9rDVWfr6jjmDRXxHZdfoQn8Y95) is READY at `https://habi-h8zmff7yu-narimato.vercel.app`; all three production aliases are assigned. `/api/health` and `/api/ready` returned 200; anonymous `/api/kidex/access` returned 401. The weighted KIDEX score now follows the pinned source precision; existing immutable snapshots remain unchanged. After owner confirmation, `coach.kidex_assignments` is enabled globally at revision 2 alongside `conductor.kidex_surveys` revision 2. No assignment or athlete assessment data was created. Assessment fill/review, results and Culture Pulse remain disabled; instrument approval and full accessibility/persona acceptance remain open. No local test suites were run. See [v0.2.54 release record](releases/v0.2.54.md).
+
+## Habi v0.2.53 · KIDEX capability validator repair · Production · 2026-12-03 (historical)
 
 Exact-SHA CI [47088338056](https://github.com/moldovancsaba/habi/actions/runs/47088338056) passed for `7e4e5c4f5a14e10b6bd0447bcb727b820a72d34d`. Guarded Vercel Production deployment [`dpl_9GnRQt4sfWXkmhGbBYTptk7Py7dm`](https://vercel.com/narimato/habi/dpl_9GnRQt4sfWXkmhGbBYTptk7Py7dm) is READY at `https://habi-cctrmfynt-narimato.vercel.app`; all three production aliases are assigned. The release guard verified `/api/health` 200, `/api/ready` 200 and anonymous `/api/kidex/access` 401.
 
