@@ -4,6 +4,12 @@
 
 No unreleased changes.
 
+## 0.2.57 — 2026-12-13
+
+- Update the MongoDB Node driver from 7.7.0 to 7.9.1. Version 7.7.0 is affected by security issues published after v0.2.56: SRV host validation for `mongodb+srv://` connection strings ([GHSA-qmhq-mh7j-xr7c](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c)), connection reuse after a `timeoutMS` timeout ([GHSA-77w5-j825-v4qm](https://github.com/advisories/GHSA-77w5-j825-v4qm)), OIDC token sharing ([GHSA-c5cf-gf4q-92vj](https://github.com/advisories/GHSA-c5cf-gf4q-92vj)), NUL characters in `PLAIN` credentials, and connection-string values in driver error text. The application sets no `timeoutMS` and uses neither an OIDC callback nor `PLAIN` authentication.
+- Pin the driver to `~7.9.1` (patch updates only). Version 7.10.0 is not taken: it adds runtime-environment details to the database handshake and carries no fix this application needs.
+- No application code, API contract, request schema or migration change, and no worker change. `npm audit --omit=dev` reports 0 vulnerabilities. Local verification against a localhost replica set: 309 application tests passed with zero skipped, plus API coverage, source content, scoped GDS audit, lint, types and build. Direct-main CI and Production deployment evidence are pending.
+
 ## 0.2.56 — 2026-12-03
 
 - Add worker service heartbeat reporting with sequence replay and 120-second clock-skew rejection; expose sanitized freshness and oldest queued-job age to Superadmin only.
