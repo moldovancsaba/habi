@@ -1,6 +1,6 @@
-## Current Production deployment · v0.2.56 · 2026-12-03
+## Current Production deployment · v0.2.57 · 2026-12-13
 
-Production source `595da3a0fa7c91b9ba1b245e48bf1d8e1c34eada` passed [exact-SHA CI 47146479109](https://github.com/moldovancsaba/habi/actions/runs/47146479109) and is live in READY deployment [`dpl_5dhF1uUwGyFJasumuiRHZihsajYT`](https://vercel.com/narimato/habi/dpl_5dhF1uUwGyFJasumuiRHZihsajYT) at `https://habi-3zq8af5cf-narimato.vercel.app`, with aliases `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`. Migration 033 ran through the authenticated Admin bootstrap; the worker subsequently stored a heartbeat, and Superadmin health reported polling, a recent successful poll, zero active leases, and no queued jobs. See [v0.2.56 release record](releases/v0.2.56.md).
+Production source `004679a696017a94ae6b6a60f638822cba6e1afb` passed [exact-SHA CI 49133487645](https://github.com/moldovancsaba/habi/actions/runs/49133487645) and is live in READY deployment [`dpl_543x8ppKvQKPEsLgYpwxqsJ6cYxs`](https://vercel.com/narimato/habi/dpl_543x8ppKvQKPEsLgYpwxqsJ6cYxs) at `https://habi-1a8x8euq9-narimato.vercel.app`, with aliases `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`. v0.2.57 only updates the MongoDB Node driver from 7.7.0 to 7.9.1 after security advisories were published for 7.7.0; there is no application code, API contract or migration change, and the worker was not restarted. After the guarded release `/api/health` and `/api/ready` returned 200 and anonymous `/api/kidex/access` returned 401; the deployment's runtime log held no error and the worker's heartbeats continued. No signed-in acceptance was run. See [v0.2.57 release record](releases/v0.2.57.md) and [issue #647](https://github.com/moldovancsaba/habi/issues/647).
 
 ## Worker operations snapshot · 2026-12-03
 
@@ -13,6 +13,10 @@ The authenticated Admin update completed on v0.2.53 and preserved existing tenan
 ## Project 14 delivery focus · #613, #619–#622, #629, #632–#633
 
 Issue #613 remains partial for GDS persona/accessibility acceptance. The survey-authoring and coach-assignment capability paths are enabled at revision 2; #632/#633 remain partial pending policy approval and safe signed-in/accessibility acceptance. No assignments were created. #619 gained exact source-formula precision in v0.2.54; golden-vector parity remains open. #620/#621/#622 remain partial: publication and family result access are disabled pending approved consent/controller/retention, migration evidence and instrument approvals. Reliability temporal-shift detection remains disabled pending an approved versioned rule. No real-athlete assessment journey is claimed. Superadmin and Conductor grants remain distinct.
+
+## Previous Production release · v0.2.56 · 2026-12-03
+
+Production source `595da3a0fa7c91b9ba1b245e48bf1d8e1c34eada` passed [exact-SHA CI 47146479109](https://github.com/moldovancsaba/habi/actions/runs/47146479109) and was deployed as READY deployment [`dpl_5dhF1uUwGyFJasumuiRHZihsajYT`](https://vercel.com/narimato/habi/dpl_5dhF1uUwGyFJasumuiRHZihsajYT) at `https://habi-3zq8af5cf-narimato.vercel.app`, with aliases `habigoal.com`, `www.habigoal.com`, and `habi.doneisbetter.com`. Migration 033 ran through the authenticated Admin bootstrap; the worker subsequently stored a heartbeat, and Superadmin health reported polling, a recent successful poll, zero active leases, and no queued jobs. See [v0.2.56 release record](releases/v0.2.56.md).
 
 ## Previous Production release · v0.2.46 · 2026-12-02
 
